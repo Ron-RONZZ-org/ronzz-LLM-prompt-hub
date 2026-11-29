@@ -143,6 +143,7 @@ c&&d
 
 Generic polymers: $\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$...
 Generic organic group: $\mathrm{R},\mathrm{R}',\mathrm{R}''$...
+reversible reaction: $\rightleftharpoons$
 
 - GOOD:
 
