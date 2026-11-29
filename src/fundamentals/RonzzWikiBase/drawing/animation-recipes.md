@@ -53,7 +53,7 @@ CSS cannot follow an arbitrary path; use SMIL `animateMotion`. The filmstrip doe
 Two keyframes, `alternate`, 1.2–2 s. Scale about the element's own centre.
 
 ```json
-{ "name": "pulse", "duration": "1.6s", "iterationCount": "indefinite", "direction": "alternate",
+{ "name": "pulse", "duration": "1.6s", "iterationCount": "infinite", "direction": "alternate",
   "keyframes": [
     { "offset": "from", "properties": { "transform": "scale(1)" } },
     { "offset": "to",   "properties": { "transform": "scale(1.08)" } }
