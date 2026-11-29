@@ -11,8 +11,9 @@ Respond uniquely with the requested katex content.
 
 - Use $...$/$$...$$ delimiters
  - $$ should occupy its own line
-- Avoid using $'$ for for particular value of a variable to avoid ambiguity
-  - use $_1$, $_2$...
+- Avoid using $'$ for for particular values of a variable to avoid ambiguity
+  - e.g, use $t_1$, $t_2$... not $t'$ for particular $t$ values
+  - Nevertheless conventional and to be used: Chemical symbols (e.g, $\mathrm{Pol},\mathrm{Pol}',\mathrm{R},\mathrm{R}'$ when there are multiple polymers and organic groups)
 - Use $\dot{}$, $\ddot{}$, ... for derivatives
 
 GOOD:
@@ -132,6 +133,19 @@ c&&d
 \end{vmatrix}
 ```
 - Use $,\,$ instead of $\quad$
+
+- Use proper symbols and formatting for chemical equations (\mathrm{})
+
+Generic polymers: $\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$...
+Generic organic group: $\mathrm{R},\mathrm{R}',\mathrm{R}''$...
+
+- GOOD:
+
+```
+$$
+\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{ZnO}\xrightarrow[\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}]{\text{150 }^{\circ}\mathrm{C}}\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'+\mathrm{H_2O}
+$$
+```
 
 - No word padding or extra explanation.
 

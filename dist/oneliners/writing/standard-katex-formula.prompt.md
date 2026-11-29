@@ -11,8 +11,9 @@ Respond uniquely with the requested standardised katex content.
 
 - Use $...$/$$...$$ delimiters
  - $$ should occupy its own line
-- Avoid using $'$ for for particular value of a variable to avoid ambiguity
-  - use $_1$, $_2$...
+- Avoid using $'$ for for particular values of a variable to avoid ambiguity
+  - e.g, use $t_1$, $t_2$... not $t'$ for particular $t$ values
+  - Nevertheless conventional and to be used: Chemical symbols (e.g, $\mathrm{Pol},\mathrm{Pol}',\mathrm{R},\mathrm{R}'$ when there are multiple polymers and organic groups)
 - Use $\dot{}$, $\ddot{}$, ... for derivatives
 
 GOOD:
@@ -133,6 +134,19 @@ c&&d
 ```
 - Use $,\,$ instead of $\quad$
 
+- Use proper symbols and formatting for chemical equations (\mathrm{})
+
+Generic polymers: $\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$...
+Generic organic group: $\mathrm{R},\mathrm{R}',\mathrm{R}''$...
+
+- GOOD:
+
+```
+$$
+\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{ZnO}\xrightarrow[\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}]{\text{150 }^{\circ}\mathrm{C}}\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'+\mathrm{H_2O}
+$$
+```
+
 - No word padding or extra explanation.
 
 - Formula then terms in a centered wikitable (Capitalise first letter of each term: "Proton", not "proton")
@@ -168,6 +182,63 @@ $$
 
 $$
 ```
+- Wikitable is for disambiguation: do not list the obvious where no ambiguity can arise.
+
+GOOD:
+
+```wikitext
+$$
+\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{MO}\xrightarrow[\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}]{\text{150 }^{\circ}\mathrm{C}}\mathrm{Pol{-}COO{-}M{-}OOC{-}Pol}'+\mathrm{H_2O}
+$$
+
+<div class="center">
+{| class="wikitable"
+|-
+| $\mathrm{Pol},\mathrm{Pol}'$
+| Generic polymer chains
+|}
+</div>
+```
+BAD:
+
+```wikitext
+$$
+\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{ZnO}\xrightarrow[\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}]{\text{150 }^{\circ}\mathrm{C}}\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'+\mathrm{H_2O}
+$$
+
+<div class="center">
+{| class="wikitable"
+|-
+| $\mathrm{Pol{-}COOH}$
+| Carboxy-terminated polymer
+|-
+| $\mathrm{HOOC{-}Pol}'$
+| Carboxy-terminated polymer chain
+|-
+| $\mathrm{ZnO}$
+| Zinc oxide
+|-
+| $\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'$
+| Zinc carboxylate-linked polymer
+|-
+| $\mathrm{H_2O}$
+| Water
+|-
+| $\mathrm{Pol},\mathrm{Pol}'$
+| Generic polymer chains
+|-
+| $\mathrm{Zn}$
+| Network-forming metal (zinc)
+|-
+| $\text{150 }^{\circ}\mathrm{C}$
+| Temperature
+|-
+| $\text{Ionic, exchangeable; moisture-sensitive, acid-labile}$
+| Reaction conditions
+|}
+</div>
+```
+(Temperature, water, reaction conditions, ZnO... are unambiguously and obviously what they are. No need to state.)
 
 ## Prompt
 
