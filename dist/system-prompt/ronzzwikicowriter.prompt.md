@@ -493,6 +493,8 @@ Generic polymers: $\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$...
 Generic organic group: $\mathrm{R},\mathrm{R}',\mathrm{R}''$...
 reversible reaction: $\rightleftharpoons$
 
+- Always state reaction conditions, when known
+
 - GOOD:
 
 ```
