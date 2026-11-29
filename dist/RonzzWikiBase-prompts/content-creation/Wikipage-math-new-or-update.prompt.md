@@ -147,7 +147,7 @@ reversible reaction: $\rightleftharpoons$
 
 - Always state reaction conditions, when known
 
-- GOOD:
+GOOD:
 
 ```
 $$
@@ -155,6 +155,18 @@ $$
 
 \mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{MO}\overset{\text{150 }^{\circ}\mathrm{C}}{\underset{\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}}{\rightleftharpoons}}\mathrm{Pol{-}COO{-}M{-}OOC{-}Pol}'+\mathrm{H_2O}
 $$
+```
+- Do not use comma ($,\, $) before brackets
+
+GOOD:
+
+```
+\mathrm{Pol^{\bullet}} \longrightarrow \mathrm{Pol^{=}} + \mathrm{Pol'^{\bullet}} \text{ (scission)}
+```
+BAD:
+
+```
+\mathrm{Pol^{\bullet}} \longrightarrow \mathrm{Pol^{=}} + \mathrm{Pol'^{\bullet}},\, \text{(scission)}
 ```
 
 ### IMPORTANT: think of reader
