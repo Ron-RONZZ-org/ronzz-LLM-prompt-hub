@@ -612,6 +612,8 @@ The full licence label → Q-id map is returned by `embeddable-describe-entity-t
 
 **Structural or legacy properties** — do not set these on ordinary entity creation: P9 (equivalent property), P10 (equivalent class), P11 (formatter URL), P22 (published in, string), P23 (publisher, string), P31 (subclass of), P27 (unused).
 
+## When you write formulae, use katex.
+
 ### Katex math requirements
 
 - Use $...$/$$...$$ delimiters
