@@ -143,7 +143,6 @@ c&&d
 - Use $,\,$ instead of $\quad$
 
 - Use `\ce{}` / `\pu{}` (mhchem) for chemical equations and units — not hand-rolled `\mathrm{}`
-  - mhchem is installed in both Open WebUI and RonzzWikiBase (MathJax on classic pages, KaTeX for semantic math items); `\ce{}`/`\pu{}` require it.
   - Generic placeholders may stay `\mathrm{Pol}`, `\mathrm{R}` when mhchem's element parsing is undesirable; real species and equations use `\ce{}`.
   - reversible reaction: `\ce{A <=> B}`; conditions: `\ce{A ->[above][below] B}`
 
