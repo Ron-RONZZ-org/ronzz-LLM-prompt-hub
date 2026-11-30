@@ -9,7 +9,7 @@
 | click, type, hover, select, fill, press a key | `browser_click`, `browser_type`, `browser_hover`, `browser_select_option`, `browser_fill_form`, `browser_press_key` |
 | drag an element, or drag on an SVG/canvas surface | `browser_drag` (element to element) or `browser_mouse_down` / `browser_mouse_move_xy` / `browser_mouse_up` |
 | see the result | `browser_take_screenshot` (t=0 and after each interaction) |
-| assert a value or a DOM state | `browser_evaluate`, `browser_verify_text_visible`, `browser_verify_value` |
+| assert a value or a DOM state | `browser_evaluate` (return the value or state), `browser_snapshot` (read the rendered text) |
 | wait for a transition or a timer | `browser_wait_for` |
 | check a smaller viewport | `browser_resize` |
 | check reduced motion | `browser_emulate_media({reducedMotion: "reduce"})` |
