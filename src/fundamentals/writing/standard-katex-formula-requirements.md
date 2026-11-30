@@ -36,7 +36,7 @@ $$
 GOOD:
 ```wikitext
 $$
-\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{MO}\xrightarrow[\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}]{\text{150 }^{\circ}\mathrm{C}}\mathrm{Pol{-}COO{-}M{-}OOC{-}Pol}'+\mathrm{H_2O}
+\ce{Pol-COOH + HOOC-Pol' + MO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-M-OOC-Pol' + H2O}
 $$
 
 <div class="center">
@@ -51,7 +51,7 @@ $$
 BAD:
 ```wikitext
 $$
-\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{ZnO}\xrightarrow[\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}]{\text{150 }^{\circ}\mathrm{C}}\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'+\mathrm{H_2O}
+\ce{Pol-COOH + HOOC-Pol' + ZnO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-Zn-OOC-Pol' + H2O}
 $$
 
 <div class="center">

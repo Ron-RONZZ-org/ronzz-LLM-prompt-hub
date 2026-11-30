@@ -368,6 +368,10 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
   - e.g, use $t_1$, $t_2$... not $t'$ for particular $t$ values
   - Nevertheless conventional and to be used: Chemical symbols (e.g, $\mathrm{Pol},\mathrm{Pol}',\mathrm{R},\mathrm{R}'$ when there are multiple polymers and organic groups)
 - Use $\dot{}$, $\ddot{}$, ... for derivatives
+- Never put a spacing command (`\,`, `\:`, `\;`, `\quad`, `\!`) immediately before `^`
+  - Older KaTeX (Open WebUI 0.12 ships 0.16.x) throws `KaTeX parse error: Got group of unknown type: 'internal'`; KaTeX 0.19.1 accepts it, but write the portable form.
+  - GOOD: `80\,{}^{\circ}\mathrm{C}`, `x^{2}`, `\ce{... ->[150 ^\circ C] ...}`
+  - BAD: `80\,^{\circ}\mathrm{C}`, `x\,^2`
 
 GOOD:
 
@@ -487,11 +491,13 @@ c&&d
 ```
 - Use $,\,$ instead of $\quad$
 
-- Use proper symbols and formatting for chemical equations (\mathrm{})
+- Use `\ce{}` / `\pu{}` (mhchem) for chemical equations and units — not hand-rolled `\mathrm{}`
+  - mhchem is installed in both Open WebUI and RonzzWikiBase (MathJax on classic pages, KaTeX for semantic math items); `\ce{}`/`\pu{}` require it.
+  - Generic placeholders may stay `\mathrm{Pol}`, `\mathrm{R}` when mhchem's element parsing is undesirable; real species and equations use `\ce{}`.
+  - reversible reaction: `\ce{A <=> B}`; conditions: `\ce{A ->[above][below] B}`
 
-Generic polymers: $\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$...
-Generic organic group: $\mathrm{R},\mathrm{R}',\mathrm{R}''$...
-reversible reaction: $\rightleftharpoons$
+Generic polymers: `$\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$`...
+Generic organic group: `$\mathrm{R},\mathrm{R}',\mathrm{R}''$`...
 
 - Always state reaction conditions, when known
 
@@ -499,21 +505,23 @@ GOOD:
 
 ```
 $$
-\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{ZnO}\xrightarrow[\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}]{\text{150 }^{\circ}\mathrm{C}}\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'+\mathrm{H_2O}
+\ce{Pol-COOH + HOOC-Pol' + ZnO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-Zn-OOC-Pol' + H2O}
+$$
 
-\mathrm{Pol{-}COOH}+\mathrm{HOOC{-}Pol}'+\mathrm{MO}\overset{\text{150 }^{\circ}\mathrm{C}}{\underset{\substack{\text{ionic, exchangeable}\\ \text{moisture-sensitive, acid-labile}}}{\rightleftharpoons}}\mathrm{Pol{-}COO{-}M{-}OOC{-}Pol}'+\mathrm{H_2O}
+$$
+\ce{Pol-COOH + HOOC-Pol' + MO <=>[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-M-OOC-Pol' + H2O}
 $$
 ```
-- Do not use comma ($,\, $) before brackets
+- Do not use a comma before brackets
 
 GOOD:
 
 ```
-\mathrm{Pol^{\bullet}} \longrightarrow \mathrm{Pol^{=}} + \mathrm{Pol'^{\bullet}} \text{ (scission)}
+$\ce{Pol^{.} -> Pol^{=} + Pol'^{.} (scission)}$
 ```
 BAD:
 
 ```
-\mathrm{Pol^{\bullet}} \longrightarrow \mathrm{Pol^{=}} + \mathrm{Pol'^{\bullet}},\, \text{(scission)}
+$\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 ```
 
