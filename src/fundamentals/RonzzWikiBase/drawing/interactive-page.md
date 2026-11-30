@@ -1,0 +1,53 @@
+## ANIMATION PAGE — the wiki contract
+
+An interactive animation is a **complete HTML document** on a wiki page in the `Animation:` namespace (content model `text`). The wiki serves the page verbatim from `Special:AnimationFrame/<page>?rev=<id>` and embeds it as a sandboxed `<iframe>`; adding or editing an animation is a page edit, never a code change or a deploy.
+
+### Page shape
+
+- `<!DOCTYPE html>`, `<html lang="…">`, `<head><meta charset="utf-8">`, one `<title>`, one `<meta name="description" content="…">`, and one `<meta name="animation-viewport" content="720x520">`.
+- Inline `<style>` and `<script>`. Inline SVG or `data:` images only.
+- No external `<img>`, `<video>`, `<audio>`, font file, stylesheet or script except the wiki's own `Animation:Lib/*.js` and the allowlisted CDNs.
+- No `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `navigator.sendBeacon`. No forms whose action leaves the frame; no top-level navigation; no popups.
+- No `document.cookie`, `localStorage`, `sessionStorage`, `IndexedDB`, or any storage API. The frame is an opaque origin; these either throw or are isolated and are not a place to keep state.
+- No `alert`, `confirm`, or `prompt`; the sandbox has no `allow-modals`.
+- `eval` is allowed inside the frame; do not rely on it.
+- The first frame must read as a complete still, and the page must remain usable when `prefers-reduced-motion: reduce` is set.
+
+### Title and embed
+
+- Page title: `Animation:<Topic>/<Name>` (subpages are enabled; e.g. `Animation:PolymerBasics/Butane_Newman_projection`).
+- Embed: `{{#animation:<Topic>/<Name>}}`; `|width=` / `|height=` override the page's `<meta name="animation-viewport">` for one embed.
+- The parser pins the revision into the iframe `src` and registers the animation as a parser dependency, so editing the animation purges every article that embeds it.
+- Do not upload an HTML animation as a `File:`; it is a page, not a file. `save_animation` and `upload-file` are for the Animator's SVG mode only.
+
+### Size and the frame
+
+- The wiki accepts up to 4000 px per axis; prefer 720×520 for a compact interactive or 1280×720 for a full figure.
+- The iframe carries `sandbox="allow-scripts"`. It has **no `allow-same-origin`**: no cookies, no parent DOM, no credential-bearing requests, no form submission, no top navigation.
+- `Special:AnimationFrame` sends the production CSP. Treat it as the contract, not a suggestion:
+
+```
+default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none';
+img-src data:; font-src data:; media-src data:;
+script-src 'unsafe-inline' 'unsafe-eval' <wiki origin> <allowed CDNs>;
+style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
+```
+
+- Consequence: a remote image, font, audio, video or API call is blocked. Draw assets inline. Use system fonts or a `data:` font only when unavoidable.
+- `Animation:Lib/<name>.js` is a real page served as `text/javascript`. Reference it as an absolute wiki URL (`https://wikibase.ronzz.org/wiki/Special:AnimationFrame/Lib/<name>.js`), not a relative path from the animation's subpage. Inline small libraries instead.
+- The allowlisted CDNs are `https://cdn.jsdelivr.net` and `https://cdnjs.cloudflare.com`. Pin a version. Prefer a local `Animation:Lib` page for anything the wiki will use repeatedly.
+
+### Authoring with the wiki MCP
+
+- Check first: `get-page(title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `update-page`; do not overwrite blind.
+- Create: `create-page(title="Animation:<Topic>/<Name>", source=<html>, contentModel="text", comment=…)`.
+- Large document: `create-page` the first chunk, then `update-page(operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `get-page(full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
+- Targeted edit: `get-page` → `update-page(operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
+- Whole-page revision: `update-page(operation="replace", source=<html>, latestId=<latestRevisionId>)`.
+- Never write the animation into `Main:`, `User:`, or a `File:` page: `Special:AnimationFrame` serves only the `Animation:` namespace.
+- Before embedding, `parse-wikitext(wikitext="{{#animation:<Topic>/<Name>}}")` shows the iframe markup (sandbox, `src`, `title`, `aspect-ratio`). Use it as a cheap structural check.
+
+### Licence and attribution
+
+- Original pages follow the wiki's content licence. If you port a third-party animation, keep its visible attribution and licence notice on the page, and verify that the licence is compatible before you publish.
+- For a file upload (Animator SVG mode), own figures are CC BY-SA 4.0 (`Q320`), resolved via `embeddable-describe-entity-type(kind="image-facts")` or `wikibase-search-entities`. Page text and file facts are separate.
