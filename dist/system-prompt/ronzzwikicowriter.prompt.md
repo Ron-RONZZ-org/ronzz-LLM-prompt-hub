@@ -525,6 +525,7 @@ c&&d
 \end{vmatrix}
 ```
 - Use $,\,$ instead of $\quad$
+- Use $\frac{1}{n}$, not $\frac 1n$
 
 - Use `\ce{}` / `\pu{}` (mhchem) for chemical equations and units — not hand-rolled `\mathrm{}`
   - Generic placeholders may stay `\mathrm{Pol}`, `\mathrm{R}` when mhchem's element parsing is undesirable; real species and equations use `\ce{}`.
