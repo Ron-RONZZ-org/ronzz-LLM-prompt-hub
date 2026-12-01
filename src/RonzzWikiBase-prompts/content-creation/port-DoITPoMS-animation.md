@@ -10,11 +10,13 @@ Port DoITPoMS HTML5 teaching animation(s) to `Animation:` pages.
   not guess a TLP, an `HTML5/` file, or the target name.
 - Target page: `Animation:<TLP>/<Page>` (default: the TLP slug + descriptive name)
 
-## Before you start
+## Before you start — PROVENANCE
 
 DoITPoMS files are self-contained HTML+SVG+JS and are licensed CC BY-NC-SA 4.0,
-the wiki's own licence. Keep the provenance comment and the visible attribution;
-a port is a derivation.
+the wiki's own licence — the **compatible** source class: a port is a
+derivation. Keep the provenance comment and the visible attribution.
+
+{{include:RonzzWikiBase/drawing/animation-provenance}}
 
 ## 1. Prepare locally (cheap, no browser)
 
@@ -39,52 +41,31 @@ a port is a derivation.
      error.
    - Viewport: use the TLP page's `<iframe width height>`; when only
      `setAnimDimensions(w,h)` exists, use about `w+20 × h+20`.
-4. Static checks only: the provenance names the right TLP page and URL; the
-   viewport/description metadata is present; no `../imagesT/` or
-   `../../../images/` remains; the file is below `Maxarticlesize` (query
-   `get-site-info`; 2 MiB); `ANIMATION_IMAGES` keys cover every runtime image.
-   Base64 is the usual reason a port is oversized: the map must carry only
-   dynamically loaded files, not static-only ones.
 
-## 2. Publish the draft first
+## 2. Publish
 
-Publish before the browser pass. The live frame carries the production CSP, so
-it is the authoritative check; a local file has no CSP and can pass while the
-live frame fails.
+{{include:RonzzWikiBase/drawing/animation-publish}}
 
-- `get-page` first; create with content model `text`; if it exists,
-  `update-page(latestId=…)` instead of overwriting blind.
-- For a page near 2 MiB, create the head then `update-page(operation="append")`
-  in chunks, or script `action=edit` with `contentmodel=text&createonly=1`,
-  reading the bot password from
-  `~/.config/mediawiki-mcp/ronzz-wikibase.json`. Never print or paste the
-  secret, and never put a 1.3 MB body inline in a tool call.
-- Use the final title directly; the `Animation:` namespace is noindex and not
-  searchable, so a brief broken draft is acceptable.
+### DoITPoMS-specific checks
 
-## 3. Verify the live frame (one browser pass, cached Chromium)
+- The provenance names the right TLP page and URL.
+- No `../imagesT/` or `../../../images/` remains.
+- `ANIMATION_IMAGES` keys cover every runtime image. Base64 is the usual reason
+  a port is oversized: the map must carry only dynamically loaded files, not
+  static-only ones.
 
-Reuse the installed browser. **Never run `npx playwright install` when there is a cached version.** Inspect what
-is cached with `npx playwright install --list` (or `ls ~/.cache/ms-playwright`),
-and use the `playwright` node module already on the machine — run the script
-from a directory whose `node_modules` resolves it (`node -e "require.resolve('playwright')"`
-tells you). Write a throwaway script under `~/tmp/` (not in any repo) that:
+## 3. Verify the live frame
 
-- `page.goto("https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<subpage>")`;
-- fails on any `pageerror` or `console` message of type `error`;
-- drives the real UI: start/next/previous/restart, open a popup, move the step
-  slider;
-- asserts each transition by computed `display`, **not** Playwright
-  `isVisible()` — upstream floats collapse the page div to zero height;
-- asserts at least one static image and the dynamic method image have
-  `naturalWidth > 0`;
-- asserts `Object.keys(window.ANIMATION_IMAGES)` covers the runtime names.
+{{include:RonzzWikiBase/drawing/animation-validate}}
 
-Run it with `node <script> <url>`. Do **not** start a local HTTP server or run a
-local-file smoke test: it adds a process and skips the CSP that actually
-matters. After a fix, `get-page` → `update-page(latestId=…)`, then re-run against
-the new `?rev=` URL. One browser pass per iteration; use the static checks for
-everything else.
+### DoITPoMS-specific assertions
+
+- Drive start/next/previous/restart, open a popup, move the step slider.
+- Assert each transition by computed `display`, **not** Playwright `isVisible()`
+  — upstream floats collapse the page div to zero height.
+- Assert at least one static image and the dynamic method image have
+  `naturalWidth > 0`.
+- Assert `Object.keys(window.ANIMATION_IMAGES)` covers the runtime names.
 
 ## 4. Docs and delivery
 
@@ -94,10 +75,7 @@ everything else.
 
 ## 5. Report back to user
 
-- Any remarks worth mentioning to user
-- At END of response, in a table:
-  - Animation: page(s) url
-  - Embed codes: {{#animation:<subpage>}}
+{{include:RonzzWikiBase/drawing/animation-report}}
 
 ## Example:
 
@@ -112,4 +90,3 @@ https://wikibase.ronzz.org/wiki/Special:AnimationFrame/PolymerBasics/Polymer_ide
 STOP and signal to user if tools missing and no sound alternatives found or missing source URL.
 
 ## Source URL
-

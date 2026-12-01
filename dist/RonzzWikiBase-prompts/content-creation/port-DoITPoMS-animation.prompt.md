@@ -13,11 +13,34 @@ Port DoITPoMS HTML5 teaching animation(s) to `Animation:` pages.
   not guess a TLP, an `HTML5/` file, or the target name.
 - Target page: `Animation:<TLP>/<Page>` (default: the TLP slug + descriptive name)
 
-## Before you start
+## Before you start — PROVENANCE
 
 DoITPoMS files are self-contained HTML+SVG+JS and are licensed CC BY-NC-SA 4.0,
-the wiki's own licence. Keep the provenance comment and the visible attribution;
-a port is a derivation.
+the wiki's own licence — the **compatible** source class: a port is a
+derivation. Keep the provenance comment and the visible attribution.
+
+### Source class
+
+Decide the source class before you build:
+
+| Source | Rule |
+|---|---|
+| Your own sketch, data or figure | Mark it **own work**. No third-party licence; add the provenance comment and use `Q320` (CC BY-SA 4.0) for a file upload. |
+| Licence-compatible source (e.g. CC BY-NC-SA 4.0, the wiki's licence) | A port is a **derivation**. Keep the source's licence notice and credit; the result stays under the same or a compatible licence. |
+| Incompatible / proprietary (all rights reserved) | Do **not** copy, scrape, mirror, translate or derive from code, text, captions or assets. **Reimplement the idea independently**, write original captions, and credit as a reference only. |
+
+### Provenance block
+
+- Top of an `Animation:` page: an HTML comment naming the source (title, author, year, URL, licence) and stating either "a port/derivation, licence …" or "independently reimplemented; no source code, text or assets used".
+- `File:` page: the same facts in the page text, plus `== Licensing ==` and the licence template.
+- Visible attribution: a short line under the figure or in the caption. Do not bury it.
+- Do not reproduce a source's selection, order or caption sequence.
+
+### Assets
+
+- Assets must be own work or a licence-compatible corpus (CC0, CC BY, CC BY-SA or CC BY-NC-SA). Record the corpus, its URL, licence and attribution; keep any ShareAlike.
+- Never reuse a source's images, fonts, audio or media.
+- Faces and personal data: prefer a clearly reusable licensed corpus; flag biometric/privacy concerns. A synthetic or non-face stand-in is acceptable for the same lesson.
 
 ## 1. Prepare locally (cheap, no browser)
 
@@ -42,52 +65,63 @@ a port is a derivation.
     error.
   - Viewport: use the TLP page's `<iframe width height>`; when only
     `setAnimDimensions(w,h)` exists, use about `w+20 × h+20`.
-4. Static checks only: the provenance names the right TLP page and URL; the
-  viewport/description metadata is present; no `../imagesT/` or
-  `../../../images/` remains; the file is below `Maxarticlesize` (query
-  `get-site-info`; 2 MiB); `ANIMATION_IMAGES` keys cover every runtime image.
-  Base64 is the usual reason a port is oversized: the map must carry only
-  dynamically loaded files, not static-only ones.
 
-## 2. Publish the draft first
+## 2. Publish
 
-Publish before the browser pass. The live frame carries the production CSP, so
-it is the authoritative check; a local file has no CSP and can pass while the
-live frame fails.
+### Static checks before publishing
 
-- `get-page` first; create with content model `text`; if it exists,
-  `update-page(latestId=…)` instead of overwriting blind.
-- For a page near 2 MiB, create the head then `update-page(operation="append")`
-  in chunks, or script `action=edit` with `contentmodel=text&createonly=1`,
-  reading the bot password from
-  `~/.config/mediawiki-mcp/ronzz-wikibase.json`. Never print or paste the
-  secret, and never put a 1.3 MB body inline in a tool call.
-- Use the final title directly; the `Animation:` namespace is noindex and not
-  searchable, so a brief broken draft is acceptable.
+- Provenance and attribution are present (see the source class).
+- The page is a complete HTML document: `<!DOCTYPE html>`, `<html lang="…">`, `<head><meta charset="utf-8">`, one `<title>`, one `<meta name="description">`, one `<meta name="animation-viewport" content="WxH">` that matches the figure.
+- Inline CSS/JS; images as `data:` URIs; no `http(s)://` image, font or media; no `fetch`, XHR, WebSocket, storage, forms, popups or top navigation.
+- If a library is used, it is pinned to one version from the allowlisted CDN (`https://cdn.jsdelivr.net` or `https://cdnjs.cloudflare.com`); p5 pages use 1.11.10. Do not load a second graphics library.
+- The file is below `Maxarticlesize` (`get-site-info`; 2 MiB). Prefer under 200 KB; a large inlined-asset page may exceed it.
+- Every documented control changes the documented state; the first frame reads as a complete still.
 
-## 3. Verify the live frame (one browser pass, cached Chromium)
+### Publish before the browser pass
 
-Reuse the installed browser. **Never run `npx playwright install` when there is a cached version.** Inspect what
-is cached with `npx playwright install --list` (or `ls ~/.cache/ms-playwright`),
-and use the `playwright` node module already on the machine — run the script
-from a directory whose `node_modules` resolves it (`node -e "require.resolve('playwright')"`
-tells you). Write a throwaway script under `~/tmp/` (not in any repo) that:
+The live frame carries the production CSP, so it is the authoritative check; a local file has no CSP and can pass while the live frame fails.
 
-- `page.goto("https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<subpage>")`;
-- fails on any `pageerror` or `console` message of type `error`;
-- drives the real UI: start/next/previous/restart, open a popup, move the step
-  slider;
-- asserts each transition by computed `display`, **not** Playwright
-  `isVisible()` — upstream floats collapse the page div to zero height;
-- asserts at least one static image and the dynamic method image have
-  `naturalWidth > 0`;
-- asserts `Object.keys(window.ANIMATION_IMAGES)` covers the runtime names.
+- `get-page` first; create with content model `text`; if it exists, `update-page(latestId=…)` instead of overwriting blind.
+- Large page: create the head then `update-page(operation="append")` in chunks, or script `action=edit` with `contentmodel=text&createonly=1`, reading the bot password from `~/.config/mediawiki-mcp/ronzz-wikibase.json`. Never print or paste the secret, and never put a large body inline in a tool call.
+- Use the final title `Animation:<Topic>/<Name>` directly; the namespace is noindex and not searchable, so a brief broken draft is acceptable.
+- `Animation:Lib/<name>.js` is the shared-library page; reference it by absolute wiki URL, not a relative path.
 
-Run it with `node <script> <url>`. Do **not** start a local HTTP server or run a
-local-file smoke test: it adds a process and skips the CSP that actually
-matters. After a fix, `get-page` → `update-page(latestId=…)`, then re-run against
-the new `?rev=` URL. One browser pass per iteration; use the static checks for
-everything else.
+### DoITPoMS-specific checks
+
+- The provenance names the right TLP page and URL.
+- No `../imagesT/` or `../../../images/` remains.
+- `ANIMATION_IMAGES` keys cover every runtime image. Base64 is the usual reason
+  a port is oversized: the map must carry only dynamically loaded files, not
+  static-only ones.
+
+## 3. Verify the live frame
+
+### One browser pass, cached Chromium
+
+Reuse the installed browser. **Never run `npx playwright install` when there is a cached version.** Inspect what is cached with `npx playwright install --list` (or `ls ~/.cache/ms-playwright`), and use the `playwright` node module already on the machine — run the script from a directory whose `node_modules` resolves it (`node -e "require.resolve('playwright')"` tells you). Write a throwaway script under `~/tmp/` (not in any repo).
+
+### What the script must do
+
+- `page.goto("https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<subpage>")`.
+- Fail on any `pageerror` or `console` message of type `error`, including a CSP violation.
+- Fail on any failed request; the only allowed requests are the document and the pinned library from the allowlisted CDN.
+- Assert the runtime the page actually uses: `window.p5` when present, a non-zero canvas/SVG, and every asset decoded — a canvas/p5 image by drawing it once and reading a pixel, an `<img>` by `naturalWidth > 0`.
+- Drive the real UI: drag, click, keyboard, sliders, step buttons. Assert the resulting state via `browser_evaluate`, not a screenshot alone.
+- Set `prefers-reduced-motion` and confirm a readable still.
+- Check the embed: `{{#animation:<subpage>}}` must carry `sandbox="allow-scripts"`, a revision-pinned `src`, and an aspect-ratio that fits the content.
+
+### Iterate
+
+After a fix, `get-page` → `update-page(latestId=…)`, then re-run against the new `?rev=` URL. One browser pass per iteration; use the static checks for everything else. Do **not** start a local HTTP server or rely on a local-file smoke test — it skips the CSP that matters. Report what you ran: console clean, network clean, interaction state changed, embed checked.
+
+### DoITPoMS-specific assertions
+
+- Drive start/next/previous/restart, open a popup, move the step slider.
+- Assert each transition by computed `display`, **not** Playwright `isVisible()`
+  — upstream floats collapse the page div to zero height.
+- Assert at least one static image and the dynamic method image have
+  `naturalWidth > 0`.
+- Assert `Object.keys(window.ANIMATION_IMAGES)` covers the runtime names.
 
 ## 4. Docs and delivery
 
@@ -97,10 +131,15 @@ everything else.
 
 ## 5. Report back to user
 
-- Any remarks worth mentioning to user
-- At END of response, in a table:
-  - Animation: page(s) url
-  - Embed codes: {{#animation:<subpage>}}
+### Report table
+
+Report back with a table and no essay:
+
+| Animation / figure | Page or file | Embed / link | Licence / provenance |
+|---|---|---|---|
+| … | `Animation:…` or `File:…` | `{{#animation:…}}` or `[[File:…]]` | own work / CC BY-NC-SA / … |
+
+Add one short remark for anything worth flagging: the mechanism chosen, the asset corpus, a figure you deliberately did not port, or a validation you could not run...
 
 ## Example:
 

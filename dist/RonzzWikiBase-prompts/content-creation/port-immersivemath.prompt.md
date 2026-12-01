@@ -14,29 +14,38 @@ per page. The source is **proprietary** — reimplement it, never copy it.
 - Target page: `Animation:LinearAlgebra/<Figure>` (default: a short descriptive
   name in the reader's terms; the book's chapter number is not part of it).
 
-## Before you start — LICENCE (non-negotiable)
+## Before you start — PROVENANCE
 
 Immersive Linear Algebra is © 2015–2020 Jacob Ström, Kalle Åström and Tomas
-Akenine-Möller, with no open licence. Treat it as **all rights reserved**.
+Akenine-Möller, with no open licence — the **incompatible/proprietary** source
+class: reimplement the idea, never copy or derive.
 
-- Do **not** copy, scrape, mirror, translate or derive from its HTML, CSS,
-  JavaScript (the `sam*` engine), captions, prose, equations-as-written or
-  assets. A "port" here is an **independent reimplementation** of the
-  mathematical idea, not a derivation.
-- Ideas, mathematical methods and standard results are not copyrightable;
-  implement them from the concept. Write your **own** captions and prose.
-- Do **not** reproduce a chapter's selection, order or figure sequence.
-- Attribute as a reference, not as a licence:
-  "Interaction reimplemented from the concept illustrated in Immersive Linear
-  Algebra (Ström, Åström, Akenine-Möller, 2015–2020); no source code, text or
-  assets used."
-- Images and other assets must be own work or a licence-compatible corpus
-  (CC0, CC BY, CC BY-SA or CC BY-NC-SA — the wiki itself is CC BY-NC-SA 4.0).
-  Record the corpus, its URL, licence and attribution, and keep any
-  ShareAlike. Never reuse `O.png`, `E1.png`, `E2.png` or any other file from
-  the book. For faces, prefer a clearly reusable licensed corpus and flag
-  biometric/privacy concerns; a synthetic or non-face set is acceptable for
-  the same linear-combination lesson.
+Suggested credit: "Interaction reimplemented from the concept illustrated in
+Immersive Linear Algebra (Ström, Åström, Akenine-Möller, 2015–2020); no source
+code, text or assets used."
+
+### Source class
+
+Decide the source class before you build:
+
+| Source | Rule |
+|---|---|
+| Your own sketch, data or figure | Mark it **own work**. No third-party licence; add the provenance comment and use `Q320` (CC BY-SA 4.0) for a file upload. |
+| Licence-compatible source (e.g. CC BY-NC-SA 4.0, the wiki's licence) | A port is a **derivation**. Keep the source's licence notice and credit; the result stays under the same or a compatible licence. |
+| Incompatible / proprietary (all rights reserved) | Do **not** copy, scrape, mirror, translate or derive from code, text, captions or assets. **Reimplement the idea independently**, write original captions, and credit as a reference only. |
+
+### Provenance block
+
+- Top of an `Animation:` page: an HTML comment naming the source (title, author, year, URL, licence) and stating either "a port/derivation, licence …" or "independently reimplemented; no source code, text or assets used".
+- `File:` page: the same facts in the page text, plus `== Licensing ==` and the licence template.
+- Visible attribution: a short line under the figure or in the caption. Do not bury it.
+- Do not reproduce a source's selection, order or caption sequence.
+
+### Assets
+
+- Assets must be own work or a licence-compatible corpus (CC0, CC BY, CC BY-SA or CC BY-NC-SA). Record the corpus, its URL, licence and attribution; keep any ShareAlike.
+- Never reuse a source's images, fonts, audio or media.
+- Faces and personal data: prefer a clearly reusable licensed corpus; flag biometric/privacy concerns. A synthetic or non-face stand-in is acceptable for the same lesson.
 
 ## 1. Characterise the figure (no copying)
 
@@ -51,91 +60,70 @@ Akenine-Möller, with no open licence. Treat it as **all rights reserved**.
 
 ## 2. Author the p5.js sketch
 
-p5.js is the single rendering library: 2-D, WEBGL 3-D, `p5.Vector`,
-`translate`/`rotate`/`scale`, images and pixels, `orbitControl()`. It removes
-the need to handroll projections, cameras and transforms.
+### p5.js — the single rendering library
 
-- Pin p5 **1.11.10**:
-  `https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js` (jsdelivr is
-  CSP-allowlisted). Do not use p5 2.x in this frame: at load it `fetch`es
-  `translations/<lang>/extracted.json`, and the frame's `connect-src 'none'`
-  blocks that, logging a CSP error. A local `Animation:Lib/p5.min.js` page is
-  the fallback. Do not load a second graphics library.
+p5.js covers 2-D, WEBGL 3-D, `p5.Vector`, `translate`/`rotate`/`scale`, images and pixels, and `orbitControl()`. It removes the need to handroll projections, cameras and transforms.
+
+- Pin **p5 1.11.10**: `https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js` (jsdelivr is CSP-allowlisted). Do **not** use p5 2.x in the frame: at load it `fetch`es `translations/<lang>/extracted.json`, and `connect-src 'none'` blocks that, logging a CSP error. A local `Animation:Lib/p5.min.js` page is the fallback.
 - One document, one `new p5(sketch)`, one state object, one `draw()`.
-- 3-D: `createCanvas(w, h, WEBGL)` and `orbitControl()`. 2-D: the default
-  renderer.
-- Image-composite figures: embed the images as `data:` URIs (the frame allows
-  only `data:` images) and compute the weighted sum **per pixel** — do not
-  fake signed weights with opacity.
-- Load assets before the first visible frame: `preload()` in p5 1.x, or load
-  with native `Image`/`await` in an async `setup()` and guard `draw()` until
-  ready; the first frame must already be the complete still.
-- Use `noLoop()` + `redraw()` for drag/slider figures; `loop()` only for
-  continuous motion. Respect `prefers-reduced-motion`: start still and let the
-  reader press Play.
-- Native `<button>`/`<input>` with a visible focus state and a key path, or
-  p5 DOM controls with the same labels. Do not use `alert`, storage, `fetch`,
-  forms or popups.
+- 3-D: `createCanvas(w, h, WEBGL)` and `orbitControl()`. 2-D: the default renderer.
+- Images: embed them as `data:` URIs (the frame allows only `data:` images). For a linear combination, compute the weighted sum **per pixel**; do not fake signed weights with opacity.
+- Load assets before the first visible frame: `preload()` in p5 1.x, or load with native `Image`/`await` in an async `setup()` and guard `draw()` until ready.
+- Use `noLoop()` + `redraw()` for drag/slider figures; `loop()` only for continuous motion. Respect `prefers-reduced-motion`: start still and let the reader press Play.
+- Native `<button>`/`<input>` with a visible focus state and a key path, or p5 DOM controls with the same labels. No `alert`, storage, `fetch`, forms or popups.
+- Set `pixelDensity(1)` and force the canvas to the container (`width: 100% !important; height: auto !important`) so p5's inline width cannot overflow the embed.
 - Self-contained: inline CSS/JS, system fonts, no external image, font or media.
 
-## 3. Static checks before publishing
+### Immersive Math-specific
 
-- A provenance comment names the book, the figure, the source URL, and says
-  "independently reimplemented; no source code, text or assets used".
-- The visible attribution and any asset licence notice are on the page.
-- `<title>`, `<meta name="description">` and
-  `<meta name="animation-viewport">` are present; the viewport matches the
-  figure's `<canvas>`.
-- No `http(s)://` image, font or media; no `fetch`, XHR, WebSocket, storage or
-  forms. `data:` URIs only.
-- p5 is pinned to 1.11.10; the page is below `Maxarticlesize`
-  (`get-site-info`; 2 MiB).
-- The recorded spec is implemented: every documented control changes the
-  documented state.
+- Never reuse the book's `O.png`, `E1.png`, `E2.png` or any other file; use own
+  or licence-compatible assets.
+- Worked example: `Animation:LinearAlgebra/Eigenfaces` (p5 1.11.10, synthetic
+  48-face corpus, per-pixel `O + x1·E1 + x2·E2`).
+- The book's control set is mostly Backward/Reset/Forward/Restart plus dragging;
+  some figures add sliders.
 
-## 4. Publish the draft first
+## 3. Publish
 
-Publish before the browser pass. The live frame carries the production CSP, so
-it is the authoritative check; a local file has no CSP and can pass while the
-live frame fails.
+### Static checks before publishing
 
-- `get-page` first; create with content model `text`; if it exists,
-  `update-page(latestId=…)` instead of overwriting blind.
-- For a page near 2 MiB, create the head then `update-page(operation="append")`
-  in chunks, or script `action=edit` with `contentmodel=text&createonly=1`,
-  reading the bot password from
-  `~/.config/mediawiki-mcp/ronzz-wikibase.json`. Never print or paste the
-  secret, and never put a large body inline in a tool call.
-- Use the final title directly; the `Animation:` namespace is noindex and not
-  searchable, so a brief broken draft is acceptable.
+- Provenance and attribution are present (see the source class).
+- The page is a complete HTML document: `<!DOCTYPE html>`, `<html lang="…">`, `<head><meta charset="utf-8">`, one `<title>`, one `<meta name="description">`, one `<meta name="animation-viewport" content="WxH">` that matches the figure.
+- Inline CSS/JS; images as `data:` URIs; no `http(s)://` image, font or media; no `fetch`, XHR, WebSocket, storage, forms, popups or top navigation.
+- If a library is used, it is pinned to one version from the allowlisted CDN (`https://cdn.jsdelivr.net` or `https://cdnjs.cloudflare.com`); p5 pages use 1.11.10. Do not load a second graphics library.
+- The file is below `Maxarticlesize` (`get-site-info`; 2 MiB). Prefer under 200 KB; a large inlined-asset page may exceed it.
+- Every documented control changes the documented state; the first frame reads as a complete still.
 
-## 5. Verify the live frame (one browser pass, cached Chromium)
+### Publish before the browser pass
 
-Reuse the installed browser. **Never run `npx playwright install` when there is
-a cached version.** Inspect what is cached with `npx playwright install --list`
-(or `ls ~/.cache/ms-playwright`), and use the `playwright` node module already
-on the machine — run the script from a directory whose `node_modules` resolves
-it (`node -e "require.resolve('playwright')"` tells you). Write a throwaway
-script under `~/tmp/` (not in any repo) that:
+The live frame carries the production CSP, so it is the authoritative check; a local file has no CSP and can pass while the live frame fails.
 
-- `page.goto("https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<subpage>")`;
-- fails on any `pageerror` or `console` message of type `error`, including a
-  CSP violation;
-- asserts `window.p5` is defined, the canvas is non-zero, and each `data:`
-  image actually loaded (draw it once and read a pixel — not an `<img>`
-  `naturalWidth`);
-- drives the real UI: drag the handle, press Backward/Reset/Forward, move a
-  slider; asserts the resulting state via `browser_evaluate`, not a screenshot
-  alone;
-- sets `prefers-reduced-motion` and confirms a readable still;
-- checks the embed: `{{#animation:<subpage>}}` must carry
-  `sandbox="allow-scripts"`, a revision-pinned `src`, and an aspect-ratio.
+- `get-page` first; create with content model `text`; if it exists, `update-page(latestId=…)` instead of overwriting blind.
+- Large page: create the head then `update-page(operation="append")` in chunks, or script `action=edit` with `contentmodel=text&createonly=1`, reading the bot password from `~/.config/mediawiki-mcp/ronzz-wikibase.json`. Never print or paste the secret, and never put a large body inline in a tool call.
+- Use the final title `Animation:<Topic>/<Name>` directly; the namespace is noindex and not searchable, so a brief broken draft is acceptable.
+- `Animation:Lib/<name>.js` is the shared-library page; reference it by absolute wiki URL, not a relative path.
 
-After a fix, `get-page` → `update-page(latestId=…)`, then re-run against the
-new `?rev=` URL. One browser pass per iteration; use the static checks for
-everything else.
+## 4. Verify the live frame
 
-## 6. Docs and delivery
+### One browser pass, cached Chromium
+
+Reuse the installed browser. **Never run `npx playwright install` when there is a cached version.** Inspect what is cached with `npx playwright install --list` (or `ls ~/.cache/ms-playwright`), and use the `playwright` node module already on the machine — run the script from a directory whose `node_modules` resolves it (`node -e "require.resolve('playwright')"` tells you). Write a throwaway script under `~/tmp/` (not in any repo).
+
+### What the script must do
+
+- `page.goto("https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<subpage>")`.
+- Fail on any `pageerror` or `console` message of type `error`, including a CSP violation.
+- Fail on any failed request; the only allowed requests are the document and the pinned library from the allowlisted CDN.
+- Assert the runtime the page actually uses: `window.p5` when present, a non-zero canvas/SVG, and every asset decoded — a canvas/p5 image by drawing it once and reading a pixel, an `<img>` by `naturalWidth > 0`.
+- Drive the real UI: drag, click, keyboard, sliders, step buttons. Assert the resulting state via `browser_evaluate`, not a screenshot alone.
+- Set `prefers-reduced-motion` and confirm a readable still.
+- Check the embed: `{{#animation:<subpage>}}` must carry `sandbox="allow-scripts"`, a revision-pinned `src`, and an aspect-ratio that fits the content.
+
+### Iterate
+
+After a fix, `get-page` → `update-page(latestId=…)`, then re-run against the new `?rev=` URL. One browser pass per iteration; use the static checks for everything else. Do **not** start a local HTTP server or rely on a local-file smoke test — it skips the CSP that matters. Report what you ran: console clean, network clean, interaction state changed, embed checked.
+
+## 5. Docs and delivery
 
 - Update `Help:Contributing/animations` when you establish or change the p5.js
   policy, or add a reusable helper.
@@ -143,14 +131,17 @@ everything else.
   the porter docstring, and run the repo tests.
 - A single page needs no code change: a reimplementation is a page edit.
 
-## 7. Report back to user
+## 6. Report back to user
 
-- Any remarks worth mentioning to user (engine choice, asset corpus, any
-  figure you deliberately did not port).
-- At END of response, in a table:
-  - Figure: page(s) url
-  - Embed codes: {{#animation:<subpage>}}
-  - Licence/asset note
+### Report table
+
+Report back with a table and no essay:
+
+| Animation / figure | Page or file | Embed / link | Licence / provenance |
+|---|---|---|---|
+| … | `Animation:…` or `File:…` | `{{#animation:…}}` or `[[File:…]]` | own work / CC BY-NC-SA / … |
+
+Add one short remark for anything worth flagging: the mechanism chosen, the asset corpus, a figure you deliberately did not port, or a validation you could not run...
 
 ## Example:
 
