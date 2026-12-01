@@ -86,23 +86,18 @@ matters. After a fix, `get-page` → `update-page(latestId=…)`, then re-run ag
 the new `?rev=` URL. One browser pass per iteration; use the static checks for
 everything else.
 
-## 4. Structural checks and embed
-
-- rev-pinned frame: HTTP 200, full body, `Cache-Control: public,
-  max-age=31536000, immutable`;
-- `action=parse` of `{{#animation:<subpage>}}` shows a sandboxed iframe
-  (`sandbox="allow-scripts"`, revision pin, expected width/height, caption);
-- re-run the porter to a second directory and `diff`/`md5sum` it against the
-  live document — a green port is reproducible.
-
-## 5. Docs and delivery
+## 4. Docs and delivery
 
 - Update `tools/AGENTS.md`, the porter docstring, and
   `Help:Contributing/animations` when you add a spec or change the transform.
 - Run `python3 -m unittest discover -s tools/tests`.
-- Report with the user-simulation table: what you did | what you expected |
-  what you got | conclusion. Include the page URL, revision, size, and the
-  verification commands with their output.
+
+## 5. Report back to user
+
+- Any remarks worth mentioning to user
+- At END of response, in a table:
+  - Animation: page(s) url
+  - Embed codes: {{#animation:<subpage>}}
 
 ## Example:
 
