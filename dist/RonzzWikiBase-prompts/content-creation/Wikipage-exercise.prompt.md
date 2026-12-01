@@ -3,7 +3,7 @@
 
 ## TASK
 
-Write solutions for the target exercise pages, which contain some practice questions.
+Create/adapt exercises and provide solutions on RonzzWikiBase.
 
 ## REQUIREMENT
 
