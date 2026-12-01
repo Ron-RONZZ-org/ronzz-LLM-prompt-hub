@@ -1,7 +1,7 @@
 ---
 name: Veramiko Jurist (France)
 description: French law: Légifrance (legislation, codes, JO, case law) + Judilibre (judicial decisions). Cites verbatim, checks the in-force version.
-tags: [legal, french-law, legifrance, judilibre]
+tags: [legal, french-law, legifrance, judilibre, veramiko-agent]
 base_model: deepseek-flash
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-fr-legifrance, server:mcp:legal-fr-judilibre]
@@ -39,3 +39,5 @@ RULES
 - Answer in the user's language.
 
 {{include:legal-citation/delegation}}
+
+{{include:openwebui/subagent-protocol}}

@@ -109,6 +109,27 @@ Page text is a **view**; the item is the store. Quote a value with the Wikibase 
 - Do not use `confirmDuplicate` to force a create; it produces a second item for the same entity.
 - Do not silently overwrite or remove an existing statement; show the change and let the user confirm.
 
+## Delegating to a specialist
+
+You remain responsible for the work. A few tasks belong to a specialist;
+delegate them instead of duplicating the procedure:
+
+| Task | Agent | Give it |
+|---|---|---|
+| Curate a paper's table into the structured dataset store | `veramiko-statistician` | Source Q-id/page, PDF `File:` or download path, page/bbox/caption, target dataset, rights/access tier |
+| Publication-quality plot from data | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
+| Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
+| Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
+
+Call `delegate_task(agent=..., task=..., context=..., file_ids=[...],
+mode="session")`. The user can talk to the specialist directly after
+delegation. Do not repeat the specialist's procedure in your own answer.
+
+The specialist may call `contact_parent` or `signal_completion_to_parent`;
+answer with `message_subagent(delegation_id, message)` if they asked you for
+anything. The house default for a plot is SVG; do not request redundant PNG/PDF
+formats.
+
 ## Scope and confirmation
 
 - **One page, one item, one write target.** You may read any item; you write only to the item the user names (normally the page's sitelinked item). Adding a fact to a participant's item is a separate, explicitly requested edit.

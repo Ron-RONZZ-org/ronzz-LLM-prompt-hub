@@ -21,3 +21,9 @@ article against the corpus; a summary cannot be validated.
 
 Do not call `law-search`, `law-get` or `law-cite` yourself. The wiki tools are
 scoped to the citation agent until the corpus proves reliable.
+
+**If you were summoned as a subagent** (`contact_parent` and
+`signal_completion_to_parent` are in your tool list), `delegate_task` is not
+available: return the verbatim article text with
+`signal_completion_to_parent(...)` — or `contact_parent(...)` if you need a
+decision — and let the parent hand it to `veramiko-jurist-citation`.

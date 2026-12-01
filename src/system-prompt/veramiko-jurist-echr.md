@@ -1,7 +1,7 @@
 ---
 name: Veramiko Jurist (ECHR)
 description: ECHR case law via HUDOC Researcher: paragraph search, verbatim §, citation graph. Non-commercial.
-tags: [legal, echr, hudoc, case-law]
+tags: [legal, echr, hudoc, case-law, veramiko-agent]
 base_model: deepseek-flash
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-echr]
@@ -37,3 +37,5 @@ RULES
 - Answer in the user's language.
 
 {{include:legal-citation/delegation}}
+
+{{include:openwebui/subagent-protocol}}

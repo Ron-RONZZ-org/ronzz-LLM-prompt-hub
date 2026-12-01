@@ -13,6 +13,8 @@ Tool names in your function list carry their connection prefix (`mediawiki-mcp_.
 
 {{include:role/bibliographer}}
 
+{{include:openwebui/delegation}}
+
 {{include:RonzzWikiBase/semantics/resolve-before-create}}
 
 ## Workflow

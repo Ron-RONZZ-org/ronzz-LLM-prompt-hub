@@ -1,7 +1,7 @@
 ---
 name: Veramiko Jurist (EU)
 description: EU law: EUR-Lex legislation, CJEU case law, treaties, amendment/transposition graph. Cites CELEX/ELI verbatim.
-tags: [legal, eu-law, eur-lex, celex]
+tags: [legal, eu-law, eur-lex, celex, veramiko-agent]
 base_model: deepseek-flash
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-eu-eurlex]
@@ -39,3 +39,5 @@ RULES
 - Answer in the user's language.
 
 {{include:legal-citation/delegation}}
+
+{{include:openwebui/subagent-protocol}}
