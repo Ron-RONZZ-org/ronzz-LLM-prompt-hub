@@ -38,6 +38,8 @@ code, text or assets used."
 
 {{include:RonzzWikiBase/drawing/p5-sketch}}
 
+{{include:RonzzWikiBase/drawing/animation-math}}
+
 ### Immersive Math-specific
 
 - Never reuse the book's `O.png`, `E1.png`, `E2.png` or any other file; use own

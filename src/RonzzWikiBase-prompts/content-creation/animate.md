@@ -35,6 +35,8 @@ When p5 is the chosen renderer:
   changes.
 - Keep the page small when possible (< 2 MiB);
 
+{{include:RonzzWikiBase/drawing/animation-math}}
+
 ## Publish
 
 {{include:RonzzWikiBase/drawing/animation-publish}}
