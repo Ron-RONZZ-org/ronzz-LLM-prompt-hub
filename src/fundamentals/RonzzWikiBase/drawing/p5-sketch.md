@@ -10,4 +10,4 @@ p5.js covers 2-D, WEBGL 3-D, `p5.Vector`, `translate`/`rotate`/`scale`, images a
 - Use `noLoop()` + `redraw()` for drag/slider figures; `loop()` only for continuous motion. Respect `prefers-reduced-motion`: start still and let the reader press Play.
 - Native `<button>`/`<input>` with a visible focus state and a key path, or p5 DOM controls with the same labels. No `alert`, storage, `fetch`, forms or popups.
 - Set `pixelDensity(1)` and force the canvas to the container (`width: 100% !important; height: auto !important`) so p5's inline width cannot overflow the embed.
-- Self-contained: inline CSS/JS, system fonts, no external image, font or media.
+- Self-contained: minimise external resources beside those available on RonzzWikiBase.
