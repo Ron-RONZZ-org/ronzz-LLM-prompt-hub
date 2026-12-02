@@ -491,6 +491,8 @@ def train(self, training_data, epochs, mini_batch_size, eta, test_data=None):
 </syntaxhighlight>
 ```
 
-(End style example) DO NOT COPY STYLE EXAMPLE IN YOUR RESPONSE. WRITE ON THE TOPIC BELOW:
+(End style example(s))
+
+DO NOT COPY CONTENT LITERALLY FROM STYLE EXAMPLE(S) IN YOUR RESPONSE. WRITE ON THE TOPIC BELOW:
 
 ## TOPIC
