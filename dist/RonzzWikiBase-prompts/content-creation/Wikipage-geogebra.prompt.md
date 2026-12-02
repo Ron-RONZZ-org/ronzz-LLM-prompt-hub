@@ -11,10 +11,11 @@ The source(s) of truth contain(s) more information than you need. You should onl
 ## GeoGebra on RonzzWikiBase
 
 A GeoGebra worksheet can be authored as **raw commands** with the `<geogebra>`
-parser tag — no file upload. Usage reference:
+parser tag (one-off) or as a reusable page in the `GeoGebra:` namespace
+embedded with `{{#geogebra:Page}}`. Usage reference:
 https://wikibase.ronzz.org/wiki/Help:Contributing/richMediaContent#GeoGebra_commands_without_a_file
 
-### The tag
+### The inline tag (one-off)
 
 ```wikitext
 <geogebra width=640 app=graphing>
@@ -28,13 +29,56 @@ f(x) = x^2
   the 4:3 ratio. Do not exceed the article width (usually ≤ 800).
 - `app` selects the GeoGebra app: `classic` (default), `graphing`, `geometry`,
   `3d`, `suite`, `evaluator`, `scientific`, `notes`.
-- The tag content is capped at **20 000 bytes**; a longer tag renders an error
-  notice instead of an applet.
+- `view=xmin,xmax,ymin,ymax` sets the graphics view (recommended for functions).
+- The tag content is capped at **20 000 bytes**, but the commands ride the
+  player URL: the live host returns **HTTP 414 above ~8 200 bytes**, so keep an
+  inline tag small (roughly ≤ 4 KB raw) or use a reusable page.
 - The player is fixed: menu bar off, tool bar on, algebra input on, right-click
-  and file features off. Readers can pan, zoom and type in the algebra input.
-- Commands run in a sandboxed, cookie-less cross-origin iframe. JavaScript from
-  a material file is disabled; do not rely on `ggbOnInit` or object scripts.
+  and file features off; the applet language is pinned to English.
 
+### Reusable `GeoGebra:` pages (preferred for anything reused)
+
+A page in the `GeoGebra:` namespace holds the commands with content model
+`text` (one command per line, no wikitext, no wrapper tag). The page view
+renders the interactive applet; Edit and `action=raw` keep the raw commands.
+The page commands are served by `Special:GeoGebraCommands` to the player, so
+the command set is **not** bounded by the player URL.
+
+- Create: `create-page(title="GeoGebra:<Topic>/<Name>", source=<commands>,
+  contentModel="text", comment=…)`.
+- Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
+- Edit the page: `get-page` first, then `update-page` with `latestRevisionId`.
+- The page→item hook creates the `<leaf> (GeoGebra)` item on first save; a human
+  fills the credit (author/licence/source) via its "Edit metadata" action
+  (`Special:UpdateMediaInfo`). Do not upload a `.ggb`.
+
+### Per-embed extras (adapt one page to several articles)
+
+The parser function accepts extras appended **after** the page commands:
+
+- `command=<one command>` — repeatable; one complete command per argument.
+- `commands=<block>` — one command per line (newline-separated).
+- `view=xmin,xmax,ymin,ymax` — the graphics view.
+
+Use extras for visibility/styling so one shared construction serves several
+pages:
+
+```wikitext
+{{#geogebra:ActivationFunctions/All
+  |width=720
+  |height=480
+  |app=graphing
+  |view=-5,5,-1.5,4
+  |commands=SetConditionToShowObject(ReLU, false)
+SetConditionToShowObject(LeakyReLU, false)
+SetConditionToShowObject(ELU, false)
+SetConditionToShowObject(Sigmoid, true)
+SetConditionToShowObject(SiLU, false)
+SetConditionToShowObject(GLU, false)
+SetConditionToShowObject(TanhCurve, false)
+SetConditionToShowObject(GeLU, false)
+}}
+```
 ### Command rules
 
 - **One object per line**, with explicit meaningful labels (`A`, `P`, `f`,
@@ -42,26 +86,26 @@ f(x) = x^2
 - Create with algebra where possible (`Circle(A, B)`, `Segment(A, B)`,
   `Intersect(f, g)`, `Slider(a, 1, 10)`, `Sequence(...)`); do not draw
   point-by-point.
-- **Presentation commands that work**: `ShowLabel(A, false)`,
-  `SetCaption(A, "…")`, `SetColor(A, "red")`. Hide incidental auto-labels
-  (intersections, helper points) and keep labels on what the reader must name.
-- For reader-facing annotations, prefer a named text object:
-  `t = Text("Point A", (1, 2))` — it is an ordinary object and is easy to
-  validate. A `SetCaption` changes the caption, but whether it is displayed
-  depends on the label mode.
-- **Presentation commands that are unreliable in the web player**:
-  `SetGridVisible`, `SetAxesVisible`, `SetLabelMode`, `SetVisibleInView`. Do not
-  build the figure around them. Choose the `app` instead (`geometry` for a clean
-  construction, `graphing` for functions, `3d` for spatial).
-- The first rendered frame must read as a complete still.
+- **Presentation commands that work**: `ShowLabel(obj, false/true)`,
+  `SetCaption(obj, "…")`, `SetColor(obj, "red")`, `Text("…", (x, y))`,
+  `SetConditionToShowObject(obj, true/false)`, `SetPerspective("G")`.
+- **Use named colours, never RGB triples.** `SetColor(f, 31, 119, 180)` sets
+  the colour to **white** in the web applet; `SetColor(f, "blue")` works.
+- **`SetWindow` is unknown** in the web applet; use the `view=` argument.
+- `SetGridVisible`, `SetAxesVisible`, `SetLabelMode`, `SetVisibleInView` are
+  unreliable; do not build the figure around them. Use `SetPerspective("G")`
+  for a clean graphics-only frame.
+- The first rendered frame must read as a complete still; hide incidental
+  labels; annotate what matters.
 - `evalCommand` returns `false` for valid scripting commands; never use its
   return value as a success signal. Check the resulting object state.
 - No JavaScript, `Execute`, external URLs, `ggbOnInit`, or object scripts.
 
 ### VALIDATE — the exact snippet, in the real applet
 
-1. `parse-wikitext` the exact `<geogebra>` snippet. The output must contain
-   `<iframe class="ggb-embed"` and must **not** contain `ggb-embed-error`.
+1. `parse-wikitext` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. The
+   output must contain `<iframe class="ggb-embed"` and must **not** contain
+   `ggb-embed-error`.
 2. Copy the iframe's `src` (unescape `&amp;` to `&`) and `browser_navigate` to
    it. This is the exact URL the wiki will serve.
 3. Wait for `window.ggbApplet`, then `browser_evaluate`:
@@ -70,7 +114,7 @@ f(x) = x^2
    - `document.getElementById('ggb-error').hidden` must be `true`;
    - the values and attributes you claimed (for example
      `window.ggbApplet.getValueString('A')`,
-     `getLabelVisible('A')`, `getCaption('A')`) must match.
+     `getLabelVisible('A')`, `getVisible('ReLU')`, `getCaption('A')`) must match.
 4. `browser_console_messages({level:"error"})` and `browser_network_requests`
    must be clean. Ignore benign GeoGebra noise
    (`No version information available for component`, favicon, jQuery UI).
@@ -79,11 +123,13 @@ f(x) = x^2
 
 ### DELIVER
 
-- **Snippet (default):** reply with the `<geogebra>` tag in a code block and one
-  sentence around it.
+- **Reusable (preferred):** reply with `{{#geogebra:<Topic>/<Name>}}` (plus
+  `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
+- **One-off:** reply with the `<geogebra>` tag in a code block and one sentence
+  around it.
 - **Page edit (only when the user asks):** `get-page` first and pass its
   `latestRevisionId` to `update-page`; `parse-wikitext` the final page text.
-- Do not upload a `.ggb`; this workflow authors the tag only.
+- Do not upload a `.ggb`; this workflow authors the tag or the `GeoGebra:` page.
 
 ## Before you start
 
