@@ -136,6 +136,14 @@ class OwuiChatTests(unittest.TestCase):
         self.assertNotIn('tool_trace', result)
         self.assertNotIn(API_KEY, out + err)
 
+    def test_json_full_trace_stays_compact(self):
+        code, out, err = self.run_cli('--json', '--tool-trace', 'full')
+        self.assertEqual(code, 0)
+        result = json.loads(out)
+        self.assertNotIn('result', result['tool_trace'][0])
+        self.assertNotIn('secret tool output', out)
+        self.assertNotIn(API_KEY, out + err)
+
     def test_tool_ids_override_is_forwarded(self):
         code, out, err = self.run_cli('--tool-id', 'server:mcp:test')
         self.assertEqual(code, 0)

@@ -145,6 +145,17 @@ def _write_trace(path: str, trace: list[dict], truncated: bool) -> None:
         stream.write('\n')
 
 
+def _compact_trace(trace: list[dict]) -> list[dict]:
+    return [
+        {
+            key: entry[key]
+            for key in ('call_id', 'name', 'status', 'duration_ms', 'truncated')
+            if key in entry
+        }
+        for entry in trace
+    ]
+
+
 def _print_trace_summary(trace: list[dict]) -> None:
     for entry in trace:
         name = entry.get('name', '?')
@@ -248,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     'content': content,
                     **({'usage': usage} if usage else {}),
-                    **({'tool_trace': trace} if args.tool_trace != 'none' else {}),
+                    **({'tool_trace': _compact_trace(trace)} if args.tool_trace != 'none' else {}),
                 },
                 ensure_ascii=False,
             )
