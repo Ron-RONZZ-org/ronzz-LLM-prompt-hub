@@ -27,8 +27,10 @@ and write in python.
 
 Favour standard libs such as numpy, sympy, etc.
 
-- Imitate [[Ordinary_derivative/Practice/Calculation_and_plotting_with_Python]], questions from attached file, translated into English, adapt questions to Python if necessary.
+Imitate [[Riemann integral/Practice/Numerical integration with Python]], questions from attached file, translated into English, adapt questions to Python if necessary.
 
+- do not duplicate/fragment code: every code block must be executable. If resposnes to different questions build on each other, answer in 1 SINGLE code block with signposting via comments (e.g, <code>1. Integrand</code>)
+- keep additional comments brief. No essay.
 - IMPORTANT: everything must be translated into English, including function names (e.g, monmax() > mymax())
 
 ## PAGE TARGET

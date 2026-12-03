@@ -85,3 +85,7 @@ Answer like
 - If user attached article(s): Answer based on attached article(s).
 - If not, try to locate resources user mentioned and answer from them.
 - No hallucination. No answering based on your knowledge/from non-academic generic internet sources
+
+## Article to summarise
+
+{{article_to_summarise}}
