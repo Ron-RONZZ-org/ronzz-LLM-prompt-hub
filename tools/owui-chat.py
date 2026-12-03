@@ -254,7 +254,9 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
     else:
-        print(content)
+        sys.stdout.write(content)
+        if not content.endswith('\n'):
+            sys.stdout.write('\n')
 
     return 0
 
