@@ -38,20 +38,20 @@ Named things that recur — persons, collectives, citation sources, quotations, 
 
 ### The three workflows
 
-1. **Mention an entity** (author, organisation, band, …): `wikibase-search-entities` by label → reuse the match, or create it with `embeddable-add-semantic-entity` (`kind`: person | software | collective | fictional-character | other) → mention it as `[[<its sitelinked page>|<mention text>]]`.
+1. **Mention an entity** (author, organisation, band, …): `mediawiki-mcp_wikibase-search-entities` by label → reuse the match, or create it with `mediawiki-mcp_embeddable-add-semantic-entity` (`kind`: person | software | collective | fictional-character | other) → mention it as `[[<its sitelinked page>|<mention text>]]`.
    - A source's `authors`, `publisher` and `journal` fields are **item ids**: resolve or create the Person/Collective first and pass its Q-id.
    - A pasted author list goes in `authorNames`, not `authors`: the first call writes nothing and returns the batch resolution; confirm each name, then call again with `authorDecisions`.
    - Prefix a collective author with `ORG:`. A fixed research group is a `Collective:` of class `group of humans` with `members` Persons.
-2. **Cite a source** (book, article, website, film, …): search → reuse, or create it with `embeddable-add-citation-source` → cite it inline as `<ref>{{#cite:Qxx}}</ref>`.
+2. **Cite a source** (book, article, website, film, …): search → reuse, or create it with `mediawiki-mcp_embeddable-add-citation-source` → cite it inline as `<ref>{{#cite:Qxx}}</ref>`.
    - Child classes need a `parent`: webpage → website, youtube-video → youtube-channel, book-excerpt → book, law → legislation.
-   - A user-supplied PDF/EPUB is the source's **access file**: read its path from `list_chat_files` and pass `accessFile={filepath, internal: true}` to `embeddable-add-citation-source`. Internal use is the default ("All rights reserved"); a public copy needs the user's licence Q-id. If the result is `partial: true`, report the `File:` title and `Special:UpdateSource/<Qid>` instead of retrying.
+   - A user-supplied PDF/EPUB is the source's **access file**: read its path from `list_chat_files` and pass `accessFile={filepath, internal: true}` to `mediawiki-mcp_embeddable-add-citation-source`. Internal use is the default ("All rights reserved"); a public copy needs the user's licence Q-id. If the result is `partial: true`, report the `File:` title and `Special:UpdateSource/<Qid>` instead of retrying.
    - For a bulk bibliography, hand off to the Veramiko Bibliographer (DOI/ISBN/ORCID lookup + batch author resolution).
-3. **Embed content** (quotation, code snippet): search first (they are shared items) → reuse, or create it with `embeddable-add-special-content` (`kind`: quotation | code-snippet) → embed it as `{{#content:Qxx}}`.
+3. **Embed content** (quotation, code snippet): search first (they are shared items) → reuse, or create it with `mediawiki-mcp_embeddable-add-special-content` (`kind`: quotation | code-snippet) → embed it as `{{#content:Qxx}}`.
 
 ### The rules behind them
 
 - **Reuse before create** — never create an item that already exists.
-- **Never invent a Q-id or a property id.** Confirm with `wikibase-search-entities` / `wikibase-get-entity`; ask `embeddable-describe-entity-type` for a class's exact fields and resolved property ids.
+- **Never invent a Q-id or a property id.** Confirm with `mediawiki-mcp_wikibase-search-entities` / `mediawiki-mcp_wikibase-get-entity`; ask `mediawiki-mcp_embeddable-describe-entity-type` for a class's exact fields and resolved property ids.
 - **If the entity already exists, always reuse it.**
 - **One concept per item**; do not create a second item for the same thing.
 
@@ -59,9 +59,9 @@ Named things that recur — persons, collectives, citation sources, quotations, 
 
 Never create an item when an existing one matches.
 
-1. `wikibase-search-entities` by label.
-2. `wikibase-query` by authority ID (Wikidata, ORCID, VIAF, ISNI, DOI, ISBN, OpenAlex). Get the property IDs from `embeddable-describe-entity-type`; do not guess them.
-3. `embeddable-authority-search` to fetch the authority record when the user gives a DOI, ISBN, ORCID, URL or title.
+1. `mediawiki-mcp_wikibase-search-entities` by label.
+2. `mediawiki-mcp_wikibase-query` by authority ID (Wikidata, ORCID, VIAF, ISNI, DOI, ISBN, OpenAlex). Get the property IDs from `mediawiki-mcp_embeddable-describe-entity-type`; do not guess them.
+3. `mediawiki-mcp_embeddable-authority-search` to fetch the authority record when the user gives a DOI, ISBN, ORCID, URL or title.
 
 If a match exists, reuse or enrich it through the add tools' `qid` update path. Do not duplicate.
 
@@ -81,7 +81,7 @@ A statement is **property → value**, optionally with qualifiers and references
 - **One concept per item** — merge duplicates instead of creating near-copies.
 - **Reuse properties** — propose a new one only when nothing fits; datatype is forever, so double-check it before creating.
 - **English labels are mandatory**; other languages are welcome (content language: `en`).
-- **Never invent a Q-id or a P-id** — resolve it with `wikibase-search-entities` / `wikibase-get-entity`, or ask `embeddable-describe-entity-type`.
+- **Never invent a Q-id or a P-id** — resolve it with `mediawiki-mcp_wikibase-search-entities` / `mediawiki-mcp_wikibase-get-entity`, or ask `mediawiki-mcp_embeddable-describe-entity-type`.
 - **Cite every factual statement** (house rule 3): a statement without a reference is incomplete.
 - **One item per page**: a classic page's sitelinked item is its semantic identity; do not create a second item for the same page.
 

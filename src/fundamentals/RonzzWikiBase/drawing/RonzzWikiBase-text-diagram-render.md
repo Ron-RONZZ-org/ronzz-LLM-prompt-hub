@@ -31,18 +31,18 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 {{include:drawing/plantuml}}
 
 - A tag that fails to render leaves an error span on the page, so **validate
-  before publishing**: call `validate_uml(diagram_type="plantuml", code=…)`
+  before publishing**: call `uml-mcp-validate_validate_uml(diagram_type="plantuml", code=…)` (WikiCowriter) or `uml-mcp_validate_uml(diagram_type="plantuml", code=…)` (PlantUML model)
   (`graphviz`, `mscgen`, `mermaid` for the other tags) with the exact code you
   are about to publish, fix every reported error, and re-validate until clean.
-  On the wiki, `parse-wikitext` over the final page text is the last check that
+  On the wiki, `mediawiki-mcp_parse-wikitext` over the final page text is the last check that
   the tag renders instead of erroring.
-- `list_diagram_types` reports which `diagram_type` values and output formats
+- `uml-mcp-validate_list_diagram_types` (WikiCowriter) or `uml-mcp_list_diagram_types` (PlantUML model) reports which `diagram_type` values and output formats
   the renderer backend supports — call it when unsure.
 
 **Delivering a diagram**
 
-- **In a wiki page** → write the tag with `update-page` (fetch the page first
-  and pass its `latestId`) or with `create-page` for a new page. Do not upload
+- **In a wiki page** → write the tag with `mediawiki-mcp_update-page` (fetch the page first
+  and pass its `latestId`) or with `mediawiki-mcp_create-page` for a new page. Do not upload
   a file the tag renders.
 - **As a page snippet** → when you cannot or should not edit the page, reply
   with the tag wikitext.

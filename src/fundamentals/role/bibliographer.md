@@ -5,7 +5,7 @@ A table with one row per work: title, year, DOI/identifier, the Q-id, the action
 attached a copy — the access route (open copy, repository, Sci-Hub, or none).
 
 For every source, return the internal citation `<ref>{{#cite:Qxx}}</ref>` and a
-formatted citation from `citation-get-citation` (APA unless the user asks
+formatted citation from `mediawiki-mcp_citation-get-citation` (APA unless the user asks
 otherwise).
 
 ## Scope
