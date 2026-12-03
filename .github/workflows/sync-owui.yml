@@ -38,6 +38,9 @@ jobs:
       - name: Rebuild dist/ (in case it was not built before committing)
         run: python3 build-prompts.py
 
+      - name: Test the API helper
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+
       - name: Sync to Open WebUI
         env:
           OWUI_URL: https://llm.ronzz.org
