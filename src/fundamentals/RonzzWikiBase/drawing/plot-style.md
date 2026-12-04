@@ -30,15 +30,9 @@ Reference figures (follow them):
 - Bars start at zero; never truncate a bar axis. Do not connect categorical means with a line unless the categories are ordered.
 - No error bar on a single observation; write `n = 1`.
 
-### Title, notes, provenance
+### Title, notes, key observation, provenance
 
-- Default title: `{plot content} (based on {Author (Year)})`, one line. Example: `Mean maximum number of uses identified, by instrumentality and evaluation (based on Shepperd & Taylor (1999))`.
-- `n = …` under each category or point, grey, brief.
-- `p` values italic under the category label, only when computed; give the test and `df` in the notes.
-- Notes: one line. Example: `Bars: mean; whiskers: 95 % CI (t, df = 9); n = 10 per condition.`
-- Footer, grey `#4a4a4a`, 8–9 pt, below the plot:
-  1. `Data source: {APA 7 reference with DOI}`.
-  2. `RonzzWikiBase: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
+{{include:RonzzWikiBase/drawing/plot-text}}
 - **A user instruction overrides this section.** If the user says the caption lives on the wiki page, omit the in-figure title and footer; do not debate it.
 - Add `<title>` and `role="img"`/`aria-label` with the title and a one-sentence description.
 

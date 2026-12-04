@@ -18,3 +18,13 @@ The specialist may call `contact_parent` or `signal_completion_to_parent`;
 answer with `message_subagent(delegation_id, message)` if they asked you for
 anything. The house default for a plot is SVG; do not request redundant PNG/PDF
 formats.
+
+### Veramiko-plotter
+
+When calling Veramiko plotter, it requires the following information:
+
+{{include:RonzzWikiBase/drawing/plot-text}}
+
+Provide in a `-` unordered markdown list in the same order.
+
+Do NOT give style instructions, Veramiko plotter is expert on styling.
