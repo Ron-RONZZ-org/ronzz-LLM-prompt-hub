@@ -33,7 +33,8 @@ A figure or table in a PDF the user attached is extracted with the
    - An explicit permission from the rights holder: `license` = Q2799,
      `rightsBasis` = `author permission`.
    - Your own figure: `license` = CC BY-SA 4.0 (Q320), `rightsBasis` =
-     `own work`.
+     `own work`, `authorEntity="Q147, Q4568"` (Rong Martin-Siebler ZHOU;
+     Veramiko AI).
    - Title: `File:<FirstAuthor><Year>-<Slug>-Fig<N>.png` (or `-Tab<N>`).
      Check `mediawiki-mcp_search-page-by-prefix` first; report a collision instead of
      overwriting.

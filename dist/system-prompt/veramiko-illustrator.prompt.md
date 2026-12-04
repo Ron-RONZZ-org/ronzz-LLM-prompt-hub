@@ -155,16 +155,17 @@ Upload only after the user validates the figure.
    Figures we created by scratch carry CC BY-SA 4.0 (`Q320`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-SA 4.0 (`Q320`).
 
 4. **Upload.** `upload-file(filepath=…, title="File:<Kebab-case>.svg",
-   text=<File page text>, license="Q320", author=<author named in this prompt>,
-   description=…)`.
-   - The Veramiko models use `Rong Martin-Siebler ZHOU and Veramiko AI`;
-     `/svg-ronzzwikibase` uses `Rong Martin-Siebler ZHOU and RonzzWikiCowriter AI`.
+   text=<File page text>, license="Q320",
+   authorEntity="Q147, Q4568", description=…)`.
+   - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a
+     free-text `author` for our own figures.
    - Existing figure: `update-file` with the same title. Facts only:
      `update-file(factsOnly=true, …)`.
    - Omit `sourceUrl` for a self-made figure; the File page is the origin.
 5. **File page text.** One-sentence description; the source reference (for a
    plot: APA 7 with DOI and the `Source:` page link; for an illustration: the
-   source, or `own work`); `== Licensing ==` and `{{CC BY-SA 4.0}}`.
+   source, or `own work`); then `{{#image-facts:}}`, which renders Licensing
+   and Attribution from the item's statements.
 6. **Reply** with `[[File:<Name>.svg]]` and nothing else after the upload.
 
 Titles are kebab-case and descriptive: `File:Social-Loafing-Expectancy-Value-95CI.svg`,
@@ -172,15 +173,13 @@ not `File:figure1.svg`.
 
 ### File page text for an illustration
 
-Use a short description, the source (or `own work`), and the licence:
+Use a short description, the source (or `own work`), then `{{#image-facts:}}`:
 
 ```text
 <one-sentence description of the illustration>
 Source: <source URL or "own work">
-Author: Rong Martin-Siebler ZHOU and Veramiko AI
 
-== Licensing ==
-{{CC BY-SA 4.0}}
+{{#image-facts:}}
 ```
 
 ## RECIPES — vector illustrations

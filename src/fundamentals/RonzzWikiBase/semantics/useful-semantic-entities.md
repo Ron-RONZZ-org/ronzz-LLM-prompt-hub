@@ -165,7 +165,7 @@ The full licence label → Q-id map is returned by `mediawiki-mcp_embeddable-des
 | replaces | **P40** | item | software |
 | slogan | **P42** | monolingualtext | software |
 | image | **P32** | url | `File:` page URL |
-| image author | **P61** | string | free-text attribution |
+| image author | **P61** | string | free-text attribution; prefer `attributed to` (P6) Q-ids for our own work |
 | additional license information | **P62** | string | attribution, terms, credits |
 | image source | **P80** | string | free-text provenance |
 | parent organization | **P60** | item | collective |

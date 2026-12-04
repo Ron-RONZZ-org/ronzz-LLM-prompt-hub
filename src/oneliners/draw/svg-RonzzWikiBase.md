@@ -13,9 +13,6 @@ On validation, upload to RonzzWikiBase and reply uniquely with:
 
 [[File:{file-name}]]
 
-Author: `Rong Martin-Siebler ZHOU and RonzzWikiCowriter AI` (use
-`Veramiko AI` when the model is a Veramiko model).
-
 ## STAGING — file → wiki
 
 1. In one `execute_code` call, write the final SVG to
