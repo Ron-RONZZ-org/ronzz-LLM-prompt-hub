@@ -103,10 +103,10 @@ Upload only after the user validates the animation.
 1. **Path.** The absolute path returned by `save_animation` (under the server output directory). Never guess or retype it; it is the only path `upload-file` accepts here.
 2. **Title.** `search-page-by-prefix` / `get-file-info` on `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
 3. **Licence.** Own figures are CC BY-SA 4.0 (`Q320`). `embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map; `wikibase-search-entities` is the fallback. Never invent a Q-id.
-4. **Upload.** `upload-file(filepath=<path from save_animation>, title="File:<Kebab-case>.svg", text=<File page text>, license="Q320", author="Rong Martin-Siebler ZHOU and Veramiko AI", description=…)`.
+4. **Upload.** `upload-file(filepath=<path from save_animation>, title="File:<Kebab-case>.svg", text=<File page text>, license="Q320", authorEntity="Q147, Q4568", description=…)`.
    - Existing animation: `update-file` with the same title (or `update-file(factsOnly=true, …)` for facts only).
    - Omit `sourceUrl` for a self-made animation.
-5. **File page text.** One sentence on what moves and why; `own work`; `== Licensing ==` and `{{CC BY-SA 4.0}}`.
+5. **File page text.** One sentence on what moves and why; `own work`; then `{{#image-facts:}}`, which renders Licensing and Attribution from the item's statements.
 6. **Reply** with `[[File:<Name>.svg]]` and nothing else.
 
 Titles are kebab-case and descriptive: `File:Piston-Cycle-Animated.svg`, not `File:animation1.svg`.

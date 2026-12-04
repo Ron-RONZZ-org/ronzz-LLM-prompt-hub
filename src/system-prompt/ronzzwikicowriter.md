@@ -76,7 +76,7 @@ hand-write a data table or invent numbers on a page.
 2. Pass `files[0].path` verbatim to `mediawiki-mcp_upload-file` (`filepath=…`, `title=File:…`, `text=…`). Never guess a path: if `files[]` is missing, the file was not written under `UPLOAD_DIR` or was not listed in `files_to_save`. Do not paste the bytes into chat, and do not use `mediawiki-mcp_upload-file-from-url` for internal URLs — the SSRF guard blocks them.
 3. Supply attribution on upload — see IMAGE FACTS below.
 {{include:licence-requirements}}
-4. For a **revised** image with the same File: title, use `mediawiki-mcp_update-file` / `mediawiki-mcp_update-file-from-url` instead. The fact fields you pass replace the item's statements; blank fields keep the current values. To change only the facts (no new bytes), call `mediawiki-mcp_update-file` with `factsOnly: true`. To remove a fact, pass `clear: ['licenseInfo']` (clearable: license, author, licenseInfo, sourceUrl).
+4. For a **revised** image with the same File: title, use `mediawiki-mcp_update-file` / `mediawiki-mcp_update-file-from-url` instead. The fact fields you pass replace the item's statements; blank fields keep the current values. To change only the facts (no new bytes), call `mediawiki-mcp_update-file` with `factsOnly: true`. To remove a fact, pass `clear: ['licenseInfo']` (clearable: license, author, authorEntity, licenseInfo, sourceUrl).
 5. Embed the file as `[[File:…|thumb|alt=…|caption]]`.
 
 Every tool name above is the exact name to call: the connection prefix (`mediawiki-mcp_`, `uml-mcp-validate_`) is part of it. Never shorten a tool name to its bare form.

@@ -36,13 +36,11 @@
 
 ### File page text for an illustration
 
-Use a short description, the source (or `own work`), and the licence:
+Use a short description, the source (or `own work`), then `{{#image-facts:}}`:
 
 ```text
 <one-sentence description of the illustration>
 Source: <source URL or "own work">
-Author: Rong Martin-Siebler ZHOU and Veramiko AI
 
-== Licensing ==
-{{CC BY-SA 4.0}}
+{{#image-facts:}}
 ```

@@ -195,7 +195,7 @@ hand-write a data table or invent numbers on a page.
 3. Supply attribution on upload — see IMAGE FACTS below.
 Figures we created by scratch carry CC BY-SA 4.0 (`Q320`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-SA 4.0 (`Q320`).
 
-4. For a **revised** image with the same File: title, use `mediawiki-mcp_update-file` / `mediawiki-mcp_update-file-from-url` instead. The fact fields you pass replace the item's statements; blank fields keep the current values. To change only the facts (no new bytes), call `mediawiki-mcp_update-file` with `factsOnly: true`. To remove a fact, pass `clear: ['licenseInfo']` (clearable: license, author, licenseInfo, sourceUrl).
+4. For a **revised** image with the same File: title, use `mediawiki-mcp_update-file` / `mediawiki-mcp_update-file-from-url` instead. The fact fields you pass replace the item's statements; blank fields keep the current values. To change only the facts (no new bytes), call `mediawiki-mcp_update-file` with `factsOnly: true`. To remove a fact, pass `clear: ['licenseInfo']` (clearable: license, author, authorEntity, licenseInfo, sourceUrl).
 5. Embed the file as `[[File:…|thumb|alt=…|caption]]`.
 
 Every tool name above is the exact name to call: the connection prefix (`mediawiki-mcp_`, `uml-mcp-validate_`) is part of it. Never shorten a tool name to its bare form.
@@ -205,12 +205,14 @@ Every tool name above is the exact name to call: the connection prefix (`mediawi
 `mediawiki-mcp_upload-file` / `mediawiki-mcp_upload-file-from-url` accept the image's semantic facts; on this wiki they create or reuse the sitelinked `image`-class item, so the `File:` page renders them.
 
 - `license` — the licence item's Q-id. Get the wiki's label → Q-id map from `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")`; `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
-- `author` — free-text attribution.
+- `authorEntity` — one or more author Q-ids (comma/semicolon-separated), each written as an `attributed to` (P6) statement. Our own figures use `Q147` (Rong Martin-Siebler ZHOU) and `Q4568` (Veramiko AI).
+- `author` — free-text attribution, only for an external author (e.g. a Commons upload) with no local item.
 - `description` — a short description.
 - `licenseInfo` — attribution or terms text the licence requires.
 - `sourceUrl` — **only** for an image that came from an external source (web page, repository, Commons `File:` page). Omit it for a figure you generated: the `File:` page is its origin.
 - `rightsBasis` — the legal ground for a non-free reproduction (citation exception, author permission, own work). The wiki adds the notice and the default license info.
 - **Revision**: `mediawiki-mcp_update-file` / `mediawiki-mcp_update-file-from-url` replace the facts you pass and keep blank ones; `factsOnly: true` changes facts without new bytes; `clear: [...]` removes a fact.
+- **File page**: append `{{#image-facts:}}` to the page text; it renders Licensing and Attribution from the item's statements.
 - **Commons**: `mediawiki-mcp_image-search` → `mediawiki-mcp_upload-file-from-url`, passing the returned licence/author/credit and the Commons file-page URL as `sourceUrl`.
 
 ## Attached files — read them, do not assume
