@@ -148,6 +148,9 @@ Offset table with styling (polymer-synthesis classification reproduced from a so
 ```
 
 - if media files required, upload to RonzzWikiBase and include via [[File:]]
+  - file names should be in English!
 - translate any non-English content into English, unless user says otherwise
 
 ## INFORMATION/SOURCE
+
+{{source}}
