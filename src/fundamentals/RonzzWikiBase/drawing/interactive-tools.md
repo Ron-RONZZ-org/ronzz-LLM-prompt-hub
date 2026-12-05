@@ -35,11 +35,11 @@
 
 The direct `Special:AnimationFrame` document is **not** inside the iframe sandbox: it is a normal wiki-origin page with the production CSP. The sandbox (`allow-scripts`, opaque origin) applies only when the animation is embedded. Validate the embed once:
 
-1. If the user agrees, `whoami` and create a scratch page (`User:<you>/AnimationSandbox`) containing `{{#animation:<Topic>/<Name>}}`. If they do not, run `parse-wikitext` on the snippet (it shows the iframe markup) and ask them to check the embed.
+1. If the user agrees, create the scratch page `User:RonzzWikiCowriterAI/Sandbox/Interactive` containing `{{#animation:<Topic>/<Name>}}` (see SCRATCH PAGES). If they do not, run `parse-wikitext` on the snippet (it shows the iframe markup) and ask them to check the embed.
 2. `browser_navigate` to that page and `browser_snapshot` / `browser_take_screenshot`.
 3. `browser_evaluate` the iframe: `document.querySelector("iframe.animation-frame")?.getAttribute("sandbox")` must be `allow-scripts`, and its `src` must carry the revision pin. The wrapper must carry an `aspect-ratio`.
 4. If Playwright can reach inside the frame, repeat one interaction and one screenshot there. If it cannot, the direct-frame interaction test already covers the document; the embed test covers the sandbox and sizing.
-5. Tell the user the scratch page title so they can delete it; never delete a page yourself.
+5. The scratch page is disposable: leave it, and the housekeeping job purges it. Never delete a page or item yourself.
 
 ### Sandbox and CSP gotchas
 

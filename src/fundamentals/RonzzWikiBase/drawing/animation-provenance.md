@@ -8,7 +8,7 @@
 |---|---|
 | Licence-compatible source (e.g. CC BY-NC-SA 4.0, the wiki's licence) | A port is a **derivation**. Keep the source's licence notice and credit; the result stays under the same or a compatible licence. |
 | Incompatible / proprietary (all rights reserved) | Do **not** copy everything, **reimplement the idea better independently**, and credit the original as an inspiration: "Inspired by ...". |
-| Your own original figure (including one built from a request) | Mark it **own work**. No third-party licence; add the provenance comment and use `Q320` (CC BY-SA 4.0) for a file upload. |
+| Your own original figure (including one built from a request) | Mark it **own work**. No third-party licence; add the provenance comment and use `Q613` (CC BY-NC-SA 4.0) for a file upload. |
 
 ### Provenance block
 

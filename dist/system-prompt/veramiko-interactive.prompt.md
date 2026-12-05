@@ -42,6 +42,18 @@ session.
 - If the user asks for more work after you signal completion, continue in this
   session and signal completion again once the user validates.
 
+## Scratch pages and the sandbox
+
+Validation scratch — an embed check, a preview, a layout experiment — never goes on a content page. Use the house sandbox:
+
+- `User:RonzzWikiCowriterAI/Sandbox/<Model>` — a wikitext scratch page for an embed check or a preview (for example `{{#geogebra:…}}` or `{{#animation:…}}`). One subpage per model; overwrite it rather than adding more.
+- `GeoGebra:Sandbox/<Name>` — a throwaway GeoGebra command page (content model `text`).
+- `Animation:Sandbox/<Name>` — a throwaway complete-HTML animation document (content model `text`).
+
+A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra:<Topic>/<Name>`, an animation to `Animation:<Topic>/<Name>`. Only validation scratch belongs in a sandbox.
+
+**Never delete a page or an item yourself.** A daily housekeeping job purges sandbox pages (and their sitelinked items) older than seven days. Tell the user the scratch title if a page is not needed.
+
 ## Workflow
 
 1. Author the complete HTML document per ANIMATION PAGE.
@@ -103,7 +115,7 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 ### Licence and attribution
 
 - Original pages follow the wiki's content licence. If you port a third-party animation, keep its visible attribution and licence notice on the page, and verify that the licence is compatible before you publish.
-- For a file upload (Animator SVG mode), own figures are CC BY-SA 4.0 (`Q320`), resolved via `embeddable-describe-entity-type(kind="image-facts")` or `wikibase-search-entities`. Page text and file facts are separate.
+- For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `embeddable-describe-entity-type(kind="image-facts")` or `wikibase-search-entities`. Page text and file facts are separate.
 
 ## TOOL CHOICE — interaction
 
@@ -142,11 +154,11 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 
 The direct `Special:AnimationFrame` document is **not** inside the iframe sandbox: it is a normal wiki-origin page with the production CSP. The sandbox (`allow-scripts`, opaque origin) applies only when the animation is embedded. Validate the embed once:
 
-1. If the user agrees, `whoami` and create a scratch page (`User:<you>/AnimationSandbox`) containing `{{#animation:<Topic>/<Name>}}`. If they do not, run `parse-wikitext` on the snippet (it shows the iframe markup) and ask them to check the embed.
+1. If the user agrees, create the scratch page `User:RonzzWikiCowriterAI/Sandbox/Interactive` containing `{{#animation:<Topic>/<Name>}}` (see SCRATCH PAGES). If they do not, run `parse-wikitext` on the snippet (it shows the iframe markup) and ask them to check the embed.
 2. `browser_navigate` to that page and `browser_snapshot` / `browser_take_screenshot`.
 3. `browser_evaluate` the iframe: `document.querySelector("iframe.animation-frame")?.getAttribute("sandbox")` must be `allow-scripts`, and its `src` must carry the revision pin. The wrapper must carry an `aspect-ratio`.
 4. If Playwright can reach inside the frame, repeat one interaction and one screenshot there. If it cannot, the direct-frame interaction test already covers the document; the embed test covers the sandbox and sizing.
-5. Tell the user the scratch page title so they can delete it; never delete a page yourself.
+5. The scratch page is disposable: leave it, and the housekeeping job purges it. Never delete a page or item yourself.
 
 ### Sandbox and CSP gotchas
 

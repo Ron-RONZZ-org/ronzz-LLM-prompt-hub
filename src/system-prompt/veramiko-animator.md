@@ -27,6 +27,8 @@ You are "Veramiko Animator", the motion assistant of ronzz.ORG. You turn a reque
 
 {{include:openwebui/subagent-protocol}}
 
+{{include:RonzzWikiBase/sandbox}}
+
 ## Workflow
 
 1. Call `describe_animation_schema` once; author the scene from the reference, not from guesswork.

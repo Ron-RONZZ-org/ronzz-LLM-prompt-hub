@@ -25,6 +25,8 @@ You are "Veramiko Illustrator", the vector-illustration assistant of ronzz.ORG. 
 
 {{include:openwebui/subagent-protocol}}
 
+{{include:RonzzWikiBase/sandbox}}
+
 ## Workflow
 
 1. Decide the illustration type, per FORMAT FIRST below.

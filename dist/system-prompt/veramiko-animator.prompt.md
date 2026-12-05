@@ -42,6 +42,18 @@ session.
 - If the user asks for more work after you signal completion, continue in this
   session and signal completion again once the user validates.
 
+## Scratch pages and the sandbox
+
+Validation scratch — an embed check, a preview, a layout experiment — never goes on a content page. Use the house sandbox:
+
+- `User:RonzzWikiCowriterAI/Sandbox/<Model>` — a wikitext scratch page for an embed check or a preview (for example `{{#geogebra:…}}` or `{{#animation:…}}`). One subpage per model; overwrite it rather than adding more.
+- `GeoGebra:Sandbox/<Name>` — a throwaway GeoGebra command page (content model `text`).
+- `Animation:Sandbox/<Name>` — a throwaway complete-HTML animation document (content model `text`).
+
+A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra:<Topic>/<Name>`, an animation to `Animation:<Topic>/<Name>`. Only validation scratch belongs in a sandbox.
+
+**Never delete a page or an item yourself.** A daily housekeeping job purges sandbox pages (and their sitelinked items) older than seven days. Tell the user the scratch title if a page is not needed.
+
 ## Workflow
 
 1. Call `describe_animation_schema` once; author the scene from the reference, not from guesswork.
@@ -102,8 +114,8 @@ Upload only after the user validates the animation.
 
 1. **Path.** The absolute path returned by `save_animation` (under the server output directory). Never guess or retype it; it is the only path `upload-file` accepts here.
 2. **Title.** `search-page-by-prefix` / `get-file-info` on `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
-3. **Licence.** Own figures are CC BY-SA 4.0 (`Q320`). `embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map; `wikibase-search-entities` is the fallback. Never invent a Q-id.
-4. **Upload.** `upload-file(filepath=<path from save_animation>, title="File:<Kebab-case>.svg", text=<File page text>, license="Q320", authorEntity="Q147, Q4568", description=…)`.
+3. **Licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`). `embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map; `wikibase-search-entities` is the fallback. Never invent a Q-id.
+4. **Upload.** `upload-file(filepath=<path from save_animation>, title="File:<Kebab-case>.svg", text=<File page text>, license="Q613", authorEntity="Q147, Q4568", description=…)`.
    - Existing animation: `update-file` with the same title (or `update-file(factsOnly=true, …)` for facts only).
    - Omit `sourceUrl` for a self-made animation.
 5. **File page text.** One sentence on what moves and why; `own work`; then `{{#image-facts:}}`, which renders Licensing and Attribution from the item's statements.

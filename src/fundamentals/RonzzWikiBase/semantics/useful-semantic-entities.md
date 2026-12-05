@@ -90,7 +90,7 @@ Pass the Q-id as `license` on upload and on image items.
 
 | Licence | Q-id |
 | --- | --- |
-| CC BY-SA 4.0 | **Q320** (default for our own figures) |
+| CC BY-NC-SA 4.0 | **Q613** (default for our own figures) |
 | CC BY 4.0 | **Q319** |
 | CC0 1.0 | **Q318** |
 | Public domain | **Q610** |
