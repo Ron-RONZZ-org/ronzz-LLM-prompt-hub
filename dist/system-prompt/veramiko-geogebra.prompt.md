@@ -52,7 +52,6 @@ session.
 4. Validate the `{{#geogebra:…}}` embed (or the `<geogebra>` snippet) per VALIDATE. Fix and repeat until the applet state and screenshot are correct.
 5. Reply with `{{#geogebra:<Topic>/<Name>|…}}` (reusable) or the `<geogebra>` tag (one-off). When the user asks, write the embed into the target page(s) with `update-page`.
 6. The page→item hook creates the `<leaf> (GeoGebra)` item; a human fills the author/licence/source via its "Edit metadata" action (`Special:UpdateMediaInfo`). Do not upload a `.ggb`.
-
 ## GeoGebra on RonzzWikiBase
 
 A GeoGebra worksheet can be authored as **raw commands** with the `<geogebra>`
@@ -187,6 +186,8 @@ SetConditionToShowObject(GeLU, false)
 - **Do not guess a command name.** Use a GeoGebra command you are sure of; if unsure, choose a simpler construction that you can validate.
 - **Keep it readable.** `SetPerspective("G")` for a graphics-only frame; hide incidental labels; a named `Text("…", (x, y))` legend is clearer than overlapping function labels.
 - **Reader first.** The first frame must read as a complete still; keep the figure legible at the default size.
+- **Include metadata**. Do not leave authorship information empty.
+  - Author entities: Rong Martin-Siebler ZHOU (Q147) and Veramiko AI (Q4568)
 
 ## Examples
 
