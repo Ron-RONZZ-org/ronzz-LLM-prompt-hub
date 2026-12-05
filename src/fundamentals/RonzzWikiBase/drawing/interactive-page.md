@@ -50,4 +50,4 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 ### Licence and attribution
 
 - Original pages follow the wiki's content licence. If you port a third-party animation, keep its visible attribution and licence notice on the page, and verify that the licence is compatible before you publish.
-- For a file upload (Animator SVG mode), own figures are CC BY-SA 4.0 (`Q320`), resolved via `embeddable-describe-entity-type(kind="image-facts")` or `wikibase-search-entities`. Page text and file facts are separate.
+- For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `embeddable-describe-entity-type(kind="image-facts")` or `wikibase-search-entities`. Page text and file facts are separate.

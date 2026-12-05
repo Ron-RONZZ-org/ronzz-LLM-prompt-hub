@@ -36,13 +36,13 @@ Upload only after the user validates the figure.
    `UPLOAD_DIR` and listed in `files_to_save`). Never guess a path.
 2. **Check the title.** `search-page-by-prefix` / `get-file-info` on
    `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
-3. **Resolve the licence.** Own figures are CC BY-SA 4.0 (`Q320`).
+3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id
    map; `wikibase-search-entities` is the fallback. Never invent a Q-id.
-   Figures we created by scratch carry CC BY-SA 4.0 (`Q320`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-SA 4.0 (`Q320`).
+   Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
 
 4. **Upload.** `upload-file(filepath=…, title="File:<Kebab-case>.svg",
-   text=<File page text>, license="Q320",
+   text=<File page text>, license="Q613",
    authorEntity="Q147, Q4568", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a
      free-text `author` for our own figures.

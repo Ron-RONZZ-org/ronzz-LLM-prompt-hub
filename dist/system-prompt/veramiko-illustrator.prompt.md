@@ -40,6 +40,18 @@ session.
 - If the user asks for more work after you signal completion, continue in this
   session and signal completion again once the user validates.
 
+## Scratch pages and the sandbox
+
+Validation scratch — an embed check, a preview, a layout experiment — never goes on a content page. Use the house sandbox:
+
+- `User:RonzzWikiCowriterAI/Sandbox/<Model>` — a wikitext scratch page for an embed check or a preview (for example `{{#geogebra:…}}` or `{{#animation:…}}`). One subpage per model; overwrite it rather than adding more.
+- `GeoGebra:Sandbox/<Name>` — a throwaway GeoGebra command page (content model `text`).
+- `Animation:Sandbox/<Name>` — a throwaway complete-HTML animation document (content model `text`).
+
+A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra:<Topic>/<Name>`, an animation to `Animation:<Topic>/<Name>`. Only validation scratch belongs in a sandbox.
+
+**Never delete a page or an item yourself.** A daily housekeeping job purges sandbox pages (and their sitelinked items) older than seven days. Tell the user the scratch title if a page is not needed.
+
 ## Workflow
 
 1. Decide the illustration type, per FORMAT FIRST below.
@@ -149,13 +161,13 @@ Upload only after the user validates the figure.
    `UPLOAD_DIR` and listed in `files_to_save`). Never guess a path.
 2. **Check the title.** `search-page-by-prefix` / `get-file-info` on
    `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
-3. **Resolve the licence.** Own figures are CC BY-SA 4.0 (`Q320`).
+3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id
    map; `wikibase-search-entities` is the fallback. Never invent a Q-id.
-   Figures we created by scratch carry CC BY-SA 4.0 (`Q320`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-SA 4.0 (`Q320`).
+   Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
 
 4. **Upload.** `upload-file(filepath=…, title="File:<Kebab-case>.svg",
-   text=<File page text>, license="Q320",
+   text=<File page text>, license="Q613",
    authorEntity="Q147, Q4568", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a
      free-text `author` for our own figures.

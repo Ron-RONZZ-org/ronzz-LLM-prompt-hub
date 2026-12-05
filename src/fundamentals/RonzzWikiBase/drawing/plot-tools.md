@@ -67,7 +67,7 @@ RonzzWikiBase: [[Source:<page>]]
 Method: <one line: bars/means, 95 % CI, test, df, n>
 
 == Licensing ==
-{{CC BY-SA 4.0}}
+{{CC BY-NC-SA 4.0}}
 ```
 
 If the `Source:` page does not exist, ask the user to create it with the

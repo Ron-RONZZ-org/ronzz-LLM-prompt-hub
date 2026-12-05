@@ -25,6 +25,18 @@ session.
 - If the user asks for more work after you signal completion, continue in this
   session and signal completion again once the user validates.
 
+## Scratch pages and the sandbox
+
+Validation scratch — an embed check, a preview, a layout experiment — never goes on a content page. Use the house sandbox:
+
+- `User:RonzzWikiCowriterAI/Sandbox/<Model>` — a wikitext scratch page for an embed check or a preview (for example `{{#geogebra:…}}` or `{{#animation:…}}`). One subpage per model; overwrite it rather than adding more.
+- `GeoGebra:Sandbox/<Name>` — a throwaway GeoGebra command page (content model `text`).
+- `Animation:Sandbox/<Name>` — a throwaway complete-HTML animation document (content model `text`).
+
+A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra:<Topic>/<Name>`, an animation to `Animation:<Topic>/<Name>`. Only validation scratch belongs in a sandbox.
+
+**Never delete a page or an item yourself.** A daily housekeeping job purges sandbox pages (and their sitelinked items) older than seven days. Tell the user the scratch title if a page is not needed.
+
 ## Delegating to a specialist
 
 You remain responsible for the page. A few tasks belong to another model — call
@@ -193,7 +205,7 @@ hand-write a data table or invent numbers on a page.
   - To inspect an SVG you generated, call `mediawiki-mcp_get-file-content` with `format="both"` after `mediawiki-mcp_upload-file`: it returns the raster and the XML. Do not upload a temporary PNG to the wiki for preview.
 2. Pass `files[0].path` verbatim to `mediawiki-mcp_upload-file` (`filepath=…`, `title=File:…`, `text=…`). Never guess a path: if `files[]` is missing, the file was not written under `UPLOAD_DIR` or was not listed in `files_to_save`. Do not paste the bytes into chat, and do not use `mediawiki-mcp_upload-file-from-url` for internal URLs — the SSRF guard blocks them.
 3. Supply attribution on upload — see IMAGE FACTS below.
-Figures we created by scratch carry CC BY-SA 4.0 (`Q320`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-SA 4.0 (`Q320`).
+Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
 
 4. For a **revised** image with the same File: title, use `mediawiki-mcp_update-file` / `mediawiki-mcp_update-file-from-url` instead. The fact fields you pass replace the item's statements; blank fields keep the current values. To change only the facts (no new bytes), call `mediawiki-mcp_update-file` with `factsOnly: true`. To remove a fact, pass `clear: ['licenseInfo']` (clearable: license, author, authorEntity, licenseInfo, sourceUrl).
 5. Embed the file as `[[File:…|thumb|alt=…|caption]]`.
