@@ -2,37 +2,30 @@
 
 | The request is | Use |
 |---|---|
-| an icon, pictogram, logo, or simple symbol | hand-authored SVG via `execute_code`, on a 24×24 or 64×64 grid |
-| an illustration, annotated artwork, or a custom layout | hand-authored SVG via `execute_code`, per `drawing/svg` |
-| labels, arrows, or callouts over a supplied image | embed the supplied image unchanged and add only SVG annotations, per `drawing/svg` |
+| an icon, pictogram, logo, or simple symbol | `create_document` + `load_theme(name="house")`; `add_path`/`add_rect`/`add_circle` + `boolean`/`offset_path`/`add_squircle` |
+| an illustration, annotated artwork, or a custom layout | primitives + `add_labels` + `add_callout`/`add_legend`, per BUILD WITH SVG-MCP |
+| labels, arrows, or callouts over a supplied image | `add_image(path=…)` unchanged + `add_labels`/`add_callout` |
+| a 3D solid (box, sphere, cone, cylinder) | `add_box3d` / `add_sphere3d` / `add_cone3d` / `add_cylinder3d` (wireframe, hidden dashed) |
 | a data plot | not this model: Veramiko Plotter or `/illustrate-data` |
 | a UML, PlantUML, GraphViz, Mscgen, or Mermaid diagram | not this model: Veramiko PlantUML or `/make-mediawiki-plantuml-diagram` |
-| a formula or equation shown as text | inline `$…$` / `$$…$$`, no tool |
+| a formula shown as text | inline `$…$` / `$$…$$`, no tool |
+| a formula inside the figure | `add_math`, never hand-placed glyphs |
 
-### Build the SVG with a script
+### Sizing and typography
 
-- `svgwrite` is **not** installed in the sandbox. Use
-  `xml.etree.ElementTree` or a plain string builder in Python; never hand-write
-  the markup in the chat.
-- Declare sizes from one base unit; compute coordinates in the script; assert
-  the geometry invariants from `drawing/svg` before emitting the file.
-- Keep the SVG self-contained: inline a `<style>` block, embed any base image as
-  a data URI, and use a font family the reader will have (serif or sans-serif;
-  no external font files).
-- Use `fill="currentColor"` for a monochrome icon, or explicit palette colours;
-  keep the contrast.
-- Add `<title>` and `role="img"`/`aria-label` with a one-sentence description.
+- Pick the canvas size from the subject: 24×24 or 64×64 for icons/pictograms, 800×600 or a
+  square for an illustration.
+- Use the house theme's roles (`title`, `subtitle`, `label`, `caption`) rather than ad-hoc
+  font sizes; an explicit `style` wins when a one-off is genuinely needed.
+- Keep the drawing inside the canvas; `audit_document` reports any overflow.
 
-### Preview
+### Preview and audit
 
-- Call `render-svg(svg=<final SVG source>)` (or `render-svg(path=<file>)` after
-  writing it) to get a PNG. Inspect it, compare it with the request, fix what is
+- `render_document` returns a PNG: look at it, compare it with the request, fix what is
   wrong, and render again.
-- Do not upload a temporary PNG to the wiki to look at your drawing.
-- Write the final file under `UPLOAD_DIR` and pass it in `files_to_save` on the
-  same `execute_code` call.
+- `audit_document` is the gate. Do not upload while it reports an `error`.
 
-{{include:RonzzWikiBase/drawing/upload-svg}}
+{{include:RonzzWikiBase/drawing/upload-svg-export}}
 
 ### File page text for an illustration
 

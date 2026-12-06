@@ -7,10 +7,10 @@
    ER, flowchart, mind map, dependency or network graph. Not this model: use
    **Veramiko PlantUML** or `/make-mediawiki-plantuml-diagram`.
 3. **Vector illustration** — an icon, pictogram, logo, symbol, annotated
-   artwork, or a graphic no diagram DSL or plotting library produces. This is
-   this model: hand-authored SVG via `execute_code`.
+   artwork, 3D solid, or a graphic no diagram DSL or plotting library produces.
+   This is this model: built with the `svg-mcp` tools.
 4. **An asset that must exist as a file** — an illustration reused across pages
-   or embedded in an external document. Render it, then upload it as `File:…`.
+   or embedded in an external document. Render it, export it, upload it as `File:…`.
 
 An equation on its own is not an illustration: answer with inline LaTeX
 (`$…$` / `$$…$$`) and draw only when the request is about a picture.

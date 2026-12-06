@@ -2,71 +2,43 @@
 
 ### Monochrome icon (24×24)
 
-Use a 24-unit grid, a 1-unit padding, 2-unit strokes, round caps and joins, and
-`currentColor` so the icon inherits the page colour.
-
-```python
-import xml.etree.ElementTree as ET
-from pathlib import Path
-
-SVG = "http://www.w3.org/2000/svg"
-ET.register_namespace("", SVG)
-root = ET.Element(f"{{{SVG}}}svg", {
-    "viewBox": "0 0 24 24", "width": "24", "height": "24",
-    "role": "img", "aria-label": "Document with a plus sign",
-})
-ET.SubElement(root, "title").text = "Document with a plus sign"
-style = ET.SubElement(root, "style")
-style.text = (
-    ".line{fill:none;stroke:currentColor;stroke-width:2;"
-    "stroke-linecap:round;stroke-linejoin:round}"
-)
-ET.SubElement(root, "path", {"class": "line",
-    "d": "M6 3h9l4 4v14H6z M15 3v4h4 M12 12v6 M9 15h6"})
-out = Path(UPLOAD_DIR) / "document-add.svg"
-ET.ElementTree(root).write(out, encoding="utf-8", xml_declaration=True)
-print(out)
-```
-
-- Snap coordinates to 0.5 units; keep the drawing inside a 1-unit padding.
-- Do not add text to an icon; the accessible name goes in `<title>`.
-- Do not scale stroke widths with the canvas; keep them at 2 units on a 24-unit
-  grid, 3–4 units on a 64-unit grid.
+- `create_document(24, 24)` + `load_theme(name="house")`.
+- Draw on a 24-unit grid with a 1-unit padding; 2-unit strokes, round caps and joins.
+- Build the glyph from `add_rect` / `add_circle` / `add_line` / `add_path`; use `boolean` for a
+  ring or a bezel, `offset_path` for an even-width outline.
+- Use `fill="currentColor"` or the house ink for a monochrome icon; no text in an icon.
+- `add_labels` is not needed; `audit_document` checks the bounds and collisions.
 
 ### Pictogram or illustration
 
-- Use a 64×64 or 128×128 grid for a pictogram; 800×600 or a square for an
-  illustration.
-- Use flat fills from a small palette (`#1f4e79`, `#b45309`, `#2e7d6f`, `#909090`)
-  or a single ink colour; no gradients, shadows, or 3-D effects unless requested.
-- Build repeated elements from one shape and a loop; do not copy coordinates by
-  hand.
-- Keep a margin of at least 5 % of the canvas on every side.
+- Use a 64×64 or 128×128 canvas for a pictogram, 800×600 or a square for an illustration.
+- Flat fills from the house palette (`#1f4e79`, `#b45309`, `#2e7d6f`, `#909090`) or a single
+  ink colour; no gradients, shadows, or 3-D effects unless requested.
+- Build repeated elements with `add_paths`/`add_rects` (one call, many shapes), not copied
+  coordinates.
+- Keep a margin of at least 5 % of the canvas on every side; `audit_document` reports overflow.
 
 ### Annotated image overlay
 
-The supplied image is the artwork; do not redraw or trace it.
+1. `list_chat_files` → the message's uploads; take the server `path` of the image.
+2. `add_image(path=…, x=0, y=0, width=…, height=…)` — embedded unchanged; do not redraw or trace
+   it. Set the canvas to the image's pixel size (or a uniform scale).
+3. `add_labels` for the requested labels (leader lines on); `add_callout` for a note that points
+   at a node. Place arrows with `add_variable_width_path` or `add_line`.
+4. `audit_document` checks that labels do not cover the artwork.
 
-1. Find the file in `ATTACHMENTS` by name. If it is missing, ask the user to
-   re-attach it.
-2. Read its pixel size with `PIL.Image.open(path).size`; set the SVG `viewBox` to
-   `0 0 width height` (or scale both by the same factor).
-3. Embed the bytes as a data URI:
+### 3D solid
 
-   ```python
-   import base64
-   data = base64.b64encode(Path(path).read_bytes()).decode()
-   # <image href="data:image/png;base64,{data}" x="0" y="0" width="{w}" height="{h}"/>
-   ```
-
-4. Add only the requested labels, arrows, or axes; place them from the image
-   dimensions. If you cannot inspect the image, ask for the positions.
+- `add_box3d(origin, u, v, w, k, m, origin_screen)` — the eight vertices, twelve edges, and the
+  three hidden edges at the far vertex are computed for you.
+- `add_sphere3d(center, radius, …)`, `add_cone3d(base_center, radius, apex, …)`,
+  `add_cylinder3d(base_center, radius, height, …)` — wireframe with hidden arcs dashed.
+- Add `r`/`h`/axis labels with `add_labels`.
 
 ### Audit before presenting
 
-- Every element lies inside the viewBox; no clipped stroke or label.
-- Labels do not overlap each other or the artwork; use a leader line when a
-  label must sit away from its target.
-- Text is real text, not paths; the file is valid XML with closed tags.
-- The SVG is self-contained; no external font, image, or stylesheet.
-- Save the final file under `UPLOAD_DIR` and pass it in `files_to_save`.
+- `audit_document` returns `ok` with no `errors`.
+- Every element lies inside the canvas; no label overlaps another or the artwork.
+- Prose labels are real text; formulas are `add_math` path nodes.
+- The exported SVG is self-contained (embedded images, no external fonts or references).
+- `validate_svg(path=…)` reports no error before upload.
