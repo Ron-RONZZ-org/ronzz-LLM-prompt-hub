@@ -32,7 +32,7 @@ PROMPTS = [
 BARE_TOOL_NAMES = frozenset(
     """
     wikibase-search-entities wikibase-get-entity wikibase-query
-    wikibase-add-statement wikibase-edit-entity wikibase-setsitelink
+    wikibase-add-statement wikibase-edit-entity wikibase-remove-statement wikibase-setsitelink
     embeddable-authority-search embeddable-resolve-authors
     embeddable-describe-entity-type embeddable-add-semantic-entity
     embeddable-add-citation-source embeddable-add-special-content
