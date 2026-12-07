@@ -2,22 +2,65 @@
 
 | The request is | Use |
 |---|---|
-| an icon, pictogram, logo, or simple symbol | `create_document` + `load_theme(name="house")`; `add_path`/`add_rect`/`add_circle` + `boolean`/`offset_path`/`add_squircle` |
-| an illustration, annotated artwork, or a custom layout | primitives + `add_labels` + `add_callout`/`add_legend`, per BUILD WITH SVG-MCP |
-| labels, arrows, or callouts over a supplied image | `add_image(path=…)` unchanged + `add_labels`/`add_callout` |
+| an icon, pictogram, logo, or simple symbol | `create_document` + `load_theme(name="house")` (no ground, ink `currentColor`); `add_path`/`add_rect`/`add_circle` + `boolean`/`offset_path`/`add_squircle` |
+| a standalone illustration, annotated artwork, or a custom layout | `load_theme(name="house", variant="dark")` + `set_background()` + primitives + `add_labels`/`add_callout`/`add_legend`, per BUILD WITH SVG-MCP |
+| labels, arrows, or callouts over a supplied image | `add_image(path=…)` unchanged + `add_labels`/`add_callout` (the image is the ground) |
 | a 3D solid (box, sphere, cone, cylinder) | `add_box3d` / `add_sphere3d` / `add_cone3d` / `add_cylinder3d` (wireframe, hidden dashed) |
+| a light figure on request | `load_theme(name="house")` + `set_background()` (white ground, dark ink) |
 | a data plot | not this model: Veramiko Plotter or `/illustrate-data` |
 | a UML, PlantUML, GraphViz, Mscgen, or Mermaid diagram | not this model: Veramiko PlantUML or `/make-mediawiki-plantuml-diagram` |
 | a formula shown as text | inline `$…$` / `$$…$$`, no tool |
-| a formula inside the figure | `add_math`, never hand-placed glyphs |
+| a quantity or formula inside the figure | `add_math`, never hand-placed glyphs |
 
 ### Sizing and typography
 
 - Pick the canvas size from the subject: 24×24 or 64×64 for icons/pictograms, 800×600 or a
   square for an illustration.
-- Use the house theme's roles (`title`, `subtitle`, `label`, `caption`) rather than ad-hoc
-  font sizes; an explicit `style` wins when a one-off is genuinely needed.
+- The house theme's `[type_scale]` sizes text from the canvas's **smaller** side: title 1/16;
+  subtitle, label and math label 1/20; caption/note 1/24. `add_text(role=…)`, `add_labels` and
+  `add_math` apply it automatically. Pass an explicit size only for a genuine one-off. The
+  stylesheet's px ramp is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
 - Keep the drawing inside the canvas; `audit_document` reports any overflow.
+
+### MATH IN A FIGURE
+
+A label that names a quantity is math, not prose. Use `add_math` for any variable, Greek
+letter, operator, unit, vector, subscript or superscript — never an `add_text`/`add_labels`
+string and never a Unicode stand-in:
+
+| instead of | typeset |
+|---|---|
+| w, l | `w`, `l` (italic variables) |
+| Δw | `\Delta w` |
+| strain | `\varepsilon_{\mathrm{axial}}` |
+| theta | `\theta` |
+| u-hat | `\hat{u}` |
+| sigma_y | `\sigma_y` |
+| 10 mm | `10\ \mathrm{mm}` |
+
+- Do not paraphrase a symbol into words: label the quantity with its symbol, and put a word gloss
+  in a caption only when it adds meaning.
+- `add_labels`/`add_text` carry words; `add_math` carries symbols and formulas. A mixed label is
+  two nodes, or `add_math` with `\text{…}`.
+- **Strict case:** when the user's request already contains a symbol or formula, that symbol
+  MUST appear in the figure via `add_math` — never dropped or paraphrased.
+
+### GROUND AND CONTRAST
+
+Every figure has an explicit ground. A transparent canvas takes the viewer's theme as its
+ground, and dark ink then vanishes on a dark skin.
+
+- Icons/pictograms are the exception: no ground, ink = `currentColor`, so the glyph inherits the
+  page text colour in both skins.
+- Standalone illustrations, annotated artwork and 3D solids: `load_theme(..., variant="dark")`
+  then `set_background()`. The ground rect takes the theme's `--canvas` and every role its
+  `--ink`, so the whole figure is light-on-dark with no per-element colours.
+- A light figure is `load_theme(name="house")` + `set_background()` (white ground, dark ink).
+- One polarity for everything — ground, shape fill/stroke, text, math, leaders, dots, legends,
+  callouts. A single dark element on a dark ground is invisible; check the `render_document`
+  image, not just the tool result.
+- An overlay on a supplied image is grounded by the image: choose contrasting ink and plate a
+  busy area.
 
 ### Preview and audit
 

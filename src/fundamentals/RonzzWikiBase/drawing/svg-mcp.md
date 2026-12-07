@@ -5,7 +5,10 @@ to emit SVG or write the SVG file. `execute_code` **may** compute values (data, 
 parameters) — the computed values go into the tool calls.
 
 1. `create_session` once, then `create_document(width, height)`, then
-   `load_theme(document_id, name="house")`.
+   `load_theme(document_id, name="house", variant="dark")` for a standalone illustration (or
+   `name="house"` with no variant for a light figure; an icon loads the base theme with no
+   ground). Then `set_background(document_id)` — it paints the theme's `.ground`, and the dark
+   variant makes it light-on-dark with no per-element colours.
 2. Build:
    - structured figures: `add_box3d` / `add_sphere3d` / `add_cone3d` / `add_cylinder3d`
      (one shared projection; wireframe, hidden edges dashed), `add_callout`, `add_legend`;
@@ -16,12 +19,15 @@ parameters) — the computed values go into the tool calls.
      `add_image(path=…)` (embedded as a data URI; never redraw it).
 3. Labels: `add_labels` — real font metrics, collision-aware placement, leader lines. Never
    place two labels by hand.
-4. Math: `add_math(tex=…)` for any formula inside the figure; never place Unicode superscripts,
-   bare `∑ ∏ ∫ √ ∂ ∇`, or stacked `<tspan>` fractions as text.
-5. `render_document` to see the result; iterate.
-6. `audit_document` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
+4. Math: `add_math(tex=…)` for any quantity or formula inside the figure (variables, Greek
+   letters, operators, units, vectors, sub/superscripts); never place Unicode superscripts, bare
+   `∑ ∏ ∫ √ ∂ ∇`, or stacked `<tspan>` fractions as text.
+5. If `add_callout`/`add_legend` installed a fallback theme, call
+   `set_theme_variant(document_id, variant="dark")` once to flip it to the dark surfaces too.
+6. `render_document` to see the result; iterate.
+7. `audit_document` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
    math, upload-unsafe content). Fix and re-audit until `ok` is true.
-7. `export_svg(document_id, path="/exports/<kebab-case>.svg")`, then
+8. `export_svg(document_id, path="/exports/<kebab-case>.svg")`, then
    `validate_svg(path="/exports/<kebab-case>.svg")`; if it reports an error, fix the document and
    export again.
-8. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
+9. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.

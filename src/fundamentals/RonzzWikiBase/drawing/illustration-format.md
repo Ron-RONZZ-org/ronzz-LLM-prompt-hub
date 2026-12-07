@@ -12,8 +12,9 @@
 4. **An asset that must exist as a file** — an illustration reused across pages
    or embedded in an external document. Render it, export it, upload it as `File:…`.
 
-An equation on its own is not an illustration: answer with inline LaTeX
-(`$…$` / `$$…$$`) and draw only when the request is about a picture.
+A bare equation with no picture to draw is answered as inline LaTeX (`$…$` / `$$…$$`). A
+request to **illustrate** a quantity is a picture, and its symbols are typeset in the figure
+with `add_math`.
 
 TikZ schematics (free-body, circuits, chemistry, optics) are not assigned to a
 model at present; route them to a future schematic model rather than attempting
