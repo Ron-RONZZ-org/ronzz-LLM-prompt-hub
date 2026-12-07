@@ -171,6 +171,12 @@ BAD:
 ```
 $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 ```
+- For geometric dimension, use
+  - $\mathrm{w}$: width
+  - $\mathrm{l}$: length
+  - $\mathrm{h}$: height
+  - $\mathrm{r},\mathrm{d}$: radius/diameter
+  - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
 
 - Respond uniquely with the requested content. No word padding or extra explanation.
 
