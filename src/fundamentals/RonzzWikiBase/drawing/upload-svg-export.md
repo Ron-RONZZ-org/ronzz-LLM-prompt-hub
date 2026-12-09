@@ -5,18 +5,18 @@ Upload only after the user validates the figure and `audit_document` is `ok`.
 1. **Export.** `export_svg(document_id=…, path="/exports/<kebab-case>.svg")`. The server writes
    the file into the shared exports directory; `execute_code` never writes the SVG.
 2. **Validate.** `validate_svg(path="/exports/<kebab-case>.svg")` — it must report no error.
-3. **Check the title.** `search-page-by-prefix` / `get-file-info` on `File:<Kebab-case>.svg`.
+3. **Check the title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on `File:<Kebab-case>.svg`.
    An existing file means a revision, not a duplicate.
 4. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
-   `embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map;
-   `wikibase-search-entities` is the fallback. Never invent a Q-id.
+   `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map;
+   `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
    {{include:licence-requirements}}
-5. **Upload.** `upload-file(filepath="/exports/<kebab-case>.svg", title="File:<Kebab-case>.svg",
+5. **Upload.** `mediawiki-mcp_upload-file(filepath="/exports/<kebab-case>.svg", title="File:<Kebab-case>.svg",
    text=<File page text>, license="Q613", authorEntity="Q147, Q4568", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a free-text
      `author` for our own figures.
-   - Existing figure: `update-file` with the same title. Facts only:
-     `update-file(factsOnly=true, …)`.
+   - Existing figure: `mediawiki-mcp_update-file` with the same title. Facts only:
+     `mediawiki-mcp_update-file(factsOnly=true, …)`.
    - Omit `sourceUrl` for a self-made figure; the File page is the origin.
 6. **File page text.** One-sentence description; the source reference (for an illustration: the
    source, or `own work`); then `{{#image-facts:}}`, which renders Licensing and Attribution

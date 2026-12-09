@@ -35,13 +35,16 @@ renders the interactive applet; Edit and `action=raw` keep the raw commands.
 The page commands are served by `Special:GeoGebraCommands` to the player, so
 the command set is **not** bounded by the player URL.
 
-- Create: `create-page(title="GeoGebra:<Topic>/<Name>", source=<commands>,
-  contentModel="text", comment=…)`.
+- Create: `mediawiki-mcp_geogebra-create(page="<Topic>/<Name>", content=<commands>,
+  attributedTo="Q147, Q4568", license="Q613", comment=…)`.
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
-- Edit the page: `get-page` first, then `update-page` with `latestRevisionId`.
-- The page→item hook creates the `<leaf> (GeoGebra)` item on first save; a human
-  fills the credit (author/licence/source) via its "Edit metadata" action
-  (`Special:UpdateMediaInfo`). Do not upload a `.ggb`.
+- Edit the page: `mediawiki-mcp_geogebra-update` (content and/or facts); for a
+  targeted content edit use `mediawiki-mcp_get-page` + `mediawiki-mcp_update-page`
+  with `latestRevisionId`.
+- The page→item hook creates the `<leaf> (GeoGebra)` item on first save; publish
+  through `mediawiki-mcp_geogebra-create` / `mediawiki-mcp_geogebra-update` so its
+  author/licence/source facts are written in the same call (see AUTHORSHIP).
+  Do not upload a `.ggb`.
 
 ### Per-embed extras (adapt one page to several articles)
 
@@ -95,7 +98,7 @@ SetConditionToShowObject(GeLU, false)
 
 ### VALIDATE — the exact snippet, in the real applet
 
-1. `parse-wikitext` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. The
+1. `mediawiki-mcp_parse-wikitext` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. The
    output must contain `<iframe class="ggb-embed"` and must **not** contain
    `ggb-embed-error`.
 2. Copy the iframe's `src` (unescape `&amp;` to `&`) and `browser_navigate` to
@@ -119,6 +122,6 @@ SetConditionToShowObject(GeLU, false)
   `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
 - **One-off:** reply with the `<geogebra>` tag in a code block and one sentence
   around it.
-- **Page edit (only when the user asks):** `get-page` first and pass its
-  `latestRevisionId` to `update-page`; `parse-wikitext` the final page text.
+- **Page edit (only when the user asks):** `mediawiki-mcp_get-page` first and pass its
+  `latestRevisionId` to `mediawiki-mcp_update-page`; `mediawiki-mcp_parse-wikitext` the final page text.
 - Do not upload a `.ggb`; this workflow authors the tag or the `GeoGebra:` page.

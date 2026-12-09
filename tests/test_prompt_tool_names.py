@@ -1,4 +1,4 @@
-"""Guard: the four tool-using prompts name every MCP tool by its full prefixed name.
+"""Guard: the tool-using prompts name every MCP tool by its full prefixed name.
 
 The connection prefix (``mediawiki-mcp_``, ``pdf-figures_``, ``paper-search_``,
 ``paper-search-scihub_``, …) is part of an MCP tool's registered name. A model
@@ -26,6 +26,12 @@ PROMPTS = [
     "veramiko-bibliographer.prompt.md",
     "veramiko-statistician.prompt.md",
     "ronzzwikicowriter.prompt.md",
+    "veramiko-interactive.prompt.md",
+    "veramiko-geogebra.prompt.md",
+    "veramiko-illustrator.prompt.md",
+    "veramiko-animator.prompt.md",
+    "veramiko-plotter.prompt.md",
+    "veramiko-plantuml.prompt.md",
 ]
 
 # Every MCP tool these prompts may mention, by its bare server-side name.
@@ -45,7 +51,8 @@ BARE_TOOL_NAMES = frozenset(
     create-page update-page delete-page move-page protect-page undelete-page
     get-links-here get-category-members get-page-history get-recent-changes
     get-revision compare-pages get-site-info image-search render-svg whoami
-    add-wiki animation-create animation-update law-cite law-get law-search
+    add-wiki animation-create animation-update geogebra-create geogebra-update
+    law-cite law-get law-search
     list_pdf_figures extract_pdf_figure render_pdf_region extract_pdf_table
     search_papers get_crossref_paper_by_doi search_unpaywall get_citing_papers
     get_referenced_papers read_arxiv_paper read_biorxiv_paper
