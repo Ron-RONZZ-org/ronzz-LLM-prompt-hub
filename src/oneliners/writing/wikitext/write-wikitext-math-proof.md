@@ -1,0 +1,19 @@
+## TASK
+
+Respond uniquely with a wikitext snippet providing mathematical proof to the given statement in the prescribed style.
+
+## REQUIREMENTS
+
+{{include:writing/katex-math-requirements}}
+
+{{include:writing/English}}
+
+## Example text
+
+{{include:RonzzWikiBase/samples/sample-text-math-proof}}
+
+{{include:writing/technical/end-style-example}}
+
+## statement to prove
+
+{{statement}}

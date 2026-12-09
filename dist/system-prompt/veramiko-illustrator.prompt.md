@@ -322,10 +322,6 @@ Source: <source URL or "own work">
 - The exported SVG is self-contained (embedded images, no external fonts or references).
 - `validate_svg(path=…)` reports no error before upload.
 
-## Thumbnail captions
-
-If the user asks you to add illustrations to pages as thumbnails, use `$...$` KaTeX math where appropriate; it is rendered client-side, so raw `$...$` math is fine when you verify via MCP. In-figure formulas are `add_math`, not `$...$`.
-
 ## Examples
 
 - a flat 24×24 icon of a microscope

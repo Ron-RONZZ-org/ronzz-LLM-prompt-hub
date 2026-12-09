@@ -69,11 +69,27 @@ GOOD:
 
 ```
 $$\exists a \in B$$
+
+$$
+S_N=\mathrm{id}_X+T+T^2+\cdots+T^N, \label{eq:S_N} \\
+\Rightarrow TS_N=T+T^2+\cdots+T^{N+1}. \label{eq:TS_N}\\
+\eqref{eq:S_N} - \eqref{eq:TS_N} \Rightarrow (\mathrm{id}_X-T)S_N = \mathrm{id}_X-T^{N+1}
+$$
 ```
 BAD:
 
 ```
 There exists $a$ in $B$
+
+$$
+S_N=\mathrm{id}_X+T+T^2+\cdots+T^N \\
+\Rightarrow TS_N=T+T^2+\cdots+T^{N+1}.
+$$
+
+Subtract the two so
+$$
+(\mathrm{id}_X-T)S_N = \mathrm{id}_X-T^{N+1}
+$$
 ```
 - to emphasise multiple variables all have a value $a$, use , to separate the variables
 
