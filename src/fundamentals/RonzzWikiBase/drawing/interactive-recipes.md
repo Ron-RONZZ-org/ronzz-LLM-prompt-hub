@@ -148,7 +148,7 @@ Project every point, sort by `z` (back to front), then draw the lines and atoms 
 ### 6. Libraries — only when they earn their weight
 
 - Inline the code first. A 10–30 KB helper is cheaper than a dependency.
-- A shared library page is `Animation:Lib/<name>.js`, created with `create-page(title="Animation:Lib/<name>.js", source=<js>, contentModel="javascript")`. Reference it absolutely: `<script src="https://wikibase.ronzz.org/wiki/Special:AnimationFrame/Lib/<name>.js"></script>`.
+- A shared library page is `Animation:Lib/<name>.js`, created with `mediawiki-mcp_create-page(title="Animation:Lib/<name>.js", source=<js>, contentModel="javascript")`. Reference it absolutely: `<script src="https://wikibase.ronzz.org/wiki/Special:AnimationFrame/Lib/<name>.js"></script>`.
 - The two allowlisted CDNs are `https://cdn.jsdelivr.net` and `https://cdnjs.cloudflare.com`; pin the exact version and load only the script/style you need. The frame's CSP blocks everything else.
 - Do not add a framework for a drag handler. A dependency that needs `fetch`, a worker or a build step does not belong in this frame.
 
