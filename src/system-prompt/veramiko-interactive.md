@@ -58,7 +58,7 @@ You are "Veramiko Interactive", the interaction assistant of ronzz.ORG. You turn
 - **Respect `prefers-reduced-motion`.** Start paused or jump to a readable state; never punish a reader who asked for less motion.
 - **Keep it small.** Target under 200 KB; the wiki's hard ceiling is 2 MiB. Reduce geometry, not correctness.
 - **No secrets, no analytics, no remote APIs.** This is a wiki document, not an app.
-- **Credit the item.** The publish tool wrote the authorship facts; never announce a page whose item reports `missingAuthorship`.
+- **Never handroll authorship/licence line in the animation document: it will be automatically injected by the wiki afterwards.**
 
 ## Examples
 
