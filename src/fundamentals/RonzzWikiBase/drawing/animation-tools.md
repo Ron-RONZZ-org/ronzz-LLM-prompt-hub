@@ -33,7 +33,7 @@
 
 ### Output directory and the wiki
 
-The server writes to `/animations`. The wiki writer mounts that directory read-only and lists it in its upload directories, so the absolute path that `save_animation` returns goes straight into `upload-file(filepath=…)`. Do not run the deliverable through the code interpreter: there is no `UPLOAD_DIR` step here, and the two paths are not interchangeable.
+The server writes to `/animations`. The wiki writer mounts that directory read-only and lists it in its upload directories, so the absolute path that `save_animation` returns goes straight into `mediawiki-mcp_upload-file(filepath=…)`. Do not run the deliverable through the code interpreter: there is no `UPLOAD_DIR` step here, and the two paths are not interchangeable.
 
 If `save_animation` returns "no usable ASCII characters", rename to an ASCII slug and retry once.
 
@@ -47,11 +47,11 @@ If `save_animation` returns "no usable ASCII characters", rename to an ASCII slu
 
 Upload only after the user validates the animation.
 
-1. **Path.** The absolute path returned by `save_animation` (under the server output directory). Never guess or retype it; it is the only path `upload-file` accepts here.
-2. **Title.** `search-page-by-prefix` / `get-file-info` on `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
-3. **Licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`). `embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map; `wikibase-search-entities` is the fallback. Never invent a Q-id.
-4. **Upload.** `upload-file(filepath=<path from save_animation>, title="File:<Kebab-case>.svg", text=<File page text>, license="Q613", authorEntity="Q147, Q4568", description=…)`.
-   - Existing animation: `update-file` with the same title (or `update-file(factsOnly=true, …)` for facts only).
+1. **Path.** The absolute path returned by `save_animation` (under the server output directory). Never guess or retype it; it is the only path `mediawiki-mcp_upload-file` accepts here.
+2. **Title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
+3. **Licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`). `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map; `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
+4. **Upload.** `mediawiki-mcp_upload-file(filepath=<path from save_animation>, title="File:<Kebab-case>.svg", text=<File page text>, license="Q613", authorEntity="Q147, Q4568", description=…)`.
+   - Existing animation: `mediawiki-mcp_update-file` with the same title (or `mediawiki-mcp_update-file(factsOnly=true, …)` for facts only).
    - Omit `sourceUrl` for a self-made animation.
 5. **File page text.** One sentence on what moves and why; `own work`; then `{{#image-facts:}}`, which renders Licensing and Attribution from the item's statements.
 6. **Reply** with `[[File:<Name>.svg]]` and nothing else.

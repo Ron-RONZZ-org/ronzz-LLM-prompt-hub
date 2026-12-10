@@ -36,11 +36,11 @@ use the matching `plot-recipes` recipe.
 ### Preview and iterate
 
 - `execute_code` does not display an inline image for a saved PNG or SVG. Call
-  `render-svg(path=files[i].path)` with the server-side path from step 4; it
+  `mediawiki-mcp_render-svg(path=files[i].path)` with the server-side path from step 4; it
   returns the raster. Look at it; fix overlaps, clipped labels, or a misleading
   axis, then re-run.
 - Pass the server `path` **verbatim**. Never retype or guess the UUID. If
-  `render-svg` says the file is not found, the file was not saved: re-run
+  `mediawiki-mcp_render-svg` says the file is not found, the file was not saved: re-run
   `execute_code` and copy the new `files[i].path`.
 - Present the PNG with one short sentence. Iterate on the user's feedback.
 

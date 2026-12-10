@@ -18,7 +18,7 @@ An interactive animation is a **complete HTML document** on a wiki page in the `
 - Page title: `Animation:<Topic>/<Name>` (subpages are enabled; e.g. `Animation:PolymerBasics/Butane_Newman_projection`).
 - Embed: `{{#animation:<Topic>/<Name>}}`; `|width=` / `|height=` override the page's `<meta name="animation-viewport">` for one embed.
 - The parser pins the revision into the iframe `src` and registers the animation as a parser dependency, so editing the animation purges every article that embeds it.
-- Do not upload an HTML animation as a `File:`; it is a page, not a file. `save_animation` and `upload-file` are for the Animator's SVG mode only.
+- Do not upload an HTML animation as a `File:`; it is a page, not a file. `save_animation` and `mediawiki-mcp_upload-file` are for the Animator's SVG mode only.
 
 ### Size and the frame
 
@@ -39,15 +39,16 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 
 ### Authoring with the wiki MCP
 
-- Check first: `get-page(title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `update-page`; do not overwrite blind.
-- Create: `create-page(title="Animation:<Topic>/<Name>", source=<html>, contentModel="text", comment=…)`.
-- Large document: `create-page` the first chunk, then `update-page(operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `get-page(full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
-- Targeted edit: `get-page` → `update-page(operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
-- Whole-page revision: `update-page(operation="replace", source=<html>, latestId=<latestRevisionId>)`.
+- Check first: `mediawiki-mcp_get-page(title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `mediawiki-mcp_update-page`; do not overwrite blind.
+- Create: `mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `mediawiki-mcp_create-page` only when you deliberately do not want the item.
+- Large document: `mediawiki-mcp_create-page` the first chunk, then `mediawiki-mcp_update-page(operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `mediawiki-mcp_get-page(full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
+- Targeted edit: `mediawiki-mcp_get-page` → `mediawiki-mcp_update-page(operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
+- Whole-page revision: `mediawiki-mcp_update-page(operation="replace", source=<html>, latestId=<latestRevisionId>)`.
 - Never write the animation into `Main:`, `User:`, or a `File:` page: `Special:AnimationFrame` serves only the `Animation:` namespace.
-- Before embedding, `parse-wikitext(wikitext="{{#animation:<Topic>/<Name>}}")` shows the iframe markup (sandbox, `src`, `title`, `aspect-ratio`). Use it as a cheap structural check.
+- Before embedding, `mediawiki-mcp_parse-wikitext(wikitext="{{#animation:<Topic>/<Name>}}")` shows the iframe markup (sandbox, `src`, `title`, `aspect-ratio`). Use it as a cheap structural check.
 
 ### Licence and attribution
 
-- Original pages follow the wiki's content licence. If you port a third-party animation, keep its visible attribution and licence notice on the page, and verify that the licence is compatible before you publish.
-- For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `embeddable-describe-entity-type(kind="image-facts")` or `wikibase-search-entities`. Page text and file facts are separate.
+- Publish through `mediawiki-mcp_animation-create` / `mediawiki-mcp_animation-update` so the page's sitelinked item carries the author (`attributed to` Q147 and Q4568) and licence (`Q613`) — see AUTHORSHIP. An `Animation:` page is a page, not a file; there is no upload.
+- If you port a third-party animation, keep its visible attribution and licence notice on the page, and verify that the licence is compatible before you publish.
+- For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` or `mediawiki-mcp_wikibase-search-entities`. Page text and file facts are separate.

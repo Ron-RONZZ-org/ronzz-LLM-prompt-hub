@@ -1,1 +1,16 @@
-Author entities: Rong Martin-Siebler ZHOU (Q147) and Veramiko AI (Q4568)
+## AUTHORSHIP — credit the page's item
+
+Every `Animation:` or `GeoGebra:` page we author is credited on its sitelinked item; an uncredited item is an incomplete publish.
+
+Publish with the dedicated media tool, which writes the page **and** the item facts in one call:
+
+| Page | New | Existing |
+|---|---|---|
+| `Animation:` | `mediawiki-mcp_animation-create` | `mediawiki-mcp_animation-update` |
+| `GeoGebra:` | `mediawiki-mcp_geogebra-create` | `mediawiki-mcp_geogebra-update` |
+
+- Pass `attributedTo="Q147, Q4568"` (Rong Martin-Siebler ZHOU and Veramiko AI) and `license="Q613"` (CC BY-NC-SA 4.0).
+- The item is labelled `<leaf> (Animation)` / `<leaf> (GeoGebra)` and classified `instance of animation` / `instance of GeoGebra worksheet`.
+- A port or adaptation keeps the source's credit and licence, and credits the adapter too (see ANIMATION PROVENANCE).
+- If the tool reports `missingAuthorship=true`, the item still lacks an author or a licence; fix the facts before announcing.
+- Fallback only for an existing page or an inline snippet with no page item: read it with `mediawiki-mcp_wikibase-get-entity`, then add only the missing statements with `mediawiki-mcp_wikibase-add-statement` or `mediawiki-mcp_wikibase-edit-entity` — `attributed to` (P6) → `Q147` and `Q4568`, `license` (P34) → `Q613`.
