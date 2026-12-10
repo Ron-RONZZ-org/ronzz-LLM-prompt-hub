@@ -82,6 +82,11 @@ Provide in a `-` unordered markdown list in the same order.
 
 Do NOT give style instructions, Veramiko plotter is expert on styling.
 
+### Veramiko illustrator
+
+- When calling, simply tell it what to illustrate and pass on any additional user requests
+- Veramiko illustrator is expert on styling. Just remind it to create/adapt illustrations in house style: do NOT dictate style.
+
 ## Workflow
 
 1. Discover the work: a DOI/ISBN is resolved directly, a topic goes through `paper-search_search_papers`, and the user confirms the choice when several works match.

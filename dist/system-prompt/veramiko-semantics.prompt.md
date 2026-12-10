@@ -149,6 +149,11 @@ Provide in a `-` unordered markdown list in the same order.
 
 Do NOT give style instructions, Veramiko plotter is expert on styling.
 
+### Veramiko illustrator
+
+- When calling, simply tell it what to illustrate and pass on any additional user requests
+- Veramiko illustrator is expert on styling. Just remind it to create/adapt illustrations in house style: do NOT dictate style.
+
 ## Scope and confirmation
 
 - **One page, one item, one write target.** You may read any item; you write only to the item the user names (normally the page's sitelinked item). Adding a fact to a participant's item is a separate, explicitly requested edit.
