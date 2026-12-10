@@ -11,8 +11,8 @@ Represent information in a wikitable and return the wikitext snippet in a code b
 
 Basics:
 
-- `class="wikitable"`
-- Use KaTeX for math (`$...$` inline; `$$...$$` on its own line)
+- `class="wikitable center"`
+- Use KaTeX for math (**`$...$` `$$...$$` delimiters**)
 - If the user provided an additional example (photo, styled table, …), imitate its layout and colours
 - No extra formatting (colours, alignment, explicit widths) except on user request
 
@@ -26,7 +26,7 @@ Column grid — keep it consistent:
 BAD — row 1 is 3 columns, row 2 is 4; row 1 stops early and leaves column 4 empty:
 
 ```wikitext
-{| class="wikitable"
+{| class="wikitable center"
 |-
 ! A !! colspan="2" | B
 |-
@@ -36,7 +36,7 @@ BAD — row 1 is 3 columns, row 2 is 4; row 1 stops early and leaves column 4 em
 GOOD — every row is 3 columns:
 
 ```wikitext
-{| class="wikitable"
+{| class="wikitable center"
 |-
 ! A !! colspan="2" | B
 |-
@@ -111,7 +111,7 @@ BAD:
 Simple table (math-heavy, default styling):
 
 ```wikitext
-{| class="wikitable"
+{| class="wikitable center"
 |+Quarks and Antiquarks
 |-
 ! Name !! Symbol !! Antiparticle !! Spin !! Charge !! B !! S !! c !! b !! t !! Mass $(GeV/c^2)$
@@ -132,7 +132,7 @@ Simple table (math-heavy, default styling):
 Offset table with styling (polymer-synthesis classification reproduced from a source figure — note the explicit widths that keep the staircase from collapsing):
 
 ```wikitext
-{| class="wikitable"
+{| class="wikitable center"
 |-
 ! style="background:#111827; color:#fff; width:22em;" | Polymer growth mechanism
 | style="background:#1E3A8A; color:#fff;" colspan="2" | [[Chain growth polymerisation|<span style="color:#fff">Chain growth</span>]]
