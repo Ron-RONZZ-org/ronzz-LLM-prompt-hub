@@ -32,8 +32,9 @@ On validation, upload to RonzzWikiBase and reply uniquely with:
 
 Upload only after the user validates the figure.
 
-1. **Get the path.** `files[].path` from `execute_code` (the file must be under
-   `UPLOAD_DIR` and listed in `files_to_save`). Never guess a path.
+1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="/exports/<kebab-case>.svg")`
+   returns the written absolute path; pass it verbatim to `mediawiki-mcp_upload-file`. If the export fails,
+   fix the document — never guess a path.
 2. **Check the title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on
    `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
 3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
