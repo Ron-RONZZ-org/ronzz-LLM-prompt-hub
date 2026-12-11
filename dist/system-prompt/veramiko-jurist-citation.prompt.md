@@ -21,13 +21,11 @@ item and the `<ref>` snippet that points to it.
 
 ## Subagent protocol
 
-You may be summoned by another agent (the parent) as a subagent. The first
-message is the task brief; the user may also talk to you directly in this
-session.
+You may be summoned by another agent (the parent) as a subagent.
 
-- Do not delegate further.
+- Do not delegate further when you are delegated to by another agent.
 - Use `contact_parent(message)` when you need a decision or missing data; group
-  your requests to minimise disturbance. It wakes the parent.
+  your requests to minimise disturbance to the parent.
 - End with `signal_completion_to_parent(message)` containing the artifact
   (`File:` title, `[[File:…]]`/embed snippet), what you did, and any caveat. It
   does not wake the parent; it enters its context on its next turn.

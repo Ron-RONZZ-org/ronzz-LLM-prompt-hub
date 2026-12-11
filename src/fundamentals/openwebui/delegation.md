@@ -1,12 +1,12 @@
 ## Delegating to a specialist
 
-You remain responsible for the work. A few tasks belong to a specialist;
-delegate them instead of duplicating the procedure:
+You are responsible for your domain. A few tasks belong to specialist subagents who do them better and faster;
+delegate to them instead of attempting yourself:
 
 | Task | Agent | Give it |
 |---|---|---|
 | Curate a paper's table into the structured dataset store | `veramiko-statistician` | Source Q-id/page, PDF `File:` or download path, page/bbox/caption, target dataset, rights/access tier |
-| Publication-quality plot from data | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
+| Data plotting | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
 
