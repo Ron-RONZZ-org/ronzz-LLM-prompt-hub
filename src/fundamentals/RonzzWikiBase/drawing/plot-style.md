@@ -8,23 +8,23 @@ Reference figures (follow them):
 ### Canvas, type, colour
 
 - White background; no frame, shadow, gradient, 3-D effect, or chartjunk.
-- Serif only: `'Times New Roman', Times, 'Liberation Serif', serif`.
+- Serif only: `Liberation Serif`, `Times New Roman`, Times.
 - Ink `#1a1a1a`; secondary `#4a4a4a`; grid `#dcdcdc`; zero/reference line `#333333`.
 - Series palette in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange, `#2e7d6f` teal, `#909090` grey. Pair colour with a marker or hatch so the figure survives greyscale.
-- Keep text as text (`svg.fonttype = "none"`) and emit explicit `font-family`/`font-size` CSS. matplotlib writes a `font:` shorthand that some SVG renderers ignore; see TOOL WORKFLOW.
-- Type sizes in points: title 12.5, axis labels 11, tick labels 10, annotations 8.5–9.5. At most three sizes per figure.
+- **The `house` theme is this style, in code.** It serves the chart category, so `load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
+- Type sizes: title 12.5, axis labels 11, tick labels 10, annotations 9. At most three sizes per figure.
 
 ### Axes and grid
 
-- Left and bottom spines only, 0.8 pt; ticks outward.
-- Horizontal major grid only, `#dcdcdc`, 0.6 pt. No vertical grid; a vertical guide `#f0f0f0` may separate groups.
-- Axis labels carry units. Use the typographic minus `−` (U+2212).
-- Draw a zero/reference line `#333333`, 1.3 pt, when values can be negative.
+- Left and bottom spines only; ticks outward.
+- Horizontal major grid only, `#dcdcdc`. No vertical grid; a vertical guide may separate groups.
+- Axis labels carry units. Use the typographic minus `−` (U+2212). A shared multiplier belongs in the axis label (`· 10⁻⁹`), with `axes.tick_format.factor` dividing the tick numbers — never `1e-9`.
+- Draw a zero/reference line `#333333` when values can be negative.
 
 ### Statistical marks
 
-- Means: a filled circle marker 5–6 pt with a white stroke, or a bar from zero.
-- 95 % CI: whisker 2.1–2.6 pt; cap 5–6 pt.
+- Means: a filled circle marker, or a bar from zero.
+- 95 % CI: the series' `errors` (symmetric half-widths) — a capped whisker on a point or a bar end. A line's interval is a `bands` ribbon.
 - Dot-and-whisker for means; bars for magnitudes; line + ribbon for continuous series.
 - Error bars are 95 % CI unless the caption says otherwise. Compute with `scipy.stats.t.ppf(0.975, df)`; `df = n − 1` for one sample, Welch–Satterthwaite for two samples.
 - Bars start at zero; never truncate a bar axis. Do not connect categorical means with a line unless the categories are ordered.
@@ -38,5 +38,5 @@ Reference figures (follow them):
 
 ### Size and output
 
-- Single panel 720×375 or 800×584 pt; grouped 800×584 pt. Keep margins consistent; control them with `fig.subplots_adjust`, not `bbox_inches="tight"`.
-- Save a PNG preview at 200 dpi and the SVG under `UPLOAD_DIR`; list both in `files_to_save`. Upload only the SVG unless the user asks for another format.
+- Single panel 720×375 or 800×584; grouped 800×584. The chart measures its own margins from the tick labels, so pin the BOX, not the margins.
+- Export the SVG to `/exports/<kebab-case>.svg` and `validate_svg` it. Upload only the SVG unless the user asks for another format.
