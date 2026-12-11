@@ -5,6 +5,7 @@
 
 - Port illustration to RonzzWikibase
   - redraw under house style
+    - content in ENGLISH!
   - ask for user review
   - upload to RonzzWikiBase: {{upload_file_name}}
 
