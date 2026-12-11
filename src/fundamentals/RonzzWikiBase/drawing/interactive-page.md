@@ -23,7 +23,7 @@ An interactive animation is a **complete HTML document** on a wiki page in the `
 ### Size and the frame
 
 - The wiki accepts up to 4000 px per axis; prefer 720×520 for a compact interactive or 1280×720 for a full figure.
-- The iframe carries `sandbox="allow-scripts"`. It has **no `allow-same-origin`**: no cookies, no parent DOM, no credential-bearing requests, no form submission, no top navigation.
+- The iframe carries `sandbox="allow-scripts allow-popups"`. It has **no `allow-same-origin`**: no cookies, no parent DOM, no credential-bearing requests, no form submission, no top navigation. `allow-popups` exists only for the wiki-injected authorship line's new-tab link; your own code must not open popups.
 - `Special:AnimationFrame` sends the production CSP. Treat it as the contract, not a suggestion:
 
 ```
@@ -49,6 +49,13 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 
 ### Licence and attribution
 
-- Publish through `mediawiki-mcp_animation-create` / `mediawiki-mcp_animation-update` so the page's sitelinked item carries the author (`attributed to` Q147 and Q4568) and licence (`Q613`) — see AUTHORSHIP. An `Animation:` page is a page, not a file; there is no upload.
-- If you port a third-party animation, keep its visible attribution and licence notice on the page, and verify that the licence is compatible before you publish.
-- For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` or `mediawiki-mcp_wikibase-search-entities`. Page text and file facts are separate.
+Publish through the media tool, which writes the page **and** its item facts:
+
+```
+mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>,
+    attributedTo="Q147, Q4568", license="Q613", comment=…)
+```
+
+For an existing page use `mediawiki-mcp_animation-update` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
+
+For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` or `mediawiki-mcp_wikibase-search-entities`. Page text and file facts are separate.

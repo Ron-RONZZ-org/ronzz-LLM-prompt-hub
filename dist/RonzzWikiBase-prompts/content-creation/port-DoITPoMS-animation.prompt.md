@@ -27,14 +27,14 @@ derivation. Keep the provenance comment and the visible attribution.
 
 | Source | Rule |
 |---|---|
-| Licence-compatible source (e.g. CC BY-NC-SA 4.0, the wiki's licence) | A port is a **derivation**. Keep the source's licence notice and credit; the result stays under the same or a compatible licence. |
-| Incompatible / proprietary (all rights reserved) | Do **not** copy everything, **reimplement the idea better independently**, and credit the original as an inspiration: "Inspired by ...". |
-| Your own original figure (including one built from a request) | Mark it **own work**. No third-party licence; add the provenance comment and use `Q613` (CC BY-NC-SA 4.0) for a file upload. |
+| Licence-compatible source (e.g. CC BY-NC-SA 4.0, the wiki's licence) | A port is a **derivation**. Record the source and its licence in the item facts (`source`/`sourceUrl`/`license`); the result stays under the same or a compatible licence. |
+| Incompatible / proprietary (all rights reserved) | Do **not** copy everything, **reimplement the idea better independently**, and record the original as an inspiration (`sourceUrl` + `author` note) in the item. |
+| Your own original figure (including one built from a request) | **Own work**. No third-party licence; use `Q613` (CC BY-NC-SA 4.0) for a file upload. |
 
-### Provenance block
+### Provenance
 
-- Top of an `Animation:` page: an HTML comment stating whether it is **own work**, a **port/derivation** (name the source: title, author, year, URL, licence), or an **independent reimplementation** (say "no source code, text or assets used").
-- Visible attribution: a short line under the figure or in the caption.
+- Record provenance through the MCP item facts (`attributedTo`, `author`, `source`, `sourceUrl`, `year`, `license`), not in the document.
+- **Do not hand-write a provenance comment or a visible authorship/licence line**: the wiki injects the authorship line in-frame and the provenance comment into `action=raw` output from those facts.
 
 ### Assets
 
