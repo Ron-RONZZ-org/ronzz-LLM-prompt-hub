@@ -158,6 +158,9 @@ svg-mcp_add_text {document_id:"doc10", name:"legend-note", role:"caption",
   x:140, y:648,
   content:"Dashed face: original length. Solid face: deformed length."}
 ```
+### Proper built-in authorship info
+
+For own work, add "<a href="{File: url on RonzzWikibase}" target="_blank">Illustration by Rong Martin-Siebler ZHOU and Veramiko AI</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA-4.0</a>." to centre-bottom.
 
 ## BUILD WITH SVG-MCP — no hand-written SVG
 
