@@ -12,9 +12,12 @@ Upload only after the user validates the figure.
    {{include:licence-requirements}}
 4. **Upload.** `mediawiki-mcp_upload-file(filepath=…, title="File:<Kebab-case>.svg",
    text=<File page text>, license="Q613",
-   authorEntity="Q147, Q4568", description=…)`.
+   authorEntity="Q147", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a
-     free-text `author` for our own figures.
+     free-text `author` for our own figures. The tool takes **one** `authorEntity` Q-id:
+     pass `Q147`.
+   - The result reports the image item (`Image item ID: Q…`). Add the second author with
+     `mediawiki-mcp_wikibase-add-statement(entityId="<item>", propertyId="P6", value="Q4568")`.
    - Existing figure: `mediawiki-mcp_update-file` with the same title. Facts only:
      `mediawiki-mcp_update-file(factsOnly=true, …)`.
    - Omit `sourceUrl` for a self-made figure; the File page is the origin.

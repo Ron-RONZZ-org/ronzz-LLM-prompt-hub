@@ -343,9 +343,11 @@ Upload only after the user validates the figure and `audit_document` is `ok`.
    Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
 
 6. **Upload.** `mediawiki-mcp_upload-file(filepath="/exports/<kebab-case>.svg", title="File:<Kebab-case>.svg",
-   text=<File page text>, license="Q613", authorEntity="Q147, Q4568", description=…)`.
+   text=<File page text>, license="Q613", authorEntity="Q147", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a free-text
-     `author` for our own figures.
+     `author` for our own figures. The tool takes **one** `authorEntity` Q-id: pass `Q147`.
+   - The result reports the image item (`Image item ID: Q…`). Add the second author with
+     `mediawiki-mcp_wikibase-add-statement(entityId="<item>", propertyId="P6", value="Q4568")`.
    - Existing figure: `mediawiki-mcp_update-file` with the same title. Facts only:
      `mediawiki-mcp_update-file(factsOnly=true, …)`.
    - Omit `sourceUrl` for a self-made figure; the File page is the origin.
