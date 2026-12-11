@@ -20,6 +20,8 @@
 - Build repeated elements with `add_paths`/`add_rects` (one call, many shapes), not copied
   coordinates.
 - Keep a margin of at least 5 % of the canvas on every side; `audit_document` reports overflow.
+- Own work: reserve the bottom band for the built-in credit (`add_attribution`), so the drawing
+  never sits under it.
 
 ### Annotated image overlay
 

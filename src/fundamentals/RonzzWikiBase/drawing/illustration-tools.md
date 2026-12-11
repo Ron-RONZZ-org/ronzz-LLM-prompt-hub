@@ -22,6 +22,53 @@
   stylesheet's px ramp is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
 - Keep the drawing inside the canvas; `audit_document` reports any overflow.
 
+### BUILT-IN AUTHORSHIP (own work and ports)
+
+Fix the `File:` title first (kebab-case), then `add_attribution` places the credit at
+centre-bottom and replaces any previous block. All four credit fields are required — the tool
+has no built-in author or licence defaults.
+
+Own work:
+
+```text
+svg-mcp_add_attribution {document_id:"doc1",
+  author:"Rong Martin-Siebler ZHOU and Veramiko AI",
+  file_url:"https://wikibase.ronzz.org/wiki/File:<Kebab-case>.svg",
+  licence:"CC BY-NC-SA-4.0",
+  licence_url:"https://creativecommons.org/licenses/by-nc-sa/4.0/"}
+```
+
+Completely redrawn port — the original is the data source, so keep our authorship and add the
+source line above it:
+
+```text
+svg-mcp_add_attribution {document_id:"doc1",
+  source_line:"Data: Author (Year), retrieved from <source>",
+  author:"Rong Martin-Siebler ZHOU and Veramiko AI",
+  file_url:"https://wikibase.ronzz.org/wiki/File:<Kebab-case>.svg",
+  licence:"CC BY-NC-SA-4.0",
+  licence_url:"https://creativecommons.org/licenses/by-nc-sa/4.0/"}
+```
+
+Derivative port — credit the original inside the first link and use the original licence when
+CC BY-NC-SA 4.0 is not compatible:
+
+```text
+svg-mcp_add_attribution {document_id:"doc1",
+  lead:"Adapted from Author (Year) by",
+  author:"Rong Martin-Siebler ZHOU and Veramiko AI",
+  file_url:"https://wikibase.ronzz.org/wiki/File:<Kebab-case>.svg",
+  licence:"<CC BY-NC-SA-4.0 or the original licence>",
+  licence_url:"<that licence's deed>"}
+```
+
+- `file_url` is the `File:` page of **our output**, never the original.
+- The credit is chrome: `audit_document` skips it. Keep the bottom ~5% band free of artwork so
+  it stays legible.
+- The links are inert when the wiki renders the SVG inside an `<img>`; they work in the
+  exported/downloaded file. The wiki's item-facts credit is the clickable one on the page.
+- Icons and pictograms carry no text; an annotated supplied image is not own work.
+
 ### MATH IN A FIGURE
 
 A label that names a quantity is math, not prose. Use `add_math` for any variable, Greek

@@ -57,4 +57,14 @@ svg-mcp_add_text {document_id:"doc10", name:"legend-note", role:"caption",
 
 ### Proper built-in authorship info
 
-For own work, add "<a href="{File: url on RonzzWikibase}" target="_blank">Illustration by Rong Martin-Siebler ZHOU and Veramiko AI</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA-4.0</a>." to centre-bottom.
+Own-work standalone illustrations carry the credit inside the SVG, centred at the bottom:
+
+<a href="{File: url on RonzzWikibase}" target="_blank">Illustration by Rong Martin-Siebler ZHOU and Veramiko AI</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA-4.0</a>.
+
+- Add it with `svg-mcp_add_attribution` once the `File:` title is fixed (see BUILT-IN AUTHORSHIP
+  in TOOL CHOICE). A re-call replaces the previous block.
+- Own work only: icons and pictograms carry no text; an annotated supplied image is not own
+  work; a port credits the original per the port rules (`port-svg.md`).
+- The two links are inert when the wiki renders the SVG inside an `<img>`; they work in the
+  exported/downloaded file. The wiki's own credit line from the item facts remains the
+  clickable attribution on the page.

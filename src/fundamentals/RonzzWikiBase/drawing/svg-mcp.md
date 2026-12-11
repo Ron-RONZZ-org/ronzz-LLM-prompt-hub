@@ -24,10 +24,13 @@ parameters) — the computed values go into the tool calls.
    `∑ ∏ ∫ √ ∂ ∇`, or stacked `<tspan>` fractions as text.
 5. If `add_callout`/`add_legend` installed a fallback theme, call
    `set_theme_variant(document_id, variant="dark")` once to flip it to the dark surfaces too.
-6. `render_document` to see the result; iterate.
-7. `audit_document` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
+6. Fix the `File:` title (kebab-case), then add the built-in credit with `add_attribution` per
+   BUILT-IN AUTHORSHIP. Own work, redrawn port and derivative port each have their own call;
+   the credit must be in the SVG before audit/export.
+7. `render_document` to see the result; iterate.
+8. `audit_document` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
    math, upload-unsafe content). Fix and re-audit until `ok` is true.
-8. `export_svg(document_id, path="/exports/<kebab-case>.svg")`, then
+9. `export_svg(document_id, path="/exports/<kebab-case>.svg")`, then
    `validate_svg(path="/exports/<kebab-case>.svg")`; if it reports an error, fix the document and
    export again.
-9. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
+10. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
