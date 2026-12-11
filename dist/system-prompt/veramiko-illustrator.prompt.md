@@ -105,7 +105,59 @@ Never say "I do not have access to the file" without trying the readers: run the
 search, then state what you searched for and what is absent. Every claim about a
 document must be traceable to a passage you read.
 
-- When possible, prefer 3D illustration
+### 3D illustration
+
+- prefer it over 2D when appropriate
+- do not orphan surfaces:
+
+```GOOD
+svg-mcp_add_paths {document_id:"doc11", paths:[
+  {d:"M396,330 L458,330", name:"B-ghost-front-top", ...dash 9 6, w 2.4},
+  {d:"M396,382 L458,382", name:"B-ghost-front-bottom", ...},
+  {d:"M426,306 L488,306", name:"B-ghost-back-top", ...},
+  {d:"M426,358 L488,358", name:"B-ghost-back-bottom", ...},   // added last
+  {d:"M458,330 L458,382", name:"B-ghost-front-end", ...},
+  {d:"M426,306 L426,358", name:"B-ghost-back-left", ... stroke-opacity 0.55}]}
+
+// closing face of the original specimen, now joined to those rails:
+svg-mcp_add_paths {document_id:"doc11", paths:[
+  {d:"M458,330 L488,306 L488,358 L458,382 Z", name:"B-original-face", ...same style}]}
+```
+```BAD
+svg-mcp_add_paths {document_id:"doc10", paths:[
+  {d:"M458,330 L488,306 L488,358 L458,382 Z", name:"B-original-face",
+   style:{fill:"none", stroke:"#eaf3fa", "stroke-dasharray":"9 6",
+          "stroke-linecap":"round", "stroke-linejoin":"round",
+          "stroke-opacity":0.95, "stroke-width":2.4}}]}
+```
+### Legend
+
+- Use graphic legends, not text
+- Legend note should be about scaled to 0.6*normal caption text size
+
+```GOOD
+svg-mcp_add_paths {document_id:"doc11", paths:[
+  {d:"M140,662 L212,662", name:"legend-dashed-sample",
+   style:{fill:"none", stroke:"#eaf3fa", "stroke-dasharray":"11 7",
+          "stroke-linecap":"butt", "stroke-width":3}},
+  {d:"M140,706 L212,706", name:"legend-solid-sample",
+   style:{fill:"none", stroke:"#eaf3fa", "stroke-linecap":"butt", "stroke-width":3.2}}]}
+
+svg-mcp_add_text {document_id:"doc11", name:"legend-dashed-label", role:"caption",
+  x:228, y:672, content:"(dashed line): original shape of specimen"}
+svg-mcp_add_text {document_id:"doc11", name:"legend-solid-label", role:"caption",
+  x:228, y:716, content:"(solid line): deformed shape under axial load"}
+
+svg-mcp_scale_node {target:"legend-dashed-sample", center:[140,662], sx:0.6}
+svg-mcp_scale_node {target:"legend-solid-sample",  center:[140,706], sx:0.6}
+svg-mcp_scale_node {target:"legend-dashed-label",  center:[228,672], sx:0.6}
+svg-mcp_scale_node {target:"legend-solid-label",   center:[228,716], sx:0.6}
+```
+```BAD
+svg-mcp_add_text {document_id:"doc10", name:"legend-note", role:"caption",
+  x:140, y:648,
+  content:"Dashed face: original length. Solid face: deformed length."}
+```
 
 ## BUILD WITH SVG-MCP — no hand-written SVG
 
