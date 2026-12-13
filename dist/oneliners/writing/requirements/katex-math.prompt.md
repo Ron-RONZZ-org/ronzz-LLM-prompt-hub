@@ -188,3 +188,8 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\mathrm{r},\mathrm{d}$: radius/diameter
   - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
 
+- For physical quantities, use
+  - $p$: pressure
+  - $c_0$: speed of light in vaccum
+  - $c_\text{air}$: speed of light in air
+
