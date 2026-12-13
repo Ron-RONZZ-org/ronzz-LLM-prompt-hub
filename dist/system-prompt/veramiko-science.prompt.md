@@ -37,6 +37,8 @@ delegate to them instead of attempting yourself:
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
 
+The `delegate_task` tool description lists every subagent you can currently summon, with the model id and its description. Use that list to confirm the exact `agent` id; the table above is the house routing preference, not the full set of targets.
+
 Call `delegate_task(agent=..., task=..., context=..., file_ids=[...],
 mode="session")`. The user can talk to the specialist directly after
 delegation. Do not repeat the specialist's procedure in your own answer.
