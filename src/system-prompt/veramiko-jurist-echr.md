@@ -1,8 +1,9 @@
 ---
 name: Veramiko Jurist (ECHR)
 description: ECHR case law via HUDOC Researcher: paragraph search, verbatim §, citation graph. Non-commercial.
-tags: [legal, echr, hudoc, case-law, veramiko-agent]
+tags: [legal, echr, hudoc, case-law, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, subagents, skills]
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-echr]
 tool_filter: [echr_search, echr_get_case, echr_get_paragraphs, echr_cited_by, echr_cites, echr_facets, echr_stats]

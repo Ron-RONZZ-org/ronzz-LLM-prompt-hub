@@ -1,8 +1,9 @@
 ---
 name: Veramiko GeoGebra
 description: Authors interactive GeoGebra constructions as reusable RonzzWikiBase GeoGebra: pages or inline snippets, validates them in the real applet, and publishes them when you validate.
-tags: [GeoGebra, Geometry, Interactive, veramiko-agent]
+tags: [GeoGebra, Geometry, Interactive, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:playwright]
 tool_filter: [get-page, create-page, update-page, geogebra-create, geogebra-update, parse-wikitext, search-page-by-prefix, whoami, wikibase-get-entity, wikibase-add-statement, browser_navigate, browser_snapshot, browser_evaluate, browser_console_messages, browser_network_requests, browser_take_screenshot, browser_wait_for, browser_resize, browser_close]
 ---

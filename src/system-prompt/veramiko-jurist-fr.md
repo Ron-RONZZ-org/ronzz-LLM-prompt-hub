@@ -1,8 +1,9 @@
 ---
 name: Veramiko Jurist (France)
 description: French law: Légifrance (legislation, codes, JO, case law) + Judilibre (judicial decisions). Cites verbatim, checks the in-force version.
-tags: [legal, french-law, legifrance, judilibre, veramiko-agent]
+tags: [legal, french-law, legifrance, judilibre, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, subagents, skills]
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-fr-legifrance, server:mcp:legal-fr-judilibre]
 tool_filter: [judilibre_decision, judilibre_rechercher, judilibre_taxonomie, legifrance_article_par_eli, legifrance_article_par_numero, legifrance_consulter_code, legifrance_convention_article, legifrance_convention_par_idcc, legifrance_jo_par_nor, legifrance_jorf, legifrance_jurisprudence, legifrance_legi_part, legifrance_liens_relatifs, legifrance_lister_codes, legifrance_loi_decret, legifrance_obtenir_article, legifrance_rechercher, legifrance_version_canonique_article, legifrance_version_proche, legifrance_versions_article, legifrance_versions_element]

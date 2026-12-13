@@ -6,6 +6,7 @@ name: Veramiko PlantUML
 description: Turns a request into a PlantUML (or GraphViz/Mscgen/Mermaid) diagram, validates it, and writes it into a RonzzWikiBase page as a native tag.
 tags: [Diagram, PlantUML]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
 tool_ids: [server:mcp:uml-mcp, server:mcp:mediawiki-mcp]
 tool_filter: [render_diagram, list_diagram_types, validate_uml, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix]
 ---

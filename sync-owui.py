@@ -5,8 +5,8 @@ Mapping
 -------
 * ``dist/system-prompt/**/*.prompt.md`` become Open WebUI **custom Models**.
   Their YAML frontmatter carries the model metadata (``name``, ``description``,
-  ``tags``, ``base_model``, ``tool_ids``, ``access_groups``); the rest of the
-  file is the model's system prompt.
+  ``tags``, ``base_model``, ``tool_ids``, ``builtin_tools``, ``access_groups``);
+  the rest of the file is the model's system prompt.
 * every other ``dist/**/*.prompt.md`` becomes an Open WebUI **Prompt** — the
   ``/slash`` commands inserted into the chat composer. The command is derived
   from the file name.
@@ -77,6 +77,29 @@ CAPABILITIES = {
     "builtin_tools": True,
 }
 
+# The built-in tool categories Open WebUI exposes per model (see the model
+# editor's "Builtin Tools" panel). ``builtin_tools`` frontmatter is an
+# allow-list over these names; a name the backend does not know is a hard error.
+KNOWN_BUILTIN_TOOLS = (
+    "time",
+    "user_input",
+    "memory",
+    "chats",
+    "notes",
+    "knowledge",
+    "files",
+    "channels",
+    "notifications",
+    "web_search",
+    "image_generation",
+    "code_interpreter",
+    "tasks",
+    "automations",
+    "calendar",
+    "subagents",
+    "skills",
+)
+
 PROMPT_SUFFIX = ".prompt.md"
 # The build prepends two HTML comment lines (generated marker + source path)
 # followed by a blank line.
@@ -143,6 +166,28 @@ def slugify(stem: str) -> str:
     return slug
 
 
+def parse_builtin_tools(path: Path, frontmatter: dict) -> dict[str, bool]:
+    """Resolve the ``builtin_tools`` allow-list into ``meta.builtinTools``.
+
+    Absent: return ``{}``, so Open WebUI keeps its default (every category on).
+    Present: a full map over ``KNOWN_BUILTIN_TOOLS`` where a category is ``True``
+    only if it is listed — the allow-list disables every unlisted category.
+    """
+    allow = frontmatter.get("builtin_tools")
+    if allow is None:
+        return {}
+    if not isinstance(allow, list):
+        raise SyncError(f"{path}: builtin_tools must be an inline list")
+    allowed = set(allow)
+    unknown = sorted(allowed - set(KNOWN_BUILTIN_TOOLS))
+    if unknown:
+        raise SyncError(
+            f"{path}: unknown builtin tool(s): {', '.join(unknown)} "
+            f"(known: {', '.join(KNOWN_BUILTIN_TOOLS)})"
+        )
+    return {name: name in allowed for name in KNOWN_BUILTIN_TOOLS}
+
+
 # --- desired state --------------------------------------------------------
 
 
@@ -176,6 +221,7 @@ def collect_models() -> dict[str, dict]:
                 "toolIds": frontmatter.get("tool_ids", []),
                 "toolFilter": frontmatter.get("tool_filter", []),
                 "filterIds": frontmatter.get("filter_ids", []),
+                "builtinTools": parse_builtin_tools(path, frontmatter),
                 "defaultFeatureIds": feature_ids,
                 "capabilities": capabilities,
             }
@@ -356,6 +402,8 @@ def model_changed(current: dict, desired: dict) -> bool:
     if sorted(current_meta.get("toolFilter") or []) != sorted(desired_meta["toolFilter"]):
         return True
     if sorted(current_meta.get("filterIds") or []) != sorted(desired_meta.get("filterIds") or []):
+        return True
+    if (current_meta.get("builtinTools") or {}) != (desired_meta.get("builtinTools") or {}):
         return True
     if (current_meta.get("capabilities") or {}) != (desired_meta.get("capabilities") or {}):
         return True

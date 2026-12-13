@@ -1,8 +1,9 @@
 ---
 name: Veramiko Jurist Citation
 description: Builds verified legal citations on RonzzWikiBase from a jurist's retrieved legal record — cite-or-create the law article item, no Source: page.
-tags: [legal, citation, veramiko-agent]
+tags: [legal, citation, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, knowledge, files, skills]
 access_groups: [Jurist]
 tool_ids: [server:mcp:mediawiki-mcp]
 tool_filter: [law-search, law-get, law-cite, citation-get-citation, wikibase-get-entity, wikibase-search-entities]

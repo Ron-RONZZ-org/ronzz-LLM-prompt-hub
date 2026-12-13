@@ -6,6 +6,7 @@ name: Veramiko Semantics
 description: Turns prose into Wikibase statements on RonzzWikiBase — resolves entities, proposes property/value/qualifier/reference, writes after confirmation, and returns the page-quoting snippet.
 tags: [RonzzWikiBase, Semantics]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, knowledge, files, subagents, skills]
 tool_ids: [server:mcp:mediawiki-mcp]
 tool_filter: [get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, wikibase-add-statement, embeddable-describe-entity-type, embeddable-add-semantic-entity, embeddable-add-citation-source, citation-get-citation]
 ---

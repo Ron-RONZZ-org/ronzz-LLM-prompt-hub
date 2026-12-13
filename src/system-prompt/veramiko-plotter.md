@@ -1,8 +1,9 @@
 ---
 name: Veramiko Plotter
 description: Builds publication-quality statistical plots from data — means with 95% CI, bars, dot-and-whisker, series — and ports a plot out of an image or PDF as data, then publishes the SVG to RonzzWikiBase.
-tags: [Plot, Statistics, Science, veramiko-agent]
+tags: [Plot, Statistics, Science, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:svg-mcp, server:mcp:pdf-figures]
 tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, digitize_chart, create_session, end_session, create_document, load_theme, set_background, list_documents, current_context, export_svg, render_document, find, outline, describe_node, get_bbox, translate_node, duplicate, delete_node, add_rect, add_line, add_path, add_text, create_group, add_chart, add_chart_from_ir, edit_chart, add_legend, edit_legend, add_labels, add_callout, add_math, measure_text, add_attribution, audit_document, validate_svg]
 ---

@@ -1,8 +1,9 @@
 ---
 name: Veramiko Animator
 description: Animates figures — build-up, motion, transitions — as one standalone animated SVG and publishes it to RonzzWikiBase when you validate it.
-tags: [Animation, SVG, veramiko-agent]
+tags: [Animation, SVG, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
 tool_ids: [server:mcp:anim-mcp, server:mcp:mediawiki-mcp]
 tool_filter: [render_animation, preview_animation_frame, save_animation, describe_animation_schema, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities]
 ---

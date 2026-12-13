@@ -4,8 +4,9 @@
 ---
 name: Veramiko Statistician
 description: Curates a paper's numerical table into RonzzWikiBase's MySQL-backed curated-dataset store — locate, extract, normalise, validate, review, apply — and reports to the parent agent.
-tags: [RonzzWikiBase, Data, Statistics, Veramiko, veramiko-agent]
+tags: [RonzzWikiBase, Data, Statistics, Veramiko, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures]
 tool_filter: [get-file-info, get-file-content, get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, embeddable-dataset-upsert, embeddable-dataset-status, embeddable-dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]

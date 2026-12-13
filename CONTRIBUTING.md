@@ -11,7 +11,7 @@ Just want to *use* the prompts? See **[USERGUIDE.md](USERGUIDE.md)** instead.
 | `src/fundamentals/` | Shared behaviour fragments + org policy (`org-context.md`, `credential-policy.md`, `forge-posture.md`, …). Define each rule here, once. Not standalone prompts. |
 | `src/fundamentals/coding/` | Software-development snippets (git, worktree, forge ops, testing, …) — reusable by any LLM code client, not just opencode. |
 | `src/<scenario>-prompts/` | Scenario prompts (`Help-Contributing.md`, system prompts, …). The files people actually work with. |
-| `src/system-prompt/` | **System prompts** for Open WebUI custom Models. Each file's YAML frontmatter declares the model (`name`, `description`, `tags`, `base_model`, `tool_ids`, optionally `access_groups`); the body is the system prompt. |
+| `src/system-prompt/` | **System prompts** for Open WebUI custom Models. Each file's YAML frontmatter declares the model (`name`, `description`, `tags`, `base_model`, `builtin_tools`, `tool_ids`, optionally `access_groups`); the body is the system prompt. |
 | `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagent definitions), `commands/` (slash commands), `opencode.jsonc`, plugins, proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism) into `dist/opencode/`. |
 | `dist/` | **Generated** flat prompts (`*.prompt.md`) **and** the generated opencode config tree (`opencode/`). Never hand-edit — rebuilt with `build-prompts.py`. |
 | `build-prompts.py` | The build script (pure stdlib Python, no dependencies). |
@@ -56,6 +56,7 @@ name: Veramiko Science
 description: Scientific research assistant — literature review, analysis, drafting, and citation.
 tags: [Science, Research]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, skills]
 tool_ids: [server:mcp:mediawiki-mcp]
 ---
 ```
@@ -72,12 +73,24 @@ Optional flat keys for guardrailed models:
 Without these, adopting an unmanaged model would drop its filter, re-enable
 web search and reset its token cap. The legal jurists use all four.
 
+Built-in tools are declared per model with `builtin_tools` (an **allow-list**
+over the categories in the model editor's *Builtin Tools* panel). When the key
+is present, a category is enabled only if it is listed, and every other known
+category is written off; when it is absent, Open WebUI's default applies (all
+on). An unknown name fails the sync. The recognised names are `time`,
+`user_input`, `memory`, `chats`, `notes`, `knowledge`, `files`, `channels`,
+`notifications`, `web_search`, `image_generation`, `code_interpreter`, `tasks`,
+`automations`, `calendar`, `subagents`, `skills`. `subagents` is the per-model
+permission to call `delegate_task` (a parent can delegate); it is **not** the
+same as the `subagent` tag, which makes a model a delegation *target*.
+
 | Key | Effect |
 | --- | --- |
 | `name` | Display name of the model in Open WebUI. |
 | `description` | Model description shown in the model picker. |
-| `tags` | List; shown as model tags. |
+| `tags` | List; shown as model tags. Include `subagent` to make the model a visible-session delegation target (`delegate_task`). |
 | `base_model` | Underlying model (default `deepseek-flash`). |
+| `builtin_tools` | Allow-list of built-in tool categories (see above). |
 | `tool_ids` | MCP/tool servers the model may call. |
 | `access_groups` | List of Open WebUI group names. When present, only members of those groups can see the model (it replaces the default public read grant). The group must exist before the sync runs; a missing name fails the sync. |
 | `profile_image_url` | Avatar (defaults to the instance favicon). |

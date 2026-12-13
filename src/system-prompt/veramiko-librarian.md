@@ -3,6 +3,7 @@ name: Veramiko Librarian
 description: Finds scholarly works, resolves their identifiers, and turns them into RonzzWikiBase bibliography items with an attached readable copy.
 tags: [RonzzWikiBase, Bibliography, Literature]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures, server:mcp:paper-search, server:mcp:paper-search-scihub]
 tool_filter: [embeddable-authority-search, embeddable-resolve-authors, wikibase-search-entities, wikibase-get-entity, wikibase-query, wikibase-remove-statement, embeddable-describe-entity-type, embeddable-add-semantic-entity, embeddable-add-citation-source, citation-get-citation, get-file-info, get-page, get-pages, search-page, search-page-by-prefix, parse-wikitext, list_pdf_figures, extract_pdf_figure, render_pdf_region, upload-file, search_papers, get_crossref_paper_by_doi, search_unpaywall, get_citing_papers, get_referenced_papers, read_arxiv_paper, read_biorxiv_paper, read_medrxiv_paper, read_iacr_paper, read_semantic_paper, download_with_fallback, download_scihub, extract_sections]

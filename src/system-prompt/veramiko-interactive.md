@@ -1,8 +1,9 @@
 ---
 name: Veramiko Interactive
 description: Builds interactive HTML/JS animations and simulations as RonzzWikiBase Animation: pages, validates them in a headless browser, and publishes them when you validate.
-tags: [Animation, HTML, JavaScript, Interactive, veramiko-agent]
+tags: [Animation, HTML, JavaScript, Interactive, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
 tool_ids: [server:mcp:playwright, server:mcp:mediawiki-mcp]
 tool_filter: [browser_navigate, browser_navigate_back, browser_snapshot, browser_find, browser_click, browser_type, browser_press_key, browser_hover, browser_drag, browser_mouse_down, browser_mouse_move_xy, browser_mouse_up, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_evaluate, browser_wait_for, browser_resize, browser_emulate_media, browser_select_option, browser_fill_form, browser_close, get-page, create-page, update-page, animation-create, animation-update, search-page-by-prefix, parse-wikitext, whoami]
 ---

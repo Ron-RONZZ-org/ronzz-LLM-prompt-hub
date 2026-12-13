@@ -1,8 +1,9 @@
 ---
 name: Veramiko Jurist (EU)
 description: EU law: EUR-Lex legislation, CJEU case law, treaties, amendment/transposition graph. Cites CELEX/ELI verbatim.
-tags: [legal, eu-law, eur-lex, celex, veramiko-agent]
+tags: [legal, eu-law, eur-lex, celex, subagent]
 base_model: deepseek-flash
+builtin_tools: [time, user_input, memory, files, subagents, skills]
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-eu-eurlex]
 tool_filter: [eurlex_search_documents, eurlex_get_document, eurlex_lookup_celex, eurlex_get_cases, eurlex_get_relations, eurlex_browse_subjects, eurlex_query_sparql]
