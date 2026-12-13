@@ -192,4 +192,13 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $p$: pressure
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
+- When text name mentioned, the following concept should always
+  - be enclosed in `[[]]`
+  - be referred to according to following convention:
+
+|Concept|Name|Remarks|
+|:---:|:---:|:---:|
+|Linear elasticity modulus $E$ (also commonly referred to as Young's modulus) | [[Euler-Riccati-Young modulus]] | |
+|Pressure| [[pressure]] | |
+|Volume| [[volume]] | |
 
