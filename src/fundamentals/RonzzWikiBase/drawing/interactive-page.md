@@ -28,12 +28,14 @@ An interactive animation is a **complete HTML document** on a wiki page in the `
 
 ```
 default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none';
-img-src data:; font-src data:; media-src data:;
+img-src data: <wiki origin> <extra image origins, off by default>;
+font-src data:; media-src data:;
 script-src 'unsafe-inline' 'unsafe-eval' <wiki origin> <allowed CDNs>;
 style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 ```
 
-- Consequence: a remote image, font, audio, video or API call is blocked. Draw assets inline. Use system fonts or a `data:` font only when unavoidable.
+- Consequence: `fetch`/XHR, forms, external fonts, audio, video and third-party image hosts are blocked. Nothing can POST a reader's input anywhere.
+- **Images from the wiki are allowed.** A `File:` hosted on the wiki is reachable as an `<img>` / SVG `<image href>` via `https://wikibase.ronzz.org/wiki/Special:Redirect/file/<Name>` (or the root-relative `/wiki/Special:Redirect/file/<Name>`, which resolves to the same origin). Inline small assets as SVG / `data:` URIs; reference a wiki `File:` for a large raster. A Commons / external URL is blocked — do not write one into the page. Check the file exists first with `mediawiki-mcp_get-file-info(title="File:<Name>")`; its licence must be compatible with the page (Commons-style CC BY-SA sources need the same licence check as a figure).
 - `Animation:Lib/<name>.js` is a real page served as `text/javascript`. Reference it as an absolute wiki URL (`https://wikibase.ronzz.org/wiki/Special:AnimationFrame/Lib/<name>.js`), not a relative path from the animation's subpage. Inline small libraries instead.
 - The allowlisted CDNs are `https://cdn.jsdelivr.net` and `https://cdnjs.cloudflare.com`. Pin a version. Prefer a local `Animation:Lib` page for anything the wiki will use repeatedly.
 
