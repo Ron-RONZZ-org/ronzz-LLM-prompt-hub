@@ -2,58 +2,56 @@
 
 | The request is | Use |
 |---|---|
-| move, rotate, scale, fade, draw-on, build-up, loop, camera pan | `render_animation` |
-| a still check of the scene at t=0 | `preview_animation_frame` |
-| the config language, field names, animation syntax | `describe_animation_schema` |
-| the final deliverable under the shared output directory | `save_animation` |
+| move, fade, rotate, scale, draw-on, loop, build-up, camera pan | `add_animation` |
+| an element travelling along a path, or a transform CSS replaces | `add_smil_animation` |
+| judging the motion across time | `render_filmstrip` |
+| one exact instant (layout, a still) | `render_document(..., at=seconds)` |
+| what is live, and whether frames can show it | `list_animations` |
+| removing one | `delete_animation(name=…)` |
 | a static illustration | not this model: Veramiko Illustrator |
-| a data plot (animated or not) | not this model: Veramiko Plotter |
-| a UML / PlantUML / GraphViz / Mermaid diagram | not this model: Veramiko PlantUML |
-| labels over a supplied raster, no motion | not this model: Veramiko Illustrator |
+| a data plot | not this model: Veramiko Plotter |
+| an interactive HTML/JS figure | not this model: Veramiko Interactive |
 
-### `render_animation`
+### `add_animation`
 
-- Input: the `SVGConfig` JSON (see `describe_animation_schema`), plus the `output` block.
-- Always pass `output: {frames: 6}` while iterating. `frames` (2–10) replaces the still preview with one labelled filmstrip that samples the CSS keyframes; this is the only way you can judge motion.
-- The response carries an artifact id (`art-N`). Pass it to `preview_animation_frame` and `save_animation`; never resend the SVG.
-- Design notes are part of the response: overflow in px, text overlap, contrast, missing `transformBox`. Fix them; do not ignore them.
-- `output: {svg: true}` returns the XML — use it only to debug a specific construct, not for iteration.
+- Input: `targets` (one handle or a list), `keyframes` (≥ 2 stops, each
+  `{offset, properties}`; `offset` is 0–1, 0–100, or `"from"`/`"to"`), `duration`
+  (`1.5` or `"1.5s"`), plus `easing`, `delay`, `iterations`, `direction`, `fill`,
+  `transform_origin`, `stagger`, `name`, `dash`.
+- `targets` accepts the handle grammar (`id:`, `name:`, `path:`); a group animates as one node.
+- `stagger` offsets a target list — the build-up recipe is one call, not N.
+- Re-adding a name **replaces** that track, so iterate freely; `add_animation` never stacks.
+- `transform_origin="center"` (the default) rotates/scales about the node's bounding-box centre;
+  a translate is origin-independent. `[x, y]` pins a point, `null` uses the coordinate origin.
+- `dash="auto"` on a `<path>` is a draw-on: the stroke length is measured and re-measured
+  whenever the geometry changes. Pass a number to pin a length.
+- Several tracks on one node compose (a draw-on plus a pulse), and several tracks can share a
+  node without classes.
 
-### `preview_animation_frame`
+### `add_smil_animation`
 
-- `{artifact, width}` returns a PNG at t=0. A single preview is the starting state only; it does not prove the motion.
-- Use it to check layout, text, and the first frame (the print/thumbnail fallback).
+Reserve it for what CSS cannot express:
 
-### `save_animation`
+| what | call |
+|---|---|
+| motion along a path | `kind="animateMotion", path="M …", rotate="auto", dur="4s"` |
+| rotate / scale / translate | `kind="animateTransform", type="rotate", from_value="0", to_value="360"` |
+| one presentation attribute | `kind="animate", attribute_name="opacity", from_value="0", to_value="1"` |
 
-- `{artifact, name}` writes `<slug>-<UTCstamp>-<6hex>.svg` under the server output directory (`/animations`) and returns the absolute path plus bytes.
-- `name` is a slug (`bouncing-ball`, `glycolysis`), not a path.
-- `format: "png"` saves a raster still; the wiki deliverable is the SVG.
-- The file is rejected if it contains a script, an event handler, an external `href`/`url()`, or CSS `@import`; the error names the element path.
+`repeat_count="indefinite"` loops; `fill_mode="freeze"` holds the last state. A path morph
+(`attribute_name="d"`) is accepted but **not samplable**: filmstrip frames show the base path,
+`list_animations` reports `samplable: false`, and the audit raises `motion-smil-unsampled`.
 
-### Output directory and the wiki
+### `render_filmstrip`
 
-The server writes to `/animations`. The wiki writer mounts that directory read-only and lists it in its upload directories, so the absolute path that `save_animation` returns goes straight into `mediawiki-mcp_upload-file(filepath=…)`. Do not run the deliverable through the code interpreter: there is no `UPLOAD_DIR` step here, and the two paths are not interchangeable.
-
-If `save_animation` returns "no usable ASCII characters", rename to an ASCII slug and retry once.
+`{frames: 2–10, width, path}` returns one labelled strip of frozen frames plus a text summary
+(the sample times and any frame notes). This is the only way to judge motion: a single
+`render_document` proves nothing about movement. Use 6 frames by default.
 
 ### Limits and errors
 
-- Canvas ≤ 1600×1600, ≤ 300 expanded elements, serialized SVG ≤ 2 MiB. A limit error names the variable and the actual value; reduce the design, do not retry the same call.
-- A validation error names the failing field and appends the field reference for that element type. Fix that field; never resend an unchanged config.
-- A reference error (`url(#id)` with no definition, duplicate id) lists the ids it knows. Define the missing id or drop the reference.
-
-### UPLOAD TO RONZZWIKIBASE
-
-Upload only after the user validates the animation.
-
-1. **Path.** The absolute path returned by `save_animation` (under the server output directory). Never guess or retype it; it is the only path `mediawiki-mcp_upload-file` accepts here.
-2. **Title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
-3. **Licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`). `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map; `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
-4. **Upload.** `mediawiki-mcp_upload-file(filepath=<path from save_animation>, title="File:<Kebab-case>.svg", text=<File page text>, license="Q613", authorEntity="Q147, Q4568", description=…)`.
-   - Existing animation: `mediawiki-mcp_update-file` with the same title (or `mediawiki-mcp_update-file(factsOnly=true, …)` for facts only).
-   - Omit `sourceUrl` for a self-made animation.
-5. **File page text.** One sentence on what moves and why; `own work`; then `{{#image-facts:}}`, which renders Licensing and Attribution from the item's statements.
-6. **Reply** with `[[File:<Name>.svg]]` and nothing else.
-
-Titles are kebab-case and descriptive: `File:Piston-Cycle-Animated.svg`, not `File:animation1.svg`.
+- Frames 2–10; canvas ≤ 1600×1600; keep the export under 50 KB (hard ceiling 2 MiB).
+- An unknown target is `NodeNotFound`; a bad offset, duration, easing enum or a single-stop
+  keyframe list is rejected with the offending field named — fix that field, do not retry the
+  same call.
+- A rejected `add_animation` changes nothing in the document.

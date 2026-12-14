@@ -1,0 +1,17 @@
+### HOUSE STYLE — the figure style every model shares
+
+- **Ground.** Standalone figures are light-on-dark: `load_theme(document_id, name="house",
+  variant="dark")` then `set_background()`. The ground rect takes the theme's `--canvas`
+  (`#0f2230`) and every role its `--ink` (`#f4f9fd`). Never paint a ground, text or ink colour
+  by hand, and never leave a standalone figure on a transparent canvas.
+- **Type.** The house serif comes from the roles: `title`, `subtitle`, `label`, `caption`.
+  Their size is the theme's type scale — title 1/16, subtitle and label 1/20, caption 1/24 of
+  the canvas's smaller side. Pass an explicit size only for a genuine one-off.
+- **Palette.** Series colours, in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange,
+  `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
+  rainbow, no gradient, no shadow, no 3-D effect.
+- **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
+  ground. A single dark element on a dark ground is invisible — check the rendered image.
+- **A moving figure is still the same figure.** The ground, the labels and every static
+  annotation keep the still's style; motion changes position, opacity or stroke extent, not
+  the design language.
