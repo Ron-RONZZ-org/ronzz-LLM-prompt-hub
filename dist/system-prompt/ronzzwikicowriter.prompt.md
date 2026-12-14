@@ -614,6 +614,8 @@ BAD:
 ```
 $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 ```
+#### Standard notation
+
 - For geometric dimension, use
   - $\mathrm{w}$: width
   - $\mathrm{l}$: length
@@ -625,7 +627,10 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $p$: pressure
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
-- When text name mentioned, the following concept should always
+
+#### When text names are mentioned
+
+- the following concept should always
   - be enclosed in `[[]]` with natural capitalisation
   - be referred to according to following convention:
 
@@ -635,4 +640,9 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 |Pressure| [[pressure]] or [[Pressure]] | |
 |Volume| [[volume]] or [[Volume]] | |
 |(some known constant/parameter) | (Non possessive form name, e.g, [[Hubble parameter]], [[Boltzmann constant]], etc.)| |
+
+- the following concept should always be referred to by their conventional name:
+
+| Concept | Name |
+| Particle number $N_i$ | number of particles |
 
