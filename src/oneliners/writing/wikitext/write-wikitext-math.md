@@ -4,9 +4,13 @@ Respond uniquely with a wikitext snippet according to the topic prompt.
 
 ## REQUIREMENTS
 
+{{include:writing/English}}
+
 {{include:writing/katex-math-requirements}}
 
-{{include:writing/English}}
+### For important formulae worth emphasising (e.g, mathematical expression well known laws like $E=\gammamc^2$)
+
+{{include:writing/standard-katex-formula-requirements}}
 
 ## Example text
 

@@ -7,6 +7,14 @@ Respond uniquely with a wikitext snippet according to the topic prompt.
 
 ## REQUIREMENTS
 
+### English please
+
+- if text not in English, translate into English
+- Use British spelling
+  - organisation, NOT organization, etc.
+- Use oxford commas
+  - bread, wine, and apple, not bread, wine and apple
+
 ### Katex math requirements
 
 - Use $...$/$$...$$ delimiters
@@ -14,7 +22,6 @@ Respond uniquely with a wikitext snippet according to the topic prompt.
 - Avoid using $'$ for for particular values of a variable to avoid ambiguity
   - e.g, use $t_1$, $t_2$... not $t'$ for particular $t$ values
   - Nevertheless conventional and to be used: Chemical symbols (e.g, $\mathrm{Pol},\mathrm{Pol}',\mathrm{R},\mathrm{R}'$ when there are multiple polymers and organic groups)
-- Use $\dot{}$, $\ddot{}$, ... for derivatives
 - Never put a spacing command (`\,`, `\:`, `\;`, `\quad`, `\!`) immediately before `^`
   - Older KaTeX (Open WebUI 0.12 ships 0.16.x) throws `KaTeX parse error: Got group of unknown type: 'internal'`; KaTeX 0.19.1 accepts it, but write the portable form.
   - GOOD: `80\,{}^{\circ}\mathrm{C}`, `x^{2}`, `\ce{... ->[150 ^\circ C] ...}`
@@ -201,31 +208,121 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
 
+- For derivatives, use $\dot{}$, $\ddot{}$, ...
+  - in spelt-out form: $\frac{da}{db}$
+  - in partial form: $\frac{\partial a}{\partial b}
+  - NEVER use $\mathrm{d}$ in this context
+
 #### When text names are mentioned
 
 - the following concept should always
-  - be enclosed in `[[]]` with natural capitalisation
+  - be enclosed in `[[]]` with natural capitalisation: i.e., capitalise normally as you would do without `[[]]`
   - be referred to according to following convention:
 
 |Concept|Name|Remarks|
 |:---:|:---:|:---:|
 |Linear elasticity modulus $E$ (also commonly referred to as Young's modulus) | [[Euler-Riccati-Young modulus]] | |
-|Pressure| [[pressure]] or [[Pressure]] | |
-|Volume| [[volume]] or [[Volume]] | |
+|Pressure| [[pressure]] | |
+|Volume| [[volume]] | |
 |(some known constant/parameter) | (Non possessive form name, e.g, [[Hubble parameter]], [[Boltzmann constant]], etc.)| |
+| Gravitational constant $G$ | [[Gravitational constant]] |
 
 - the following concept should always be referred to by their conventional name:
 
 | Concept | Name |
 | Particle number $N_i$ | number of particles |
 
-### English please
+### For important formulae worth emphasising (e.g, mathematical expression well known laws like $E=\gammamc^2$)
 
-- if text not in English, translate into English
-- Use British spelling
-  - organisation, NOT organization, etc.
-- Use oxford commas
-  - bread, wine, and apple, not bread, wine and apple
+- Formula then terms in a centered wikitable (Capitalise first letter of each term: "Proton", not "proton")
+  - list variables in their base form: (e.g., when $p^2$ appears in the equation, don't list $p^2$ as "squared momentum", but $p$ as momentum.
+
+GOOD:
+
+```wikitext
+$$
+\rho_c(t)=\frac{3c^2H^2(t)}{8\pi G}
+$$
+
+<div class="center">
+{| class="wikitable"
+|-
+| $\rho_c(t)$
+| Critical density
+|-
+| $H(t)=\dot{a}/a$
+| Hubble parameter
+|-
+| $a(t)$
+| Cosmological scale factor
+|-
+| $G$
+| Gravitational constant
+|-
+| $c$
+| Speed of light
+|}
+</div>
+
+$$
+```
+- Wikitable is for disambiguation: do not list the obvious where no ambiguity can arise.
+
+GOOD:
+
+```wikitext
+$$
+\ce{Pol-COOH + HOOC-Pol' + MO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-M-OOC-Pol' + H2O}
+$$
+
+<div class="center">
+{| class="wikitable"
+|-
+| $\mathrm{Pol},\mathrm{Pol}'$
+| Generic polymer chains
+|}
+</div>
+```
+BAD:
+
+```wikitext
+$$
+\ce{Pol-COOH + HOOC-Pol' + ZnO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-Zn-OOC-Pol' + H2O}
+$$
+
+<div class="center">
+{| class="wikitable"
+|-
+| $\mathrm{Pol{-}COOH}$
+| Carboxy-terminated polymer
+|-
+| $\mathrm{HOOC{-}Pol}'$
+| Carboxy-terminated polymer chain
+|-
+| $\mathrm{ZnO}$
+| Zinc oxide
+|-
+| $\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'$
+| Zinc carboxylate-linked polymer
+|-
+| $\mathrm{H_2O}$
+| Water
+|-
+| $\mathrm{Pol},\mathrm{Pol}'$
+| Generic polymer chains
+|-
+| $\mathrm{Zn}$
+| Network-forming metal (zinc)
+|-
+| $\text{150 }^{\circ}\mathrm{C}$
+| Temperature
+|-
+| $\text{Ionic, exchangeable; moisture-sensitive, acid-labile}$
+| Reaction conditions
+|}
+</div>
+```
+(Temperature, water, reaction conditions, ZnO... are unambiguously and obviously what they are. No need to state.)
 
 ## Example text
 
