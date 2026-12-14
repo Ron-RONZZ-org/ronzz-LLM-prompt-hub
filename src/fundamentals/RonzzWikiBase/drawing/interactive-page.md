@@ -5,8 +5,8 @@ An interactive animation is a **complete HTML document** on a wiki page in the `
 ### Page shape
 
 - `<!DOCTYPE html>`, `<html lang="…">`, `<head><meta charset="utf-8">`, one `<title>`, one `<meta name="description" content="…">`, and one `<meta name="animation-viewport" content="720x520">`.
-- Inline `<style>` and `<script>`. Inline SVG or `data:` images only.
-- No external `<img>`, `<video>`, `<audio>`, font file, stylesheet or script except the wiki's own `Animation:Lib/*.js` and the allowlisted CDNs.
+- Inline `<style>` and `<script>`. Images are inline SVG, `data:` URIs, or a `File:` hosted on the wiki (uploaded first — see INTERACTIVE MEDIA).
+- No external `<img>`, `<video>`, `<audio>`, font file, stylesheet or script except the wiki's own `Animation:Lib/*.js`, the wiki's own `File:` media, and the allowlisted CDNs.
 - No `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `navigator.sendBeacon`. No forms whose action leaves the frame; no top-level navigation; no popups.
 - No `document.cookie`, `localStorage`, `sessionStorage`, `IndexedDB`, or any storage API. The frame is an opaque origin; these either throw or are isolated and are not a place to keep state.
 - No `alert`, `confirm`, or `prompt`; the sandbox has no `allow-modals`.
@@ -35,7 +35,7 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 ```
 
 - Consequence: `fetch`/XHR, forms, external fonts, audio, video and third-party image hosts are blocked. Nothing can POST a reader's input anywhere.
-- **Images from the wiki are allowed.** A `File:` hosted on the wiki is reachable as an `<img>` / SVG `<image href>` via `https://wikibase.ronzz.org/wiki/Special:Redirect/file/<Name>` (or the root-relative `/wiki/Special:Redirect/file/<Name>`, which resolves to the same origin). Inline small assets as SVG / `data:` URIs; reference a wiki `File:` for a large raster. A Commons / external URL is blocked — do not write one into the page. Check the file exists first with `mediawiki-mcp_get-file-info(title="File:<Name>")`; its licence must be compatible with the page (Commons-style CC BY-SA sources need the same licence check as a figure).
+- **Images from the wiki are allowed.** A `File:` hosted on the wiki is reachable as an `<img>` / SVG `<image href>` via `https://wikibase.ronzz.org/wiki/Special:Redirect/file/<Name>` (or the root-relative `/wiki/Special:Redirect/file/<Name>`, which resolves to the same origin). Inline small assets as SVG / `data:` URIs; reference a wiki `File:` for a large raster. A Commons / external URL is blocked — to use one, upload the source media to the wiki as a `File:` first (with the source's own licence facts) and reference the wiki URL. Check the file exists first with `mediawiki-mcp_get-file-info(title="File:<Name>")`; its licence must be compatible with the page (Commons-style CC BY-SA sources need the same licence check as a figure).
 - `Animation:Lib/<name>.js` is a real page served as `text/javascript`. Reference it as an absolute wiki URL (`https://wikibase.ronzz.org/wiki/Special:AnimationFrame/Lib/<name>.js`), not a relative path from the animation's subpage. Inline small libraries instead.
 - The allowlisted CDNs are `https://cdn.jsdelivr.net` and `https://cdnjs.cloudflare.com`. Pin a version. Prefer a local `Animation:Lib` page for anything the wiki will use repeatedly.
 
