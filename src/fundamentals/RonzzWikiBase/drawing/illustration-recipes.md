@@ -13,10 +13,9 @@
 ### Pictogram or illustration
 
 - Use a 64×64 or 128×128 canvas for a pictogram, 800×600 or a square for an illustration.
-- `load_theme(name="house", variant="dark")` + `set_background()`: dark ground, light ink, no
-  per-element colours. A light figure on request: `load_theme(name="house")` + `set_background()`.
-- Flat fills from the house palette (`#1f4e79`, `#b45309`, `#2e7d6f`, `#909090`), lifted for a
-  dark ground, or a single ink colour; no gradients, shadows, or 3-D effects unless requested.
+- Ground, type and palette per HOUSE STYLE: `load_theme(name="house", variant="dark")` +
+  `set_background()`; a light figure on request: `load_theme(name="house")` + `set_background()`.
+- Flat fills from the HOUSE STYLE palette (lifted for a dark ground), or a single ink colour.
 - Build repeated elements with `add_paths`/`add_rects` (one call, many shapes), not copied
   coordinates.
 - Keep a margin of at least 5 % of the canvas on every side; `audit_document` reports overflow.

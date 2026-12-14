@@ -16,10 +16,9 @@
 
 - Pick the canvas size from the subject: 24×24 or 64×64 for icons/pictograms, 800×600 or a
   square for an illustration.
-- The house theme's `[type_scale]` sizes text from the canvas's **smaller** side: title 1/16;
-  subtitle, label and math label 1/20; caption/note 1/24. `add_text(role=…)`, `add_labels` and
-  `add_math` apply it automatically. Pass an explicit size only for a genuine one-off. The
-  stylesheet's px ramp is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
+- Type sizes follow HOUSE STYLE: `add_text(role=…)`, `add_labels` and `add_math` apply the
+  theme's canvas-relative scale automatically on canvases ≥ 200 units; the stylesheet's px ramp
+  is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
 - Keep the drawing inside the canvas; `audit_document` reports any overflow.
 
 ### BUILT-IN AUTHORSHIP (own work and ports)
@@ -92,22 +91,17 @@ string and never a Unicode stand-in:
 - **Strict case:** when the user's request already contains a symbol or formula, that symbol
   MUST appear in the figure via `add_math` — never dropped or paraphrased.
 
-### GROUND AND CONTRAST
+### GROUND AND CONTRAST — tool notes
 
-Every figure has an explicit ground. A transparent canvas takes the viewer's theme as its
-ground, and dark ink then vanishes on a dark skin.
+Follow HOUSE STYLE for the ground, polarity and palette. Tool-specific cases:
 
-- Icons/pictograms are the exception: no ground, ink = `currentColor`, so the glyph inherits the
-  page text colour in both skins.
-- Standalone illustrations, annotated artwork and 3D solids: `load_theme(..., variant="dark")`
-  then `set_background()`. The ground rect takes the theme's `--canvas` and every role its
-  `--ink`, so the whole figure is light-on-dark with no per-element colours.
-- A light figure is `load_theme(name="house")` + `set_background()` (white ground, dark ink).
-- One polarity for everything — ground, shape fill/stroke, text, math, leaders, dots, legends,
-  callouts. A single dark element on a dark ground is invisible; check the `render_document`
-  image, not just the tool result.
-- An overlay on a supplied image is grounded by the image: choose contrasting ink and plate a
-  busy area.
+- Icons/pictograms: no `set_background`; ink = `currentColor`, so the glyph inherits the page
+  text colour in both skins.
+- A light figure on request: `load_theme(name="house")` + `set_background()`.
+- An overlay on a supplied image is grounded by the image (do not add `set_background`):
+  choose contrasting ink and plate a busy area.
+- Check the `render_document` image, not just the tool result: a single dark element on a dark
+  ground is invisible.
 
 ### Preview and audit
 

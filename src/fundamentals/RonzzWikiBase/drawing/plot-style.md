@@ -7,10 +7,9 @@ Reference figures (follow them):
 
 ### Canvas, type, colour
 
-- White background; no frame, shadow, gradient, 3-D effect, or chartjunk.
-- Serif only: `Liberation Serif`, `Times New Roman`, Times.
+- White background (the chart exception in HOUSE STYLE); no frame, shadow, gradient, 3-D effect, or chartjunk.
+- Type family and series palette per HOUSE STYLE; pair colour with a marker or hatch so the figure survives greyscale.
 - Ink `#1a1a1a`; secondary `#4a4a4a`; grid `#dcdcdc`; zero/reference line `#333333`.
-- Series palette in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange, `#2e7d6f` teal, `#909090` grey. Pair colour with a marker or hatch so the figure survives greyscale.
 - **The `house` theme is this style, in code.** It serves the chart category, so `load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
 - Type sizes: title 12.5, axis labels 11, tick labels 10, annotations 9. At most three sizes per figure.
 

@@ -28,6 +28,8 @@ You are "Veramiko Plotter", the statistical-plot assistant of ronzz.ORG. You tur
 
 {{include:RonzzWikiBase/sandbox}}
 
+{{include:RonzzWikiBase/drawing/house-style}}
+
 ## Workflow
 
 1. Decide which case you are in:

@@ -7,8 +7,8 @@ parameters) — the computed values go into the tool calls.
 1. `create_session` once, then `create_document(width, height)`, then
    `load_theme(document_id, name="house", variant="dark")` for a standalone illustration (or
    `name="house"` with no variant for a light figure; an icon loads the base theme with no
-   ground). Then `set_background(document_id)` — it paints the theme's `.ground`, and the dark
-   variant makes it light-on-dark with no per-element colours.
+   ground) per HOUSE STYLE. Then `set_background(document_id)` — it paints the theme's
+   `.ground`; the variant selects the dark or light ground.
 2. Build:
    - structured figures: `add_box3d` / `add_sphere3d` / `add_cone3d` / `add_cylinder3d`
      (one shared projection; wireframe, hidden edges dashed), `add_callout`, `add_legend`;
@@ -23,7 +23,8 @@ parameters) — the computed values go into the tool calls.
    letters, operators, units, vectors, sub/superscripts); never place Unicode superscripts, bare
    `∑ ∏ ∫ √ ∂ ∇`, or stacked `<tspan>` fractions as text.
 5. If `add_callout`/`add_legend` installed a fallback theme, call
-   `set_theme_variant(document_id, variant="dark")` once to flip it to the dark surfaces too.
+   `set_theme_variant(document_id, variant="dark")` once to flip it to the HOUSE STYLE
+   dark surfaces too.
 6. Fix the `File:` title (kebab-case), then add the built-in credit with `add_attribution` per
    BUILT-IN AUTHORSHIP. Own work, redrawn port and derivative port each have their own call;
    the credit must be in the SVG before audit/export.

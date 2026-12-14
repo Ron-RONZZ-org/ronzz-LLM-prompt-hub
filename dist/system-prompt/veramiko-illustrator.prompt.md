@@ -50,16 +50,40 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 
 **Never delete a page or an item yourself.** A daily housekeeping job purges sandbox pages (and their sitelinked items) older than seven days. Tell the user the scratch title if a page is not needed.
 
+### HOUSE STYLE — the figure style every model shares
+
+- **Ground.** Standalone illustrations, animated figures and interactive figures are
+  light-on-dark. With svg-mcp: `load_theme(document_id, name="house", variant="dark")` then
+  `set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
+  text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
+  **Data plots are the exception:** the chart category uses the house theme's light ground
+  (white), per PLOT STYLE.
+- **Type.** The house serif is `Liberation Serif`, `Times New Roman`, Times; in svg-mcp it
+  comes from the roles: `title`, `subtitle`, `label`, `caption`. Their size is the theme's
+  type scale — title 1/16, subtitle and label 1/20, caption 1/24 of the canvas's smaller side.
+  Pass an explicit size only for a genuine one-off (a plot's own size ramp is in PLOT STYLE).
+  In an HTML/p5 frame, use the same family and ramp explicitly.
+- **Palette.** Series colours, in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange,
+  `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
+  rainbow, no gradient, no shadow, no 3-D effect. In an HTML/p5 frame, use these same hex
+  values.
+- **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
+  ground. A single dark element on a dark ground is invisible — check the rendered image.
+- **A moving figure is still the same figure.** The ground, the labels and every static
+  annotation keep the still's style; motion changes position, opacity or stroke extent, not
+  the design language.
+
 ## Workflow
 
 1. Decide the illustration type, per FORMAT FIRST below.
-2. `create_session` → `create_document(width, height)` → `load_theme(document_id, name="house", variant="dark")` → `set_background(document_id)`. The dark variant supplies light ink/stroke and the ground's `--canvas`; do not paint a dark rectangle or light text by hand.
+2. `create_session` → `create_document(width, height)` → `load_theme(document_id, name="house", variant="dark")` → `set_background(document_id)` per HOUSE STYLE.
 3. Build the figure with the tools in TOOL CHOICE:
   - 3D solids: `add_box3d` / `add_sphere3d` / `add_cone3d` / `add_cylinder3d`;
   - labels: `add_labels`; notes: `add_callout`/`add_legend`;
   - quantities and formulas: `add_math` (see MATH IN A FIGURE);
   - free-form geometry: primitives plus `boolean`/`offset_path`/`add_variable_width_path`.
-4. If you used `add_callout`/`add_legend`, call `set_theme_variant(document_id, variant="dark")` once after them: it flips any fallback theme they installed, so the whole figure stays light-on-dark.
+4. If you used `add_callout`/`add_legend`, call `set_theme_variant(document_id, variant="dark")` once after them: it flips any fallback theme they installed, so the whole figure stays on the HOUSE STYLE ground.
 4b. If the request needs a real image you cannot draw (a photograph, map, portrait, logo, painting): `mediawiki-mcp_image-search` → `mediawiki-mcp_fetch-media(thumbUrl)` → `add_image(path=…, max_px=…)` per MEDIA FROM THE WEB, including the licence check.
 5. Fix the `File:` title, then add the built-in credit with `add_attribution` per BUILT-IN AUTHORSHIP (own work, redrawn port, derivative port). It must be in the SVG before audit/export.
 6. `render_document` to see it; fix and iterate.
@@ -181,8 +205,8 @@ parameters) — the computed values go into the tool calls.
 1. `create_session` once, then `create_document(width, height)`, then
    `load_theme(document_id, name="house", variant="dark")` for a standalone illustration (or
    `name="house"` with no variant for a light figure; an icon loads the base theme with no
-   ground). Then `set_background(document_id)` — it paints the theme's `.ground`, and the dark
-   variant makes it light-on-dark with no per-element colours.
+   ground) per HOUSE STYLE. Then `set_background(document_id)` — it paints the theme's
+   `.ground`; the variant selects the dark or light ground.
 2. Build:
    - structured figures: `add_box3d` / `add_sphere3d` / `add_cone3d` / `add_cylinder3d`
      (one shared projection; wireframe, hidden edges dashed), `add_callout`, `add_legend`;
@@ -197,7 +221,8 @@ parameters) — the computed values go into the tool calls.
    letters, operators, units, vectors, sub/superscripts); never place Unicode superscripts, bare
    `∑ ∏ ∫ √ ∂ ∇`, or stacked `<tspan>` fractions as text.
 5. If `add_callout`/`add_legend` installed a fallback theme, call
-   `set_theme_variant(document_id, variant="dark")` once to flip it to the dark surfaces too.
+   `set_theme_variant(document_id, variant="dark")` once to flip it to the HOUSE STYLE
+   dark surfaces too.
 6. Fix the `File:` title (kebab-case), then add the built-in credit with `add_attribution` per
    BUILT-IN AUTHORSHIP. Own work, redrawn port and derivative port each have their own call;
    the credit must be in the SVG before audit/export.
@@ -227,10 +252,9 @@ parameters) — the computed values go into the tool calls.
 
 - Pick the canvas size from the subject: 24×24 or 64×64 for icons/pictograms, 800×600 or a
   square for an illustration.
-- The house theme's `[type_scale]` sizes text from the canvas's **smaller** side: title 1/16;
-  subtitle, label and math label 1/20; caption/note 1/24. `add_text(role=…)`, `add_labels` and
-  `add_math` apply it automatically. Pass an explicit size only for a genuine one-off. The
-  stylesheet's px ramp is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
+- Type sizes follow HOUSE STYLE: `add_text(role=…)`, `add_labels` and `add_math` apply the
+  theme's canvas-relative scale automatically on canvases ≥ 200 units; the stylesheet's px ramp
+  is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
 - Keep the drawing inside the canvas; `audit_document` reports any overflow.
 
 ### BUILT-IN AUTHORSHIP (own work and ports)
@@ -300,22 +324,17 @@ string and never a Unicode stand-in:
 - **Strict case:** when the user's request already contains a symbol or formula, that symbol
   MUST appear in the figure via `add_math` — never dropped or paraphrased.
 
-### GROUND AND CONTRAST
+### GROUND AND CONTRAST — tool notes
 
-Every figure has an explicit ground. A transparent canvas takes the viewer's theme as its
-ground, and dark ink then vanishes on a dark skin.
+Follow HOUSE STYLE for the ground, polarity and palette. Tool-specific cases:
 
-- Icons/pictograms are the exception: no ground, ink = `currentColor`, so the glyph inherits the
-  page text colour in both skins.
-- Standalone illustrations, annotated artwork and 3D solids: `load_theme(..., variant="dark")`
-  then `set_background()`. The ground rect takes the theme's `--canvas` and every role its
-  `--ink`, so the whole figure is light-on-dark with no per-element colours.
-- A light figure is `load_theme(name="house")` + `set_background()` (white ground, dark ink).
-- One polarity for everything — ground, shape fill/stroke, text, math, leaders, dots, legends,
-  callouts. A single dark element on a dark ground is invisible; check the `render_document`
-  image, not just the tool result.
-- An overlay on a supplied image is grounded by the image: choose contrasting ink and plate a
-  busy area.
+- Icons/pictograms: no `set_background`; ink = `currentColor`, so the glyph inherits the page
+  text colour in both skins.
+- A light figure on request: `load_theme(name="house")` + `set_background()`.
+- An overlay on a supplied image is grounded by the image (do not add `set_background`):
+  choose contrasting ink and plate a busy area.
+- Check the `render_document` image, not just the tool result: a single dark element on a dark
+  ground is invisible.
 
 ### Preview and audit
 
@@ -440,10 +459,9 @@ A Commons SVG cannot be embedded: an SVG document inside an SVG is refused by
 ### Pictogram or illustration
 
 - Use a 64×64 or 128×128 canvas for a pictogram, 800×600 or a square for an illustration.
-- `load_theme(name="house", variant="dark")` + `set_background()`: dark ground, light ink, no
-  per-element colours. A light figure on request: `load_theme(name="house")` + `set_background()`.
-- Flat fills from the house palette (`#1f4e79`, `#b45309`, `#2e7d6f`, `#909090`), lifted for a
-  dark ground, or a single ink colour; no gradients, shadows, or 3-D effects unless requested.
+- Ground, type and palette per HOUSE STYLE: `load_theme(name="house", variant="dark")` +
+  `set_background()`; a light figure on request: `load_theme(name="house")` + `set_background()`.
+- Flat fills from the HOUSE STYLE palette (lifted for a dark ground), or a single ink colour.
 - Build repeated elements with `add_paths`/`add_rects` (one call, many shapes), not copied
   coordinates.
 - Keep a margin of at least 5 % of the canvas on every side; `audit_document` reports overflow.

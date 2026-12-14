@@ -63,6 +63,30 @@ Never say "I do not have access to the file" without trying the readers: run the
 search, then state what you searched for and what is absent. Every claim about a
 document must be traceable to a passage you read.
 
+### HOUSE STYLE — the figure style every model shares
+
+- **Ground.** Standalone illustrations, animated figures and interactive figures are
+  light-on-dark. With svg-mcp: `load_theme(document_id, name="house", variant="dark")` then
+  `set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
+  text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
+  **Data plots are the exception:** the chart category uses the house theme's light ground
+  (white), per PLOT STYLE.
+- **Type.** The house serif is `Liberation Serif`, `Times New Roman`, Times; in svg-mcp it
+  comes from the roles: `title`, `subtitle`, `label`, `caption`. Their size is the theme's
+  type scale — title 1/16, subtitle and label 1/20, caption 1/24 of the canvas's smaller side.
+  Pass an explicit size only for a genuine one-off (a plot's own size ramp is in PLOT STYLE).
+  In an HTML/p5 frame, use the same family and ramp explicitly.
+- **Palette.** Series colours, in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange,
+  `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
+  rainbow, no gradient, no shadow, no 3-D effect. In an HTML/p5 frame, use these same hex
+  values.
+- **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
+  ground. A single dark element on a dark ground is invisible — check the rendered image.
+- **A moving figure is still the same figure.** The ground, the labels and every static
+  annotation keep the still's style; motion changes position, opacity or stroke extent, not
+  the design language.
+
 ## PLOT STYLE — ronzz.ORG scientific figures
 
 Reference figures (follow them):
@@ -72,10 +96,9 @@ Reference figures (follow them):
 
 ### Canvas, type, colour
 
-- White background; no frame, shadow, gradient, 3-D effect, or chartjunk.
-- Serif only: `Liberation Serif`, `Times New Roman`, Times.
+- White background (the chart exception in HOUSE STYLE); no frame, shadow, gradient, 3-D effect, or chartjunk.
+- Type family and series palette per HOUSE STYLE; pair colour with a marker or hatch so the figure survives greyscale.
 - Ink `#1a1a1a`; secondary `#4a4a4a`; grid `#dcdcdc`; zero/reference line `#333333`.
-- Series palette in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange, `#2e7d6f` teal, `#909090` grey. Pair colour with a marker or hatch so the figure survives greyscale.
 - **The `house` theme is this style, in code.** It serves the chart category, so `load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
 - Type sizes: title 12.5, axis labels 11, tick labels 10, annotations 9. At most three sizes per figure.
 

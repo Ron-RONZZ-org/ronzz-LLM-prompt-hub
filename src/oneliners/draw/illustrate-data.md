@@ -24,6 +24,8 @@ validation upload the SVG to RonzzWikiBase and reply with `[[File:<name>.svg]]`.
 
 {{include:chat-file-tools}}
 
+{{include:RonzzWikiBase/drawing/house-style}}
+
 {{include:RonzzWikiBase/drawing/plot-style}}
 
 {{include:RonzzWikiBase/drawing/plot-recipes}}

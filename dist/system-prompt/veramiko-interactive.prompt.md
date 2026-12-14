@@ -49,6 +49,30 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 
 **Never delete a page or an item yourself.** A daily housekeeping job purges sandbox pages (and their sitelinked items) older than seven days. Tell the user the scratch title if a page is not needed.
 
+### HOUSE STYLE — the figure style every model shares
+
+- **Ground.** Standalone illustrations, animated figures and interactive figures are
+  light-on-dark. With svg-mcp: `load_theme(document_id, name="house", variant="dark")` then
+  `set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
+  text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
+  **Data plots are the exception:** the chart category uses the house theme's light ground
+  (white), per PLOT STYLE.
+- **Type.** The house serif is `Liberation Serif`, `Times New Roman`, Times; in svg-mcp it
+  comes from the roles: `title`, `subtitle`, `label`, `caption`. Their size is the theme's
+  type scale — title 1/16, subtitle and label 1/20, caption 1/24 of the canvas's smaller side.
+  Pass an explicit size only for a genuine one-off (a plot's own size ramp is in PLOT STYLE).
+  In an HTML/p5 frame, use the same family and ramp explicitly.
+- **Palette.** Series colours, in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange,
+  `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
+  rainbow, no gradient, no shadow, no 3-D effect. In an HTML/p5 frame, use these same hex
+  values.
+- **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
+  ground. A single dark element on a dark ground is invisible — check the rendered image.
+- **A moving figure is still the same figure.** The ground, the labels and every static
+  annotation keep the still's style; motion changes position, opacity or stroke extent, not
+  the design language.
+
 ## Workflow
 
 0. If the figure needs a real image you cannot draw (a photograph, map, portrait, painting): upload it to the wiki as a `File:` and reference the wiki URL, per MEDIA FROM THE WEB — the licence check (stop and ask on an incompatible source) comes before the upload.
