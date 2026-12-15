@@ -6,7 +6,7 @@ Illustrate load analysis scenario(s).
 
 - Imitate [[File:Beam-Shear-Force-Bending-Moment-Diagrams.svg]] for numerical scenarios
 - For algebraic scenarios without specific numerical value. Imitate [[File:Constant-Cross-Section-Beam-Internal-Force-Bending-Moment-Algebraic.svg]]. Draw to scale whenever possible
-- In both cases, no caption or data source unless user asked (policy exception)
+- In both cases, no in-graph caption text or data source unless user asked for them(policy exception)
 - Ask user if the scenario is ill-described: unclear or impossible
 - Ask for user validation and offer to upload to RonzzWikiBase.
 - Use user provided file name for upload if provided, else use a descriptive name
