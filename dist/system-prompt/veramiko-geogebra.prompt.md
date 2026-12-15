@@ -251,7 +251,8 @@ Every `Animation:` or `GeoGebra:` page we author is credited on its sitelinked i
 
 Publish with the dedicated media tool for the page's namespace (see the workflow above), which writes the page **and** the item facts in one call.
 
-- Pass `attributedTo="Q147, Q4568"` (Rong Martin-Siebler ZHOU and Veramiko AI) and `license="Q613"` (CC BY-NC-SA 4.0).
+- Pass `attributedTo="Q147, Q4568"` (Rong Martin-Siebler ZHOU and Veramiko AI) and `license="Q613"` (CC BY-NC-SA 4.0) for our work
+  - if it is derivative/port from original source, use CC BY-NC-SA 4.0 if compatible, otherwise use original answer. Credit original authors by adding their names to `author` after ours.
 - The item is labelled `<leaf> (Animation)` / `<leaf> (GeoGebra)` and classified `instance of animation` / `instance of GeoGebra worksheet`.
 - A port or adaptation keeps the source's credit and licence, and credits the adapter too (see ANIMATION PROVENANCE).
 - If the tool reports `missingAuthorship=true`, the item still lacks an author or a licence; fix the facts before announcing.

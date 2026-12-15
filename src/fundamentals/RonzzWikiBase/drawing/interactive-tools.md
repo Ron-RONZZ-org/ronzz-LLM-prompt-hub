@@ -18,18 +18,28 @@
 
 ### VALIDATION — direct frame
 
-1. `browser_navigate` to `https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<Topic>/<Name>`.
+1. `browser_navigate` to `https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<Topic>/<Name>`. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
 2. `browser_console_messages({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
 3. `browser_network_requests({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
 4. `browser_take_screenshot` at t=0. The first frame must read as a still.
 5. `browser_evaluate` for the metadata: `document.title`, the description meta, the viewport meta, and the initial state values.
-6. Exercise the interaction:
+6. Assert the runtime actually rendered: a non-zero `<canvas>` or `<svg>`; `window.p5` when p5 is loaded; every image decoded (`naturalWidth > 0`; for a canvas/p5 image draw it once and read a pixel). A clean console with a blank figure is a failure.
+7. Exercise the interaction:
    - click the controls and press their keys (`browser_click`, `browser_press_key`);
-   - drag the draggable surface with the mouse tools;
-   - after each step, `browser_take_screenshot` and `browser_evaluate` the state it should have changed.
-7. `browser_emulate_media({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
-8. `browser_resize` to the narrowest target width and confirm no control or label is clipped.
-9. Fix, `mediawiki-mcp_update-page`, and repeat from step 1 until every check is clean.
+   - drag the draggable surface with the mouse tools; move sliders and press step buttons;
+   - after each step, `browser_take_screenshot` and `browser_evaluate` the state it should have changed — a screenshot alone is not an assertion.
+8. `browser_emulate_media({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
+9. `browser_resize` to the narrowest target width and confirm no control or label is clipped.
+10. Fix, `mediawiki-mcp_get-page` for the current `latestRevisionId` → `mediawiki-mcp_update-page`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
+
+### EMBED CHECK — `{{#animation:…}}`
+
+Use `mediawiki-mcp_parse-wikitext(wikitext="{{#animation:<Topic>/<Name>}}")` and check the generated iframe markup before announcing:
+
+- `sandbox` includes `allow-scripts` (the wiki adds `allow-popups` only for the authorship link).
+- `src` is pinned to a revision (`?rev=<id>`).
+- the aspect-ratio fits the content and matches `<meta name="animation-viewport">`.
+- if the embed is on an article, fetch it first and pass `latestId` when saving.
 
 ### Sandbox and CSP gotchas
 

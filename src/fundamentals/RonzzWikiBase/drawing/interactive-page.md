@@ -47,7 +47,6 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 - Targeted edit: `mediawiki-mcp_get-page` → `mediawiki-mcp_update-page(operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
 - Whole-page revision: `mediawiki-mcp_update-page(operation="replace", source=<html>, latestId=<latestRevisionId>)`.
 - Never write the animation into `Main:`, `User:`, or a `File:` page: `Special:AnimationFrame` serves only the `Animation:` namespace.
-- Before embedding, `mediawiki-mcp_parse-wikitext(wikitext="{{#animation:<Topic>/<Name>}}")` shows the iframe markup (sandbox, `src`, `title`, `aspect-ratio`). Use it as a cheap structural check.
 
 ### Licence and attribution
 

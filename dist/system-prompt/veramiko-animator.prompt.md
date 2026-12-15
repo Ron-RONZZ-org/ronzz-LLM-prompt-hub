@@ -355,7 +355,8 @@ not a figure.
 
 ### Provenance
 
-- Record provenance through the MCP item facts (`attributedTo`, `author`, `source`, `sourceUrl`, `year`, `license`), not in the document.
+- Record provenance through the MCP item facts (`author`, `source`, `sourceUrl`, `year`, `license`), not in the document.
+  - when we made significant modifications, our names come before original authors in `author`. Use "Additional license information" to explain the derivative-original relationship.
 - **Do not hand-write a provenance comment or a visible authorship/licence line**: the wiki injects the authorship line in-frame and the provenance comment into `action=raw` output from those facts.
 
 ### Assets

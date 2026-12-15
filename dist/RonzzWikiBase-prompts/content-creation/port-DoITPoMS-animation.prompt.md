@@ -33,7 +33,8 @@ derivation. Keep the provenance comment and the visible attribution.
 
 ### Provenance
 
-- Record provenance through the MCP item facts (`attributedTo`, `author`, `source`, `sourceUrl`, `year`, `license`), not in the document.
+- Record provenance through the MCP item facts (`author`, `source`, `sourceUrl`, `year`, `license`), not in the document.
+  - when we made significant modifications, our names come before original authors in `author`. Use "Additional license information" to explain the derivative-original relationship.
 - **Do not hand-write a provenance comment or a visible authorship/licence line**: the wiki injects the authorship line in-frame and the provenance comment into `action=raw` output from those facts.
 
 ### Assets
@@ -135,7 +136,7 @@ Report back with a table and no essay:
 
 | Animation / figure | Page or file | Embed / link | Licence / provenance |
 |---|---|---|---|
-| … | `Animation:…` or `File:…` | `{{#animation:…}}` or `[[File:…]]` | own work / CC BY-NC-SA / … |
+| … | `Animation:…` | `{{#animation:…}}` | own work / CC BY-NC-SA / … |
 
 Add one short remark for anything worth flagging: the mechanism chosen, the asset corpus, a figure you deliberately did not port, or a validation you could not run...
 
