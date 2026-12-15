@@ -101,6 +101,15 @@ target instance at sync time, so no instance-specific ids are committed.
 The rest of the file (after the frontmatter) becomes the model's system prompt.
 Code interpreter and web search are switched on by default.
 
+Every model carries the file tools: keep `files` in `builtin_tools`, do not
+disable `file_upload`/`file_context` in `capabilities_off`, and include
+`{{include:chat-file-tools}}` exactly once at top level in the system prompt
+(never nested inside a topic fragment). `tool_filter` governs only MCP /
+tool-server tools (`type` `mcp` or `external`); built-in tools such as
+`list_chat_files` bypass it and are controlled solely by `builtin_tools`.
+`tests/test_system_prompt_tools.py` enforces these rules on the expanded
+`dist/system-prompt/*.prompt.md` files.
+
 ### Filenames become slash commands
 
 Every other `dist/**/*.prompt.md` becomes an Open WebUI **slash-command
@@ -147,7 +156,9 @@ invariant (run it after touching the pruner).
 
 `lefthook.yml` defines a pre-commit command that runs
 `python3 build-prompts.py --prune` and then `git add -A dist`, so a source edit
-cannot be committed with a stale `dist/`.
+cannot be committed with a stale `dist/`. It then runs
+`python3 -m unittest discover -s tests -p 'test_*.py'` (including the
+system-prompt tool-reference lint) and blocks the commit on failure.
 
 Hooks are routed through the machine's global dispatcher (`~/.git-hooks`,
 installed from the `ronzz-dotfiles` repository), which calls

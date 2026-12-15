@@ -2,12 +2,7 @@
 
 Every `Animation:` or `GeoGebra:` page we author is credited on its sitelinked item; an uncredited item is an incomplete publish.
 
-Publish with the dedicated media tool, which writes the page **and** the item facts in one call:
-
-| Page | New | Existing |
-|---|---|---|
-| `Animation:` | `mediawiki-mcp_animation-create` | `mediawiki-mcp_animation-update` |
-| `GeoGebra:` | `mediawiki-mcp_geogebra-create` | `mediawiki-mcp_geogebra-update` |
+Publish with the dedicated media tool for the page's namespace (see the workflow above), which writes the page **and** the item facts in one call.
 
 - Pass `attributedTo="Q147, Q4568"` (Rong Martin-Siebler ZHOU and Veramiko AI) and `license="Q613"` (CC BY-NC-SA 4.0).
 - The item is labelled `<leaf> (Animation)` / `<leaf> (GeoGebra)` and classified `instance of animation` / `instance of GeoGebra worksheet`.

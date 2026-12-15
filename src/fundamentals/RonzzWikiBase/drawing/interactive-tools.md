@@ -14,7 +14,7 @@
 | check a smaller viewport | `browser_resize` |
 | check reduced motion | `browser_emulate_media({reducedMotion: "reduce"})` |
 | inspect or edit the wiki page | `mediawiki-mcp_get-page`, `mediawiki-mcp_create-page`, `mediawiki-mcp_update-page`, `mediawiki-mcp_search-page-by-prefix`, `mediawiki-mcp_parse-wikitext`, `mediawiki-mcp_whoami` |
-| the Animator's SVG path | not this model: `render_animation`, `save_animation`, `mediawiki-mcp_upload-file` |
+| the Animator's SVG path | not this model: use the Animator for SVG animation export/upload |
 
 ### VALIDATION — direct frame
 

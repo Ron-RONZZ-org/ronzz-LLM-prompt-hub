@@ -79,9 +79,9 @@ Use these as the `instance of` (P1) value, or as `collectiveClass` when creating
 
 | Entity | Q-id | Used for |
 | --- | --- | --- |
-| quotation content | **Q2** | `mediawiki-mcp_embeddable-add-special-content` (`kind=quotation`) |
-| code snippet | **Q3** | `…(kind=code-snippet)` |
-| mathematical expression | **Q4** | `…(kind=math)` |
+| quotation content | **Q2** | payload property of a quotation item |
+| code snippet | **Q3** | payload property of a code snippet item |
+| mathematical expression | **Q4** | payload property of a math item |
 | image | **Q488** | the item sitelinked to a `File:` page |
 
 ### 5. Common licences

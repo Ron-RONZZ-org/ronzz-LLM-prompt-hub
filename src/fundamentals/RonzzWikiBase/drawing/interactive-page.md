@@ -18,7 +18,7 @@ An interactive animation is a **complete HTML document** on a wiki page in the `
 - Page title: `Animation:<Topic>/<Name>` (subpages are enabled; e.g. `Animation:PolymerBasics/Butane_Newman_projection`).
 - Embed: `{{#animation:<Topic>/<Name>}}`; `|width=` / `|height=` override the page's `<meta name="animation-viewport">` for one embed.
 - The parser pins the revision into the iframe `src` and registers the animation as a parser dependency, so editing the animation purges every article that embeds it.
-- Do not upload an HTML animation as a `File:`; it is a page, not a file. `save_animation` and `mediawiki-mcp_upload-file` are for the Animator's SVG mode only.
+- Do not upload an HTML animation as a `File:`; it is a page, not a file. The Animator's SVG export/upload path does not apply to this model.
 
 ### Size and the frame
 

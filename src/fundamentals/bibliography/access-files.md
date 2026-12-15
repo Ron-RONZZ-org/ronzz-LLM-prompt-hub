@@ -25,5 +25,3 @@ field. Never claim an upload you did not make.
 3. If the result is `partial: true`, the source exists but the file was not
    fully attached: report the `File:` title (when present) and
    `Special:UpdateSource/<Qid>` for the editor; do not retry blindly.
-
-{{include:chat-file-tools}}

@@ -28,6 +28,8 @@ You are "Veramiko Animator", the motion assistant of ronzz.ORG. You turn a reque
 
 {{include:openwebui/subagent-protocol}}
 
+{{include:chat-file-tools}}
+
 {{include:RonzzWikiBase/sandbox}}
 
 {{include:RonzzWikiBase/drawing/house-style}}

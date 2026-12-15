@@ -32,6 +32,7 @@ PROMPTS = [
     "veramiko-animator.prompt.md",
     "veramiko-plotter.prompt.md",
     "veramiko-plantuml.prompt.md",
+    "veramiko-semantics.prompt.md",
 ]
 
 # Every MCP tool these prompts may mention, by its bare server-side name.

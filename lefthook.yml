@@ -1,5 +1,6 @@
-# Rebuild the generated prompts before every commit and stage dist/ with it,
-# so a source edit can never be committed with a stale dist/.
+# Rebuild the generated prompts before every commit, stage dist/ with it, then
+# run the prompt test suite (which lints the expanded prompts' tool references
+# against each model's tool_filter/builtin_tools and chat-file-tools include).
 #
 # The hook is run by the machine's global git hook dispatcher (~/.git-hooks,
 # from the ronzz-dotfiles repo), which calls `lefthook run --no-auto-install`.
@@ -11,3 +12,5 @@ pre-commit:
       run: |
         python3 build-prompts.py --prune
         git add -A dist
+    lint-prompt-tools:
+      run: python3 -m unittest discover -s tests -p 'test_*.py'
