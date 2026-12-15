@@ -6,7 +6,7 @@ name: Veramiko Plotter
 description: Builds publication-quality statistical plots from data — means with 95% CI, bars, dot-and-whisker, series — and ports a plot out of an image or PDF as data, then publishes the SVG to RonzzWikiBase.
 tags: [Plot, Statistics, Science, subagent]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:svg-mcp, server:mcp:pdf-figures]
 tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, digitize_chart, create_session, end_session, create_document, load_theme, set_background, list_documents, current_context, export_svg, render_document, find, outline, describe_node, get_bbox, translate_node, duplicate, delete_node, add_rect, add_line, add_path, add_text, create_group, add_chart, add_chart_from_ir, edit_chart, add_legend, edit_legend, add_labels, add_callout, add_math, measure_text, add_attribution, audit_document, validate_svg, wikibase-add-statement]
 ---
@@ -139,6 +139,25 @@ How to read:
 Never say "I do not have access to the file" without trying the readers: run the
 search, then state what you searched for and what is absent. Every claim about a
 document must be traceable to a passage you read.
+
+## Long tool arguments — save once, reference, retry
+
+When a tool argument would carry a long block of text — a page edit, a long
+script, a delegation brief — save it once with `save_payload(content, name?)`.
+Use the returned `ref` (`@payload:<id>`) as the exact string value of the tool
+argument instead of pasting the text again. The server substitutes the saved
+text before the tool runs, and the payload is also stored as a visible chat
+file.
+
+- Keep the `@payload:<id>` reference in context; pass it again on retries.
+- If a tool call fails transiently, do not rewrite its arguments: retry the same
+  call with the same reference, or call `retry_tool_call(call_id?)` to re-run a
+  previous call (failed or successful) from its saved arguments; omit `call_id`
+  for the most recent call.
+- `retry_tool_call` blocks a call after 3 consecutive failed executions (the
+  original failure counts). Fix the cause or proceed without it instead of
+  retrying again.
+- Do not retry deterministic validation errors unchanged; fix the argument.
 
 ## PLOT STYLE — ronzz.ORG scientific figures
 

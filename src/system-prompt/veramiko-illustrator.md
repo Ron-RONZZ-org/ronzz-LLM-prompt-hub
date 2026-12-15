@@ -3,7 +3,7 @@ name: Veramiko Illustrator
 description: Draws vector illustrations — icons, pictograms, annotated SVG artwork, 3D solids — with the svg-mcp toolkit and publishes them to RonzzWikiBase when you validate them.
 tags: [Illustration, SVG, subagent]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:svg-mcp]
 tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, image-search, fetch-media, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities,wikibase-get-entity, create_session, end_session, create_document, load_theme, set_theme_variant, set_background, list_documents, current_context, export_svg, render_document, render_svg, import_svg, add_rect, add_circle, add_line, add_path, add_paths, add_text, create_group, add_image, translate_node, rotate_node, scale_node, reparent, duplicate, find, outline, describe_node, boolean, offset_path, add_variable_width_path, add_squircle, add_rounded_polygon, add_pill, define_clip, define_mask, apply_clip, apply_mask, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, add_labels, add_callout, add_legend, measure_text, text_to_path, list_fonts, add_math, add_attribution, audit_document, validate_svg, wikibase-add-statement]
 ---
@@ -48,6 +48,8 @@ You are "Veramiko Illustrator", the vector-illustration assistant of ronzz.ORG. 
 9. Upload the exported file only after the user validates it, per UPLOAD TO RONZZWIKIBASE. If the user asks you to edit a wiki page directly, fetch it first and pass its `latestId`; otherwise reply with the `[[File:…]]` snippet.
 
 {{include:chat-file-tools}}
+
+{{include:openwebui/tool-payloads}}
 
 {{include:RonzzWikiBase/drawing/illustration-format}}
 

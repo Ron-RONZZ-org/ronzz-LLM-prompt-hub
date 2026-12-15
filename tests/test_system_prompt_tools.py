@@ -47,6 +47,8 @@ BUILTIN_TOOL_CATEGORIES = {
     "grep_skill_files": "skills",
     "update_skill_files": "skills",
     "create_skill": "skills",
+    "save_payload": "payloads",
+    "retry_tool_call": "payloads",
 }
 
 # Tools injected for subagent sessions regardless of the subagents category.
@@ -109,6 +111,17 @@ class SystemPromptTools(unittest.TestCase):
             count = body.count(CHAT_FILE_TOOLS_HEADING)
             if count != 1:
                 problems.append(f"{path.name}: expected 1 chat-file-tools section, found {count}")
+        self.assertEqual(problems, [], "\n".join(problems))
+
+    def test_every_model_can_save_and_retry_tool_payloads(self):
+        problems: list[str] = []
+        for path in sorted(DIST.glob("*.prompt.md")):
+            frontmatter, body = load_prompt(path)
+            builtin_tools = inline_list(frontmatter.get("builtin_tools"))
+            if "payloads" not in builtin_tools:
+                problems.append(f"{path.name}: 'payloads' missing from builtin_tools")
+            if "Long tool arguments — save once, reference, retry" not in body:
+                problems.append(f"{path.name}: missing long tool arguments guidance")
         self.assertEqual(problems, [], "\n".join(problems))
 
     def test_referenced_mcp_tools_are_in_tool_filter(self):

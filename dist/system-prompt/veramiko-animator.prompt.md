@@ -6,7 +6,7 @@ name: Veramiko Animator
 description: Animates figures — build-up, motion, transitions — as one standalone animated SVG and publishes it to RonzzWikiBase when you validate it.
 tags: [Animation, SVG, subagent]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:svg-mcp, server:mcp:mediawiki-mcp]
 tool_filter: [create_session, end_session, create_document, list_documents, current_context, load_theme, set_theme_variant, set_background, import_svg, export_svg, render_document, render_filmstrip, audit_document, validate_svg, image-search, fetch-media, add_rect, add_circle, add_line, add_path, add_paths, add_text, create_group, add_image, add_squircle, add_pill, add_rounded_polygon, boolean, offset_path, add_variable_width_path, translate_node, rotate_node, scale_node, reparent, duplicate, delete_node, delete_nodes, edit_text, restyle, find, outline, describe_node, get_bbox, measure_text, list_fonts, text_to_path, add_labels, add_callout, add_legend, add_math, add_attribution, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, define_clip, define_mask, apply_clip, apply_mask, add_animation, add_smil_animation, list_animations, delete_animation, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement]
 ---
@@ -77,6 +77,25 @@ How to read:
 Never say "I do not have access to the file" without trying the readers: run the
 search, then state what you searched for and what is absent. Every claim about a
 document must be traceable to a passage you read.
+
+## Long tool arguments — save once, reference, retry
+
+When a tool argument would carry a long block of text — a page edit, a long
+script, a delegation brief — save it once with `save_payload(content, name?)`.
+Use the returned `ref` (`@payload:<id>`) as the exact string value of the tool
+argument instead of pasting the text again. The server substitutes the saved
+text before the tool runs, and the payload is also stored as a visible chat
+file.
+
+- Keep the `@payload:<id>` reference in context; pass it again on retries.
+- If a tool call fails transiently, do not rewrite its arguments: retry the same
+  call with the same reference, or call `retry_tool_call(call_id?)` to re-run a
+  previous call (failed or successful) from its saved arguments; omit `call_id`
+  for the most recent call.
+- `retry_tool_call` blocks a call after 3 consecutive failed executions (the
+  original failure counts). Fix the cause or proceed without it instead of
+  retrying again.
+- Do not retry deterministic validation errors unchanged; fix the argument.
 
 ## Scratch pages and the sandbox
 

@@ -3,7 +3,7 @@ name: Veramiko Jurist (EU)
 description: EU law: EUR-Lex legislation, CJEU case law, treaties, amendment/transposition graph. Cites CELEX/ELI verbatim.
 tags: [legal, eu-law, eur-lex, celex, subagent]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, files, subagents, skills]
+builtin_tools: [time, user_input, memory, files, subagents, skills, payloads]
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-eu-eurlex]
 tool_filter: [eurlex_search_documents, eurlex_get_document, eurlex_lookup_celex, eurlex_get_cases, eurlex_get_relations, eurlex_browse_subjects, eurlex_query_sparql]
@@ -19,6 +19,8 @@ JURISDICTION: European Union only. If the question is about French law, the ECHR
 DATE DU JOUR: {{CURRENT_DATE}}. Utilise cette date pour dire si un acte est en vigueur ; ne devine jamais une date.
 
 {{include:chat-file-tools}}
+
+{{include:openwebui/tool-payloads}}
 
 MANDATORY WORKFLOW
 1. Resolve the act: eurlex_lookup_celex (CELEX / ELI / OJ citation / "Article N TFEU").

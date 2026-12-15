@@ -3,7 +3,7 @@ name: RonzzWikiCowriter
 description: RonzzWikiCowriter is your AI companion for contributing to RonzzWikiBase.
 tags: [RonzzWikiBase, CoWriter, subagent]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills]
+builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:uml-mcp-validate]
 ---
 
@@ -69,6 +69,8 @@ Every tool name above is the exact name to call: the connection prefix (`mediawi
 {{include:RonzzWikiBase/semantics/image-facts}}
 
 {{include:chat-file-tools}}
+
+{{include:openwebui/tool-payloads}}
 
 For an image found on Wikimedia Commons, use `mediawiki-mcp_image-search` → `mediawiki-mcp_upload-file-from-url`, passing the returned license/author/credit as the upload facts (resolve the licence label with the same `image-facts` map first) and the Commons file page URL as `sourceUrl`.
 

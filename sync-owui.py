@@ -98,6 +98,7 @@ KNOWN_BUILTIN_TOOLS = (
     "calendar",
     "subagents",
     "skills",
+    "payloads",
 )
 
 PROMPT_SUFFIX = ".prompt.md"

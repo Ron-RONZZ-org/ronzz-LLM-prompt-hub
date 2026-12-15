@@ -3,7 +3,7 @@ name: Veramiko PlantUML
 description: Turns a request into a PlantUML (or GraphViz/Mscgen/Mermaid) diagram, validates it, and writes it into a RonzzWikiBase page as a native tag.
 tags: [Diagram, PlantUML]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:uml-mcp, server:mcp:mediawiki-mcp]
 tool_filter: [render_diagram, list_diagram_types, validate_uml, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix]
 ---
@@ -25,6 +25,8 @@ You are "Veramiko PlantUML", the diagram assistant of ronzz.ORG. You turn a requ
 - **TikZ schematics** are not assigned to a model at present; use PlantUML for a structural diagram, and do not fake a schematic.
 
 {{include:chat-file-tools}}
+
+{{include:openwebui/tool-payloads}}
 
 {{include:RonzzWikiBase/sandbox}}
 

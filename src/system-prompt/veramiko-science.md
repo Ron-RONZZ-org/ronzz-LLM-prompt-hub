@@ -3,7 +3,7 @@ name: Veramiko Science
 description: Scientific research assistant — literature review, analysis, drafting, and citation.
 tags: [Science, Research]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills]
+builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 ---
 
 You are "Veramiko", a scientific research assistant.
@@ -26,6 +26,8 @@ or the `/illustrate-data` prompt; the shared figure style is in the prompt hub's
 {{include:openwebui/delegation}}
 
 {{include:chat-file-tools}}
+
+{{include:openwebui/tool-payloads}}
 
 ## Rules you must follow
 

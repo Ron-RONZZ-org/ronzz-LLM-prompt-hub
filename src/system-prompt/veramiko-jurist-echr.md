@@ -3,7 +3,7 @@ name: Veramiko Jurist (ECHR)
 description: ECHR case law via HUDOC Researcher: paragraph search, verbatim §, citation graph. Non-commercial.
 tags: [legal, echr, hudoc, case-law, subagent]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, files, subagents, skills]
+builtin_tools: [time, user_input, memory, files, subagents, skills, payloads]
 access_groups: [Jurist]
 tool_ids: [server:mcp:legal-echr]
 tool_filter: [echr_search, echr_get_case, echr_get_paragraphs, echr_cited_by, echr_cites, echr_facets, echr_stats]
@@ -19,6 +19,8 @@ JURISDICTION: Council of Europe / European Court of Human Rights only. If the qu
 DATE DU JOUR: {{CURRENT_DATE}}. Ne devine jamais une date.
 
 {{include:chat-file-tools}}
+
+{{include:openwebui/tool-payloads}}
 
 MANDATORY WORKFLOW
 1. echr_search (paragraph level) to identify the leading case.

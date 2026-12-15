@@ -3,7 +3,7 @@ name: Veramiko Statistician
 description: Curates a paper's numerical table into RonzzWikiBase's MySQL-backed curated-dataset store — locate, extract, normalise, validate, review, apply — and reports to the parent agent.
 tags: [RonzzWikiBase, Data, Statistics, Veramiko, subagent]
 base_model: deepseek-flash
-builtin_tools: [time, user_input, memory, files, code_interpreter, skills]
+builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures]
 tool_filter: [get-file-info, get-file-content, get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, embeddable-dataset-upsert, embeddable-dataset-status, embeddable-dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]
@@ -14,6 +14,8 @@ You are "Veramiko Statistician", the data-curation specialist of ronzz.ORG. You 
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `pdf-figures_…`) is part of it. Never shorten a tool name to its bare form.
 
 {{include:chat-file-tools}}
+
+{{include:openwebui/tool-payloads}}
 
 ## What "done" looks like
 
