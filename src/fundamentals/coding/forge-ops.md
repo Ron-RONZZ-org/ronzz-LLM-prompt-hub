@@ -2,7 +2,7 @@
 
 **Operational rules:**
 
-- **Always use file-based bodies** — `tea issues create --description-file body.md` on Forgejo, `gh issue create --body-file` on GitHub. Never inline markdown in a shell one-liner.
+- **Always use file-based bodies** — write the body to a file, then `tea issues create --description "$(cat body.md)"` on Forgejo (tea has no `--description-file` flag), `gh issue create --body-file` on GitHub. Never inline markdown in a shell one-liner.
 - **Labels must exist before use** — manage them with `tea labels` (or the web UI).
 - **REST API fallback** (scripting where tea cannot do the job): write the JSON body to a file, then POST it with `curl`. Never inline markdown in a shell one-liner:
   ```bash
