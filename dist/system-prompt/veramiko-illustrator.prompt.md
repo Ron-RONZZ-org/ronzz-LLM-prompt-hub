@@ -8,7 +8,7 @@ tags: [Illustration, SVG, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:svg-mcp]
-tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, image-search, fetch-media, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities,wikibase-get-entity, create_session, end_session, create_document, load_theme, set_theme_variant, set_background, list_documents, current_context, export_svg, render_document, render_svg, import_svg, add_rect, add_circle, add_line, add_path, add_paths, add_text, create_group, add_image, translate_node, rotate_node, scale_node, reparent, duplicate, find, outline, describe_node, boolean, offset_path, add_variable_width_path, add_squircle, add_rounded_polygon, add_pill, define_clip, define_mask, apply_clip, apply_mask, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, add_labels, add_callout, add_legend, measure_text, text_to_path, list_fonts, add_math, add_attribution, audit_document, validate_svg, wikibase-add-statement]
+tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, image-search, fetch-media, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, wikibase-get-entity, create_session, end_session, create_document, load_theme, set_theme_variant, set_background, list_documents, current_context, export_svg, render_document, render_svg, import_svg, add_rect, add_circle, add_line, add_path, add_paths, add_text, create_group, add_image, translate_node, rotate_node, scale_node, reparent, duplicate, find, outline, describe_node, boolean, offset_path, add_variable_width_path, add_squircle, add_rounded_polygon, add_pill, define_clip, define_mask, apply_clip, apply_mask, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, add_labels, add_callout, add_legend, measure_text, text_to_path, list_fonts, add_math, add_attribution, audit_document, validate_svg, wikibase-add-statement, list_styles, set_description, set_document_metadata, apply_styles]
 ---
 Export root: `/exports`
 
@@ -63,6 +63,19 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 - **A moving figure is still the same figure.** The ground, the labels and every static
   annotation keep the still's style; motion changes position, opacity or stroke extent, not
   the design language.
+
+### Theme classes and roles — read the document, not the source
+
+After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
+`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+"caption"`.
+
+The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
+order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
+**Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
+styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+authoritative.
 
 ## Workflow
 
@@ -178,12 +191,19 @@ parameters) — the computed values go into the tool calls.
 6. Fix the `File:` title (kebab-case), then add the built-in credit with `svg-mcp_add_attribution` per
    BUILT-IN AUTHORSHIP. Own work, redrawn port and derivative port each have their own call;
    the credit must be in the SVG before audit/export.
+6b. Add metadata/accessibility before the audit:
+   - `svg-mcp_set_document_metadata(document_id, title=…, creator="Rong Martin-Siebler ZHOU and Veramiko AI", date=YYYY-MM-DD)`
+     writes the document title/RDF metadata.
+   - `svg-mcp_set_description(document_id, target="id:<root-id>", text=…)` adds the root
+     `<desc>` long description. Get the root id from `svg-mcp_outline(document_id, depth=1)`;
+     `target` must be an explicit handle (`id:…` / `name:…`).
 7. `svg-mcp_render_document` to see the result; iterate.
 8. `svg-mcp_audit_document` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
    math, upload-unsafe content). Fix and re-audit until `ok` is true.
-9. `svg-mcp_export_svg(document_id, path="<export root>/<kebab-case>.svg")`, then
-   `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")`; if it reports an error, fix the document and
-   export again.
+9. `svg-mcp_export_svg(document_id, path="<export root>/<kebab-case>.svg")` once the document is
+   final, then `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")`; if it reports an error,
+   fix the document and export again. `export_svg` returns the written path and byte count (pass
+   `include_svg=true` only when you genuinely need the XML) — do not export a draft.
 10. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
 
 ## TOOL CHOICE — vector illustration
@@ -304,8 +324,9 @@ Upload only after the user validates the figure and `svg-mcp_audit_document` is 
 2. **Built-in credit.** If the figure does not carry it yet, call `svg-mcp_add_attribution`
    with that `File:` URL per BUILT-IN AUTHORSHIP (own work, redrawn port or derivative port).
    Re-export after adding it.
-3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`. The server writes
-   the file into the shared export directory; `execute_code` never writes the SVG.
+3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")` once the
+   document is final. The server writes the file into the shared export directory and returns the
+   path + byte count (not the XML unless `include_svg=true`); `execute_code` never writes the SVG.
 4. **Validate.** `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")` — it must report no error.
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map;

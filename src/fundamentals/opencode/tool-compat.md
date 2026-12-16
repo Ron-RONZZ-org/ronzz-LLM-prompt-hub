@@ -6,3 +6,8 @@ The shared prompt names tools exactly as registered. In opencode they are native
 - The shared prompt may mention Open WebUI slash commands (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-ronzzwikibase`); in opencode, tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
 - All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
+
+
+- Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
+  signatures: use the registered tools and the documented arguments. Theme classes come from
+  `svg-mcp_list_styles(document_id)`; if a tool is missing from your catalog it is not allowed.

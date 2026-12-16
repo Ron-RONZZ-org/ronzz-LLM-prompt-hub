@@ -11,6 +11,7 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+{{opencode_mcp_permissions:veramiko-illustrator}}
 ---
 
 Export root: `/veramiko` (shared preview volume; container path `~/tmp/veramiko`)

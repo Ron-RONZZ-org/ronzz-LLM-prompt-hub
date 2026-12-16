@@ -73,6 +73,8 @@ CONFIG_RUNTIME_ENTRIES = {
 
 # {{include:path/without/extension}} — expanded
 INCLUDE_DIRECTIVE_RE = re.compile(r"\{\{include:([^{}]*)\}\}")
+# {{opencode_mcp_permissions:veramiko-animator}} — generated opencode permission list
+OPENCODE_PERMISSIONS_RE = re.compile(r"\{\{opencode_mcp_permissions:([A-Za-z0-9_.-]+)\}\}")
 # {{!include:path/without/extension}} — literal text (escape hatch, rendered as-is)
 LITERAL_DIRECTIVE_RE = re.compile(r"\{\{!include:[^{}]*\}\}")
 
@@ -356,6 +358,82 @@ def build_file(source: Path) -> str:
     return GENERATED_HEADER.format(source=source.relative_to(ROOT)) + "".join(parts)
 
 
+def _frontmatter_flat_list(frontmatter: str, key: str) -> list[str]:
+    """Read one flat ``key: [a, b]`` line from a system-prompt frontmatter block."""
+    match = re.search(rf"^{re.escape(key)}:\s*\[(.*?)\]\s*$", frontmatter, re.M)
+    if match is None:
+        return []
+    return [item.strip().strip("\"'") for item in match.group(1).split(",") if item.strip()]
+
+
+def collect_mcp_server_names() -> list[str]:
+    """MCP server keys from src/opencode/opencode.jsonc (simple indentation scan)."""
+    path = CONFIG_SRC / "opencode.jsonc"
+    if not path.is_file():
+        return []
+    names: list[str] = []
+    in_mcp = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not in_mcp:
+            if re.match(r'^\s*"mcp"\s*:\s*\{\s*$', line):
+                in_mcp = True
+            continue
+        if re.match(r"^  \}[,]?\s*$", line):
+            break
+        match = re.match(r'^\s{4}"([A-Za-z0-9_-]+)"\s*:\s*\{', line)
+        if match:
+            names.append(match.group(1))
+    return names
+
+
+def opencode_mcp_permissions(model: str) -> str:
+    """Render opencode permission rules from the model's Open WebUI tool metadata.
+
+    The Open WebUI model frontmatter is the single source of truth: its
+    ``tool_ids`` select the MCP servers and ``tool_filter`` lists the bare
+    tool names. Opencode denies every known MCP server wildcard and then allows
+    only the filtered tool names on the model's own servers; the last matching
+    rule wins.
+    """
+    prompt = SRC / "system-prompt" / f"{model}.md"
+    if not prompt.is_file():
+        raise BuildError(
+            f"opencode MCP permissions source not found: {fmt_path(prompt)} "
+            f"(for {{{{opencode_mcp_permissions:{model}}}}})"
+        )
+    text = prompt.read_text(encoding="utf-8")
+    fm_match = FRONTMATTER_RE.match(text)
+    if fm_match is None:
+        raise BuildError(f"{fmt_path(prompt)}: missing frontmatter for MCP permissions")
+    frontmatter = "\n".join(fm_match.group(0).splitlines()[1:-1])
+    tool_ids = _frontmatter_flat_list(frontmatter, "tool_ids")
+    server_ids = [
+        tool_id[len("server:mcp:"):]
+        for tool_id in tool_ids
+        if tool_id.startswith("server:mcp:")
+    ]
+    tool_filter = _frontmatter_flat_list(frontmatter, "tool_filter")
+    servers = collect_mcp_server_names()
+    for server in server_ids:
+        if server not in servers:
+            servers.append(server)
+    lines: list[str] = []
+    for server in servers:
+        lines.extend([
+            f'  - action: "{server}_*"',
+            '    resource: "*"',
+            "    effect: deny",
+        ])
+    for server in server_ids:
+        for tool in tool_filter:
+            lines.extend([
+                f'  - action: "{server}_{tool}"',
+                '    resource: "*"',
+                "    effect: allow",
+            ])
+    return "\n".join(lines)
+
+
 def build_config_file(source: Path) -> str:
     """Expand a config-tree source file (src/opencode/*).
 
@@ -376,7 +454,11 @@ def build_config_file(source: Path) -> str:
                                          source.relative_to(ROOT), (source.resolve(),)))
             else:
                 parts.append(seg)
-        return "".join(parts)
+        rendered = "".join(parts)
+        rendered = OPENCODE_PERMISSIONS_RE.sub(
+            lambda match: opencode_mcp_permissions(match.group(1)), rendered
+        )
+        return rendered
     return source.read_text(encoding="utf-8")
 
 

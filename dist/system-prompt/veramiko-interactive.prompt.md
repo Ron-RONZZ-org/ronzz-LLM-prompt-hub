@@ -64,6 +64,19 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   annotation keep the still's style; motion changes position, opacity or stroke extent, not
   the design language.
 
+### Theme classes and roles — read the document, not the source
+
+After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
+`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+"caption"`.
+
+The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
+order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
+**Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
+styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+authoritative.
+
 ## Workflow
 
 ### Sources

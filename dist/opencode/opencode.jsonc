@@ -1,70 +1,50 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // ronzz.ORG org-wide opencode config (generated from src/opencode/).
-  // Personal secrets never live here or in any repo: opencode's auth.json and
-  // ~/.local/share/opencode/.secrets/ hold the keys. {env:HOME} interpolates
-  // at load time, so this file stays machine-independent.
   "plugins": [
     "./plugins/mcp-daemon",
     "./plugins/veramiko-preview"
   ],
   "mcp": {
     "brave-search": {
-      // Shared HTTP daemon started by the mcp-daemon plugin on port 8124.
-      // No per-session instances — all sessions share one connection.
       "type": "remote",
       "url": "http://127.0.0.1:8124/mcp",
       "enabled": true
     },
     "context7": {
-      // Local proxy reads the API key from a file (never the config).
-      // Key file: ~/.local/share/opencode/.secrets/context7-api-key — outside
-      // every repository, so a git checkout can never carry it.
       "type": "local",
-      "command": ["node", "{env:HOME}/.config/opencode/context7-mcp-proxy.mjs"],
+      "command": [
+        "node",
+        "{env:HOME}/.config/opencode/context7-mcp-proxy.mjs"
+      ],
       "environment": {
         "CONTEXT7_API_KEY_FILE": "{env:HOME}/.local/share/opencode/.secrets/context7-api-key"
       },
-      "enabled": true,
+      "enabled": false,
       "timeout": 30000
     },
     "gortex": {
-      // Gortex: single-binary Go daemon for multi-repo code intelligence.
-      // One daemon for all repos (~64 MiB) vs serena's ~600 MB per instance.
-      // Tree-sitter based, 100+ MCP tools, session isolation, structured memories.
-      // https://github.com/zzet/gortex
       "type": "local",
-      "command": ["gortex", "mcp"],
-      "enabled": true,
+      "command": [
+        "gortex",
+        "mcp"
+      ],
+      "enabled": false,
       "timeout": 30000
     },
     "mediawiki-mcp": {
-      // Wikibase (wikibase.ronzz.org) read/write access. Desktop uses the
-      // local clone; the server override points at the shared
-      // mediawiki-mcp-writer container. The name matches the Open WebUI
-      // connection id so tool names (mediawiki-mcp_get-page) are identical.
-      // Fork of ProfessionalWiki/MediaWiki-MCP-Server with the
-      // EmbeddableContent + WikibaseCitation extension packs:
-      // https://github.com/Ron-RONZZ-org/mediawiki-mcp-server
-      // Clone at ~/repo/mediawiki-mcp-server; `npm run build` after pulls.
-      "type": "local",
-      "command": ["node", "{env:HOME}/repo/mediawiki-mcp-server/dist/index.js"],
-      "environment": {
-        "CONFIG": "{env:HOME}/.config/mediawiki-mcp/ronzz-wikibase.json"
-      },
+      "type": "remote",
+      "url": "http://mediawiki-mcp-writer:8080/mcp",
+      "oauth": false,
       "codemode": false,
       "enabled": true,
       "timeout": 30000
     },
-    // Server-only Veramiko drawing/tool MCPs (enabled by the serve config
-    // override, which points at the shared OWUI containers on openwebui_default).
-    // codemode:false keeps native tool names identical to the shared prompts.
     "svg-mcp": {
       "type": "remote",
       "url": "http://svg-mcp:8000/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": true,
       "timeout": 30000
     },
     "pdf-figures": {
@@ -72,7 +52,7 @@
       "url": "http://pdf-figures:8000/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": true,
       "timeout": 30000
     },
     "uml-mcp": {
@@ -80,7 +60,7 @@
       "url": "http://uml-mcp:8000/mcp/",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": true,
       "timeout": 30000
     },
     "playwright": {
@@ -88,30 +68,38 @@
       "url": "http://playwright-mcp:8931/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": true,
+      "timeout": 60000
+    },
+    "freecad-ai": {
+      "type": "remote",
+      "url": "http://ronzz-linux-server-2:3000/mcp",
+      "headers": {
+        "Authorization": "Bearer yv0mn54Xv4h34mwruYDz--CSUS6xNBOp30o7EvMtVwU"
+      },
+      "enabled": true,
       "timeout": 60000
     }
   },
   "provider": {
     "openrouter": {
       "models": {
-        // Pin DeepSeek V4 Flash to DigitalOcean's endpoint.
-        // allow_fallbacks: false = hard pin; if DigitalOcean is down the request errors.
-        // Set to true to fall back to other providers when DigitalOcean is unavailable.
         "deepseek/deepseek-v4-flash": {
           "options": {
             "provider": {
-              "order": ["DigitalOcean"],
+              "order": [
+                "DigitalOcean"
+              ],
               "allow_fallbacks": false
             }
           }
         },
-        // Same hard pin for the other deepseek-v4-flash IDs users can select:
-        // the dated checkpoint and the OpenRouter "~" auto-routing alias.
         "deepseek/deepseek-v4-flash-0731": {
           "options": {
             "provider": {
-              "order": ["DigitalOcean"],
+              "order": [
+                "DigitalOcean"
+              ],
               "allow_fallbacks": false
             }
           }
@@ -119,7 +107,9 @@
         "~deepseek/deepseek-v4-flash-latest": {
           "options": {
             "provider": {
-              "order": ["DigitalOcean"],
+              "order": [
+                "DigitalOcean"
+              ],
               "allow_fallbacks": false
             }
           }
@@ -127,63 +117,58 @@
       }
     }
   },
-
   "experimental": {
-    // Global timeout for MCP requests (ms). Mitigates transient listTools()
-    // failures in opencode serve+attach mode that permanently remove MCP
-    // clients from state.clients with no retry.
     "mcp_timeout": 30000
   },
-
   "permission": {
-    // Worktrees use opencode v2 core tools (opencode_worktree_*);
-    // worktree removal is gated by the built-in `edit` permission.
     "bash": {
-      // Destructive commands — agent must ask for approval:
-      "git reset --hard*": "ask",         // destroys all uncommitted local work
-      "git push --force*": "ask",          // overwrites remote history
-      "git push -f*": "ask",               // same, short form
-      "git clean -f*": "ask",              // deletes untracked files/folders
-      "git checkout -- *": "ask",          // discards working tree changes
-      // Branch switching — ask (use "git worktree add" instead; multiple agents run concurrently)
-      "git checkout -B*": "ask",          // force creates AND switches
-      // Destructive stash operations — ask (modifies working tree shared by all agents)
+      "git reset --hard*": "ask",
+      "git push --force*": "ask",
+      "git push -f*": "ask",
+      "git clean -f*": "ask",
+      "git checkout -- *": "ask",
+      "git checkout ": "ask",
+      "git checkout -b*": "ask",
+      "git checkout -B*": "ask",
+      "git switch *": "ask",
       "git stash drop*": "ask",
       "git stash clear*": "ask",
       "git stash pop*": "ask",
       "git stash apply*": "ask",
-      // Worktree operations (safe — isolated dirs, no branch-switching on main)
-      "git worktree add*": "allow",        // creates isolated worktree — safe
-      "git rm -r*": "ask",                 // removes files from both disk and git
-      "git filter-branch*": "ask",         // repo-wide history rewrite (nuclear)
-      "git branch -D*": "ask",             // force-deletes branches
-      "docker system prune -af*": "ask",   // nukes all containers, images, networks
-      "docker system prune --all*": "ask", // same, long flag form
-      "docker rm -f *": "ask",             // force-removes containers
-      "docker rmi -f *": "ask",            // force-removes images
-      "docker volume rm -f *": "ask",      // destroys all volumes with data
-      "find . -delete*": "ask",            // bulk deletion via find
-      "find . -exec rm*": "ask",           // same, alternative syntax
-      "sudo *": "ask",                     // any sudo command (escalation)
-      "chmod -R 0*": "ask",                // locks all files in a directory
-      "chown -R*": "ask",                  // bulk ownership change
-      "truncate -s 0*": "ask",             // truncates files to zero bytes
-      "dd if=/dev/zero of=*": "ask",       // zeroes out files or disks
-      "rm -*f*": "ask",                    // classic filesystem nuke (covers -rf, -fr, -f)
-      "pkill*": "ask",                     // kills processes by name/pattern — inherently imprecise
-      "killall*": "ask",                   // same, different tool
-      "kill -9*": "ask",                   // SIGKILL by PID — can't be caught, data-loss risk
-      // Allow rm on tmp dirs without prompting (last-match-wins after the broad rm rules above)
+      "git worktree add*": "allow",
+      "git worktree remove*": "ask",
+      "git worktree prune*": "ask",
+      "git restore .": "ask",
+      "git rm -r*": "ask",
+      "git rebase *": "ask",
+      "git filter-branch*": "ask",
+      "git branch -D*": "ask",
+      "docker system prune -af*": "ask",
+      "docker system prune --all*": "ask",
+      "docker rm -f *": "ask",
+      "docker rmi -f *": "ask",
+      "docker volume rm -f *": "ask",
+      "find . -delete*": "ask",
+      "find . -exec rm*": "ask",
+      "sudo *": "ask",
+      "chmod -R 0*": "ask",
+      "chown -R*": "ask",
+      "truncate -s 0*": "ask",
+      "dd if=/dev/zero of=*": "ask",
+      "rm -*f*": "ask",
+      "pkill*": "ask",
+      "killall*": "ask",
+      "kill -9*": "ask",
       "rm * /tmp/**": "allow",
       "rm * ~/.local/share/opencode/worktree/**": "allow",
       "rm * ~/.opencode/browser-profile/**": "allow"
     },
     "external_directory": {
       "*": "ask",
-      "/proc/**": "allow", // Read-only runtime introspection (/proc is a kernel interface, not a data dir)
+      "/proc/**": "allow",
       "/tmp/**": "allow",
       "**/.ssh/**": "allow",
-      "~": "allow", // container home (mounted from host /opt/opencode/home)
+      "~": "allow",
       "~/*": "allow",
       "~/**": "allow",
       "~/.local/**": "allow",
@@ -200,17 +185,10 @@
       "*": "allow"
     }
   },
-
   "default_agent": "copilot",
-  // Default model for all agents — DeepSeek direct API (key in auth.json).
-  // v2 model catalog ID: deepseek/deepseek-flash (v1 used deepseek-v4-flash).
   "model": "deepseek/deepseek-flash",
-  // Lightweight tasks (title generation, etc.) — use opencode's free model
-  // instead of auto-deriving a small model from the main provider's pool.
   "small_model": "opencode/deepseek-v4.1-flash-free",
   "agent": {
-    // All other agents inherit the global "model" above; only exceptions are
-    // listed here.
     "githubber": {
       "model": "github-copilot/auto"
     },

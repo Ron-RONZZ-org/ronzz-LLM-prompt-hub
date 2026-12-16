@@ -8,8 +8,9 @@ Upload only after the user validates the figure and `svg-mcp_audit_document` is 
 2. **Built-in credit.** If the figure does not carry it yet, call `svg-mcp_add_attribution`
    with that `File:` URL per BUILT-IN AUTHORSHIP (own work, redrawn port or derivative port).
    Re-export after adding it.
-3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`. The server writes
-   the file into the shared export directory; `execute_code` never writes the SVG.
+3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")` once the
+   document is final. The server writes the file into the shared export directory and returns the
+   path + byte count (not the XML unless `include_svg=true`); `execute_code` never writes the SVG.
 4. **Validate.** `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")` — it must report no error.
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map;

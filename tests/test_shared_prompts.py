@@ -22,6 +22,66 @@ GENERATED_HEADER_RE = re.compile(r"\A(?:<!--[^\n]*-->\n)*\n?")
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 
 
+def inline_list(value: str | None) -> list[str]:
+    if not value:
+        return []
+    match = re.match(r"^\[(.*)\]$", value.strip())
+    if match is None:
+        return []
+    return [item.strip().strip("'\"") for item in match.group(1).split(",") if item.strip()]
+
+
+def frontmatter_fields(frontmatter: str) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    for line in frontmatter.splitlines():
+        if ":" in line and not line.startswith(" "):
+            key, _, value = line.partition(":")
+            fields[key.strip()] = value.strip()
+    return fields
+
+
+def parse_permissions(frontmatter: str) -> list[tuple[str, str, str]]:
+    rules: list[tuple[str, str, str]] = []
+    lines = frontmatter.splitlines()
+    in_permissions = False
+    current: dict[str, str] = {}
+    for line in lines:
+        if line.strip() == "permissions:":
+            in_permissions = True
+            continue
+        if not in_permissions:
+            continue
+        if line.startswith("---"):
+            break
+        if line.startswith("  - action:"):
+            if current:
+                rules.append((current.get("action", ""), current.get("resource", ""), current.get("effect", "")))
+            current = {"action": line.split(":", 1)[1].strip().strip("'\"")}
+        elif line.startswith("    ") and ":" in line and current:
+            key, _, value = line.strip().partition(":")
+            current[key.strip()] = value.strip().strip("'\"")
+    if current:
+        rules.append((current.get("action", ""), current.get("resource", ""), current.get("effect", "")))
+    return rules
+
+
+def mcp_servers_from_config() -> list[str]:
+    text = (SRC / "opencode" / "opencode.jsonc").read_text(encoding="utf-8")
+    names: list[str] = []
+    in_mcp = False
+    for line in text.splitlines():
+        if not in_mcp:
+            if re.match(r'^\s*"mcp"\s*:\s*\{\s*$', line):
+                in_mcp = True
+            continue
+        if re.match(r"^  \}[,]?\s*$", line):
+            break
+        match = re.match(r'^\s{4}"([A-Za-z0-9_-]+)"\s*:\s*\{', line)
+        if match:
+            names.append(match.group(1))
+    return names
+
+
 def split_frontmatter(text: str) -> tuple[str, str]:
     text = GENERATED_HEADER_RE.sub("", text, count=1)
     match = FRONTMATTER_RE.match(text)
@@ -76,6 +136,54 @@ class SharedPrompts(unittest.TestCase):
             ):
                 if forbidden in body:
                     problems.append(f"{path.name}: Open WebUI-only section leaked: {forbidden}")
+            if "{{opencode_mcp_permissions" in frontmatter:
+                problems.append(f"{path.name}: unexpanded permission directive")
+        self.assertEqual(problems, [], "\n".join(problems))
+
+    def test_opencode_agents_filter_mcp_tools_like_owui(self):
+        problems: list[str] = []
+        known_servers = set(mcp_servers_from_config())
+        for model in MODELS:
+            owui_path = SRC / "system-prompt" / f"veramiko-{model}.md"
+            owui_fm, _ = split_frontmatter(owui_path.read_text(encoding="utf-8"))
+            fields = frontmatter_fields(owui_fm)
+            server_ids = [
+                item[len("server:mcp:"):]
+                for item in inline_list(fields.get("tool_ids"))
+                if item.startswith("server:mcp:")
+            ]
+            allowed_raw = set(inline_list(fields.get("tool_filter")))
+            agent_path = DIST / "opencode" / "agents" / f"{model}.md"
+            agent_fm, _ = split_frontmatter(agent_path.read_text(encoding="utf-8"))
+            rules = parse_permissions(agent_fm)
+            actions = [(a, e) for a, _r, e in rules]
+            for server in known_servers | set(server_ids):
+                deny_index = next(
+                    (i for i, (a, e) in enumerate(actions) if a == f"{server}_*" and e == "deny"),
+                    None,
+                )
+                if deny_index is None:
+                    problems.append(f"{model}: missing deny rule for {server}_*")
+                    continue
+                if server not in server_ids:
+                    continue
+                for tool in sorted(allowed_raw):
+                    name = f"{server}_{tool}"
+                    allow_index = next(
+                        (i for i, (a, e) in enumerate(actions) if a == name and e == "allow"),
+                        None,
+                    )
+                    if allow_index is None:
+                        problems.append(f"{model}: missing allow rule for {name}")
+                    elif allow_index < deny_index:
+                        problems.append(f"{model}: allow rule for {name} appears before its server deny")
+                for action, effect in actions:
+                    if effect != "allow":
+                        continue
+                    if action.startswith(f"{server}_") and action != f"{server}_*":
+                        raw = action[len(server) + 1:]
+                        if raw not in allowed_raw:
+                            problems.append(f"{model}: allows {action} not in OWUI tool_filter")
         self.assertEqual(problems, [], "\n".join(problems))
 
 

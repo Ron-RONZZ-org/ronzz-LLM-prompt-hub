@@ -11,6 +11,7 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+{{opencode_mcp_permissions:veramiko-geogebra}}
 ---
 
 Export root: `/veramiko` (shared preview volume; container path `~/tmp/veramiko`)

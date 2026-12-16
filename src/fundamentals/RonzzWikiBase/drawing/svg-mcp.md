@@ -28,10 +28,17 @@ parameters) — the computed values go into the tool calls.
 6. Fix the `File:` title (kebab-case), then add the built-in credit with `svg-mcp_add_attribution` per
    BUILT-IN AUTHORSHIP. Own work, redrawn port and derivative port each have their own call;
    the credit must be in the SVG before audit/export.
+6b. Add metadata/accessibility before the audit:
+   - `svg-mcp_set_document_metadata(document_id, title=…, creator="Rong Martin-Siebler ZHOU and Veramiko AI", date=YYYY-MM-DD)`
+     writes the document title/RDF metadata.
+   - `svg-mcp_set_description(document_id, target="id:<root-id>", text=…)` adds the root
+     `<desc>` long description. Get the root id from `svg-mcp_outline(document_id, depth=1)`;
+     `target` must be an explicit handle (`id:…` / `name:…`).
 7. `svg-mcp_render_document` to see the result; iterate.
 8. `svg-mcp_audit_document` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
    math, upload-unsafe content). Fix and re-audit until `ok` is true.
-9. `svg-mcp_export_svg(document_id, path="<export root>/<kebab-case>.svg")`, then
-   `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")`; if it reports an error, fix the document and
-   export again.
+9. `svg-mcp_export_svg(document_id, path="<export root>/<kebab-case>.svg")` once the document is
+   final, then `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")`; if it reports an error,
+   fix the document and export again. `export_svg` returns the written path and byte count (pass
+   `include_svg=true` only when you genuinely need the XML) — do not export a draft.
 10. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.

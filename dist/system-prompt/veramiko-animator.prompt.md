@@ -8,7 +8,7 @@ tags: [Animation, SVG, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:svg-mcp, server:mcp:mediawiki-mcp]
-tool_filter: [create_session, end_session, create_document, list_documents, current_context, load_theme, set_theme_variant, set_background, import_svg, export_svg, render_document, render_filmstrip, audit_document, validate_svg, image-search, fetch-media, add_rect, add_circle, add_line, add_path, add_paths, add_text, create_group, add_image, add_squircle, add_pill, add_rounded_polygon, boolean, offset_path, add_variable_width_path, translate_node, rotate_node, scale_node, reparent, duplicate, delete_node, delete_nodes, edit_text, restyle, find, outline, describe_node, get_bbox, measure_text, list_fonts, text_to_path, add_labels, add_callout, add_legend, add_math, add_attribution, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, define_clip, define_mask, apply_clip, apply_mask, add_animation, add_smil_animation, list_animations, delete_animation, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement]
+tool_filter: [create_session, end_session, create_document, list_documents, current_context, load_theme, set_theme_variant, set_background, import_svg, export_svg, render_document, render_filmstrip, audit_document, validate_svg, image-search, fetch-media, add_rect, add_circle, add_line, add_path, add_paths, add_text, create_group, add_image, add_squircle, add_pill, add_rounded_polygon, boolean, offset_path, add_variable_width_path, translate_node, rotate_node, scale_node, reparent, duplicate, delete_node, delete_nodes, edit_text, restyle, find, outline, describe_node, get_bbox, measure_text, list_fonts, text_to_path, add_labels, add_callout, add_legend, add_math, add_attribution, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, define_clip, define_mask, apply_clip, apply_mask, add_animation, add_smil_animation, list_animations, delete_animation, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement, list_styles, set_description, set_document_metadata, apply_styles]
 ---
 Export root: `/exports`
 
@@ -66,6 +66,19 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   annotation keep the still's style; motion changes position, opacity or stroke extent, not
   the design language.
 
+### Theme classes and roles — read the document, not the source
+
+After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
+`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+"caption"`.
+
+The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
+order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
+**Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
+styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+authoritative.
+
 ## Workflow
 
 1. `svg-mcp_create_session()` once. If the user supplies a figure (a chat image, an exported SVG, a `File:` on the wiki), `svg-mcp_import_svg(path=…)` it and animate the real nodes — do not rebuild it. Otherwise `svg-mcp_create_document(width, height)` and build a simple schematic with the primitives.
@@ -74,7 +87,7 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 3. Finish the still first: primitives or imports, `svg-mcp_add_labels` for labels, `svg-mcp_add_math` for symbols, `svg-mcp_render_document` to **look at it**. Motion of a wrong drawing is a wrong animation.
 4. `svg-mcp_add_animation` per moving part (or per staggered group), with the timing table in RECIPES. Use `svg-mcp_add_smil_animation` only for a motion path or where CSS cannot express the transform.
 5. `svg-mcp_render_filmstrip(document_id, frames=6)` and **look at the strip**. Iterate on the motion until it reads; use `svg-mcp_render_document(..., at=seconds)` for one exact instant.
-6. `svg-mcp_audit_document` — every error is fatal; fix and re-audit until `ok`. Motion warnings (`motion-loop-jump`, `motion-off-canvas`, `motion-text-travel`) are real defects; fix them or say why you kept them.
+6. `svg-mcp_audit_document` — every error is fatal; fix and re-audit until `ok`. Motion warnings (`motion-loop-jump`, `motion-off-canvas`, `motion-text-travel`, `motion-scale-origin`) are real defects; fix them or say why you kept them. `motion-many` is advisory for one coherent state.
 7. On validation, upload per UPLOAD TO RONZZWIKIBASE.
 
 ## TOOL CHOICE — motion
@@ -247,7 +260,21 @@ add_animation(
 must close — the last frame equals the first — and `svg-mcp_audit_document` warns when it does not
 (`motion-loop-jump`). `direction="alternate"` closes automatically.
 
-### 7. Camera pan / zoom (large scene, small viewport)
+### 7. Bars and gauges — scale from the anchor
+
+CSS `scaleY` / `scaleX` scales about `transform_origin`, which defaults to the node's centre.
+A bar scaled about its centre drifts off its baseline. Set the anchor explicitly:
+
+```text
+add_animation(targets="bar1", duration="2.4s", direction="alternate", easing="ease-in-out",
+              transform_origin=[bar_center_x, baseline_y],
+              keyframes=[{"offset": "from", "properties": {"transform": "scaleY(1)"}},
+                         {"offset": "to",   "properties": {"transform": "scaleY(0.6)"}}])
+```
+For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[left_x, y_center]`.
+`svg-mcp_audit_document` warns `motion-scale-origin` when a `<rect>` scales about its centre.
+
+### 8. Camera pan / zoom (large scene, small viewport)
 
 Animate one group's transform; keep the travel small (a 5–10 % push reads as production value,
 a full sweep reads as a slide deck) and clip the canvas.
@@ -272,7 +299,10 @@ not a figure.
 - Text does not move while it is being read; move the frame, not the labels.
 - No sampled frame has an element half off the canvas (`motion-off-canvas`).
 - `svg-mcp_render_filmstrip` was looked at, not just `svg-mcp_render_document`.
-- `svg-mcp_audit_document` reports no error.
+- Bars/gauges scale from their baseline/edge (`motion-scale-origin` absent); the first and last
+  frames sit on the same axis.
+- `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
+  (reduce >4 unrelated tracks), and any warning you keep is stated in the report.
 
 ### Sources
 
@@ -306,8 +336,9 @@ Upload only after the user validates the figure and `svg-mcp_audit_document` is 
 2. **Built-in credit.** If the figure does not carry it yet, call `svg-mcp_add_attribution`
    with that `File:` URL per BUILT-IN AUTHORSHIP (own work, redrawn port or derivative port).
    Re-export after adding it.
-3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`. The server writes
-   the file into the shared export directory; `execute_code` never writes the SVG.
+3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")` once the
+   document is final. The server writes the file into the shared export directory and returns the
+   path + byte count (not the XML unless `include_svg=true`); `execute_code` never writes the SVG.
 4. **Validate.** `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")` — it must report no error.
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map;

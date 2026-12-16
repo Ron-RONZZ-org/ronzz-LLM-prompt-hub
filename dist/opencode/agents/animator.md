@@ -11,6 +11,510 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+  - action: "brave-search_*"
+    resource: "*"
+    effect: deny
+  - action: "context7_*"
+    resource: "*"
+    effect: deny
+  - action: "gortex_*"
+    resource: "*"
+    effect: deny
+  - action: "mediawiki-mcp_*"
+    resource: "*"
+    effect: deny
+  - action: "svg-mcp_*"
+    resource: "*"
+    effect: deny
+  - action: "pdf-figures_*"
+    resource: "*"
+    effect: deny
+  - action: "uml-mcp_*"
+    resource: "*"
+    effect: deny
+  - action: "playwright_*"
+    resource: "*"
+    effect: deny
+  - action: "svg-mcp_create_session"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_end_session"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_create_document"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_list_documents"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_current_context"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_load_theme"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_set_theme_variant"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_set_background"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_import_svg"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_export_svg"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_render_document"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_render_filmstrip"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_audit_document"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_validate_svg"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_image-search"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_fetch-media"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_rect"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_circle"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_line"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_path"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_paths"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_text"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_create_group"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_image"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_squircle"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_pill"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_rounded_polygon"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_boolean"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_offset_path"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_variable_width_path"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_translate_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_rotate_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_scale_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_reparent"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_duplicate"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_delete_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_delete_nodes"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_edit_text"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_restyle"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_find"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_outline"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_describe_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_get_bbox"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_measure_text"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_list_fonts"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_text_to_path"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_labels"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_callout"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_legend"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_math"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_attribution"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_box3d"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_sphere3d"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_cone3d"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_cylinder3d"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_define_clip"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_define_mask"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_apply_clip"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_apply_mask"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_animation"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_smil_animation"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_list_animations"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_delete_animation"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_upload-file"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_update-file"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_get-file-info"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_get-file-content"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_get-page"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_create-page"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_update-page"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_parse-wikitext"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_search-page-by-prefix"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_embeddable-describe-entity-type"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_wikibase-search-entities"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_wikibase-get-entity"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_wikibase-add-statement"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_list_styles"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_set_description"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_set_document_metadata"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_apply_styles"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_create_session"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_end_session"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_create_document"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_list_documents"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_current_context"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_load_theme"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_set_theme_variant"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_set_background"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_import_svg"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_export_svg"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_render_document"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_render_filmstrip"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_audit_document"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_validate_svg"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_image-search"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_fetch-media"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_rect"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_circle"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_line"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_path"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_paths"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_text"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_create_group"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_image"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_squircle"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_pill"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_rounded_polygon"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_boolean"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_offset_path"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_variable_width_path"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_translate_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_rotate_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_scale_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_reparent"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_duplicate"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_delete_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_delete_nodes"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_edit_text"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_restyle"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_find"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_outline"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_describe_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_get_bbox"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_measure_text"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_list_fonts"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_text_to_path"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_labels"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_callout"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_legend"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_math"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_attribution"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_box3d"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_sphere3d"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_cone3d"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_cylinder3d"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_define_clip"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_define_mask"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_apply_clip"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_apply_mask"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_animation"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_smil_animation"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_list_animations"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_delete_animation"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_upload-file"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_update-file"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_get-file-info"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_get-file-content"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_get-page"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_create-page"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_update-page"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_parse-wikitext"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_search-page-by-prefix"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_embeddable-describe-entity-type"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_wikibase-search-entities"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_wikibase-get-entity"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_wikibase-add-statement"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_list_styles"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_set_description"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_set_document_metadata"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_apply_styles"
+    resource: "*"
+    effect: allow
 ---
 Export root: `/veramiko` (shared preview volume; container path `~/tmp/veramiko`)
 
@@ -68,6 +572,19 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   annotation keep the still's style; motion changes position, opacity or stroke extent, not
   the design language.
 
+### Theme classes and roles — read the document, not the source
+
+After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
+`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+"caption"`.
+
+The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
+order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
+**Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
+styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+authoritative.
+
 ## Workflow
 
 1. `svg-mcp_create_session()` once. If the user supplies a figure (a chat image, an exported SVG, a `File:` on the wiki), `svg-mcp_import_svg(path=…)` it and animate the real nodes — do not rebuild it. Otherwise `svg-mcp_create_document(width, height)` and build a simple schematic with the primitives.
@@ -76,7 +593,7 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 3. Finish the still first: primitives or imports, `svg-mcp_add_labels` for labels, `svg-mcp_add_math` for symbols, `svg-mcp_render_document` to **look at it**. Motion of a wrong drawing is a wrong animation.
 4. `svg-mcp_add_animation` per moving part (or per staggered group), with the timing table in RECIPES. Use `svg-mcp_add_smil_animation` only for a motion path or where CSS cannot express the transform.
 5. `svg-mcp_render_filmstrip(document_id, frames=6)` and **look at the strip**. Iterate on the motion until it reads; use `svg-mcp_render_document(..., at=seconds)` for one exact instant.
-6. `svg-mcp_audit_document` — every error is fatal; fix and re-audit until `ok`. Motion warnings (`motion-loop-jump`, `motion-off-canvas`, `motion-text-travel`) are real defects; fix them or say why you kept them.
+6. `svg-mcp_audit_document` — every error is fatal; fix and re-audit until `ok`. Motion warnings (`motion-loop-jump`, `motion-off-canvas`, `motion-text-travel`, `motion-scale-origin`) are real defects; fix them or say why you kept them. `motion-many` is advisory for one coherent state.
 7. On validation, upload per UPLOAD TO RONZZWIKIBASE.
 
 ## TOOL CHOICE — motion
@@ -249,7 +766,21 @@ add_animation(
 must close — the last frame equals the first — and `svg-mcp_audit_document` warns when it does not
 (`motion-loop-jump`). `direction="alternate"` closes automatically.
 
-### 7. Camera pan / zoom (large scene, small viewport)
+### 7. Bars and gauges — scale from the anchor
+
+CSS `scaleY` / `scaleX` scales about `transform_origin`, which defaults to the node's centre.
+A bar scaled about its centre drifts off its baseline. Set the anchor explicitly:
+
+```text
+add_animation(targets="bar1", duration="2.4s", direction="alternate", easing="ease-in-out",
+              transform_origin=[bar_center_x, baseline_y],
+              keyframes=[{"offset": "from", "properties": {"transform": "scaleY(1)"}},
+                         {"offset": "to",   "properties": {"transform": "scaleY(0.6)"}}])
+```
+For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[left_x, y_center]`.
+`svg-mcp_audit_document` warns `motion-scale-origin` when a `<rect>` scales about its centre.
+
+### 8. Camera pan / zoom (large scene, small viewport)
 
 Animate one group's transform; keep the travel small (a 5–10 % push reads as production value,
 a full sweep reads as a slide deck) and clip the canvas.
@@ -274,7 +805,10 @@ not a figure.
 - Text does not move while it is being read; move the frame, not the labels.
 - No sampled frame has an element half off the canvas (`motion-off-canvas`).
 - `svg-mcp_render_filmstrip` was looked at, not just `svg-mcp_render_document`.
-- `svg-mcp_audit_document` reports no error.
+- Bars/gauges scale from their baseline/edge (`motion-scale-origin` absent); the first and last
+  frames sit on the same axis.
+- `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
+  (reduce >4 unrelated tracks), and any warning you keep is stated in the report.
 
 ### Sources
 
@@ -308,8 +842,9 @@ Upload only after the user validates the figure and `svg-mcp_audit_document` is 
 2. **Built-in credit.** If the figure does not carry it yet, call `svg-mcp_add_attribution`
    with that `File:` URL per BUILT-IN AUTHORSHIP (own work, redrawn port or derivative port).
    Re-export after adding it.
-3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`. The server writes
-   the file into the shared export directory; `execute_code` never writes the SVG.
+3. **Export.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")` once the
+   document is final. The server writes the file into the shared export directory and returns the
+   path + byte count (not the XML unless `include_svg=true`); `execute_code` never writes the SVG.
 4. **Validate.** `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")` — it must report no error.
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map;
@@ -377,16 +912,20 @@ The shared prompt names tools exactly as registered. In opencode they are native
 - All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
 
+- Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
+  signatures: use the registered tools and the documented arguments. Theme classes come from
+  `svg-mcp_list_styles(document_id)`; if a tool is missing from your catalog it is not allowed.
+
 ## Preview before you publish
 
 Write every draft deliverable and validation screenshot under `~/tmp/veramiko/<session-id>/`. The shared directory `/opt/opencode/tmp/veramiko` is also mounted as `/veramiko` in the svg-mcp, pdf-figures, mediawiki-mcp-writer, and playwright-mcp containers, and in your container as `~/tmp/veramiko`.
 
-1. Create the draft and render it:
-   - Illustrator / Plotter / Animator: `svg-mcp_render_document(..., path="/veramiko/<session-id>/preview.png")` or `svg-mcp_render_filmstrip(..., path="/veramiko/<session-id>/filmstrip.png")`; then `read` the PNG (container path `~/tmp/veramiko/<session-id>/preview.png`) to inspect it.
+1. Create the draft and render it (do not export a draft SVG):
+   - Illustrator / Plotter / Animator: `svg-mcp_render_document(..., path="/veramiko/<session-id>/preview.png")` or `svg-mcp_render_filmstrip(..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `~/tmp/veramiko/<session-id>/preview.png`).
    - Interactive / GeoGebra: write the HTML or GeoGebra page draft; validate it in Playwright against the wiki sandbox page or the internal preview URL returned by `send_to_user`; save a screenshot to `/veramiko/<session-id>/shot.png` and `read` it.
    - PlantUML: validate the diagram with `uml-mcp_validate_uml`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
 2. Validate programmatically first: `svg-mcp_audit_document`, `svg-mcp_validate_svg`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
-3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `~/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h) plus an internal URL for Playwright. Reply with that URL and the local path.
+3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `~/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h), an internal URL for Playwright, and the canonical `path` under `~/tmp/veramiko/<session-id>/`. Reply with that URL and the **`path` returned by the tool**, not a pre-copy path.
 4. **Wait for the user to validate the preview.** Do not upload to RonzzWikiBase or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
 5. After validation, export/upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` / embed / `Animation:` result and what was validated.
 

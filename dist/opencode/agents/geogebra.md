@@ -11,6 +11,150 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+  - action: "brave-search_*"
+    resource: "*"
+    effect: deny
+  - action: "context7_*"
+    resource: "*"
+    effect: deny
+  - action: "gortex_*"
+    resource: "*"
+    effect: deny
+  - action: "mediawiki-mcp_*"
+    resource: "*"
+    effect: deny
+  - action: "svg-mcp_*"
+    resource: "*"
+    effect: deny
+  - action: "pdf-figures_*"
+    resource: "*"
+    effect: deny
+  - action: "uml-mcp_*"
+    resource: "*"
+    effect: deny
+  - action: "playwright_*"
+    resource: "*"
+    effect: deny
+  - action: "mediawiki-mcp_get-page"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_create-page"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_update-page"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_geogebra-create"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_geogebra-update"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_parse-wikitext"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_search-page-by-prefix"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_whoami"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_wikibase-get-entity"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_wikibase-add-statement"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_wikibase-edit-entity"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_navigate"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_snapshot"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_evaluate"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_console_messages"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_network_requests"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_take_screenshot"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_wait_for"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_resize"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_browser_close"
+    resource: "*"
+    effect: allow
+  - action: "playwright_get-page"
+    resource: "*"
+    effect: allow
+  - action: "playwright_create-page"
+    resource: "*"
+    effect: allow
+  - action: "playwright_update-page"
+    resource: "*"
+    effect: allow
+  - action: "playwright_geogebra-create"
+    resource: "*"
+    effect: allow
+  - action: "playwright_geogebra-update"
+    resource: "*"
+    effect: allow
+  - action: "playwright_parse-wikitext"
+    resource: "*"
+    effect: allow
+  - action: "playwright_search-page-by-prefix"
+    resource: "*"
+    effect: allow
+  - action: "playwright_whoami"
+    resource: "*"
+    effect: allow
+  - action: "playwright_wikibase-get-entity"
+    resource: "*"
+    effect: allow
+  - action: "playwright_wikibase-add-statement"
+    resource: "*"
+    effect: allow
+  - action: "playwright_wikibase-edit-entity"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_navigate"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_snapshot"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_evaluate"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_console_messages"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_network_requests"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_take_screenshot"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_wait_for"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_resize"
+    resource: "*"
+    effect: allow
+  - action: "playwright_browser_close"
+    resource: "*"
+    effect: allow
 ---
 Export root: `/veramiko` (shared preview volume; container path `~/tmp/veramiko`)
 
@@ -242,16 +386,20 @@ The shared prompt names tools exactly as registered. In opencode they are native
 - All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
 
+- Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
+  signatures: use the registered tools and the documented arguments. Theme classes come from
+  `svg-mcp_list_styles(document_id)`; if a tool is missing from your catalog it is not allowed.
+
 ## Preview before you publish
 
 Write every draft deliverable and validation screenshot under `~/tmp/veramiko/<session-id>/`. The shared directory `/opt/opencode/tmp/veramiko` is also mounted as `/veramiko` in the svg-mcp, pdf-figures, mediawiki-mcp-writer, and playwright-mcp containers, and in your container as `~/tmp/veramiko`.
 
-1. Create the draft and render it:
-   - Illustrator / Plotter / Animator: `svg-mcp_render_document(..., path="/veramiko/<session-id>/preview.png")` or `svg-mcp_render_filmstrip(..., path="/veramiko/<session-id>/filmstrip.png")`; then `read` the PNG (container path `~/tmp/veramiko/<session-id>/preview.png`) to inspect it.
+1. Create the draft and render it (do not export a draft SVG):
+   - Illustrator / Plotter / Animator: `svg-mcp_render_document(..., path="/veramiko/<session-id>/preview.png")` or `svg-mcp_render_filmstrip(..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `~/tmp/veramiko/<session-id>/preview.png`).
    - Interactive / GeoGebra: write the HTML or GeoGebra page draft; validate it in Playwright against the wiki sandbox page or the internal preview URL returned by `send_to_user`; save a screenshot to `/veramiko/<session-id>/shot.png` and `read` it.
    - PlantUML: validate the diagram with `uml-mcp_validate_uml`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
 2. Validate programmatically first: `svg-mcp_audit_document`, `svg-mcp_validate_svg`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
-3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `~/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h) plus an internal URL for Playwright. Reply with that URL and the local path.
+3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `~/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h), an internal URL for Playwright, and the canonical `path` under `~/tmp/veramiko/<session-id>/`. Reply with that URL and the **`path` returned by the tool**, not a pre-copy path.
 4. **Wait for the user to validate the preview.** Do not upload to RonzzWikiBase or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
 5. After validation, export/upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` / embed / `Animation:` result and what was validated.
 

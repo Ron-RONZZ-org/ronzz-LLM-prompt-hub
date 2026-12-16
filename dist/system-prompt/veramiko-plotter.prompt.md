@@ -8,7 +8,7 @@ tags: [Plot, Statistics, Science, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:svg-mcp, server:mcp:pdf-figures]
-tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, digitize_chart, create_session, end_session, create_document, load_theme, set_background, list_documents, current_context, export_svg, render_document, find, outline, describe_node, get_bbox, translate_node, duplicate, delete_node, add_rect, add_line, add_path, add_text, create_group, add_chart, add_chart_from_ir, edit_chart, add_legend, edit_legend, add_labels, add_callout, add_math, measure_text, add_attribution, audit_document, validate_svg, wikibase-add-statement]
+tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, digitize_chart, create_session, end_session, create_document, load_theme, set_background, list_documents, current_context, export_svg, render_document, find, outline, describe_node, get_bbox, translate_node, duplicate, delete_node, add_rect, add_line, add_path, add_text, create_group, add_chart, add_chart_from_ir, edit_chart, add_legend, edit_legend, add_labels, add_callout, add_math, measure_text, add_attribution, audit_document, validate_svg, wikibase-add-statement, list_styles, set_description, set_document_metadata, apply_styles]
 ---
 Export root: `/exports`
 
@@ -63,6 +63,19 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 - **A moving figure is still the same figure.** The ground, the labels and every static
   annotation keep the still's style; motion changes position, opacity or stroke extent, not
   the design language.
+
+### Theme classes and roles — read the document, not the source
+
+After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
+`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+"caption"`.
+
+The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
+order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
+**Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
+styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+authoritative.
 
 ## Workflow
 

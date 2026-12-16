@@ -58,7 +58,22 @@ add_animation(
 must close — the last frame equals the first — and `svg-mcp_audit_document` warns when it does not
 (`motion-loop-jump`). `direction="alternate"` closes automatically.
 
-### 7. Camera pan / zoom (large scene, small viewport)
+### 7. Bars and gauges — scale from the anchor
+
+CSS `scaleY` / `scaleX` scales about `transform_origin`, which defaults to the node's centre.
+A bar scaled about its centre drifts off its baseline. Set the anchor explicitly:
+
+```text
+add_animation(targets="bar1", duration="2.4s", direction="alternate", easing="ease-in-out",
+              transform_origin=[bar_center_x, baseline_y],
+              keyframes=[{"offset": "from", "properties": {"transform": "scaleY(1)"}},
+                         {"offset": "to",   "properties": {"transform": "scaleY(0.6)"}}])
+```
+
+For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[left_x, y_center]`.
+`svg-mcp_audit_document` warns `motion-scale-origin` when a `<rect>` scales about its centre.
+
+### 8. Camera pan / zoom (large scene, small viewport)
 
 Animate one group's transform; keep the travel small (a 5–10 % push reads as production value,
 a full sweep reads as a slide deck) and clip the canvas.
@@ -83,4 +98,7 @@ not a figure.
 - Text does not move while it is being read; move the frame, not the labels.
 - No sampled frame has an element half off the canvas (`motion-off-canvas`).
 - `svg-mcp_render_filmstrip` was looked at, not just `svg-mcp_render_document`.
-- `svg-mcp_audit_document` reports no error.
+- Bars/gauges scale from their baseline/edge (`motion-scale-origin` absent); the first and last
+  frames sit on the same axis.
+- `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
+  (reduce >4 unrelated tracks), and any warning you keep is stated in the report.
