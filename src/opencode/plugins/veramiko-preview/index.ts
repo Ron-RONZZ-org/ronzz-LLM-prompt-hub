@@ -2,7 +2,7 @@
  * veramiko-preview — opencode v2 plugin providing `send_to_user` and the
  * shared read-only preview HTTP server for Veramiko draft artifacts.
  *
- * One singleton HTTP server serves `~/tmp/veramiko` (mounted as `/veramiko`
+ * One singleton HTTP server serves `/tmp/veramiko` (mounted as `/veramiko`
  * in the svg-mcp, pdf-figures, mediawiki-mcp-writer and playwright-mcp
  * containers). `send_to_user` validates/copies a draft into the session
  * directory and returns a signed public URL (https://tmp.ronzz.org) valid for
@@ -31,7 +31,7 @@ import {
 import { homedir } from "node:os"
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path"
 
-const PREVIEW_ROOT = join(homedir(), "tmp", "veramiko")
+const PREVIEW_ROOT = "/tmp/veramiko"
 const DATA_DIR = join(homedir(), ".local", "share", "opencode")
 const SECRET_FILE = join(DATA_DIR, "veramiko-preview-secret")
 const PREVIEW_PORT = Number(process.env.VERAMIKO_PREVIEW_PORT || 4097)
@@ -342,7 +342,7 @@ export default Plugin.define({
 			editor.add({
 				name: "send_to_user",
 				description:
-					"Persist a draft deliverable under ~/tmp/veramiko and return a temporary signed public preview URL " +
+					"Persist a draft deliverable under /tmp/veramiko and return a temporary signed public preview URL " +
 					"(https://tmp.ronzz.org, valid 24 h) plus an internal URL for Playwright. Use after programmatic " +
 					"validation and before publishing to RonzzWikiBase; wait for the user to validate the preview.",
 				input: {
@@ -351,7 +351,7 @@ export default Plugin.define({
 						path: {
 							type: "string",
 							description:
-								"File or directory to show (under ~/tmp/veramiko or /veramiko; other paths are copied under ~/tmp/veramiko/incoming/)",
+								"File or directory to show (under /tmp/veramiko or /veramiko; other paths are copied under /tmp/veramiko/incoming/)",
 						},
 						message: { type: "string", description: "Short note shown alongside the preview link" },
 					},
@@ -391,7 +391,7 @@ export default Plugin.define({
 						ok: true,
 						url: publicUrl,
 						internal_url: internalUrl,
-						path: target.startsWith(PREVIEW_ROOT) ? `~/tmp/veramiko/${rel}` : target,
+						path: target.startsWith(PREVIEW_ROOT) ? `/tmp/veramiko/${rel}` : target,
 						expires_at: new Date(expMs).toISOString(),
 						valid_hours: 24,
 						message: input?.message || undefined,

@@ -191,9 +191,7 @@
       "~/.config/**": "allow",
       "~/kodo/**": "allow",
       "~/shared-ronzz-nextcloud/**": "allow",
-      "~/ron-ronzz-nextcloud/0ron-stuff/**": "allow",
-      "~/tmp": "allow",
-      "~/tmp/**": "allow"
+      "~/ron-ronzz-nextcloud/0ron-stuff/**": "allow"
     },
     "edit": {
       "/proc/**": "deny",

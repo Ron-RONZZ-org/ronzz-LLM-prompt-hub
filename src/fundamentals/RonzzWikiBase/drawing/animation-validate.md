@@ -1,6 +1,6 @@
 ### One browser pass, cached Chromium
 
-Reuse the installed browser. **Never run `npx playwright install` when there is a cached version.** Inspect what is cached with `npx playwright install --list` (or `ls ~/.cache/ms-playwright`), and use the `playwright` node module already on the machine — run the script from a directory whose `node_modules` resolves it (`node -e "require.resolve('playwright')"` tells you). Write a throwaway script under `~/tmp/` (not in any repo).
+Reuse the installed browser. **Never run `npx playwright install` when there is a cached version.** Inspect what is cached with `npx playwright install --list` (or `ls ~/.cache/ms-playwright`), and use the `playwright` node module already on the machine — run the script from a directory whose `node_modules` resolves it (`node -e "require.resolve('playwright')"` tells you). Write a throwaway script under `/tmp/` (not in any repo).
 
 ### What the script must do
 

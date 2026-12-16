@@ -6,7 +6,7 @@ permissions:
     resource: "*"
     effect: deny
   - action: edit
-    resource: "~/tmp/veramiko/**"
+    resource: "/tmp/veramiko/**"
     effect: allow
   - action: shell
     resource: "sudo *"
@@ -14,7 +14,7 @@ permissions:
 {{opencode_mcp_permissions:veramiko-geogebra}}
 ---
 
-Export root: `/veramiko` (shared preview volume; container path `~/tmp/veramiko`)
+Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
 
 {{include:system-prompt-mega-fragments/veramiko-geogebra}}
 

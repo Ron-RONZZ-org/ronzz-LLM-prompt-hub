@@ -532,12 +532,12 @@ When reporting back user-simulation test results, use this table format:
 - **Clone the data directory before any test run.** This guarantees you can restore the original state regardless of what happens during testing:
 
   ```bash
-  cp -r ~/.local/share/<app>/ ~/tmp/<app>-backup/
+  cp -r ~/.local/share/<app>/ /tmp/<app>-backup/
   # ... run tests, which modify the live data ...
   rm -rf ~/.local/share/<app>/
-  mv ~/tmp/<app>-backup/ ~/.local/share/<app>/
+  mv /tmp/<app>-backup/ ~/.local/share/<app>/
   ```
-  The `~/tmp/` directory (your home, private) is used instead of `/tmp/` (world-readable on some systems).
+  Use `/tmp/` for the backup copy; on the server it is a shared persistent scratch directory (idle entries older than 48 h are pruned), so remove the backup after restoring.
 - **If the app supports a custom database path** (check CLI flags or config), use a temp file instead — no clone needed.
 
 #### Cleanup
