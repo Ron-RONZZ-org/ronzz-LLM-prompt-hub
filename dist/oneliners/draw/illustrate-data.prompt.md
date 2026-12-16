@@ -66,8 +66,8 @@ document must be traceable to a passage you read.
 ### HOUSE STYLE — the figure style every model shares
 
 - **Ground.** Standalone illustrations, animated figures and interactive figures are
-  light-on-dark. With svg-mcp: `load_theme(document_id, name="house", variant="dark")` then
-  `set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  light-on-dark. With svg-mcp: `svg-mcp_load_theme(document_id, name="house", variant="dark")` then
+  `svg-mcp_set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
   its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
   text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
   **Data plots are the exception:** the chart category uses the house theme's light ground
@@ -99,7 +99,7 @@ Reference figures (follow them):
 - White background (the chart exception in HOUSE STYLE); no frame, shadow, gradient, 3-D effect, or chartjunk.
 - Type family and series palette per HOUSE STYLE; pair colour with a marker or hatch so the figure survives greyscale.
 - Ink `#1a1a1a`; secondary `#4a4a4a`; grid `#dcdcdc`; zero/reference line `#333333`.
-- **The `house` theme is this style, in code.** It serves the chart category, so `load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
+- **The `house` theme is this style, in code.** It serves the chart category, so `svg-mcp_load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
 - Type sizes: title 12.5, axis labels 11, tick labels 10, annotations 9. At most three sizes per figure.
 
 ### Axes and grid
@@ -137,11 +137,11 @@ Reference figures (follow them):
 ### Size and output
 
 - Single panel 720×375 or 800×584; grouped 800×584. The chart measures its own margins from the tick labels, so pin the BOX, not the margins.
-- Export the SVG to `/exports/<kebab-case>.svg` and `validate_svg` it. Upload only the SVG unless the user asks for another format.
+- Export the SVG to `<export root>/<kebab-case>.svg` and `svg-mcp_validate_svg` it. Upload only the SVG unless the user asks for another format.
 
 ## RECIPES — svg-mcp charts
 
-Every recipe is a `svg-mcp_add_chart` call (or `add_chart_from_ir` for a port) inside the
+Every recipe is a `svg-mcp_add_chart` call (or `svg-mcp_add_chart_from_ir` for a port) inside the
 `house` document opened in PLOT TOOLS. `execute_code` is for the statistics only; the numbers it
 computes go into the tool call.
 
@@ -216,7 +216,7 @@ The two edge series share the mean's x sequence; the band is drawn behind the li
 `x.ticks`/`y.ticks` are in increasing value order. `factor` divides the tick labels (the axis
 label carries `· 10⁻⁹`).
 4. `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
-5. Correct with `edit_chart` (title, a data point) and `add_labels` (the source note, `n`).
+5. Correct with `svg-mcp_edit_chart` (title, a data point) and `svg-mcp_add_labels` (the source note, `n`).
 
 Never redraw a port by eye crop by crop: the extractor returns the data, and the overlay is the
 one picture to review.
@@ -239,8 +239,8 @@ the canvas, per PLOT STYLE.
 
 ### Credit, audit, export
 
-`add_attribution` (own work / completely redrawn port / derivative port) → `audit_document`
-until `ok` → `export_svg("/exports/<kebab-case>.svg")` → `validate_svg` → upload.
+`svg-mcp_add_attribution` (own work / completely redrawn port / derivative port) → `svg-mcp_audit_document`
+until `ok` → `svg-mcp_export_svg("<export root>/<kebab-case>.svg")` → `svg-mcp_validate_svg` → upload.
 
 ## PLOT TOOLS — build, preview, export, upload
 
@@ -269,15 +269,15 @@ weights). Do not restyle individual parts.
 - **A plot to port** → `pdf-figures_digitize_chart(filepath=…, hints=…)`, then
   `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
   The IR is validated against the pinned `chart-ir/1` contract; an unknown field is refused.
-  Use `edit_chart` to correct data or labels afterwards.
-- **A correction to what the extractor read** → re-run `digitize_chart` with `hints`
+  Use `svg-mcp_edit_chart` to correct data or labels afterwards.
+- **A correction to what the extractor read** → re-run `pdf-figures_digitize_chart` with `hints`
   (`plot_rect`, `x`/`y` `{ticks, scale, factor, label}`, `series`, `labels`) rather than
   editing pixels by hand.
 - **Math in the figure** → `svg-mcp_add_math`. Never Unicode superscripts, bare `∑ ∫ √`, or
   stacked `<tspan>` fractions.
 - **Callouts, `n`, `p`, key observation** → `svg-mcp_add_labels` (collision-aware) or
-  `add_callout`; never place text by coordinate guesswork.
-- **Legend** → the IR's legend is placed by `add_chart_from_ir`. For a raw-data chart call
+  `svg-mcp_add_callout`; never place text by coordinate guesswork.
+- **Legend** → the IR's legend is placed by `svg-mcp_add_chart_from_ir`. For a raw-data chart call
   `svg-mcp_add_legend(document_id=…)` with no entries: it is generated from the series
   actually drawn, wearing the real palette classes.
 
@@ -292,7 +292,7 @@ clipped labels or a misleading axis, then re-render. Iterate on the user's feedb
    BUILT-IN AUTHORSHIP. The credit must exist before the audit.
 2. `svg-mcp_audit_document` — **every error is fatal** (canvas overflow, text collisions,
    hand-rolled math). Fix and re-audit until `ok`.
-3. `svg-mcp_export_svg(document_id=…, path="/exports/<kebab-case>.svg")`, then
+3. `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`, then
    `svg-mcp_validate_svg(path=…)`; fix the document and export again if it reports an error.
 4. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
 
@@ -300,7 +300,7 @@ clipped labels or a misleading axis, then re-render. Iterate on the user's feedb
 
 Upload only after the user validates the figure.
 
-1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="/exports/<kebab-case>.svg")`
+1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`
    returns the written absolute path; pass it verbatim to `mediawiki-mcp_upload-file`. If the export fails,
    fix the document — never guess a path.
 2. **Check the title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on

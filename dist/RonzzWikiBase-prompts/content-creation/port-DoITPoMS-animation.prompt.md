@@ -105,7 +105,7 @@ Reuse the installed browser. **Never run `npx playwright install` when there is 
 - Fail on any `pageerror` or `console` message of type `error`, including a CSP violation.
 - Fail on any failed request; the only allowed requests are the document and the pinned library from the allowlisted CDN.
 - Assert the runtime the page actually uses: `window.p5` when present, a non-zero canvas/SVG, and every asset decoded — a canvas/p5 image by drawing it once and reading a pixel, an `<img>` by `naturalWidth > 0`.
-- Drive the real UI: drag, click, keyboard, sliders, step buttons. Assert the resulting state via `browser_evaluate`, not a screenshot alone.
+- Drive the real UI: drag, click, keyboard, sliders, step buttons. Assert the resulting state via `playwright_browser_evaluate`, not a screenshot alone.
 - Set `prefers-reduced-motion` and confirm a readable still.
 - Check the embed: `{{#animation:<subpage>}}` must carry `sandbox="allow-scripts"`, a revision-pinned `src`, and an aspect-ratio that fits the content.
 

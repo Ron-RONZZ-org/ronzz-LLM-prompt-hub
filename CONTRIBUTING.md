@@ -10,9 +10,11 @@ Just want to *use* the prompts? See **[USERGUIDE.md](USERGUIDE.md)** instead.
 | --- | --- |
 | `src/fundamentals/` | Shared behaviour fragments + org policy (`org-context.md`, `credential-policy.md`, `forge-posture.md`, …). Define each rule here, once. Not standalone prompts. |
 | `src/fundamentals/coding/` | Software-development snippets (git, worktree, forge ops, testing, …) — reusable by any LLM code client, not just opencode. |
+| `src/fundamentals/system-prompt-mega-fragments/` | Shared body of the Veramiko model prompts. Both `src/system-prompt/veramiko-*.md` (Open WebUI) and `src/opencode/agents/<model>.md` include the same mega fragment; each wrapper adds only its frontmatter, export root (`/exports` vs `/veramiko`), and client-only includes. |
+| `src/fundamentals/opencode/` | Opencode-only behaviour fragments: agent protocol, file access, tool-name compatibility, and the Veramiko preview workflow (`send_to_user`, `/tmp/veramiko`). |
 | `src/<scenario>-prompts/` | Scenario prompts (`Help-Contributing.md`, system prompts, …). The files people actually work with. |
 | `src/system-prompt/` | **System prompts** for Open WebUI custom Models. Each file's YAML frontmatter declares the model (`name`, `description`, `tags`, `base_model`, `builtin_tools`, `tool_ids`, optionally `access_groups`); the body is the system prompt. |
-| `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagent definitions), `commands/` (slash commands), `opencode.jsonc`, plugins, proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism) into `dist/opencode/`. |
+| `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagents, including the six Veramiko wrappers), `commands/`, `opencode.jsonc`, plugins (including `veramiko-preview` for `send_to_user` and the shared preview server), proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism) into `dist/opencode/`. |
 | `dist/` | **Generated** flat prompts (`*.prompt.md`) **and** the generated opencode config tree (`opencode/`). Never hand-edit — rebuilt with `build-prompts.py`. |
 | `build-prompts.py` | The build script (pure stdlib Python, no dependencies). |
 | `lefthook.yml` | Pre-commit hook: rebuilds `dist/` and stages it with the commit. |

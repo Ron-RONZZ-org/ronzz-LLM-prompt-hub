@@ -1,8 +1,8 @@
 ### HOUSE STYLE — the figure style every model shares
 
 - **Ground.** Standalone illustrations, animated figures and interactive figures are
-  light-on-dark. With svg-mcp: `load_theme(document_id, name="house", variant="dark")` then
-  `set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  light-on-dark. With svg-mcp: `svg-mcp_load_theme(document_id, name="house", variant="dark")` then
+  `svg-mcp_set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
   its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
   text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
   **Data plots are the exception:** the chart category uses the house theme's light ground

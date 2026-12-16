@@ -26,15 +26,15 @@ weights). Do not restyle individual parts.
 - **A plot to port** → `pdf-figures_digitize_chart(filepath=…, hints=…)`, then
   `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
   The IR is validated against the pinned `chart-ir/1` contract; an unknown field is refused.
-  Use `edit_chart` to correct data or labels afterwards.
-- **A correction to what the extractor read** → re-run `digitize_chart` with `hints`
+  Use `svg-mcp_edit_chart` to correct data or labels afterwards.
+- **A correction to what the extractor read** → re-run `pdf-figures_digitize_chart` with `hints`
   (`plot_rect`, `x`/`y` `{ticks, scale, factor, label}`, `series`, `labels`) rather than
   editing pixels by hand.
 - **Math in the figure** → `svg-mcp_add_math`. Never Unicode superscripts, bare `∑ ∫ √`, or
   stacked `<tspan>` fractions.
 - **Callouts, `n`, `p`, key observation** → `svg-mcp_add_labels` (collision-aware) or
-  `add_callout`; never place text by coordinate guesswork.
-- **Legend** → the IR's legend is placed by `add_chart_from_ir`. For a raw-data chart call
+  `svg-mcp_add_callout`; never place text by coordinate guesswork.
+- **Legend** → the IR's legend is placed by `svg-mcp_add_chart_from_ir`. For a raw-data chart call
   `svg-mcp_add_legend(document_id=…)` with no entries: it is generated from the series
   actually drawn, wearing the real palette classes.
 
@@ -49,7 +49,7 @@ clipped labels or a misleading axis, then re-render. Iterate on the user's feedb
    BUILT-IN AUTHORSHIP. The credit must exist before the audit.
 2. `svg-mcp_audit_document` — **every error is fatal** (canvas overflow, text collisions,
    hand-rolled math). Fix and re-audit until `ok`.
-3. `svg-mcp_export_svg(document_id=…, path="/exports/<kebab-case>.svg")`, then
+3. `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`, then
    `svg-mcp_validate_svg(path=…)`; fix the document and export again if it reports an error.
 4. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
 

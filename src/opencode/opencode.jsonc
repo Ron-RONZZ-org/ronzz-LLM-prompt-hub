@@ -5,7 +5,8 @@
   // ~/.local/share/opencode/.secrets/ hold the keys. {env:HOME} interpolates
   // at load time, so this file stays machine-independent.
   "plugins": [
-    "./plugins/mcp-daemon"
+    "./plugins/mcp-daemon",
+    "./plugins/veramiko-preview"
   ],
   "mcp": {
     "brave-search": {
@@ -37,23 +38,58 @@
       "enabled": true,
       "timeout": 30000
     },
-    "mediawiki-mcp-server": {
-      // Wikibase (wikibase.ronzz.org) read/write access via bot password
-      // (SeedBot@MCP). Config + credentials live outside the repo at
-      // ~/.config/mediawiki-mcp/ronzz-wikibase.json.
+    "mediawiki-mcp": {
+      // Wikibase (wikibase.ronzz.org) read/write access. Desktop uses the
+      // local clone; the server override points at the shared
+      // mediawiki-mcp-writer container. The name matches the Open WebUI
+      // connection id so tool names (mediawiki-mcp_get-page) are identical.
       // Fork of ProfessionalWiki/MediaWiki-MCP-Server with the
-      // EmbeddableContent + WikibaseCitation extension packs (the upstream
-      // package lacks the embeddable-*/wikibase-* tools):
+      // EmbeddableContent + WikibaseCitation extension packs:
       // https://github.com/Ron-RONZZ-org/mediawiki-mcp-server
-      // Clone at ~/shared-ronzz-nextcloud/docs/IT/mediawiki-mcp-server and
-      // `npm run build` there after upstream merges.
+      // Clone at ~/repo/mediawiki-mcp-server; `npm run build` after pulls.
       "type": "local",
-      "command": ["node", "{env:HOME}/shared-ronzz-nextcloud/docs/IT/mediawiki-mcp-server/dist/index.js"],
+      "command": ["node", "{env:HOME}/repo/mediawiki-mcp-server/dist/index.js"],
       "environment": {
         "CONFIG": "{env:HOME}/.config/mediawiki-mcp/ronzz-wikibase.json"
       },
+      "codemode": false,
       "enabled": true,
       "timeout": 30000
+    },
+    // Server-only Veramiko drawing/tool MCPs (enabled by the serve config
+    // override, which points at the shared OWUI containers on openwebui_default).
+    // codemode:false keeps native tool names identical to the shared prompts.
+    "svg-mcp": {
+      "type": "remote",
+      "url": "http://svg-mcp:8000/mcp",
+      "oauth": false,
+      "codemode": false,
+      "disabled": true,
+      "timeout": 30000
+    },
+    "pdf-figures": {
+      "type": "remote",
+      "url": "http://pdf-figures:8000/mcp",
+      "oauth": false,
+      "codemode": false,
+      "disabled": true,
+      "timeout": 30000
+    },
+    "uml-mcp": {
+      "type": "remote",
+      "url": "http://uml-mcp:8000/mcp/",
+      "oauth": false,
+      "codemode": false,
+      "disabled": true,
+      "timeout": 30000
+    },
+    "playwright": {
+      "type": "remote",
+      "url": "http://playwright-mcp:8931/mcp",
+      "oauth": false,
+      "codemode": false,
+      "disabled": true,
+      "timeout": 60000
     }
   },
   "provider": {

@@ -1,0 +1,26 @@
+---
+description: Draws vector illustrations — icons, pictograms, annotated SVG artwork, 3D solids — with the svg-mcp toolkit and publishes them to RonzzWikiBase when you validate them.
+mode: all
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "~/tmp/veramiko/**"
+    effect: allow
+  - action: shell
+    resource: "sudo *"
+    effect: deny
+---
+
+Export root: `/veramiko` (shared preview volume; container path `~/tmp/veramiko`)
+
+{{include:system-prompt-mega-fragments/veramiko-illustrator}}
+
+{{include:opencode/agent-protocol}}
+
+{{include:opencode/file-access}}
+
+{{include:opencode/tool-compat}}
+
+{{include:opencode/veramiko-preview}}

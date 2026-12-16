@@ -1,0 +1,26 @@
+---
+description: Animates figures — build-up, motion, transitions — as one standalone animated SVG and publishes it to RonzzWikiBase when you validate it.
+mode: all
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "~/tmp/veramiko/**"
+    effect: allow
+  - action: shell
+    resource: "sudo *"
+    effect: deny
+---
+
+Export root: `/veramiko` (shared preview volume; container path `~/tmp/veramiko`)
+
+{{include:system-prompt-mega-fragments/veramiko-animator}}
+
+{{include:opencode/agent-protocol}}
+
+{{include:opencode/file-access}}
+
+{{include:opencode/tool-compat}}
+
+{{include:opencode/veramiko-preview}}

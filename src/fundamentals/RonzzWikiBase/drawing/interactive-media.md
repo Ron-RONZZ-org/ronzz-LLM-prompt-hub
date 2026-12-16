@@ -43,7 +43,7 @@ third-party URL written into the page is blocked.
    next to the image in the page. Do not hand-roll the animation's own
    authorship line — the wiki injects it.
 6. **Validate.** A URL on a foreign origin is a blocked request and a broken
-   image: check `browser_console_messages` and `browser_network_requests` for a
+   image: check `playwright_browser_console_messages` and `playwright_browser_network_requests` for a
    CSP violation and fix the URL. Confirming the image loads is part of
    VALIDATION.
 

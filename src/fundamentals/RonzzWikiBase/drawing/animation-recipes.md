@@ -1,7 +1,7 @@
 ## RECIPES — motion
 
 Start from a still that already reads correctly, then add motion. One track is one animated
-property group on one node; `add_animation` writes the stylesheet and the binding for you.
+property group on one node; `svg-mcp_add_animation` writes the stylesheet and the binding for you.
 
 ### 1. Draw-on (a line, arrow or outline appears)
 
@@ -55,7 +55,7 @@ add_animation(
 ### 6. Seamless loop (float, rotate, breathe)
 
 `linear` for continuous rotation or travel, `ease-in-out` for a back-and-forth. A one-way loop
-must close — the last frame equals the first — and `audit_document` warns when it does not
+must close — the last frame equals the first — and `svg-mcp_audit_document` warns when it does not
 (`motion-loop-jump`). `direction="alternate"` closes automatically.
 
 ### 7. Camera pan / zoom (large scene, small viewport)
@@ -76,11 +76,11 @@ a full sweep reads as a slide deck) and clip the canvas.
 Keep the whole piece 4–8 s. A figure that runs longer than the reader's patience is a video,
 not a figure.
 
-### Checklist before `export_svg`
+### Checklist before `svg-mcp_export_svg`
 
 - The first frame reads as a complete still (print, thumbnail, reduced-motion fallback).
 - The last frame of a one-way loop equals the first.
 - Text does not move while it is being read; move the frame, not the labels.
 - No sampled frame has an element half off the canvas (`motion-off-canvas`).
-- `render_filmstrip` was looked at, not just `render_document`.
-- `audit_document` reports no error.
+- `svg-mcp_render_filmstrip` was looked at, not just `svg-mcp_render_document`.
+- `svg-mcp_audit_document` reports no error.

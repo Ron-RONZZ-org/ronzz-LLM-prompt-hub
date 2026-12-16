@@ -19,10 +19,10 @@ portrait, a logo, a painting), fetch the file and embed it — do not fake it.
    and keep `preserve_aspect_ratio="xMidYMid meet"`. Pass `max_px` (the display
    width in the figure, e.g. 1024 for a full-width figure, 480 for an inset):
    the server downscales before base64 so the exported SVG stays under the
-   wiki's 2 MiB native-render limit (`audit_document` warns
+   wiki's 2 MiB native-render limit (`svg-mcp_audit_document` warns
    `document-too-large` when it is not). Place labels/callouts **over** the
    image, and take ink contrast from the image (the image is the ground).
-4. **Credit it.** An embedded image is not own work. Use `add_attribution`
+4. **Credit it.** An embedded image is not own work. Use `svg-mcp_add_attribution`
    with the derivative/port form: `source_line` (or `lead`) naming the original
    author and licence; `file_url` is **our** `File:` page, never the source.
    On the wiki upload, pass the source's facts: `sourceUrl` = the source page
@@ -51,5 +51,5 @@ Our figures are CC BY-NC-SA 4.0 (`Q613`). Compare the source licence from
 ### Wikimedia Commons SVG files
 
 A Commons SVG cannot be embedded: an SVG document inside an SVG is refused by
-`validate_svg` and by MediaWiki. Redraw it (`import_svg` → restyle →
-`add_attribution` as a redrawn port) or tell the user the source is vector-only.
+`svg-mcp_validate_svg` and by MediaWiki. Redraw it (`svg-mcp_import_svg` → restyle →
+`svg-mcp_add_attribution` as a redrawn port) or tell the user the source is vector-only.

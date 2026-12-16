@@ -2,7 +2,7 @@
 
 Upload only after the user validates the figure.
 
-1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="/exports/<kebab-case>.svg")`
+1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`
    returns the written absolute path; pass it verbatim to `mediawiki-mcp_upload-file`. If the export fails,
    fix the document — never guess a path.
 2. **Check the title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on

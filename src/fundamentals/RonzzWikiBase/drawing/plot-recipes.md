@@ -1,6 +1,6 @@
 ## RECIPES — svg-mcp charts
 
-Every recipe is a `svg-mcp_add_chart` call (or `add_chart_from_ir` for a port) inside the
+Every recipe is a `svg-mcp_add_chart` call (or `svg-mcp_add_chart_from_ir` for a port) inside the
 `house` document opened in PLOT TOOLS. `execute_code` is for the statistics only; the numbers it
 computes go into the tool call.
 
@@ -80,7 +80,7 @@ The two edge series share the mean's x sequence; the band is drawn behind the li
 `x.ticks`/`y.ticks` are in increasing value order. `factor` divides the tick labels (the axis
 label carries `· 10⁻⁹`).
 4. `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
-5. Correct with `edit_chart` (title, a data point) and `add_labels` (the source note, `n`).
+5. Correct with `svg-mcp_edit_chart` (title, a data point) and `svg-mcp_add_labels` (the source note, `n`).
 
 Never redraw a port by eye crop by crop: the extractor returns the data, and the overlay is the
 one picture to review.
@@ -104,5 +104,5 @@ the canvas, per PLOT STYLE.
 
 ### Credit, audit, export
 
-`add_attribution` (own work / completely redrawn port / derivative port) → `audit_document`
-until `ok` → `export_svg("/exports/<kebab-case>.svg")` → `validate_svg` → upload.
+`svg-mcp_add_attribution` (own work / completely redrawn port / derivative port) → `svg-mcp_audit_document`
+until `ok` → `svg-mcp_export_svg("<export root>/<kebab-case>.svg")` → `svg-mcp_validate_svg` → upload.

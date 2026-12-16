@@ -2,7 +2,7 @@
 description: contribute to ronzz-wikibase
 agent: copilot
 ---
-The user asks you to contribute to ronzz-wikibase, which is connected via `mediawiki-mcp-server`. Calling the mcp tools would directly perform the actions on ronzz-wikibase.
+The user asks you to contribute to ronzz-wikibase, which is connected via `mediawiki-mcp`. Calling the mcp tools would directly perform the actions on ronzz-wikibase.
 
 ## Task: $1
 

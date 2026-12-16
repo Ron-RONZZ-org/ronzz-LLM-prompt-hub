@@ -101,19 +101,19 @@ SetConditionToShowObject(GeLU, false)
 1. `mediawiki-mcp_parse-wikitext` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. The
    output must contain `<iframe class="ggb-embed"` and must **not** contain
    `ggb-embed-error`.
-2. Copy the iframe's `src` (unescape `&amp;` to `&`) and `browser_navigate` to
+2. Copy the iframe's `src` (unescape `&amp;` to `&`) and `playwright_browser_navigate` to
    it. This is the exact URL the wiki will serve.
-3. Wait for `window.ggbApplet`, then `browser_evaluate`:
+3. Wait for `window.ggbApplet`, then `playwright_browser_evaluate`:
    - `window.ggbApplet.getAllObjectNames()` must contain every label the
      construction defines;
    - `document.getElementById('ggb-error').hidden` must be `true`;
    - the values and attributes you claimed (for example
      `window.ggbApplet.getValueString('A')`,
      `getLabelVisible('A')`, `getVisible('ReLU')`, `getCaption('A')`) must match.
-4. `browser_console_messages({level:"error"})` and `browser_network_requests`
+4. `playwright_browser_console_messages({level:"error"})` and `playwright_browser_network_requests`
    must be clean. Ignore benign GeoGebra noise
    (`No version information available for component`, favicon, jQuery UI).
-5. `browser_take_screenshot` and check the figure reads correctly.
+5. `playwright_browser_take_screenshot` and check the figure reads correctly.
 6. Fix and repeat. A snippet that has not passed this check is not done.
 
 ### DELIVER

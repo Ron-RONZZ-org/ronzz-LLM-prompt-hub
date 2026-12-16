@@ -2,34 +2,34 @@
 
 | The request is | Use |
 |---|---|
-| open the animation document directly | `browser_navigate` → `https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<page>` |
-| read errors and warnings | `browser_console_messages` (level `warning` or `error`) |
-| find blocked or external requests | `browser_network_requests` |
-| inspect the page structure and get element refs | `browser_snapshot`; `browser_find` for a specific text or regex |
-| click, type, hover, select, fill, press a key | `browser_click`, `browser_type`, `browser_hover`, `browser_select_option`, `browser_fill_form`, `browser_press_key` |
-| drag an element, or drag on an SVG/canvas surface | `browser_drag` (element to element) or `browser_mouse_down` / `browser_mouse_move_xy` / `browser_mouse_up` |
-| see the result | `browser_take_screenshot` (t=0 and after each interaction) |
-| assert a value or a DOM state | `browser_evaluate` (return the value or state), `browser_snapshot` (read the rendered text) |
-| wait for a transition or a timer | `browser_wait_for` |
-| check a smaller viewport | `browser_resize` |
-| check reduced motion | `browser_emulate_media({reducedMotion: "reduce"})` |
+| open the animation document directly | `playwright_browser_navigate` → `https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<page>` |
+| read errors and warnings | `playwright_browser_console_messages` (level `warning` or `error`) |
+| find blocked or external requests | `playwright_browser_network_requests` |
+| inspect the page structure and get element refs | `playwright_browser_snapshot`; `playwright_browser_find` for a specific text or regex |
+| click, type, hover, select, fill, press a key | `playwright_browser_click`, `playwright_browser_type`, `playwright_browser_hover`, `playwright_browser_select_option`, `playwright_browser_fill_form`, `playwright_browser_press_key` |
+| drag an element, or drag on an SVG/canvas surface | `playwright_browser_drag` (element to element) or `playwright_browser_mouse_down` / `playwright_browser_mouse_move_xy` / `playwright_browser_mouse_up` |
+| see the result | `playwright_browser_take_screenshot` (t=0 and after each interaction) |
+| assert a value or a DOM state | `playwright_browser_evaluate` (return the value or state), `playwright_browser_snapshot` (read the rendered text) |
+| wait for a transition or a timer | `playwright_browser_wait_for` |
+| check a smaller viewport | `playwright_browser_resize` |
+| check reduced motion | `playwright_browser_emulate_media({reducedMotion: "reduce"})` |
 | inspect or edit the wiki page | `mediawiki-mcp_get-page`, `mediawiki-mcp_create-page`, `mediawiki-mcp_update-page`, `mediawiki-mcp_search-page-by-prefix`, `mediawiki-mcp_parse-wikitext`, `mediawiki-mcp_whoami` |
 | the Animator's SVG path | not this model: use the Animator for SVG animation export/upload |
 
 ### VALIDATION — direct frame
 
-1. `browser_navigate` to `https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<Topic>/<Name>`. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
-2. `browser_console_messages({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
-3. `browser_network_requests({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
-4. `browser_take_screenshot` at t=0. The first frame must read as a still.
-5. `browser_evaluate` for the metadata: `document.title`, the description meta, the viewport meta, and the initial state values.
+1. `playwright_browser_navigate` to `https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<Topic>/<Name>`. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
+2. `playwright_browser_console_messages({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
+3. `playwright_browser_network_requests({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
+4. `playwright_browser_take_screenshot` at t=0. The first frame must read as a still.
+5. `playwright_browser_evaluate` for the metadata: `document.title`, the description meta, the viewport meta, and the initial state values.
 6. Assert the runtime actually rendered: a non-zero `<canvas>` or `<svg>`; `window.p5` when p5 is loaded; every image decoded (`naturalWidth > 0`; for a canvas/p5 image draw it once and read a pixel). A clean console with a blank figure is a failure.
 7. Exercise the interaction:
-   - click the controls and press their keys (`browser_click`, `browser_press_key`);
+   - click the controls and press their keys (`playwright_browser_click`, `playwright_browser_press_key`);
    - drag the draggable surface with the mouse tools; move sliders and press step buttons;
-   - after each step, `browser_take_screenshot` and `browser_evaluate` the state it should have changed — a screenshot alone is not an assertion.
-8. `browser_emulate_media({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
-9. `browser_resize` to the narrowest target width and confirm no control or label is clipped.
+   - after each step, `playwright_browser_take_screenshot` and `playwright_browser_evaluate` the state it should have changed — a screenshot alone is not an assertion.
+8. `playwright_browser_emulate_media({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
+9. `playwright_browser_resize` to the narrowest target width and confirm no control or label is clipped.
 10. Fix, `mediawiki-mcp_get-page` for the current `latestRevisionId` → `mediawiki-mcp_update-page`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
 
 ### EMBED CHECK — `{{#animation:…}}`

@@ -16,5 +16,5 @@ it to your task, and paste it into your AI assistant.
   research and *RonzzWikiCowriter* for the ronzz wiki.
 - A **recommended shared configuration** for ronzz.ORG coding agents:
   [`dist/opencode/`](dist/opencode/) is a complete opencode config directory
-  (system instructions, 15 agents, 55 slash commands, MCP wiring) that you
+  (system instructions, primary/subagent definitions including the Veramiko drawing agents, slash commands, MCP wiring, and the `send_to_user` preview plugin) that you
   symlink as `~/.config/opencode` — see the [user guide](USERGUIDE.md#opencode-recommended-desktop-coding-client).
