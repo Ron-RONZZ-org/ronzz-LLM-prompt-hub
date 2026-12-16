@@ -15,6 +15,8 @@ Just want to *use* the prompts? See **[USERGUIDE.md](USERGUIDE.md)** instead.
 | `src/<scenario>-prompts/` | Scenario prompts (`Help-Contributing.md`, system prompts, …). The files people actually work with. |
 | `src/system-prompt/` | **System prompts** for Open WebUI custom Models. Each file's YAML frontmatter declares the model (`name`, `description`, `tags`, `base_model`, `builtin_tools`, `tool_ids`, optionally `access_groups`); the body is the system prompt. |
 | `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagents, including the six Veramiko wrappers), `commands/`, `opencode.jsonc`, plugins (including `veramiko-preview` for `send_to_user` and the shared preview server), proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism) into `dist/opencode/`. |
+
+Opencode Veramiko agent permissions are generated at build time from the matching Open WebUI system prompt (`src/system-prompt/veramiko-<model>.md`): a `{{opencode_mcp_permissions:veramiko-<model>}}` line in the agent frontmatter expands to deny `<server>_*` wildcards plus allow rules for the model's `tool_ids` + `tool_filter`. Change `tool_filter` in the system prompt, rebuild, and never hand-edit the generated permission list.
 | `dist/` | **Generated** flat prompts (`*.prompt.md`) **and** the generated opencode config tree (`opencode/`). Never hand-edit — rebuilt with `build-prompts.py`. |
 | `build-prompts.py` | The build script (pure stdlib Python, no dependencies). |
 | `lefthook.yml` | Pre-commit hook: rebuilds `dist/` and stages it with the commit. |
