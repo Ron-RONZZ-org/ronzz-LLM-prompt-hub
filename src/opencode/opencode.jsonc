@@ -4,10 +4,8 @@
   // Personal secrets never live here or in any repo: opencode's auth.json and
   // ~/.local/share/opencode/.secrets/ hold the keys. {env:HOME} interpolates
   // at load time, so this file stays machine-independent.
-  "plugin": [
-    "opencode-notify",
-    "./plugins/mcp-daemon.ts",
-    "./plugins/opencode-worktree-enhanced/index.ts"
+  "plugins": [
+    "./plugins/mcp-daemon"
   ],
   "mcp": {
     "brave-search": {
@@ -102,12 +100,8 @@
   },
 
   "permission": {
-    // worktreeCreate spawns fresh opencode sessions — gitmaster only
-    // (agents/gitmaster.md overrides this with worktreeCreate: allow)
-    "worktreeCreate": "deny",
-    "worktreeNew": "allow",
-    "worktreeDelete": "allow",
-    "worktreeList": "allow",
+    // Worktrees use opencode v2 core tools (opencode_worktree_*);
+    // worktree removal is gated by the built-in `edit` permission.
     "bash": {
       // Destructive commands — agent must ask for approval:
       "git reset --hard*": "ask",         // destroys all uncommitted local work
@@ -176,20 +170,20 @@
   },
 
   "default_agent": "copilot",
-  // Default model for all agents — DigitalOcean direct, bypassing OpenRouter
-  // (DigitalOcean OAuth is stored per-user in auth.json).
-  "model": "deepseek/deepseek-v4-flash",
+  // Default model for all agents — DeepSeek direct API (key in auth.json).
+  // v2 model catalog ID: deepseek/deepseek-flash (v1 used deepseek-v4-flash).
+  "model": "deepseek/deepseek-flash",
   // Lightweight tasks (title generation, etc.) — use opencode's free model
   // instead of auto-deriving a small model from the main provider's pool.
-  "small_model": "opencode/deepseek-v4-flash-free",
+  "small_model": "opencode/deepseek-v4.1-flash-free",
   "agent": {
     // All other agents inherit the global "model" above; only exceptions are
     // listed here.
     "githubber": {
-      "model": "github-copilot/claude-haiku-4.5"
+      "model": "github-copilot/auto"
     },
     "huggingfacer": {
-      "model": "opencode/deepseek-v4-flash-free"
+      "model": "opencode/deepseek-v4.1-flash-free"
     }
   }
 }

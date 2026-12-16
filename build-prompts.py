@@ -65,6 +65,10 @@ CONFIG_RUNTIME_ENTRIES = {
     "node_modules", ".secrets", "package-lock.json", "bun.lock", ".DS_Store",
     # opencode writes its own .gitignore into the config directory on startup
     ".gitignore",
+    # v2 terminal client settings (attention/notifications, keybinds) live per machine
+    "cli.json",
+    # v2 managed-service state (password) written into the config dir at runtime
+    "service.json",
 }
 
 # {{include:path/without/extension}} — expanded

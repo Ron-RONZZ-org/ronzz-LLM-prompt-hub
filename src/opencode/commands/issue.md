@@ -61,9 +61,10 @@ shell one-liner).
 
 5. **Verify branch safety**:
    - Run `git branch --show-current`
-   - If on `main` or not on a dedicated feature branch → use `worktreeNew` tool to create an isolated worktree
-   - set workdirectory to the isolated worktree
-   - All subsequent file edits and git operations must happen inside the worktree directory and NOT on repo
+   - If on `main` or not on a dedicated feature branch → call the core `opencode_worktree_create` tool with a descriptive branch-style `name` (e.g. `feature/<slug>`; slashes create nested directories). It creates the worktree at a detached `HEAD` and returns its `directory`.
+   - Create the feature branch inside the worktree: `git -C <worktree-dir> switch -c <branch>`
+   - Move this session into the worktree with `opencode_session_move(directory: "<worktree-dir>")`; verify the new working directory before continuing
+   - All subsequent file edits and git operations must happen inside the worktree directory and NOT on the main repo
 
 6. **Implement the solution**:
    - Follow AGENTS.md coding conventions (error discipline, readability, test requirements)
@@ -93,7 +94,7 @@ shell one-liner).
     - Body: summary of changes, test results, any notes for reviewer
     - Include `Closes #N` in the body so the issue auto-closes on merge
 
-12. **Run `worktreeDelete <branch>`** — marks the worktree for deferred cleanup (directory stays until next `worktreeCreate`, hence safe).
+12. **Remove the worktree** — validate it is clean and its branch is merged into `main` (see `/worktree-delete`), then call the core `opencode_worktree_remove(directory: "<worktree-dir>", force: false)` tool. Removal is immediate (not deferred); only use `force: true` after user confirmation. Delete the merged local branch separately with `git branch -d <branch>` if appropriate.
 
 13. **Report PR URL** to the user and ask them to review on the detected forge (Forgejo or GitHub).
 

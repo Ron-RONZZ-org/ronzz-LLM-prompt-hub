@@ -1,12 +1,13 @@
 ---
-description: Create an isolated git worktree with OpenCode in a new terminal. A new terminal will spawn — go there to work.
+description: Create an isolated git worktree with the core opencode_worktree_create tool (no terminal/session is spawned).
 agent: gitmaster
 ---
-Call the `worktreeCreate` tool NOW to create isolated git worktree(s).
+Call the `opencode_worktree_create` tool NOW to create an isolated git worktree.
 
-- Branch: Use descriptive, conventional branch name illustrating purpose(s) for the worktrees: "$ARGUMENTS".
-- Base branch: if not specified, default to HEAD.
+- Name: use a descriptive, path-safe name derived from the purpose: "$ARGUMENTS" (for example `feature/my-feature`; slashes create nested directories).
+- Base: the new worktree starts at the current `HEAD` — check the base before creating.
+- The core tool creates the worktree with a detached `HEAD`; create the feature branch inside it:
+  `git -C <worktree-directory> switch -c <branch-name>`
+- Do NOT run raw `git worktree add` bash — use `opencode_worktree_create` only.
 
-After calling the tool, briefly report: branch name(s), worktree path(s), and that a new terminal opened.
-
-Do NOT run raw `git worktree` bash — use `worktreeCreate` only. Brief user if `worktreeCreate` is not available.
+After creating, briefly report: the worktree directory returned by the tool, the branch to use, and that the user can open a session in that directory (or move this session there with `opencode_session_move`). No new terminal or session is spawned automatically.

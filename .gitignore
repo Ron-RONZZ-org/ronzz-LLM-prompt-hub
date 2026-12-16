@@ -6,6 +6,10 @@ bun.lock
 # Personal secrets (per-user, never committed — see src/fundamentals/credential-policy.md)
 .secrets/
 
+# opencode v2 per-machine runtime state in the live config dir
+dist/opencode/cli.json
+dist/opencode/service.json
+
 # Python bytecode
 __pycache__/
 
