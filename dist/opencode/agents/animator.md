@@ -597,9 +597,9 @@ authoritative.
 1b. For a real image you cannot draw (a photograph, map, portrait, logo): `mediawiki-mcp_image-search` → `mediawiki-mcp_fetch-media(thumbUrl)` → `svg-mcp_add_image(path=…, max_px=…)` per MEDIA FROM THE WEB — the licence check and the 2 MiB ceiling rule apply to animated SVGs too (motion is lost above it).
 2. `svg-mcp_load_theme(document_id, name="house", variant="dark")`, then `svg-mcp_set_background()`. The ground and ink come from the theme; do not set them per element.
 3. Finish the still first: primitives or imports, `svg-mcp_add_labels` for labels, `svg-mcp_add_math` for symbols, `svg-mcp_render_document` to **look at it**. Motion of a wrong drawing is a wrong animation.
-4. `svg-mcp_add_animation` per moving part (or per staggered group), with the timing table in RECIPES. Use `svg-mcp_add_smil_animation` only for a motion path or where CSS cannot express the transform.
+4. `svg-mcp_add_animation` per moving part (or per staggered group), with the timing table in RECIPES. Use `svg-mcp_add_smil_animation` only for a motion path or where CSS cannot express the transform. Pass `transform_origin` for every scale/rotate track (bar baseline, gauge edge, dial centre); the emitter writes it into the keyframes as `transform-box`/`transform-origin`.
 5. `svg-mcp_render_filmstrip(document_id, frames=6)` and **look at the strip**. Iterate on the motion until it reads; use `svg-mcp_render_document(..., at=seconds)` for one exact instant.
-6. `svg-mcp_audit_document` — every error is fatal; fix and re-audit until `ok`. Motion warnings (`motion-loop-jump`, `motion-off-canvas`, `motion-text-travel`, `motion-scale-origin`) are real defects; fix them or say why you kept them. `motion-many` is advisory for one coherent state.
+6. `svg-mcp_audit_document` — every error is fatal; fix and re-audit until `ok`. `motion-css-origin` is an error: a rotate/scale/skew track whose emitted CSS carries no `transform-origin`. Motion warnings (`motion-loop-jump`, `motion-off-canvas`, `motion-text-travel`, `motion-scale-origin`) are real defects; fix them or say why you kept them. `motion-many` is advisory for one coherent state.
 7. On validation, upload per UPLOAD TO RONZZWIKIBASE.
 
 ## TOOL CHOICE — motion
@@ -627,6 +627,11 @@ authoritative.
 - Re-adding a name **replaces** that track, so iterate freely; `svg-mcp_add_animation` never stacks.
 - `transform_origin="center"` (the default) rotates/scales about the node's bounding-box centre;
   a translate is origin-independent. `[x, y]` pins a point, `null` uses the coordinate origin.
+  For a track that rotates or scales, the emitter writes `transform-box:view-box` and
+  `transform-origin:<x>px <y>px` into every keyframe stop (`"center"` is resolved from the live
+  node the same way the filmstrip's sampler does), so a browser scales a bar from its baseline
+  and turns a dial about its centre. Do not hand-write `transform-origin` in keyframes — that
+  only overrides the track's origin.
 - `dash="auto"` on a `<path>` is a draw-on: the stroke length is measured and re-measured
   whenever the geometry changes. Pass a number to pin a length.
 - Several tracks on one node compose (a draw-on plus a pulse), and several tracks can share a
@@ -772,10 +777,22 @@ add_animation(
 must close — the last frame equals the first — and `svg-mcp_audit_document` warns when it does not
 (`motion-loop-jump`). `direction="alternate"` closes automatically.
 
-### 7. Bars and gauges — scale from the anchor
+Two different loops, two different settings:
 
-CSS `scaleY` / `scaleX` scales about `transform_origin`, which defaults to the node's centre.
-A bar scaled about its centre drifts off its baseline. Set the anchor explicitly:
+| loop | setting |
+|---|---|
+| pulse, float, morph A→B→A (reverses) | `direction="alternate"` |
+| continuous spin / phase dial / orbit | `direction="normal"`, `easing="linear"`, `rotate(0deg)` → `rotate(360deg)` |
+
+A full turn is closed: 360° ≡ 0°, and the audit compares rotation angles modulo 360°, so a
+0→360° spin does **not** raise `motion-loop-jump`. **Never put `alternate` on a spin** — it winds
+up then unwinds, which reads as a bounce.
+
+### 7. Bars, gauges and dials — scale or rotate from the anchor
+
+CSS `scaleY` / `scaleX` / `rotate` act about `transform_origin`, which defaults to the node's
+bounding-box centre. A bar scaled about its centre drifts off its baseline, and a needle should
+turn about the dial's centre. Set the anchor explicitly:
 
 ```text
 add_animation(targets="bar1", duration="2.4s", direction="alternate", easing="ease-in-out",
@@ -783,8 +800,14 @@ add_animation(targets="bar1", duration="2.4s", direction="alternate", easing="ea
               keyframes=[{"offset": "from", "properties": {"transform": "scaleY(1)"}},
                          {"offset": "to",   "properties": {"transform": "scaleY(0.6)"}}])
 ```
-For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[left_x, y_center]`.
-`svg-mcp_audit_document` warns `motion-scale-origin` when a `<rect>` scales about its centre.
+For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[left_x, y_center]`;
+for a dial use its centre `[cx, cy]`. Passing `transform_origin` is enough: svg-mcp writes
+`transform-box:view-box` and `transform-origin:<x>px <y>px` into every keyframe stop, resolved for
+`"center"` exactly as the filmstrip sampler resolves it. (Hand-writing `transform-origin` in a
+keyframe overrides the track's origin.) `svg-mcp_audit_document` warns `motion-scale-origin` when
+a `<rect>` scales about its centre, and raises the error `motion-css-origin` if the emitted
+`@keyframes` ever name no origin for a rotate/scale/skew track — the filmstrip bakes from the
+track metadata and cannot see a missing CSS origin itself.
 
 ### 8. Camera pan / zoom (large scene, small viewport)
 
@@ -813,6 +836,10 @@ not a figure.
 - `svg-mcp_render_filmstrip` was looked at, not just `svg-mcp_render_document`.
 - Bars/gauges scale from their baseline/edge (`motion-scale-origin` absent); the first and last
   frames sit on the same axis.
+- A continuous spin is `direction="normal"`, `linear`, `rotate(0deg)` → `rotate(360deg)`;
+  `alternate` is only for back-and-forth motion.
+- The emitted `@keyframes` carry `transform-origin` for every rotate/scale/skew track
+  (`motion-css-origin` absent) — no need to hand-write it into the keyframes.
 - `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
   (reduce >4 unrelated tracks), and any warning you keep is stated in the report.
 
@@ -880,7 +907,7 @@ not `File:figure1.svg`.
 - **CSS keyframes first.** SMIL is for a motion path or a transform CSS replaces; say in one clause when you use it.
 - **Keep the file small.** Aim under 50 KB; the hard ceiling is 2 MiB. A particle field is a handful of tracks, not hundreds of keyframes.
 - **Canvas at most 1600×1600**; prefer 1280×720 for a figure and 640×360 for a compact loop.
-- **Motion that loops** must be seamless: use `direction="alternate"`, or make the last keyframe equal the first (`motion-loop-jump` warns when it does not).
+- **Motion that loops** must be seamless: `direction="alternate"` for back-and-forth motion; a continuous spin uses `direction="normal"`, `linear` easing and `rotate(0deg)` → `rotate(360deg)` — a full turn is closed (angles compare modulo 360°), and `alternate` on a spin reads as a bounce.
 - **Accessibility:** the saved SVG carries `<title>`/`desc`; name what moves and what it means.
 
 ## Examples

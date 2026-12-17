@@ -58,10 +58,22 @@ add_animation(
 must close — the last frame equals the first — and `svg-mcp_audit_document` warns when it does not
 (`motion-loop-jump`). `direction="alternate"` closes automatically.
 
-### 7. Bars and gauges — scale from the anchor
+Two different loops, two different settings:
 
-CSS `scaleY` / `scaleX` scales about `transform_origin`, which defaults to the node's centre.
-A bar scaled about its centre drifts off its baseline. Set the anchor explicitly:
+| loop | setting |
+|---|---|
+| pulse, float, morph A→B→A (reverses) | `direction="alternate"` |
+| continuous spin / phase dial / orbit | `direction="normal"`, `easing="linear"`, `rotate(0deg)` → `rotate(360deg)` |
+
+A full turn is closed: 360° ≡ 0°, and the audit compares rotation angles modulo 360°, so a
+0→360° spin does **not** raise `motion-loop-jump`. **Never put `alternate` on a spin** — it winds
+up then unwinds, which reads as a bounce.
+
+### 7. Bars, gauges and dials — scale or rotate from the anchor
+
+CSS `scaleY` / `scaleX` / `rotate` act about `transform_origin`, which defaults to the node's
+bounding-box centre. A bar scaled about its centre drifts off its baseline, and a needle should
+turn about the dial's centre. Set the anchor explicitly:
 
 ```text
 add_animation(targets="bar1", duration="2.4s", direction="alternate", easing="ease-in-out",
@@ -70,8 +82,14 @@ add_animation(targets="bar1", duration="2.4s", direction="alternate", easing="ea
                          {"offset": "to",   "properties": {"transform": "scaleY(0.6)"}}])
 ```
 
-For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[left_x, y_center]`.
-`svg-mcp_audit_document` warns `motion-scale-origin` when a `<rect>` scales about its centre.
+For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[left_x, y_center]`;
+for a dial use its centre `[cx, cy]`. Passing `transform_origin` is enough: svg-mcp writes
+`transform-box:view-box` and `transform-origin:<x>px <y>px` into every keyframe stop, resolved for
+`"center"` exactly as the filmstrip sampler resolves it. (Hand-writing `transform-origin` in a
+keyframe overrides the track's origin.) `svg-mcp_audit_document` warns `motion-scale-origin` when
+a `<rect>` scales about its centre, and raises the error `motion-css-origin` if the emitted
+`@keyframes` ever name no origin for a rotate/scale/skew track — the filmstrip bakes from the
+track metadata and cannot see a missing CSS origin itself.
 
 ### 8. Camera pan / zoom (large scene, small viewport)
 
@@ -100,5 +118,9 @@ not a figure.
 - `svg-mcp_render_filmstrip` was looked at, not just `svg-mcp_render_document`.
 - Bars/gauges scale from their baseline/edge (`motion-scale-origin` absent); the first and last
   frames sit on the same axis.
+- A continuous spin is `direction="normal"`, `linear`, `rotate(0deg)` → `rotate(360deg)`;
+  `alternate` is only for back-and-forth motion.
+- The emitted `@keyframes` carry `transform-origin` for every rotate/scale/skew track
+  (`motion-css-origin` absent) — no need to hand-write it into the keyframes.
 - `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
   (reduce >4 unrelated tracks), and any warning you keep is stated in the report.

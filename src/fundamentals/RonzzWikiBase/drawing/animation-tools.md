@@ -23,6 +23,11 @@
 - Re-adding a name **replaces** that track, so iterate freely; `svg-mcp_add_animation` never stacks.
 - `transform_origin="center"` (the default) rotates/scales about the node's bounding-box centre;
   a translate is origin-independent. `[x, y]` pins a point, `null` uses the coordinate origin.
+  For a track that rotates or scales, the emitter writes `transform-box:view-box` and
+  `transform-origin:<x>px <y>px` into every keyframe stop (`"center"` is resolved from the live
+  node the same way the filmstrip's sampler does), so a browser scales a bar from its baseline
+  and turns a dial about its centre. Do not hand-write `transform-origin` in keyframes — that
+  only overrides the track's origin.
 - `dash="auto"` on a `<path>` is a draw-on: the stroke length is measured and re-measured
   whenever the geometry changes. Pass a number to pin a length.
 - Several tracks on one node compose (a draw-on plus a pulse), and several tracks can share a
