@@ -4,6 +4,7 @@
 
 **Mandatory rules:**
 
+- **Never push to the GitHub mirror — Forgejo auto-syncs it.** Repos with a GitHub mirror have a Forgejo push mirror (deploy-key auth, `sync_on_commit` + periodic interval) that pushes branches/tags to GitHub; GitHub repository rulesets reject direct pushes (`GH013`, read-only mirror). Push to Forgejo `origin`, then verify the mirror caught up with `git ls-remote github` or `gh api`; GitHub Actions runs on the mirrored commit.
 - **File-based bodies, always** — write the body to a file, then `gh issue create --body-file /tmp/body.md` (or `gh pr create --body-file`). Never inline markdown in a shell one-liner.
 - **Labels must exist** before `--add-label` — create them first with `gh label create`.
 - **Sub-issues and blocked-by are GraphQL-only** — `gh issue edit` cannot set them.
