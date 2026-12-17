@@ -3,6 +3,7 @@ description: Diagnose and fix errors
 agent: copilot
 ---
 
+{{include:opencode/forge-detect}}
 Debug $1
 
 1. Identify root cause of undesired behavior
@@ -19,9 +20,9 @@ Debug $1
 
 2. Perform a systematic review if the same root cause affects elsewhere in the codebase
    - Search for the same underlying pattern, not just the same error string
-   - Create a github issue on the affected repo documenting the problem
+   - Create an issue on the detected forge for the affected repo documenting the problem
      (symptoms, root cause, reproduction steps).
-   - Create additional github issues on other affected repos to document
+   - Create additional issues on other affected repos to document
      all secondary occurrences of the same root cause
 
 3. BEFORE writing any fix code, brief the user with:
@@ -36,7 +37,7 @@ Debug $1
    (`gh workflow run ci.yml -f scope=unit`) if available. Only run locally for
    rapid iteration. (Run the full suite only if there is specific reason to
    suspect wide-ranging breakage.)
-   - After tests pass, update the github issue created in step 2 with the fix
+   - After tests pass, update the issue created in step 2 with the fix
      summary (what changed, which files, why).
 
 6. Commit, push, create PR, and merge to main

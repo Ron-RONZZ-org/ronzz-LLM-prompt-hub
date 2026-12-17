@@ -5,8 +5,8 @@ This repo is the shared prompt hub for ronzz.ORG. It holds two kinds of content:
 - **Prompt sources** (`src/<scenario>-prompts/`, `src/system-prompt/`, `src/oneliners/`, …) — expanded by `build-prompts.py` into flat, copy-paste-ready prompts in `dist/*.prompt.md`.
 - **The opencode config tree** (`src/opencode/`) — expanded into `dist/opencode/`, which users symlink as `~/.config/opencode`. `dist/opencode/AGENTS.md` is the org-wide system instruction for coding agents.
 - **Open WebUI models** (`src/system-prompt/`) — each file becomes a custom Model on `llm.ronzz.org`; its YAML frontmatter declares the model, the body is the system prompt. Pushed by `sync-owui.py` (see `CONTRIBUTING.md`).
-- **Shared model prompts** (`src/fundamentals/system-prompt-mega-fragments/`) — the shared body of a model prompt; the Open WebUI wrapper (`src/system-prompt/`) and the opencode agent (`src/opencode/agents/`) each add their own frontmatter/export root/client-only includes around the same mega fragment.
-- **Opencode-only fragments** (`src/fundamentals/opencode/`) — agent protocol, file access, tool compatibility, and Veramiko preview workflow (used only by `src/opencode/agents/`).
+- **Shared model prompts** (`src/fundamentals/system-prompt-mega-fragments/`) — the shared body of a model prompt; the Open WebUI wrapper (`src/system-prompt/`) and the opencode agent (`src/opencode/agents/`) each add their own frontmatter/export root/connection-prefix statement/client-only includes around the same mega fragment.
+- **Opencode-only fragments** (`src/fundamentals/opencode/`) — agent protocol, file access, tool compatibility, forge detection, delegation, image staging, and Veramiko preview workflow (used only by `src/opencode/agents/` and commands).
 - **Prompt store website** (`site/`) — an Astro site that renders `dist/` into a searchable browsable store, deployed to GitHub Pages by `.github/workflows/pages.yml`. Docs in `CONTRIBUTING.md`; end users should read `USERGUIDE.md`.
 
 ## Working in this repo

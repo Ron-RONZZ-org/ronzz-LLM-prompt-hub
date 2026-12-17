@@ -1,3 +1,7 @@
+---
+agent: interactive
+---
+
 ## TASK: reimplement Immersive Math interactive(s) in RonzzWikiBase
 
 Reimplement the interaction of an Immersive Linear Algebra figure

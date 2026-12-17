@@ -31,13 +31,15 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 {{include:drawing/plantuml}}
 
 - A tag that fails to render leaves an error span on the page, so **validate
-  before publishing**: call `uml-mcp_validate_uml(diagram_type="plantuml", code=…)`
-  (`graphviz`, `mscgen`, `mermaid` for the other tags) with the exact code you
-  are about to publish, fix every reported error, and re-validate until clean.
-  On the wiki, `mediawiki-mcp_parse-wikitext` over the final page text is the last check that
-  the tag renders instead of erroring.
-- `uml-mcp_list_diagram_types` reports which `diagram_type` values and output formats
-  the renderer backend supports — call it when unsure.
+  before publishing**: call the validation tool on your UML connection
+  (`diagram_type="plantuml"`, plus `graphviz`, `mscgen`, `mermaid` for the
+  other tags) with the exact code you are about to publish, fix every reported
+  error, and re-validate until clean. On the wiki,
+  `mediawiki-mcp_parse-wikitext` over the final page text is the last check
+  that the tag renders instead of erroring.
+- The diagram-type listing tool on the same UML connection reports which
+  `diagram_type` values and output formats the renderer backend supports — call
+  it when unsure.
 
 **Delivering a diagram**
 

@@ -4,8 +4,8 @@ A figure or table in a PDF the user attached is extracted with the
 `pdf-figures` connection (`pdf-figures_list_pdf_figures`, `pdf-figures_extract_pdf_figure`,
 `pdf-figures_render_pdf_region`; the `pdf-figures_` prefix is part of each name).
 
-1. `list_chat_files` gives the PDF's server-side `path` — pass it verbatim,
-   never guess it.
+1. Take the PDF's server-side path from the conversation's file list — pass it
+   verbatim, never guess it.
 2. Resolve the paper's `Source:` item first (the normal workflow above), so
    the figure can be tied to the work.
 3. `pdf-figures_list_pdf_figures(filepath)` returns the inventory and no images. Show the

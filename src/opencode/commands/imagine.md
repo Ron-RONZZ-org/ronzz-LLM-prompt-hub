@@ -7,7 +7,7 @@ Generate a concrete implementation plan for the user's idea.
 
 Process:
 1. Identify which subagents would be relevant to consult (@reviewer, @tester, @refactorer, etc.)
-2. Use `task` tool to invoke them and gather their input:
+2. Use the `subagent` tool to invoke them and gather their input:
    - **@reviewer**: Consider code quality, maintainability, potential issues
    - **@tester**: Consider testability, testing strategy
    - **@refactorer**: Consider code structure and refactoring needs

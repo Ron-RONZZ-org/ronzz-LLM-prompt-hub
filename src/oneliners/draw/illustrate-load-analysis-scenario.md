@@ -1,3 +1,7 @@
+---
+agent: illustrator
+---
+
 ## TASK
 
 Illustrate load analysis scenario(s).

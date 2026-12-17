@@ -29,6 +29,12 @@ permissions:
   - action: "pdf-figures_*"
     resource: "*"
     effect: deny
+  - action: "paper-search_*"
+    resource: "*"
+    effect: deny
+  - action: "paper-search-scihub_*"
+    resource: "*"
+    effect: deny
   - action: "uml-mcp_*"
     resource: "*"
     effect: deny
@@ -894,23 +900,27 @@ You run inside an opencode session. You may be invoked directly by the user or a
 
 ## Files and attachments
 
-Use the opencode file tools instead of the Open WebUI chat-file tools:
+Use the opencode file tools:
 
 - `read` — read a text file, or pass a PNG/JPEG image or PDF to your vision input. Read a preview PNG after rendering it.
 - `grep` — exact or regular-expression search across files.
 - `glob` — locate files by pattern.
-- `shell` — full shell access (equivalent to the Open WebUI code interpreter, minus `sudo` and destructive commands). The container has Python 3 and `uv`; scientific packages are not pre-installed — use `uv run --with numpy --with scipy python …` when you need them.
+- `shell` — full shell access (equivalent to a code interpreter, minus `sudo` and destructive commands). The container has Python 3 and `uv`; scientific packages are not pre-installed — use `uv run --with numpy --with scipy python …` when you need them.
 
 Files the user mentions are on the server filesystem under the active workspace or under `/tmp`; ask for the path if it is not stated. Never claim you cannot access a file without trying `read`, `grep`, or `glob` first.
+
+- Files the wiki writer must read have to live under a writer-visible mount: copy or write a user-supplied file to `/tmp/veramiko/<session-id>/` (the writer sees it as `/veramiko/<session-id>/...`) and pass that `/veramiko/...` path.
+- Paths returned by paper-search under `/downloads/...` are readable here (mounted read-only) and are passed verbatim to the wiki tools.
 
 ## Tool compatibility
 
 The shared prompt names tools exactly as registered. In opencode they are native tools (MCP servers are configured with Code Mode off so the names match).
 
 - Where the shared prompt says `execute_code`, use `shell` (or the Code Mode `execute` tool) for computation unless the prompt restricts it. Never use it to emit SVG or write a deliverable when the prompt says an svg-mcp tool writes it.
-- The shared prompt may mention Open WebUI slash commands (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-ronzzwikibase`); in opencode, tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
+- When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-ronzzwikibase`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
 - All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
+- Where the shared prompt asks the user a question with `ask_user`, use the `question` tool.
 
 - Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
   signatures: use the registered tools and the documented arguments. Theme classes come from
@@ -928,4 +938,22 @@ Write every draft deliverable and validation screenshot under `/tmp/veramiko/<se
 3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h), an internal URL for Playwright, and the canonical `path` under `/tmp/veramiko/<session-id>/`. Reply with that URL and the **`path` returned by the tool**, not a pre-copy path.
 4. **Wait for the user to validate the preview.** Do not upload to RonzzWikiBase or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
 5. After validation, export/upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` / embed / `Animation:` result and what was validated.
+
+## Showing fetched sources and intermediate work
+
+The same `send_to_user` tool gives the user a viewable link for non-graphic
+artifacts (an external path is copied under the preview root and served on the
+signed 24 h URL):
+
+- **Fetched papers**: a paper-search download under `/downloads/...` is
+  readable here; call `send_to_user(path="/downloads/<file>", message="…")` to
+  let the user open the copy you fetched.
+- **Statistician**: write the normalised table / CSV / manifest preview under
+  `/tmp/veramiko/<session-id>/` and call `send_to_user` before applying the
+  dataset, so the user can inspect rows first.
+- **Bibliographer / Librarian**: share an extracted figure PNG or a citation
+  table the same way.
+- **Cowriter**: stage a generated image under `/tmp/veramiko/<session-id>/`
+  (writer-visible as `/veramiko/...`) and preview it with `send_to_user` before
+  uploading it to the wiki.
 

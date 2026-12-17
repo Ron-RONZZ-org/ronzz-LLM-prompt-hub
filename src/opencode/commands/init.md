@@ -103,12 +103,15 @@ Once architecture is approved:
    - Create the matching `.gitignore` — concise and project-specific
        - **DO NOT ignore**: 
          - `.opencode/`: agents, commands, skills, local plugins, and project-level config live here and are worth sharing across clones.
-       - **DO ignore**: 
-         - `**/worktree.json*` — auto-generated artifact from the `opencode-worktree-enhanced` plugin
 2. **Create AGENTS.md files**
-   - Fetch templates:
-     - [Root `AGENTS.md`](https://raw.githubusercontent.com/Rong-Zhou-FR/ronAI/refs/heads/main/context-files/AGENTS-root-template.md)
-     - [Per-submodule `AGENTS.md`](https://raw.githubusercontent.com/Rong-Zhou-FR/ronAI/refs/heads/main/context-files/AGENTS-module-template.md)
+   - Use the templates (adapt them to the project, do not copy blindly):
+     - Root `AGENTS.md` template:
+
+{{include:templates/AGENTS-root-template}}
+
+     - Per-submodule `AGENTS.md` template:
+
+{{include:templates/AGENTS-module-template}}
        - one per submodule directory
    - Customise to match the project's actual structure
 3. **Enhance README.md** beyond the auto-generated one

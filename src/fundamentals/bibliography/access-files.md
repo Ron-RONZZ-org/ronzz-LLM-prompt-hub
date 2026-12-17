@@ -3,10 +3,10 @@
 A user-supplied PDF/EPUB is the source's **access file**, not a citation
 field. Never claim an upload you did not make.
 
-1. `list_chat_files` lists the conversation's files; each entry carries the
-   server-side `path`. Pass that path verbatim (never guess one). A file the
-   paper-search tools downloaded is under `/downloads` and is passed the same
-   way.
+1. Take the server-side path of the file the user supplied from the
+   conversation's file list. Pass that path verbatim (never guess one). A file
+   the paper-search tools downloaded is under `/downloads` and is passed the
+   same way.
 2. Call `mediawiki-mcp_embeddable-add-citation-source` with `accessFile`:
    - `accessFile.filepath` = the file's `path`.
    - `accessFile.internal: true` (the default) for a copyrighted copy: the

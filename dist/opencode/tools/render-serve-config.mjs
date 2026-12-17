@@ -45,6 +45,14 @@ const sharedMcp = {
     url: process.env.PDF_FIGURES_MCP_URL || "http://pdf-figures:8000/mcp",
     timeout: 30000,
   },
+  "paper-search": {
+    url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
+    timeout: 60000,
+  },
+  "paper-search-scihub": {
+    url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
+    timeout: 60000,
+  },
   "uml-mcp": {
     url: process.env.UML_MCP_URL || "http://uml-mcp:8000/mcp/",
     timeout: 30000,

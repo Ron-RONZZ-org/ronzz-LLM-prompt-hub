@@ -1,3 +1,7 @@
+---
+agent: geogebra
+---
+
 ## TASK
 
 Author one interactive GeoGebra construction for a RonzzWikiBase page as a

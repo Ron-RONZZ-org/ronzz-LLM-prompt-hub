@@ -43,6 +43,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -387,13 +388,22 @@ def collect_mcp_server_names() -> list[str]:
 
 
 def opencode_mcp_permissions(model: str) -> str:
-    """Render opencode permission rules from the model's Open WebUI tool metadata.
+    """Render opencode permission rules from the model's prompt frontmatter.
 
-    The Open WebUI model frontmatter is the single source of truth: its
-    ``tool_ids`` select the MCP servers and ``tool_filter`` lists the bare
-    tool names. Opencode denies every known MCP server wildcard and then allows
-    only the filtered tool names on the model's own servers; the last matching
-    rule wins.
+    The Open WebUI model frontmatter is the base metadata: its ``tool_ids``
+    select the MCP servers and ``tool_filter`` lists the bare tool names.
+    opencode-specific overrides are optional flat keys:
+
+    - ``opencode_additional_tools``: extra ``server:mcp:<name>`` entries
+      appended to the opencode server list;
+    - ``opencode_tool_filter``: replaces ``tool_filter`` for opencode.
+
+    Open WebUI ``tool_ids`` naming a server that is not configured in
+    ``opencode.jsonc`` are dropped (with a one-line notice) so a client-only
+    connection (e.g. ``uml-mcp-validate``) does not leak into the opencode
+    permission list. Opencode denies every known MCP server wildcard and then
+    allows only the filtered tool names on the model's own servers; the last
+    matching rule wins.
     """
     prompt = SRC / "system-prompt" / f"{model}.md"
     if not prompt.is_file():
@@ -406,19 +416,39 @@ def opencode_mcp_permissions(model: str) -> str:
     if fm_match is None:
         raise BuildError(f"{fmt_path(prompt)}: missing frontmatter for MCP permissions")
     frontmatter = "\n".join(fm_match.group(0).splitlines()[1:-1])
+    known_servers = collect_mcp_server_names()
     tool_ids = _frontmatter_flat_list(frontmatter, "tool_ids")
-    server_ids = [
-        tool_id[len("server:mcp:"):]
-        for tool_id in tool_ids
-        if tool_id.startswith("server:mcp:")
-    ]
-    tool_filter = _frontmatter_flat_list(frontmatter, "tool_filter")
-    servers = collect_mcp_server_names()
-    for server in server_ids:
-        if server not in servers:
-            servers.append(server)
+    server_ids: list[str] = []
+    for tool_id in tool_ids:
+        if not tool_id.startswith("server:mcp:"):
+            continue
+        server = tool_id[len("server:mcp:"):]
+        if server not in known_servers:
+            print(f"opencode MCP permissions: dropping Open WebUI tool_id {tool_id!r} "
+                  f"for {model} (not configured in opencode.jsonc)")
+            continue
+        if server not in server_ids:
+            server_ids.append(server)
+    for entry in _frontmatter_flat_list(frontmatter, "opencode_additional_tools"):
+        server = entry[len("server:mcp:"):] if entry.startswith("server:mcp:") else entry
+        if server not in known_servers:
+            raise BuildError(
+                f"{fmt_path(prompt)}: opencode_additional_tools names server "
+                f"{server!r} which is not configured in opencode.jsonc "
+                f"(known: {', '.join(known_servers)})"
+            )
+        if server not in server_ids:
+            server_ids.append(server)
+    tool_filter = _frontmatter_flat_list(frontmatter, "opencode_tool_filter")
+    if not tool_filter:
+        tool_filter = _frontmatter_flat_list(frontmatter, "tool_filter")
+    if not tool_filter:
+        raise BuildError(
+            f"{fmt_path(prompt)}: missing tool_filter / opencode_tool_filter "
+            f"for {{{{opencode_mcp_permissions:{model}}}}}"
+        )
     lines: list[str] = []
-    for server in servers:
+    for server in known_servers:
         lines.extend([
             f'  - action: "{server}_*"',
             '    resource: "*"',
@@ -494,6 +524,142 @@ def output_for_config(source: Path) -> Path:
     return DIST / source.relative_to(SRC)
 
 
+SYSTEM_PROMPT_SRC = SRC / "system-prompt"
+COMMAND_INCLUDE_MAP = {
+    "chat-file-tools": "opencode/file-access",
+    "openwebui/delegation": "opencode/delegation",
+}
+COMMAND_SLUG_RE = re.compile(r"[^A-Za-z0-9_-]+")
+COMMAND_PLACEHOLDER_RE = re.compile(r"\{\{\s*([A-Za-z][A-Za-z0-9_ ()/-]*)\s*\}\}")
+
+
+def slugify_command(stem: str) -> str:
+    slug = COMMAND_SLUG_RE.sub("-", stem).strip("-").lower()
+    if not slug:
+        raise BuildError(f"cannot derive an opencode command slug from {stem!r}")
+    return slug
+
+
+def _source_frontmatter(text: str) -> tuple[dict, str]:
+    """Parse flat frontmatter from a prompt source (same subset as sync-owui)."""
+    match = FRONTMATTER_RE.match(text)
+    if match is None:
+        return {}, text
+    meta: dict = {}
+    for raw in match.group(0).splitlines()[1:-1]:
+        line = raw.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        key, _, value = line.partition(":")
+        value = value.strip()
+        if value.startswith("[") and value.endswith("]"):
+            inner = value[1:-1].strip()
+            meta[key.strip()] = (
+                [item.strip().strip("'\"") for item in inner.split(",") if item.strip()]
+                if inner else []
+            )
+        else:
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+                value = value[1:-1]
+            meta[key.strip()] = value
+    return meta, text[match.end():]
+
+
+def _yaml_scalar(value: str) -> str:
+    value = str(value)
+    if (not value or any(c in value for c in ':#\n\"\'{}[]')
+            or value[0] in "-?*&!|>@`" or value.strip() != value):
+        return json.dumps(value, ensure_ascii=False)
+    return value
+
+
+def _render_opencode_command_body(body: str, source: Path) -> str:
+    parts: list[str] = []
+    for kind, seg in split_segments(body):
+        if kind == "code":
+            parts.append(seg)
+            continue
+        seg = strip_html_comments(seg)
+        for src_inc, dst_inc in COMMAND_INCLUDE_MAP.items():
+            seg = seg.replace(
+                "{{include:" + src_inc + "}}",
+                "{{include:" + dst_inc + "}}",
+            )
+        parts.append(expand_text(seg, source.relative_to(ROOT), (source.resolve(),)))
+    rendered = "".join(parts)
+    segs = split_segments(rendered)
+    names: list[str] = []
+    for kind, seg in segs:
+        if kind != "text":
+            continue
+        for match in COMMAND_PLACEHOLDER_RE.finditer(seg):
+            name = match.group(1)
+            if name not in names:
+                names.append(name)
+    if not names:
+        return rendered
+    if len(names) == 1:
+        mapping = {names[0]: "$ARGUMENTS"}
+    else:
+        mapping = {name: f"${i + 1}" for i, name in enumerate(names)}
+    out: list[str] = []
+    for kind, seg in segs:
+        if kind == "text":
+            seg = COMMAND_PLACEHOLDER_RE.sub(lambda m: mapping[m.group(1)], seg)
+        out.append(seg)
+    return "".join(out)
+
+
+def build_opencode_command(source: Path) -> tuple[str, str] | None:
+    raw = source.read_text(encoding="utf-8")
+    meta, _ = _source_frontmatter(raw)
+    if str(meta.get("opencode_command", "")).strip().lower() == "false":
+        return None
+    normalized = normalize_markdown(raw)
+    _, body = _source_frontmatter(normalized)
+    rendered = _render_opencode_command_body(body, source).strip("\n") + "\n"
+    slug = slugify_command(source.stem)
+    description = meta.get("description") or source.stem.replace("-", " ").replace("_", " ")
+    agent = meta.get("agent") or "copilot"
+    content = (
+        f"---\n"
+        f"description: {_yaml_scalar(description)}\n"
+        f"agent: {_yaml_scalar(agent)}\n"
+        f"---\n\n"
+        f"{rendered}"
+    )
+    return slug, content
+
+
+def collect_opencode_command_outputs() -> dict[Path, str]:
+    """Generated opencode commands, keyed by output path."""
+    prompt_sources = [
+        p for p in collect_prompt_sources() if SYSTEM_PROMPT_SRC not in p.parents
+    ]
+    hand_dir = CONFIG_SRC / "commands"
+    handwritten = {p.stem: p for p in sorted(hand_dir.glob("*.md"))} if hand_dir.is_dir() else {}
+    outputs: dict[Path, str] = {}
+    by_slug: dict[str, Path] = {}
+    for source in prompt_sources:
+        result = build_opencode_command(source)
+        if result is None:
+            continue
+        slug, content = result
+        if slug in handwritten:
+            raise BuildError(
+                f"opencode command collision: {fmt_path(source)} and "
+                f"{fmt_path(handwritten[slug])} both produce /{slug}"
+            )
+        if slug in by_slug:
+            raise BuildError(
+                f"opencode command collision: {fmt_path(by_slug[slug])} and "
+                f"{fmt_path(source)} both produce /{slug}"
+            )
+        by_slug[slug] = source
+        outputs[DIST / "opencode" / "commands" / f"{slug}.md"] = content
+    return outputs
+
+
 def is_config_runtime_path(rel: Path) -> bool:
     """True when `rel` (relative to dist/opencode/) is runtime state, not output."""
     return bool(rel.parts) and rel.parts[0] in CONFIG_RUNTIME_ENTRIES
@@ -541,8 +707,15 @@ def build(sources: list[Path], config_sources: list[Path],
         if only and only not in str(source.relative_to(ROOT)):
             continue
         built[source] = build_config_file(source)
+    generated_commands = collect_opencode_command_outputs() if only is None else {}
     for source, content in built.items():
         out = output_for_config(source) if source in config_sources else output_for_prompt(source)
+        needs_write = not out.exists() or out.read_text(encoding="utf-8") != content
+        if needs_write:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(content, encoding="utf-8")
+            written.append(out)
+    for out, content in generated_commands.items():
         needs_write = not out.exists() or out.read_text(encoding="utf-8") != content
         if needs_write:
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -559,7 +732,7 @@ def build(sources: list[Path], config_sources: list[Path],
             removed.append(orphan)
             remove_empty_parents(orphan, DIST)
         config_out = DIST / CONFIG_SRC.relative_to(SRC)
-        config_expected = {output_for_config(s) for s in built if s in config_sources}
+        config_expected = {output_for_config(s) for s in built if s in config_sources} | set(generated_commands)
         for orphan in sorted(config_orphan_candidates(config_out) - config_expected):
             if not prune:
                 orphans_left.append(orphan)
@@ -589,13 +762,19 @@ def check(sources: list[Path], config_sources: list[Path],
             problems.append(f"missing: {fmt_path(out)}")
         elif out.read_text(encoding="utf-8") != content:
             problems.append(f"stale: {fmt_path(out)} (run python3 build-prompts.py)")
+    generated_commands = collect_opencode_command_outputs() if only is None else {}
+    for out, content in generated_commands.items():
+        if not out.is_file():
+            problems.append(f"missing: {fmt_path(out)}")
+        elif out.read_text(encoding="utf-8") != content:
+            problems.append(f"stale: {fmt_path(out)} (run python3 build-prompts.py)")
     if not only:
         existing = set(DIST.rglob("*.prompt.md")) if DIST.exists() else set()
         expected = {output_for_prompt(s) for s in built if s in sources}
         for orphan in sorted(existing - expected):
             problems.append(f"orphan: {fmt_path(orphan)} (source removed?)")
         config_out = DIST / CONFIG_SRC.relative_to(SRC)
-        config_expected = {output_for_config(s) for s in built if s in config_sources}
+        config_expected = {output_for_config(s) for s in built if s in config_sources} | set(generated_commands)
         for orphan in sorted(config_orphan_candidates(config_out) - config_expected):
             problems.append(f"orphan: {fmt_path(orphan)} (source removed?)")
     return problems

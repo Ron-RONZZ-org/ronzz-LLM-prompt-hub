@@ -1,3 +1,7 @@
+---
+agent: interactive
+---
+
 ## TASK
 
 Create a new Animation:

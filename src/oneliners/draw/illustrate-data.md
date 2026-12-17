@@ -1,3 +1,7 @@
+---
+agent: plotter
+---
+
 ## TASK
 
 Turn the data below into one publication-quality statistical plot in the
@@ -36,5 +40,4 @@ validation upload the SVG to RonzzWikiBase and reply with `[[File:<name>.svg]]`.
 
 Present the raster with one short sentence. On validation, upload the SVG per
 UPLOAD TO RONZZWIKIBASE and reply with `[[File:<name>.svg]]` and nothing else.
-If `execute_code` is unavailable, stop and say the request must be resent once
-it is back.
+If your client's code-execution tool is unavailable, stop and say the request must be resent once it is back.

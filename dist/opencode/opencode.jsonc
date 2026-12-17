@@ -75,6 +75,24 @@
       "disabled": true,
       "timeout": 30000
     },
+    // Paper search / Sci-Hub MCPs for the Veramiko Librarian (shared OWUI
+    // paper-search container; enabled by the serve config override).
+    "paper-search": {
+      "type": "remote",
+      "url": "http://paper-search:8000/mcp",
+      "oauth": false,
+      "codemode": false,
+      "disabled": true,
+      "timeout": 60000
+    },
+    "paper-search-scihub": {
+      "type": "remote",
+      "url": "http://paper-search:8000/mcp",
+      "oauth": false,
+      "codemode": false,
+      "disabled": true,
+      "timeout": 60000
+    },
     "uml-mcp": {
       "type": "remote",
       "url": "http://uml-mcp:8000/mcp/",

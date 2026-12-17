@@ -1,3 +1,7 @@
+---
+agent: plotter
+---
+
 ## TASK
 
 Illustrate load analysis scenario(s).

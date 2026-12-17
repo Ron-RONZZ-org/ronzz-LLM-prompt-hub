@@ -8,7 +8,7 @@ Named things that recur — persons, collectives, citation sources, quotations, 
    - Prefix a collective author with `ORG:`. A fixed research group is a `Collective:` of class `group of humans` with `members` Persons.
 2. **Cite a source** (book, article, website, film, …): search → reuse, or create it with `mediawiki-mcp_embeddable-add-citation-source` → cite it inline as `<ref>{{#cite:Qxx}}</ref>`.
    - Child classes need a `parent`: webpage → website, youtube-video → youtube-channel, book-excerpt → book, law → legislation.
-   - A user-supplied PDF/EPUB is the source's **access file**: read its path from `list_chat_files` and pass `accessFile={filepath, internal: true}` to `mediawiki-mcp_embeddable-add-citation-source`. Internal use is the default ("All rights reserved"); a public copy needs the user's licence Q-id. If the result is `partial: true`, report the `File:` title and `Special:UpdateSource/<Qid>` instead of retrying.
+   - A user-supplied PDF/EPUB is the source's **access file**: take its path from the conversation's file list and pass `accessFile={filepath, internal: true}` to `mediawiki-mcp_embeddable-add-citation-source`. Internal use is the default ("All rights reserved"); a public copy needs the user's licence Q-id. If the result is `partial: true`, report the `File:` title and `Special:UpdateSource/<Qid>` instead of retrying.
    - For a bulk bibliography, hand off to the Veramiko Bibliographer (DOI/ISBN/ORCID lookup + batch author resolution).
 3. **Embed content** (quotation, code snippet): search first (they are shared items) → reuse, or create it with `mediawiki-mcp_embeddable-add-special-content` (`kind`: quotation | code-snippet) → embed it as `{{#content:Qxx}}`.
 

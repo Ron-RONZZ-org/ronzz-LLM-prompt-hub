@@ -1,3 +1,7 @@
+---
+agent: interactive
+---
+
 ## TASK: create an interactive Animation: page
 
 Create a self-contained, interactive `Animation:` page on RonzzWikiBase. One animation per page.

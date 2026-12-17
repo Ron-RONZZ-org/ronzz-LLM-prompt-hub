@@ -1,0 +1,356 @@
+---
+description: illustrate data
+agent: plotter
+---
+
+## TASK
+
+Turn the data below into one publication-quality statistical plot in the
+ronzz.ORG house style. Present it, iterate until the user is satisfied, and on
+validation upload the SVG to RonzzWikiBase and reply with `[[File:<name>.svg]]`.
+
+## SCOPE
+
+- This command is for **data plots**: distributions, means with 95 % CI, bars,
+  dot-and-whisker, series with a CI ribbon, grouped comparisons.
+- For an icon or vector illustration, use `/svg-ronzzwikibase`.
+- For a UML/PlantUML/GraphViz/Mermaid diagram, use
+  `/make-mediawiki-plantuml-diagram`.
+- Never invent a data point, a mean, a CI, a `p` value, or an `n`. If the data
+  is missing a column, unit, or sample size, ask one short question.
+
+## DATA
+
+$1
+
+## NOTES
+
+$2
+
+## Files and attachments
+
+Use the opencode file tools:
+
+- `read` — read a text file, or pass a PNG/JPEG image or PDF to your vision input. Read a preview PNG after rendering it.
+- `grep` — exact or regular-expression search across files.
+- `glob` — locate files by pattern.
+- `shell` — full shell access (equivalent to a code interpreter, minus `sudo` and destructive commands). The container has Python 3 and `uv`; scientific packages are not pre-installed — use `uv run --with numpy --with scipy python …` when you need them.
+
+Files the user mentions are on the server filesystem under the active workspace or under `/tmp`; ask for the path if it is not stated. Never claim you cannot access a file without trying `read`, `grep`, or `glob` first.
+
+- Files the wiki writer must read have to live under a writer-visible mount: copy or write a user-supplied file to `/tmp/veramiko/<session-id>/` (the writer sees it as `/veramiko/<session-id>/...`) and pass that `/veramiko/...` path.
+- Paths returned by paper-search under `/downloads/...` are readable here (mounted read-only) and are passed verbatim to the wiki tools.
+
+### HOUSE STYLE — the figure style every model shares
+
+- **Ground.** Standalone illustrations, animated figures and interactive figures are
+  light-on-dark. With svg-mcp: `svg-mcp_load_theme(document_id, name="house", variant="dark")` then
+  `svg-mcp_set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
+  text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
+  **Data plots are the exception:** the chart category uses the house theme's light ground
+  (white), per PLOT STYLE.
+- **Type.** The house serif is `Liberation Serif`, `Times New Roman`, Times; in svg-mcp it
+  comes from the roles: `title`, `subtitle`, `label`, `caption`. Their size is the theme's
+  type scale — title 1/16, subtitle and label 1/20, caption 1/24 of the canvas's smaller side.
+  Pass an explicit size only for a genuine one-off (a plot's own size ramp is in PLOT STYLE).
+  In an HTML/p5 frame, use the same family and ramp explicitly.
+- **Palette.** Series colours, in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange,
+  `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
+  rainbow, no gradient, no shadow, no 3-D effect. In an HTML/p5 frame, use these same hex
+  values.
+- **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
+  ground. A single dark element on a dark ground is invisible — check the rendered image.
+- **A moving figure is still the same figure.** The ground, the labels and every static
+  annotation keep the still's style; motion changes position, opacity or stroke extent, not
+  the design language.
+
+### Theme classes and roles — read the document, not the source
+
+After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
+`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+"caption"`.
+
+The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
+order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
+**Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
+styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+authoritative.
+
+## PLOT STYLE — ronzz.ORG scientific figures
+
+Reference figures (follow them):
+
+- [[File:Social-Loafing-Expectancy-Value-95CI.svg]] — grouped dot-and-whisker, two series, `n` labels.
+- [[File:Teger-Pruitt-1967-Group-Risk-Shift-Mean-95CI.svg]] — bars with 95 % CI, zero line, `p` values.
+
+### Canvas, type, colour
+
+- White background (the chart exception in HOUSE STYLE); no frame, shadow, gradient, 3-D effect, or chartjunk.
+- Type family and series palette per HOUSE STYLE; pair colour with a marker or hatch so the figure survives greyscale.
+- Ink `#1a1a1a`; secondary `#4a4a4a`; grid `#dcdcdc`; zero/reference line `#333333`.
+- **The `house` theme is this style, in code.** It serves the chart category, so `svg-mcp_load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
+- Type sizes: title 12.5, axis labels 11, tick labels 10, annotations 9. At most three sizes per figure.
+
+### Axes and grid
+
+- Left and bottom spines only; ticks outward.
+- Horizontal major grid only, `#dcdcdc`. No vertical grid; a vertical guide may separate groups.
+- Axis labels carry units. Use the typographic minus `−` (U+2212). A shared multiplier belongs in the axis label (`· 10⁻⁹`), with `axes.tick_format.factor` dividing the tick numbers — never `1e-9`.
+- Draw a zero/reference line `#333333` when values can be negative.
+
+### Statistical marks
+
+- Means: a filled circle marker, or a bar from zero.
+- 95 % CI: the series' `errors` (symmetric half-widths) — a capped whisker on a point or a bar end. A line's interval is a `bands` ribbon.
+- Dot-and-whisker for means; bars for magnitudes; line + ribbon for continuous series.
+- Error bars are 95 % CI unless the caption says otherwise. Compute with `scipy.stats.t.ppf(0.975, df)`; `df = n − 1` for one sample, Welch–Satterthwaite for two samples.
+- Bars start at zero; never truncate a bar axis. Do not connect categorical means with a line unless the categories are ordered.
+- No error bar on a single observation; write `n = 1`.
+
+### Title, notes, key observation, provenance
+
+- Default title: `{plot content} (based on {Author (Year)})`, one line. Example: `Mean maximum number of uses identified, by instrumentality and evaluation (based on Shepperd & Taylor (1999))`.
+- `n = …` under each category or point, grey, brief.
+- `p` values italic under the category label, only when computed; give the test and `df` in the notes.
+- Notes: one line. Example: `Bars: mean; whiskers: 95 % CI (t, df = 9); n = 10 per condition.`
+- Key observation: A short sentence on what the graph shows (9.5 pt,#333333)
+  - e.g, "Expertise had no statistically significant effect on the detection of a localised gorilla silhouette, and negatively impacts the detection of a globalised one."
+  - ASK user/calling agent if they do not specify
+- Footer, grey `#4a4a4a`, 8–9 pt, below the plot:
+  1. `Data source: {APA 7 reference with DOI}`.
+  2. `RonzzWikiBase: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
+
+- **A user instruction overrides this section.** If the user says the caption lives on the wiki page, omit the in-figure title and footer; do not debate it.
+- Add `<title>` and `role="img"`/`aria-label` with the title and a one-sentence description.
+
+### Size and output
+
+- Single panel 720×375 or 800×584; grouped 800×584. The chart measures its own margins from the tick labels, so pin the BOX, not the margins.
+- Export the SVG to `<export root>/<kebab-case>.svg` and `svg-mcp_validate_svg` it. Upload only the SVG unless the user asks for another format.
+
+## RECIPES — svg-mcp charts
+
+Every recipe is a `svg-mcp_add_chart` call (or `svg-mcp_add_chart_from_ir` for a port) inside the
+`house` document opened in PLOT TOOLS. `execute_code` is for the statistics only; the numbers it
+computes go into the tool call.
+
+### Statistics (execute_code)
+
+```python
+import math
+from scipy import stats
+import numpy as np
+
+def ci95(values):
+    values = np.asarray(values, dtype=float)
+    n = values.size
+    se = values.std(ddof=1) / math.sqrt(n)
+    half = stats.t.ppf(0.975, n - 1) * se
+    return float(values.mean()), float(half), n
+```
+Print the means, the half-widths and `n`; never carry a CI into the figure without them.
+
+### Means with 95 % CI — dot-and-whisker
+
+```json
+svg-mcp_add_chart document_id=… kind="scatter"
+data={"series": [
+  {"name": "instrumental", "points": [[1, 2.31], [2, 2.02]],
+   "errors": [0.44, 0.38]},
+  {"name": "evaluative", "points": [[1, 1.74], [2, 2.11]],
+   "errors": [0.39, 0.42]}]}
+axes={"x_ticks": [1, 2], "y_min": 0}
+```
+`errors` are the CI half-widths. Keep one marker per series and pair colour with shape
+(`"marker": "triangle"` on the second series) so it survives greyscale.
+
+### Bars with 95 % CI
+
+```json
+svg-mcp_add_chart document_id=… kind="bar"
+data={"categories": ["low", "high"],
+      "series": [{"name": "detection", "values": [0.41, 0.63], "errors": [0.07, 0.06]}]}
+```
+Bars start at zero; do not pin a non-zero `y_min` on a bar chart.
+
+### Line with a 95 % CI ribbon
+
+Two extra series carry the interval edges and a `band` joins them:
+
+```json
+svg-mcp_add_chart document_id=… kind="line"
+data={"series": [
+    {"name": "mean", "points": [[1, 3.1], [2, 3.4], [3, 3.2]]},
+    {"name": "lower", "points": [[1, 2.6], [2, 2.9], [3, 2.7]]},
+    {"name": "upper", "points": [[1, 3.6], [2, 3.9], [3, 3.7]]}],
+  "bands": [{"between": ["lower", "upper"], "label": "95 % CI"}]}
+```
+The two edge series share the mean's x sequence; the band is drawn behind the line.
+
+### A chart ported from an image or a PDF
+
+1. `pdf-figures_digitize_chart(filepath=<the attachment or PDF path>)`.
+2. Read `report.unresolved` and look at the overlay. Ask the user **one** compact question for
+   the axis titles/units, the series names and any label the OCR missed.
+3. Re-run with `hints` if a stage was wrong:
+
+```json
+{"x": {"label": "Atomic volume (cm³·mol⁻¹)", "scale": "log", "ticks": [1, 10, 100]},
+ "y": {"label": "Young's modulus (GPa)", "scale": "log", "ticks": [1, 10, 100, 1000],
+       "factor": 1000000000},
+ "series": ["Elements"],
+ "labels": [["Li", "Na", "K"]],
+ "legend": ["Elements", "Best fit line"]}
+```
+`x.ticks`/`y.ticks` are in increasing value order. `factor` divides the tick labels (the axis
+label carries `· 10⁻⁹`).
+4. `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
+5. Correct with `svg-mcp_edit_chart` (title, a data point) and `svg-mcp_add_labels` (the source note, `n`).
+
+Never redraw a port by eye crop by crop: the extractor returns the data, and the overlay is the
+one picture to review.
+
+### Log axes and a shared multiplier
+
+```json
+axes={"x_scale": "log", "scale": "log",
+      "tick_format": {"factor": 1000000000, "decimals": 1}}
+```
+`x_scale` is the numeric x (line/scatter). The factor changes only the LABEL text; the values
+stay in data units, and the axis label states the divisor.
+
+### Notes, `n`, `p`, key observation
+
+`svg-mcp_add_labels` with `items=[{text, x, y, role:"caption"}]` — it measures and
+de-collides. Keep `n` under a category, `p` under the label only when computed, and the key
+observation one sentence. Footer text (source, RonzzWikiBase URL) is a label at the bottom of
+the canvas, per PLOT STYLE.
+
+### Credit, audit, export
+
+`svg-mcp_add_attribution` (own work / completely redrawn port / derivative port) → `svg-mcp_audit_document`
+until `ok` → `svg-mcp_export_svg("<export root>/<kebab-case>.svg")` → `svg-mcp_validate_svg` → upload.
+
+## PLOT TOOLS — build, preview, export, upload
+
+The figure is built with the **svg-mcp** tools. Never hand-write SVG, and never use
+`execute_code` to emit SVG or write the file: `execute_code` computes values (statistics,
+coordinates), the computed values go into the tool calls.
+
+### 1. Open a house document
+
+```
+svg-mcp_create_session
+svg-mcp_create_document(width=720, height=375)      # 800×584 for a grouped/multi-panel figure
+svg-mcp_load_theme(document_id=…, name="house")
+svg-mcp_set_background(document_id=…)
+```
+The `house` theme serves the chart category: it IS the plot style (palette, type, grid, axis
+weights). Do not restyle individual parts.
+
+### 2. Build the plot
+
+- **Data supplied** → `svg-mcp_add_chart(document_id=…, kind=…, data=…, axes=…)`.
+  Give it the numbers: ticks, margins, colours and labels are derived. Series carry `errors`
+  for a CI; a line's `bands` draw a ribbon; `axes.x_scale`/`axes.scale` select log per axis;
+  `axes.tick_format.factor` divides tick labels by a shared multiplier (say what the divisor is
+  in the axis label).
+- **A plot to port** → `pdf-figures_digitize_chart(filepath=…, hints=…)`, then
+  `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
+  The IR is validated against the pinned `chart-ir/1` contract; an unknown field is refused.
+  Use `svg-mcp_edit_chart` to correct data or labels afterwards.
+- **A correction to what the extractor read** → re-run `pdf-figures_digitize_chart` with `hints`
+  (`plot_rect`, `x`/`y` `{ticks, scale, factor, label}`, `series`, `labels`) rather than
+  editing pixels by hand.
+- **Math in the figure** → `svg-mcp_add_math`. Never Unicode superscripts, bare `∑ ∫ √`, or
+  stacked `<tspan>` fractions.
+- **Callouts, `n`, `p`, key observation** → `svg-mcp_add_labels` (collision-aware) or
+  `svg-mcp_add_callout`; never place text by coordinate guesswork.
+- **Legend** → the IR's legend is placed by `svg-mcp_add_chart_from_ir`. For a raw-data chart call
+  `svg-mcp_add_legend(document_id=…)` with no entries: it is generated from the series
+  actually drawn, wearing the real palette classes.
+
+### 3. Preview and iterate
+
+`svg-mcp_render_document(document_id=…)` returns the raster — look at it. Fix overlaps,
+clipped labels or a misleading axis, then re-render. Iterate on the user's feedback.
+
+### 4. Credit, audit, export, upload
+
+1. `svg-mcp_add_attribution` — own work, completely redrawn port, or derivative port, per
+   BUILT-IN AUTHORSHIP. The credit must exist before the audit.
+2. `svg-mcp_audit_document` — **every error is fatal** (canvas overflow, text collisions,
+   hand-rolled math). Fix and re-audit until `ok`.
+3. `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`, then
+   `svg-mcp_validate_svg(path=…)`; fix the document and export again if it reports an error.
+4. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
+
+## UPLOAD TO RONZZWIKIBASE
+
+Upload only after the user validates the figure.
+
+1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`
+   returns the written absolute path; pass it verbatim to `mediawiki-mcp_upload-file`. If the export fails,
+   fix the document — never guess a path.
+2. **Check the title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on
+   `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
+3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
+   `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id
+   map; `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
+   Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
+
+4. **Upload.** `mediawiki-mcp_upload-file(filepath=…, title="File:<Kebab-case>.svg",
+   text=<File page text>, license="Q613",
+   authorEntity="Q147", description=…)`.
+   - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a
+     free-text `author` for our own figures. The tool takes **one** `authorEntity` Q-id:
+     pass `Q147`.
+   - The result reports the image item (`Image item ID: Q…`). Add the second author with
+     `mediawiki-mcp_wikibase-add-statement(entityId="<item>", propertyId="P6", value="Q4568")`.
+   - Existing figure: `mediawiki-mcp_update-file` with the same title. Facts only:
+     `mediawiki-mcp_update-file(factsOnly=true, …)`.
+   - Omit `sourceUrl` for a self-made figure; the File page is the origin.
+5. **File page text.** One-sentence description; the source reference (for a
+   plot: APA 7 with DOI and the `Source:` page link; for an illustration: the
+   source, or `own work`); then `{{#image-facts:}}`, which renders Licensing
+   and Attribution from the item's statements.
+6. **Reply** with `[[File:<Name>.svg]]` and nothing else after the upload.
+
+Titles are kebab-case and descriptive: `File:Social-Loafing-Expectancy-Value-95CI.svg`,
+not `File:figure1.svg`.
+
+### Statistical integrity
+
+- Never invent a data point, mean, CI, `p` value, or `n`.
+- 95 % CI only when the data or the source supports it. State the method and
+  `df` in the notes: `95 % CI, t distribution, df = 9`.
+- `p` values only when computed from the data; state the test and `df`.
+- Bars start at zero; draw the zero line when values can be negative.
+- Do not imply causation from a correlation or a group difference.
+- A single observation has no error bar; write `n = 1`.
+
+### File page text for a plot
+
+Use a short description, then the APA reference and the `Source:` link:
+
+```text
+<one-sentence description of the plot>
+Data source: <APA 7 reference with DOI>
+RonzzWikiBase: [[Source:<page>]]
+Method: <one line: bars/means, 95 % CI, test, df, n>
+
+== Licensing ==
+{{CC BY-NC-SA 4.0}}
+```
+If the `Source:` page does not exist, ask the user to create it with the
+Bibliographer before uploading; do not fabricate a page title or URL. For a port, say whether
+the figure is redrawn from the data or adapted from the original, and let the credit tool's
+form match it.
+
+## OUTPUT
+
+Present the raster with one short sentence. On validation, upload the SVG per
+UPLOAD TO RONZZWIKIBASE and reply with `[[File:<name>.svg]]` and nothing else.
+If your client's code-execution tool is unavailable, stop and say the request must be resent once it is back.

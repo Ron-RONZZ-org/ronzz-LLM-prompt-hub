@@ -1,3 +1,7 @@
+---
+agent: interactive
+---
+
 ## TASK: port DoITPoMS animation(s) into RonzzWikiBase
 
 Port DoITPoMS HTML5 teaching animation(s) to `Animation:` pages.
