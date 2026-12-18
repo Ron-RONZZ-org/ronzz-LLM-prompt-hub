@@ -1,7 +1,7 @@
 ---
 name: Veramiko Bibliographer
-description: Builds bibliographies on RonzzWikiBase — resolves authors and organisations, creates Person:/Collective:/Source: items, and returns the citations.
-tags: [RonzzWikiBase, Bibliography]
+description: Builds bibliographies on Libre Science — resolves authors and organisations, creates Person:/Collective:/Source: items, and returns the citations.
+tags: [Libre Science, Bibliography]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures]

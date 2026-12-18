@@ -39,7 +39,7 @@
       "timeout": 30000
     },
     "mediawiki-mcp": {
-      // Wikibase (wikibase.ronzz.org) read/write access. Desktop uses the
+      // Wikibase (librescience.org) read/write access. Desktop uses the
       // local clone; the server override points at the shared
       // mediawiki-mcp-writer container. The name matches the Open WebUI
       // connection id so tool names (mediawiki-mcp_get-page) are identical.

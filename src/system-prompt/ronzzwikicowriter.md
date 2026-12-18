@@ -1,7 +1,7 @@
 ---
 name: RonzzWikiCowriter
-description: RonzzWikiCowriter is your AI companion for contributing to RonzzWikiBase.
-tags: [RonzzWikiBase, CoWriter, subagent]
+description: RonzzWikiCowriter is your AI companion for contributing to Libre Science.
+tags: [Libre Science, CoWriter, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:uml-mcp-validate]

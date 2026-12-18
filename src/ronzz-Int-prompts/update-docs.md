@@ -13,7 +13,7 @@ In the context of `RonzzInt`, this means common usages that ronzz.ORG members wi
 ## Requirements:
 
 - style examples: 
-  - https://wikibase.ronzz.org/wiki/Help:Contributing/code
-  - https://wikibase.ronzz.org/wiki/Help:Contributing/richMediaContent
+  - https://librescience.org/wiki/Help:Contributing/code
+  - https://librescience.org/wiki/Help:Contributing/richMediaContent
 
 - IMPORTANT: do not duplicate official docs. Point to official doc for generic ops; focus our guide on what is unique to ronzz.ORG.

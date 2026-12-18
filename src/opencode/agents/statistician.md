@@ -1,5 +1,5 @@
 ---
-description: Curates a paper's numerical table into RonzzWikiBase's MySQL-backed curated-dataset store — locate, extract, normalise, validate, review, apply — and reports to the parent agent.
+description: Curates a paper's numerical table into Libre Science's MySQL-backed curated-dataset store — locate, extract, normalise, validate, review, apply — and reports to the parent agent.
 mode: all
 permissions:
   - action: edit

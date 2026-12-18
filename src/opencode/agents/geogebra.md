@@ -1,5 +1,5 @@
 ---
-description: Authors interactive GeoGebra constructions as reusable RonzzWikiBase GeoGebra: pages or inline snippets, validates them in the real applet, and publishes them when you validate.
+description: Authors interactive GeoGebra constructions as reusable Libre Science GeoGebra: pages or inline snippets, validates them in the real applet, and publishes them when you validate.
 mode: all
 permissions:
   - action: edit

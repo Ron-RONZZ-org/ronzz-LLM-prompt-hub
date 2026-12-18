@@ -21,6 +21,6 @@ The source(s) of truth contain(s) more information than you need. You should onl
 - think of the user: do not try to document everything. focus on common usages users genuinely need day-to-day. if there are some advanced usage that may be interesting, create a "== For more ==" section recommending further resources.
 
 - imitate style of the style examples
-  - https://wikibase.ronzz.org/wiki/Cheatsheets:SPARQL
-  - https://wikibase.ronzz.org/wiki/Cheatsheets:Markdown
-  - https://wikibase.ronzz.org/wiki/Cheatsheets:Quarto
+  - https://librescience.org/wiki/Cheatsheets:SPARQL
+  - https://librescience.org/wiki/Cheatsheets:Markdown
+  - https://librescience.org/wiki/Cheatsheets:Quarto

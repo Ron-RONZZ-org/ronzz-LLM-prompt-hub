@@ -65,7 +65,7 @@ const MIME: Record<string, string> = {
 // Keep in step with Special:AnimationFrame's production CSP for HTML previews.
 const HTML_CSP =
 	"default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; " +
-	"img-src 'self' data: https://tmp.ronzz.org https://wikibase.ronzz.org; " +
+	"img-src 'self' data: https://tmp.ronzz.org https://librescience.org; " +
 	"font-src 'self' data:; media-src 'self' data:; " +
 	"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; " +
 	"style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com"
@@ -344,7 +344,7 @@ export default Plugin.define({
 				description:
 					"Persist a draft deliverable under /tmp/veramiko and return a temporary signed public preview URL " +
 					"(https://tmp.ronzz.org, valid 24 h) plus an internal URL for Playwright. Use after programmatic " +
-					"validation and before publishing to RonzzWikiBase; wait for the user to validate the preview.",
+					"validation and before publishing to Libre Science; wait for the user to validate the preview.",
 				input: {
 					type: "object",
 					properties: {

@@ -1,5 +1,5 @@
 ---
-description: Builds bibliographies on RonzzWikiBase — resolves authors and organisations, creates Person:/Collective:/Source: items, and returns the citations.
+description: Builds bibliographies on Libre Science — resolves authors and organisations, creates Person:/Collective:/Source: items, and returns the citations.
 mode: all
 permissions:
   - action: edit

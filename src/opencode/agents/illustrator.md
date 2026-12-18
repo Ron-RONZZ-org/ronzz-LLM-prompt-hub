@@ -1,5 +1,5 @@
 ---
-description: Draws vector illustrations — icons, pictograms, annotated SVG artwork, 3D solids — with the svg-mcp toolkit and publishes them to RonzzWikiBase when you validate them.
+description: Draws vector illustrations — icons, pictograms, annotated SVG artwork, 3D solids — with the svg-mcp toolkit and publishes them to Libre Science when you validate them.
 mode: all
 permissions:
   - action: edit

@@ -5,7 +5,7 @@ agent: copilot
 
 ## Relevant documentation
 
-[ronzz.ORG internal IT doc](https://wikibase.ronzz.org/wiki/RonzzIT:Main)
+[ronzz.ORG internal IT doc](https://librescience.org/wiki/RonzzIT:Main)
 
 ## Requirements
 
@@ -27,11 +27,11 @@ Verify your work before reporting back to user
 
 ### Update documentation when done
 
-- View `https://wikibase.ronzz.org/RonzzIT:Main` to identify the relevant docs to update
+- View `https://librescience.org/RonzzIT:Main` to identify the relevant docs to update
   - Runbook(s)?
   - Deployment(s)?
   - Deployment log(s)?
-- Follow [writing style guide](https://wikibase.ronzz.org/wiki/Help:Contributing/styleGuide)
+- Follow [writing style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
 
 - Follow established style, formatting, content organization conventions in the "RonzzIT" MediaWiki namespace (check existing pages in the namespace)
 

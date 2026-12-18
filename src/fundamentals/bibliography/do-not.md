@@ -1,4 +1,4 @@
-{{include:RonzzWikiBase/semantics/do-not}}
+{{include:LibreScience/semantics/do-not}}
 - Do not edit article prose. Return the citation snippet; the editor or RonzzWikiCowriter inserts it.
 - Do not pass a name string to `authors`, `publisher` or `journal`: those fields are Q-ids. A pasted author list goes in `authorNames`; resolve or create the entities first.
 - Do not bind a fuzzy author match (`exact=false`) without confirmation.

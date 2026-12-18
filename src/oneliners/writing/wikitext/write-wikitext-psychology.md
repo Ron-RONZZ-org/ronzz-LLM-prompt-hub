@@ -8,7 +8,7 @@ Respond uniquely with a wikitext snippet according to the topic prompt.
 
 ## Example text
 
-{{include:RonzzWikiBase/samples/sample-text-psychology}}
+{{include:LibreScience/samples/sample-text-psychology}}
 
 ## topic prompt
 

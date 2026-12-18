@@ -13,5 +13,5 @@
 ## User asks for
 
 - APA citation
-- Source: Item Qid on RonzzWikiBase
+- Source: Item Qid on Libre Science
 

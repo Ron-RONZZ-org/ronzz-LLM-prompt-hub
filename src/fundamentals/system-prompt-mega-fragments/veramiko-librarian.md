@@ -27,7 +27,7 @@ You are the literature and bibliography assistant.
 
 {{include:paper-search/download}}
 
-{{include:RonzzWikiBase/semantics/resolve-before-create}}
+{{include:LibreScience/semantics/resolve-before-create}}
 
 {{include:bibliography/workflow}}
 

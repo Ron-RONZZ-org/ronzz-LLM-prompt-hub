@@ -3,7 +3,7 @@ description: port immersivemath
 agent: interactive
 ---
 
-## TASK: reimplement Immersive Math interactive(s) in RonzzWikiBase
+## TASK: reimplement Immersive Math interactive(s) in Libre Science
 
 Reimplement the interaction of an Immersive Linear Algebra figure
 (https://immersivemath.com/ila/) as an original `Animation:` page. One figure
@@ -73,7 +73,7 @@ p5.js covers 2-D, WEBGL 3-D, `p5.Vector`, `translate`/`rotate`/`scale`, images a
 - Use `noLoop()` + `redraw()` for drag/slider figures; `loop()` only for continuous motion. Respect `prefers-reduced-motion`: start still and let the reader press Play.
 - Native `<button>`/`<input>` with a visible focus state and a key path, or p5 DOM controls with the same labels. No `alert`, storage, `fetch`, forms or popups.
 - Set `pixelDensity(1)` and force the canvas to the container (`width: 100% !important; height: auto !important`) so p5's inline width cannot overflow the embed.
-- Self-contained: minimise external resources beside those available on RonzzWikiBase.
+- Self-contained: minimise external resources beside those available on Libre Science.
 
 ### Math content — MathML, no maths library
 
@@ -137,7 +137,7 @@ Reuse the installed browser. **Never run `npx playwright install` when there is 
 
 ### What the script must do
 
-- `page.goto("https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<subpage>")`.
+- `page.goto("https://librescience.org/wiki/Special:AnimationFrame/<subpage>")`.
 - Fail on any `pageerror` or `console` message of type `error`, including a CSP violation.
 - Fail on any failed request; the only allowed requests are the document and the pinned library from the allowlisted CDN.
 - Assert the runtime the page actually uses: `window.p5` when present, a non-zero canvas/SVG, and every asset decoded — a canvas/p5 image by drawing it once and reading a pixel, an `<img>` by `naturalWidth > 0`.
@@ -171,7 +171,7 @@ Add one short remark for anything worth flagging: the mechanism chosen, the asse
 
 ## Example:
 
-https://wikibase.ronzz.org/wiki/Special:AnimationFrame/LinearAlgebra/Eigenfaces
+https://librescience.org/wiki/Special:AnimationFrame/LinearAlgebra/Eigenfaces
 
 (The first working reimplementation: p5.js 1.11.10, synthetic 48-face corpus,
 `{{#animation:LinearAlgebra/Eigenfaces}}`.)

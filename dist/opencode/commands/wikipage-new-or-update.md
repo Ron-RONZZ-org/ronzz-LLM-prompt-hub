@@ -14,7 +14,7 @@ The source(s) of truth contain(s) more information than you need. You should onl
 ## Requirements
 
 - imitate the examples
-  - https://wikibase.ronzz.org/wiki/Dark_energy (primary)
-  - https://wikibase.ronzz.org/wiki/Universe
+  - https://librescience.org/wiki/Dark_energy (primary)
+  - https://librescience.org/wiki/Universe
 - include graphics, plantUML diagrams, and math expressions where relevant
   - for graphics: look for freely-licensed images on Wikipedia, etc.

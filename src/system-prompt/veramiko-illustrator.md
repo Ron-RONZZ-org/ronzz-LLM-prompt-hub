@@ -1,6 +1,6 @@
 ---
 name: Veramiko Illustrator
-description: Draws vector illustrations — icons, pictograms, annotated SVG artwork, 3D solids — with the svg-mcp toolkit and publishes them to RonzzWikiBase when you validate them.
+description: Draws vector illustrations — icons, pictograms, annotated SVG artwork, 3D solids — with the svg-mcp toolkit and publishes them to Libre Science when you validate them.
 tags: [Illustration, SVG, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]

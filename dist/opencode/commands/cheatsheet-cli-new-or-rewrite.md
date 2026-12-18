@@ -88,5 +88,5 @@ since `-i`only modifies the grep match criteria but not the functionality (grep 
 
 ### imitate style of the style examples
 
-- https://wikibase.ronzz.org/wiki/Cheatsheets:LinuxCLI/SysOps
-- https://wikibase.ronzz.org/wiki/Cheatsheets:LinuxCLI/FileOps
+- https://librescience.org/wiki/Cheatsheets:LinuxCLI/SysOps
+- https://librescience.org/wiki/Cheatsheets:LinuxCLI/FileOps

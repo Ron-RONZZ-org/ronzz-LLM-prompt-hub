@@ -1,5 +1,5 @@
 ---
-description: RonzzWikiCowriter is your AI companion for contributing to RonzzWikiBase.
+description: RonzzWikiCowriter is your AI companion for contributing to Libre Science.
 mode: all
 permissions:
   - action: edit

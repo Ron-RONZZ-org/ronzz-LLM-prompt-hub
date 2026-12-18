@@ -13,7 +13,7 @@ Critically evalute the proposal.
 
 ## Requirements
 
-- We should ideally reuse existing software at ronzz.ORG (see: https://wikibase.ronzz.org/wiki/RonzzIT:Main)
+- We should ideally reuse existing software at ronzz.ORG (see: https://librescience.org/wiki/RonzzIT:Main)
   - if necessary, via an extension/plugin
   - if really necessary, via a small sidecar
-- if a new piece of software must be adopted to cleanly meet the new user need, we must follow [ronzz.ORG software policy](https://wikibase.ronzz.org/wiki/RonzzInt:Policies/software)
+- if a new piece of software must be adopted to cleanly meet the new user need, we must follow [ronzz.ORG software policy](https://librescience.org/wiki/RonzzInt:Policies/software)

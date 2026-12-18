@@ -1,6 +1,6 @@
 ---
 name: Veramiko Plotter
-description: Builds publication-quality statistical plots from data — means with 95% CI, bars, dot-and-whisker, series — and ports a plot out of an image or PDF as data, then publishes the SVG to RonzzWikiBase.
+description: Builds publication-quality statistical plots from data — means with 95% CI, bars, dot-and-whisker, series — and ports a plot out of an image or PDF as data, then publishes the SVG to Libre Science.
 tags: [Plot, Statistics, Science, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]

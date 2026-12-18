@@ -25,7 +25,7 @@ formats.
 
 When calling Veramiko plotter, it requires the following information:
 
-{{include:RonzzWikiBase/drawing/plot-text}}
+{{include:LibreScience/drawing/plot-text}}
 
 Provide in a `-` unordered markdown list in the same order.
 

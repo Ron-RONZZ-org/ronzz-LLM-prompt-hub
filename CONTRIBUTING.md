@@ -236,7 +236,7 @@ OWUI_API_KEY=sk-… python3 sync-owui.py             # rebuild dist/ and apply
 OWUI_API_KEY=$(cat .secrets/owui-api-key) python3 sync-owui.py --dry-run
 ```
 
-Deployment reference: [RonzzIT:Deployment/OpenWebUI → Prompt hub sync](https://wikibase.ronzz.org/wiki/RonzzIT:Deployment/OpenWebUI#Prompt_hub_sync_(ronzz-LLM-prompt-hub)).
+Deployment reference: [RonzzIT:Deployment/OpenWebUI → Prompt hub sync](https://librescience.org/wiki/RonzzIT:Deployment/OpenWebUI#Prompt_hub_sync_(ronzz-LLM-prompt-hub)).
 
 Every item the sync writes is tagged `meta.managed_by = "ronzz-LLM-prompt-hub"`.
 Managed items are updated in place, and **hard-deleted** when their source is

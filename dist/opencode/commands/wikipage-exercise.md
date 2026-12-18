@@ -5,7 +5,7 @@ agent: copilot
 
 ## TASK
 
-Create/adapt exercises and provide solutions on RonzzWikiBase.
+Create/adapt exercises and provide solutions on Libre Science.
 
 ## REQUIREMENT
 

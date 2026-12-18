@@ -21,7 +21,7 @@ grouped by theme, with a one-click copy button.
 
 ## Veramiko
 
-If you use [Veramiko](https://wikibase.ronzz.org/wiki/RonzzInt:Veramiko/101), prompts from this repo are readily available there. Simply type `/` in a chat to list the prompts.
+If you use [Veramiko](https://librescience.org/wiki/RonzzInt:Veramiko/101), prompts from this repo are readily available there. Simply type `/` in a chat to list the prompts.
 
 ## Opencode (recommended desktop coding client)
 
