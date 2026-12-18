@@ -40,7 +40,12 @@ add_smil_animation(target="ball", kind="animateMotion",
 ```
 
 Frames sample `animateMotion` along the path's arc length, so the filmstrip shows the real
-positions.
+positions. `calc_mode="paced"` (the default for `animateMotion`) gives constant arc-length speed;
+`calc_mode="linear"` with `key_times="0;0.4;0.7;1"` and `key_points="0;0.2;0.4;1"` (both
+semicolon-separated) lands the marker on chosen path fractions at chosen times; `calc_mode="discrete"`
+holds each state until the next `key_time` (a hard step, useful for a moving reference frame).
+All three are sampled by `svg-mcp_render_filmstrip`, so the strip shows what the browser plays.
+Keyframe colours may name theme tokens (`fill: "series-2"`, `stroke: "ink"`).
 
 ### 5. Attention pulse (one element, repeated)
 

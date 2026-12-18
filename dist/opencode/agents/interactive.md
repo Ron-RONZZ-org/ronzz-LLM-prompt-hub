@@ -324,6 +324,11 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
   rainbow, no gradient, no shadow, no 3-D effect. In an HTML/p5 frame, use these same hex
   values.
+- **Tokens in tool calls.** A `style` value or animation keyframe may name a theme token
+  instead of a literal: `"ink"`, `"series-2"`, `"--ink"`, or `"var(--ink, #ffffff)"`; an optional
+  `var()` fallback is honoured. Inline `style` tokens resolve when applied; keyframe tokens resolve
+  at every materialisation, so a variant switch follows. Unknown tokens are rejected — use the
+  palette above or a token the loaded theme actually defines.
 - **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
   ground. A single dark element on a dark ground is invisible — check the rendered image.
 - **A moving figure is still the same figure.** The ground, the labels and every static

@@ -58,6 +58,11 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
   rainbow, no gradient, no shadow, no 3-D effect. In an HTML/p5 frame, use these same hex
   values.
+- **Tokens in tool calls.** A `style` value or animation keyframe may name a theme token
+  instead of a literal: `"ink"`, `"series-2"`, `"--ink"`, or `"var(--ink, #ffffff)"`; an optional
+  `var()` fallback is honoured. Inline `style` tokens resolve when applied; keyframe tokens resolve
+  at every materialisation, so a variant switch follows. Unknown tokens are rejected — use the
+  palette above or a token the loaded theme actually defines.
 - **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
   ground. A single dark element on a dark ground is invisible — check the rendered image.
 - **A moving figure is still the same figure.** The ground, the labels and every static
@@ -165,7 +170,9 @@ Own-work standalone illustrations carry the credit inside the SVG, centred at th
 
 The figure is built through the `svg-mcp` tools. Never hand-write SVG, never use `execute_code`
 to emit SVG or write the SVG file. `execute_code` **may** compute values (data, coordinates,
-parameters) — the computed values go into the tool calls.
+parameters) — the computed values go into the tool calls — when it is offered in the chat; if it
+is not, compute by hand and continue. Every tool call is one JSON object: quote string fields
+(`session_id`, `document_id`, names); an unquoted UUID is invalid JSON.
 
 1. `svg-mcp_create_session` once, then `svg-mcp_create_document(width, height)`, then
    `svg-mcp_load_theme(document_id, name="house", variant="dark")` for a standalone illustration (or
@@ -184,7 +191,11 @@ parameters) — the computed values go into the tool calls.
    place two labels by hand.
 4. Math: `svg-mcp_add_math(tex=…)` for any quantity or formula inside the figure (variables, Greek
    letters, operators, units, vectors, sub/superscripts); never place Unicode superscripts, bare
-   `∑ ∏ ∫ √ ∂ ∇`, or stacked `<tspan>` fractions as text.
+   `∑ ∏ √ ∂ ∇`, or stacked `<tspan>` fractions as text. `svg-mcp_add_math` (like every creation
+   primitive) accepts `parent=` to nest the node inside a group/layer; coordinates are in that
+   parent's frame.
+   Explicit `style` values accept a literal colour or a theme token (`ink`, `series-2`,
+   `var(--ink, #ffffff)`); see HOUSE STYLE.
 5. If `svg-mcp_add_callout`/`svg-mcp_add_legend` installed a fallback theme, call
    `svg-mcp_set_theme_variant(document_id, variant="dark")` once to flip it to the HOUSE STYLE
    dark surfaces too.
@@ -293,6 +304,8 @@ string and never a Unicode stand-in:
   in a caption only when it adds meaning.
 - `svg-mcp_add_labels`/`svg-mcp_add_text` carry words; `svg-mcp_add_math` carries symbols and formulas. A mixed label is
   two nodes, or `svg-mcp_add_math` with `\text{…}`.
+- `svg-mcp_add_math(..., parent=group)` nests the formula in a group/layer (local coordinates); the
+  same `parent=` option is on the other creation tools.
 - **Strict case:** when the user's request already contains a symbol or formula, that symbol
   MUST appear in the figure via `svg-mcp_add_math` — never dropped or paraphrased.
 

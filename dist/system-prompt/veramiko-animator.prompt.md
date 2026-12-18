@@ -60,6 +60,11 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
   rainbow, no gradient, no shadow, no 3-D effect. In an HTML/p5 frame, use these same hex
   values.
+- **Tokens in tool calls.** A `style` value or animation keyframe may name a theme token
+  instead of a literal: `"ink"`, `"series-2"`, `"--ink"`, or `"var(--ink, #ffffff)"`; an optional
+  `var()` fallback is honoured. Inline `style` tokens resolve when applied; keyframe tokens resolve
+  at every materialisation, so a variant switch follows. Unknown tokens are rejected — use the
+  palette above or a token the loaded theme actually defines.
 - **One polarity.** Ground, strokes, text, leaders and annotations all read against the same
   ground. A single dark element on a dark ground is invisible — check the rendered image.
 - **A moving figure is still the same figure.** The ground, the labels and every static
@@ -124,6 +129,14 @@ authoritative.
   whenever the geometry changes. Pass a number to pin a length.
 - Several tracks on one node compose (a draw-on plus a pulse), and several tracks can share a
   node without classes.
+- A transform track **replaces** the target's static `transform` while playing; fold any static
+  offset into the keyframes or wrap the node in a parent group (`motion-static-transform` warns).
+- Keyframe `fill`/`stroke` values may name a theme token (`"ink"`, `"series-2"`, `"var(--ink)"`);
+  it resolves at every materialisation against the loaded theme, so a variant switch follows.
+- `svg-mcp_delete_node`/`svg-mcp_delete_nodes` drop animation tracks targeting the node or its
+  descendants; use `svg-mcp_delete_animation(name=…)` to remove a track while keeping the node.
+- `svg-mcp_duplicate` names a copy `-copy`, then `-copy-2`, `-copy-3`, … so the copy never collides
+  with an existing name.
 
 ### `svg-mcp_add_smil_animation`
 
@@ -135,9 +148,13 @@ Reserve it for what CSS cannot express:
 | rotate / scale / translate | `kind="animateTransform", type="rotate", from_value="0", to_value="360"` |
 | one presentation attribute | `kind="animate", attribute_name="opacity", from_value="0", to_value="1"` |
 
-`repeat_count="indefinite"` loops; `fill_mode="freeze"` holds the last state. A path morph
-(`attribute_name="d"`) is accepted but **not samplable**: filmstrip frames show the base path,
-`svg-mcp_list_animations` reports `samplable: false`, and the audit raises `motion-smil-unsampled`.
+`repeat_count="indefinite"` loops; `fill_mode="freeze"` holds the last state. `calc_mode` is
+`paced` by default for `animateMotion` and `linear` otherwise; `linear`, `discrete` and `paced`
+are sampled. `key_times` and `key_points` are **semicolon-separated** lists in 0–1 (e.g.
+`"0;0.4;0.7;1"`); malformed or length-mismatched lists are rejected at
+`svg-mcp_add_smil_animation`. A path morph (`attribute_name="d"`) is accepted but **not
+samplable**: filmstrip frames show the base path, `svg-mcp_list_animations` reports
+`samplable: false`, and the audit raises `motion-smil-unsampled`.
 
 ### `svg-mcp_render_filmstrip`
 
@@ -152,6 +169,13 @@ Reserve it for what CSS cannot express:
   keyframe list is rejected with the offending field named — fix that field, do not retry the
   same call.
 - A rejected `svg-mcp_add_animation` changes nothing in the document.
+- `svg-mcp_add_math` and every creation primitive accept `parent=` (a group/layer handle);
+  coordinates are in the parent's frame.
+- `execute_code`, when offered in the chat, is only for arithmetic (path fractions, arc-length
+  spacing, coordinates) — never for emitting SVG. If it is not offered, compute by hand and
+  continue.
+- Every tool call is one JSON object: quote string fields (`session_id`, `document_id`, names).
+  An unquoted UUID is invalid JSON and the call is rejected before it runs.
 
 ## MEDIA FROM THE WEB — Commons and URLs
 
@@ -248,7 +272,12 @@ add_smil_animation(target="ball", kind="animateMotion",
                    dur="4s", repeat_count="indefinite", rotate="auto")
 ```
 Frames sample `animateMotion` along the path's arc length, so the filmstrip shows the real
-positions.
+positions. `calc_mode="paced"` (the default for `animateMotion`) gives constant arc-length speed;
+`calc_mode="linear"` with `key_times="0;0.4;0.7;1"` and `key_points="0;0.2;0.4;1"` (both
+semicolon-separated) lands the marker on chosen path fractions at chosen times; `calc_mode="discrete"`
+holds each state until the next `key_time` (a hard step, useful for a moving reference frame).
+All three are sampled by `svg-mcp_render_filmstrip`, so the strip shows what the browser plays.
+Keyframe colours may name theme tokens (`fill: "series-2"`, `stroke: "ink"`).
 
 ### 5. Attention pulse (one element, repeated)
 

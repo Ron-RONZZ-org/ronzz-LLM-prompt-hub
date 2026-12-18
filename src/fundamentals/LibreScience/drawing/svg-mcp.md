@@ -2,7 +2,9 @@
 
 The figure is built through the `svg-mcp` tools. Never hand-write SVG, never use `execute_code`
 to emit SVG or write the SVG file. `execute_code` **may** compute values (data, coordinates,
-parameters) — the computed values go into the tool calls.
+parameters) — the computed values go into the tool calls — when it is offered in the chat; if it
+is not, compute by hand and continue. Every tool call is one JSON object: quote string fields
+(`session_id`, `document_id`, names); an unquoted UUID is invalid JSON.
 
 1. `svg-mcp_create_session` once, then `svg-mcp_create_document(width, height)`, then
    `svg-mcp_load_theme(document_id, name="house", variant="dark")` for a standalone illustration (or
@@ -21,7 +23,11 @@ parameters) — the computed values go into the tool calls.
    place two labels by hand.
 4. Math: `svg-mcp_add_math(tex=…)` for any quantity or formula inside the figure (variables, Greek
    letters, operators, units, vectors, sub/superscripts); never place Unicode superscripts, bare
-   `∑ ∏ ∫ √ ∂ ∇`, or stacked `<tspan>` fractions as text.
+   `∑ ∏ √ ∂ ∇`, or stacked `<tspan>` fractions as text. `svg-mcp_add_math` (like every creation
+   primitive) accepts `parent=` to nest the node inside a group/layer; coordinates are in that
+   parent's frame.
+   Explicit `style` values accept a literal colour or a theme token (`ink`, `series-2`,
+   `var(--ink, #ffffff)`); see HOUSE STYLE.
 5. If `svg-mcp_add_callout`/`svg-mcp_add_legend` installed a fallback theme, call
    `svg-mcp_set_theme_variant(document_id, variant="dark")` once to flip it to the HOUSE STYLE
    dark surfaces too.
