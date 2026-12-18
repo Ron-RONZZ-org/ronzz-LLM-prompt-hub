@@ -1,4 +1,4 @@
-- **ronzz.ORG Internal IT docs**: https://wikibase.ronzz.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp-server` MCP tools, e.g. `mediawiki-mcp-server_get-page`).
+- **ronzz.ORG Internal IT docs**: https://librescience.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp-server` MCP tools, e.g. `mediawiki-mcp-server_get-page`).
   - **the Wiki is the single source of truth** for IT operations;
 - **Git hosting**: Forgejo (`forgejo.ronzz.org`) is the primary forge and source of truth for code at ronzz.ORG. GitHub (account `Ron-RONZZ-org`) is the legacy, currently positioned as a mirror — CI runs on GitHub Actions and external issue/PR contributions are accepted there, while migration to Forgejo is in progress.
 - **Machines**: `ronzz-linux-desktop-xxx` and `ronzz-linux-server-xxx`.  are desktop/server machines at ronzz.org. Desktop machines mount the shared Nextcloud space at `~/shared-ronzz-nextcloud`, with some legacy IT docs/logs at `~/shared-ronzz-nextcloud/docs/IT`.

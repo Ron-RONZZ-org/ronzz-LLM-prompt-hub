@@ -1,6 +1,6 @@
 ## Task
 
-Update `https://wikibase.ronzz.org/RonzzIT:Main` to document the latest service addition:
+Update `https://librescience.org/RonzzIT:Main` to document the latest service addition:
 
 - create a new row in the documentation map table
 - fill it according to patterns in previous rows
@@ -10,4 +10,4 @@ Update `https://wikibase.ronzz.org/RonzzIT:Main` to document the latest service 
 
 ## requirements
 
-{{include:RonzzWikiBase/writing/writing-style-guide}}
+{{include:LibreScience/writing/writing-style-guide}}

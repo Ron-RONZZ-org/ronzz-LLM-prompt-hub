@@ -1,6 +1,6 @@
 ---
 name: Veramiko Interactive
-description: Builds interactive HTML/JS animations and simulations as RonzzWikiBase Animation: pages, validates them in a headless browser, and publishes them when you validate.
+description: Builds interactive HTML/JS animations and simulations as Libre Science Animation: pages, validates them in a headless browser, and publishes them when you validate.
 tags: [Animation, HTML, JavaScript, Interactive, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]

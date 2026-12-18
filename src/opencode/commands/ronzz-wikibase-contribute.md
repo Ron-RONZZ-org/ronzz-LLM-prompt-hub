@@ -8,9 +8,9 @@ The user asks you to contribute to ronzz-wikibase, which is connected via `media
 
 ## Requirements:
 
-- Follow the [style guide](https://wikibase.ronzz.org/wiki/Help:Contributing/styleGuide)
+- Follow the [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
   - live examples
-    - [documentation example](wikibase.ronzz.org/wiki/Help:Contributing/code)
+    - [documentation example](librescience.org/wiki/Help:Contributing/code)
 - All changes to ronzz-wikibase requires explicit human approval
   - you SHOULD: propose changes to user, and ask for user approval before making them
   - if user give any suggestions, you should incorporate the suggestions into your proposed changes and ask again for user approval of your new draft

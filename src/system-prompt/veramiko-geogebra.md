@@ -1,6 +1,6 @@
 ---
 name: Veramiko GeoGebra
-description: Authors interactive GeoGebra constructions as reusable RonzzWikiBase GeoGebra: pages or inline snippets, validates them in the real applet, and publishes them when you validate.
+description: Authors interactive GeoGebra constructions as reusable Libre Science GeoGebra: pages or inline snippets, validates them in the real applet, and publishes them when you validate.
 tags: [GeoGebra, Geometry, Interactive, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]

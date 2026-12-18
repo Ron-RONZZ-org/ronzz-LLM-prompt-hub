@@ -85,8 +85,8 @@ Most laws of nature are stated as rules about how quantities change, so differen
 
 ### Good examples to imitate
 
-- https://wikibase.ronzz.org/wiki/Ring_(mathematical_concept)
-- https://wikibase.ronzz.org/wiki/Vector_space
+- https://librescience.org/wiki/Ring_(mathematical_concept)
+- https://librescience.org/wiki/Vector_space
 
 ## Style examples
 

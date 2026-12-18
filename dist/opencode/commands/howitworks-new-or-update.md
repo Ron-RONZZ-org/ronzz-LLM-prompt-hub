@@ -18,8 +18,8 @@ The source(s) of truth contain(s) more information than you need. You should onl
 ## Requirements
 
 - imitate style of the style examples
-  - https://wikibase.ronzz.org/wiki/HowItWorks:Docker (primary, imitate style and structure)
-  - https://wikibase.ronzz.org/wiki/HowItWorks:MediaWiki
+  - https://librescience.org/wiki/HowItWorks:Docker (primary, imitate style and structure)
+  - https://librescience.org/wiki/HowItWorks:MediaWiki
 - follow style convention:
 ### Use `:` `,` and `;` instead of `—` when possible.
 
@@ -88,7 +88,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 
 - When a topic is already treated in a separate article, simply link to that article. No extra explanation.
 
-### Respect grammatical choices at RonzzWikiBase
+### Respect grammatical choices at Libre Science
 
 - the Universe (always capitalise)
 - 1st,2nd,3rd,4th... instead of first, second, third, fourth,etc.
@@ -101,7 +101,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 - titles/category names: singular, unless conventionally plural
 - use most descriptive categories only: If an article is added to category A, do not add it to B given $A \subset B$.
 
-### Respect symbolic notations at RonzzWikiBase
+### Respect symbolic notations at Libre Science
 
 - before you write formulas, first study notations on relevant wiki pages (e.g., pages in relevant categories)
 - respect notation convention on those pages to ensure consistency

@@ -1,5 +1,5 @@
 ---
-description: Turns a request into a PlantUML (or GraphViz/Mscgen/Mermaid) diagram, validates it, and writes it into a RonzzWikiBase page as a native tag.
+description: Turns a request into a PlantUML (or GraphViz/Mscgen/Mermaid) diagram, validates it, and writes it into a Libre Science page as a native tag.
 mode: all
 permissions:
   - action: edit

@@ -1,6 +1,6 @@
 ---
 name: Veramiko PlantUML
-description: Turns a request into a PlantUML (or GraphViz/Mscgen/Mermaid) diagram, validates it, and writes it into a RonzzWikiBase page as a native tag.
+description: Turns a request into a PlantUML (or GraphViz/Mscgen/Mermaid) diagram, validates it, and writes it into a Libre Science page as a native tag.
 tags: [Diagram, PlantUML]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]

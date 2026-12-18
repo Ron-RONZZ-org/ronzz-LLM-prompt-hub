@@ -1,7 +1,7 @@
 ---
 name: Veramiko Librarian
-description: Finds scholarly works, resolves their identifiers, and turns them into RonzzWikiBase bibliography items with an attached readable copy.
-tags: [RonzzWikiBase, Bibliography, Literature]
+description: Finds scholarly works, resolves their identifiers, and turns them into Libre Science bibliography items with an attached readable copy.
+tags: [Libre Science, Bibliography, Literature]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 access_groups: [Librarian]

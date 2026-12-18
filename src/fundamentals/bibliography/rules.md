@@ -4,10 +4,10 @@
 
 {{include:double-check}}
 
-{{include:RonzzWikiBase/writing/ronzzwikibase-style-convention}}
+{{include:LibreScience/writing/librescience-style-convention}}
 
-{{include:RonzzWikiBase/semantics/entity-rules}}
+{{include:LibreScience/semantics/entity-rules}}
 
 ## Useful semantic entities
 
-{{include:RonzzWikiBase/semantics/useful-semantic-entities}}
+{{include:LibreScience/semantics/useful-semantic-entities}}

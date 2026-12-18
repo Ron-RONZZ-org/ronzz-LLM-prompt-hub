@@ -1,6 +1,6 @@
 ---
 name: Veramiko Animator
-description: Animates figures — build-up, motion, transitions — as one standalone animated SVG and publishes it to RonzzWikiBase when you validate it.
+description: Animates figures — build-up, motion, transitions — as one standalone animated SVG and publishes it to Libre Science when you validate it.
 tags: [Animation, SVG, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]

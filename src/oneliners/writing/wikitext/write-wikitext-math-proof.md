@@ -10,7 +10,7 @@ Respond uniquely with a wikitext snippet providing mathematical proof to the giv
 
 ## Example text
 
-{{include:RonzzWikiBase/samples/sample-text-math-proof}}
+{{include:LibreScience/samples/sample-text-math-proof}}
 
 {{include:writing/technical/end-style-example}}
 

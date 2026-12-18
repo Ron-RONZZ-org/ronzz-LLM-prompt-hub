@@ -8,13 +8,13 @@ agent: plotter
 
 Turn the data below into one publication-quality statistical plot in the
 ronzz.ORG house style. Present it, iterate until the user is satisfied, and on
-validation upload the SVG to RonzzWikiBase and reply with `[[File:<name>.svg]]`.
+validation upload the SVG to Libre Science and reply with `[[File:<name>.svg]]`.
 
 ## SCOPE
 
 - This command is for **data plots**: distributions, means with 95 % CI, bars,
   dot-and-whisker, series with a CI ribbon, grouped comparisons.
-- For an icon or vector illustration, use `/svg-ronzzwikibase`.
+- For an icon or vector illustration, use `/svg-librescience`.
 - For a UML/PlantUML/GraphViz/Mermaid diagram, use
   `/make-mediawiki-plantuml-diagram`.
 - Never invent a data point, a mean, a CI, a `p` value, or an `n`. If the data
@@ -145,7 +145,7 @@ Reference figures (follow them):
   - ASK user/calling agent if they do not specify
 - Footer, grey `#4a4a4a`, 8–9 pt, below the plot:
   1. `Data source: {APA 7 reference with DOI}`.
-  2. `RonzzWikiBase: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
+  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
 
 - **A user instruction overrides this section.** If the user says the caption lives on the wiki page, omit the in-figure title and footer; do not debate it.
 - Add `<title>` and `role="img"`/`aria-label` with the title and a one-sentence description.
@@ -250,7 +250,7 @@ stay in data units, and the axis label states the divisor.
 
 `svg-mcp_add_labels` with `items=[{text, x, y, role:"caption"}]` — it measures and
 de-collides. Keep `n` under a category, `p` under the label only when computed, and the key
-observation one sentence. Footer text (source, RonzzWikiBase URL) is a label at the bottom of
+observation one sentence. Footer text (source, Libre Science URL) is a label at the bottom of
 the canvas, per PLOT STYLE.
 
 ### Credit, audit, export
@@ -310,9 +310,9 @@ clipped labels or a misleading axis, then re-render. Iterate on the user's feedb
    hand-rolled math). Fix and re-audit until `ok`.
 3. `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`, then
    `svg-mcp_validate_svg(path=…)`; fix the document and export again if it reports an error.
-4. Upload only after the user validates, per UPLOAD TO RONZZWIKIBASE.
+4. Upload only after the user validates, per UPLOAD TO LIBRE SCIENCE.
 
-## UPLOAD TO RONZZWIKIBASE
+## UPLOAD TO LIBRE SCIENCE
 
 Upload only after the user validates the figure.
 
@@ -363,7 +363,7 @@ Use a short description, then the APA reference and the `Source:` link:
 ```text
 <one-sentence description of the plot>
 Data source: <APA 7 reference with DOI>
-RonzzWikiBase: [[Source:<page>]]
+Libre Science: [[Source:<page>]]
 Method: <one line: bars/means, 95 % CI, test, df, n>
 
 == Licensing ==
@@ -377,5 +377,5 @@ form match it.
 ## OUTPUT
 
 Present the raster with one short sentence. On validation, upload the SVG per
-UPLOAD TO RONZZWIKIBASE and reply with `[[File:<name>.svg]]` and nothing else.
+UPLOAD TO LIBRE SCIENCE and reply with `[[File:<name>.svg]]` and nothing else.
 If your client's code-execution tool is unavailable, stop and say the request must be resent once it is back.

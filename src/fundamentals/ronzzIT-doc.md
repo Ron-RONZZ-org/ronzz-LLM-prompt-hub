@@ -1,1 +1,1 @@
-[ronzz.ORG internal IT doc](https://wikibase.ronzz.org/wiki/RonzzIT:Main)
+[ronzz.ORG internal IT doc](https://librescience.org/wiki/RonzzIT:Main)

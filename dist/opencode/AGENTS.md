@@ -2,7 +2,7 @@
 
 ## Organization context
 
-- **ronzz.ORG Internal IT docs**: https://wikibase.ronzz.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp-server` MCP tools, e.g. `mediawiki-mcp-server_get-page`).
+- **ronzz.ORG Internal IT docs**: https://librescience.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp-server` MCP tools, e.g. `mediawiki-mcp-server_get-page`).
   - **the Wiki is the single source of truth** for IT operations;
 - **Git hosting**: Forgejo (`forgejo.ronzz.org`) is the primary forge and source of truth for code at ronzz.ORG. GitHub (account `Ron-RONZZ-org`) is the legacy, currently positioned as a mirror — CI runs on GitHub Actions and external issue/PR contributions are accepted there, while migration to Forgejo is in progress.
 - **Machines**: `ronzz-linux-desktop-xxx` and `ronzz-linux-server-xxx`.  are desktop/server machines at ronzz.org. Desktop machines mount the shared Nextcloud space at `~/shared-ronzz-nextcloud`, with some legacy IT docs/logs at `~/shared-ronzz-nextcloud/docs/IT`.
@@ -127,7 +127,7 @@ Always set the `workdir` parameter; don't use `cd`
 
 ### Documentation
 - `context7_resolve-library-id` + `context7_query-docs` – Search up-to-date library documentation
-- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `mediawiki-mcp_get-page`): [ronzz.ORG internal IT doc](https://wikibase.ronzz.org/wiki/RonzzIT:Main)
+- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `mediawiki-mcp_get-page`): [ronzz.ORG internal IT doc](https://librescience.org/wiki/RonzzIT:Main)
 
 ### Command Execution
 - **Use absolute paths for destructive commands** (`rm -rf`, `mv`, `chmod -R`). Relative paths are ambiguous — the working directory may not be what you think. Always write `rm -rf /absolute/path/to/target` to remove all doubt.
@@ -217,7 +217,7 @@ After any structural or UI change, update the relevant documentation to match th
 3. **Verify** — run `rg` to check for stale references to old names, paths, or patterns. A mention of a deleted command or renamed module is a bug.
 
 For ronzz.ORG internal documentation, follow:
-- [writing style guide](https://wikibase.ronzz.org/wiki/Help:Contributing/styleGuide)
+- [writing style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
 
 - established style, formatting, content organization conventions in the "RonzzIT" MediaWiki namespace (check existing pages in the namespace)
 

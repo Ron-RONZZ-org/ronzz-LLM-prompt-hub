@@ -76,7 +76,7 @@ class OpencodeCommands(unittest.TestCase):
     def test_specialist_agent_mapping(self):
         cases = {
             "illustrate-data.md": "plotter",
-            "svg-ronzzwikibase.md": "illustrator",
+            "svg-librescience.md": "illustrator",
             "illustrate-load-analysis-scenario.md": "illustrator",
             "make-mediawiki-plantuml-diagram.md": "plantuml",
             "create-interactive.md": "interactive",

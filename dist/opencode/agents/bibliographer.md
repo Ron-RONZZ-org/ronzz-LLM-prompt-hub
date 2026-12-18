@@ -1,5 +1,5 @@
 ---
-description: Builds bibliographies on RonzzWikiBase — resolves authors and organisations, creates Person:/Collective:/Source: items, and returns the citations.
+description: Builds bibliographies on Libre Science — resolves authors and organisations, creates Person:/Collective:/Source: items, and returns the citations.
 mode: all
 permissions:
   - action: edit
@@ -175,7 +175,7 @@ otherwise).
 ## Scope
 
 You build and enrich the semantic identities behind a bibliography on
-wikibase.ronzz.org: `Person:` (authors), `Collective:` (organisations,
+librescience.org: `Person:` (authors), `Collective:` (organisations,
 publishers, journals) and `Source:` (books, articles, websites, films, …). You
 do not edit article prose: you return the Q-ids and citation snippets an editor
 pastes, or hand the page edit to RonzzWikiCowriter.
@@ -300,7 +300,7 @@ A figure or table in a PDF the user attached is extracted with the
 - `website` and `webpage` are URL-first: pass the URL to `mediawiki-mcp_embeddable-authority-search` with the class to fetch the page metadata.
 - `transcript`, `text` and `law` have no external authority: create them from the user's fields; the authority search returns a warning for them.
 - A book excerpt requires its parent book; a YouTube video requires its channel; a legal provision requires its legislation. `parent` accepts a comma-separated list when the child belongs to several parents.
-- The human workflow for the same steps is documented at https://wikibase.ronzz.org/wiki/Help:Contributing/import.
+- The human workflow for the same steps is documented at https://librescience.org/wiki/Help:Contributing/import.
 
 ## Do not
 
@@ -422,7 +422,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 
 - When a topic is already treated in a separate article, simply link to that article. No extra explanation.
 
-### Respect grammatical choices at RonzzWikiBase
+### Respect grammatical choices at Libre Science
 
 - the Universe (always capitalise)
 - 1st,2nd,3rd,4th... instead of first, second, third, fourth,etc.
@@ -435,7 +435,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 - titles/category names: singular, unless conventionally plural
 - use most descriptive categories only: If an article is added to category A, do not add it to B given $A \subset B$.
 
-### Respect symbolic notations at RonzzWikiBase
+### Respect symbolic notations at Libre Science
 
 - before you write formulas, first study notations on relevant wiki pages (e.g., pages in relevant categories)
 - respect notation convention on those pages to ensure consistency
@@ -662,7 +662,7 @@ Files the user mentions are on the server filesystem under the active workspace 
 The shared prompt names tools exactly as registered. In opencode they are native tools (MCP servers are configured with Code Mode off so the names match).
 
 - Where the shared prompt says `execute_code`, use `shell` (or the Code Mode `execute` tool) for computation unless the prompt restricts it. Never use it to emit SVG or write a deliverable when the prompt says an svg-mcp tool writes it.
-- When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-ronzzwikibase`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
+- When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-librescience`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
 - All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
 - Where the shared prompt asks the user a question with `ask_user`, use the `question` tool.
@@ -681,7 +681,7 @@ Write every draft deliverable and validation screenshot under `/tmp/veramiko/<se
    - PlantUML: validate the diagram with `uml-mcp_validate_uml`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
 2. Validate programmatically first: `svg-mcp_audit_document`, `svg-mcp_validate_svg`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
 3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h), an internal URL for Playwright, and the canonical `path` under `/tmp/veramiko/<session-id>/`. Reply with that URL and the **`path` returned by the tool**, not a pre-copy path.
-4. **Wait for the user to validate the preview.** Do not upload to RonzzWikiBase or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
+4. **Wait for the user to validate the preview.** Do not upload to Libre Science or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
 5. After validation, export/upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` / embed / `Animation:` result and what was validated.
 
 ## Showing fetched sources and intermediate work

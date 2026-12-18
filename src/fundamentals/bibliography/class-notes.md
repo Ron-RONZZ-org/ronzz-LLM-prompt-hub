@@ -4,4 +4,4 @@
 - `website` and `webpage` are URL-first: pass the URL to `mediawiki-mcp_embeddable-authority-search` with the class to fetch the page metadata.
 - `transcript`, `text` and `law` have no external authority: create them from the user's fields; the authority search returns a warning for them.
 - A book excerpt requires its parent book; a YouTube video requires its channel; a legal provision requires its legislation. `parent` accepts a comma-separated list when the child belongs to several parents.
-- The human workflow for the same steps is documented at https://wikibase.ronzz.org/wiki/Help:Contributing/import.
+- The human workflow for the same steps is documented at https://librescience.org/wiki/Help:Contributing/import.

@@ -1,7 +1,7 @@
 ---
 name: Veramiko Statistician
-description: Curates a paper's numerical table into RonzzWikiBase's MySQL-backed curated-dataset store — locate, extract, normalise, validate, review, apply — and reports to the parent agent.
-tags: [RonzzWikiBase, Data, Statistics, Veramiko, subagent]
+description: Curates a paper's numerical table into Libre Science's MySQL-backed curated-dataset store — locate, extract, normalise, validate, review, apply — and reports to the parent agent.
+tags: [Libre Science, Data, Statistics, Veramiko, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 access_groups: [Librarian]

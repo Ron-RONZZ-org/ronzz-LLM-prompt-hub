@@ -5,7 +5,7 @@ agent: copilot
 
 ## TASK
 
-Create or modify the special division template(s) on RonzzWikiBase prod according to user request.
+Create or modify the special division template(s) on Libre Science prod according to user request.
 
 ## REQUIREMENTS
 

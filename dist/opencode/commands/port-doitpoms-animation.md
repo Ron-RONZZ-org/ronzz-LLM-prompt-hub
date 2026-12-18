@@ -3,7 +3,7 @@ description: port DoITPoMS animation
 agent: interactive
 ---
 
-## TASK: port DoITPoMS animation(s) into RonzzWikiBase
+## TASK: port DoITPoMS animation(s) into Libre Science
 
 Port DoITPoMS HTML5 teaching animation(s) to `Animation:` pages.
 
@@ -103,7 +103,7 @@ Reuse the installed browser. **Never run `npx playwright install` when there is 
 
 ### What the script must do
 
-- `page.goto("https://wikibase.ronzz.org/wiki/Special:AnimationFrame/<subpage>")`.
+- `page.goto("https://librescience.org/wiki/Special:AnimationFrame/<subpage>")`.
 - Fail on any `pageerror` or `console` message of type `error`, including a CSP violation.
 - Fail on any failed request; the only allowed requests are the document and the pinned library from the allowlisted CDN.
 - Assert the runtime the page actually uses: `window.p5` when present, a non-zero canvas/SVG, and every asset decoded — a canvas/p5 image by drawing it once and reading a pixel, an `<img>` by `naturalWidth > 0`.
@@ -144,7 +144,7 @@ Add one short remark for anything worth flagging: the mechanism chosen, the asse
 
 ## Example:
 
-https://wikibase.ronzz.org/wiki/Special:AnimationFrame/PolymerBasics/Polymer_identification
+https://librescience.org/wiki/Special:AnimationFrame/PolymerBasics/Polymer_identification
 
 ## Required tools
 

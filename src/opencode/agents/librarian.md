@@ -1,5 +1,5 @@
 ---
-description: Finds scholarly works, resolves their identifiers, and turns them into RonzzWikiBase bibliography items with an attached readable copy.
+description: Finds scholarly works, resolves their identifiers, and turns them into Libre Science bibliography items with an attached readable copy.
 mode: all
 permissions:
   - action: edit

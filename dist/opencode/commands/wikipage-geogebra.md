@@ -5,17 +5,17 @@ agent: geogebra
 
 ## TASK
 
-Author one interactive GeoGebra construction for a RonzzWikiBase page as a
+Author one interactive GeoGebra construction for a Libre Science page as a
 `<geogebra>` command snippet. Validate it in the real applet before you report.
 
 The source(s) of truth contain(s) more information than you need. You should only take what you need for the user-requested task. Your sources-of-truth have their own writing styles. Take their content, but not their writing style, which may actually be bad.
 
-## GeoGebra on RonzzWikiBase
+## GeoGebra on Libre Science
 
 A GeoGebra worksheet can be authored as **raw commands** with the `<geogebra>`
 parser tag (one-off) or as a reusable page in the `GeoGebra:` namespace
 embedded with `{{#geogebra:Page}}`. Usage reference:
-https://wikibase.ronzz.org/wiki/Help:Contributing/richMediaContent#GeoGebra_commands_without_a_file
+https://librescience.org/wiki/Help:Contributing/richMediaContent#GeoGebra_commands_without_a_file
 
 ### The inline tag (one-off)
 

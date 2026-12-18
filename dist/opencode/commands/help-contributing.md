@@ -18,5 +18,5 @@ In the context of Help:Contributing, this means common usages that editors will 
 ## writing style requirements:
 
 - style examples:
-  - https://wikibase.ronzz.org/wiki/Help:Contributing/code
-  - https://wikibase.ronzz.org/wiki/Help:Contributing/richMediaContent
+  - https://librescience.org/wiki/Help:Contributing/code
+  - https://librescience.org/wiki/Help:Contributing/richMediaContent
