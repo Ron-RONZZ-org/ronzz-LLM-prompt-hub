@@ -110,6 +110,21 @@ permissions:
   - action: "svg-mcp_create_group"
     resource: "*"
     effect: allow
+  - action: "svg-mcp_add_section"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_edit_section"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_pin_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_reflow_layout"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_set_layout_policy"
+    resource: "*"
+    effect: allow
   - action: "svg-mcp_add_image"
     resource: "*"
     effect: allow
@@ -348,6 +363,21 @@ permissions:
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_create_group"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_section"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_edit_section"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_pin_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_reflow_layout"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_set_layout_policy"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_add_image"
