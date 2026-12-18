@@ -143,6 +143,21 @@ permissions:
   - action: "mediawiki-mcp_create_group"
     resource: "*"
     effect: allow
+  - action: "mediawiki-mcp_add_section"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_edit_section"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_pin_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_reflow_layout"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_set_layout_policy"
+    resource: "*"
+    effect: allow
   - action: "mediawiki-mcp_add_chart"
     resource: "*"
     effect: allow
@@ -296,6 +311,21 @@ permissions:
   - action: "svg-mcp_create_group"
     resource: "*"
     effect: allow
+  - action: "svg-mcp_add_section"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_edit_section"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_pin_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_reflow_layout"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_set_layout_policy"
+    resource: "*"
+    effect: allow
   - action: "svg-mcp_add_chart"
     resource: "*"
     effect: allow
@@ -447,6 +477,21 @@ permissions:
     resource: "*"
     effect: allow
   - action: "pdf-figures_create_group"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_add_section"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_edit_section"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_pin_node"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_reflow_layout"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_set_layout_policy"
     resource: "*"
     effect: allow
   - action: "pdf-figures_add_chart"
