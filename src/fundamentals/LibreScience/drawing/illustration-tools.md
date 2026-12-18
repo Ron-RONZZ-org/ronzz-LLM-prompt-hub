@@ -88,6 +88,8 @@ string and never a Unicode stand-in:
   in a caption only when it adds meaning.
 - `svg-mcp_add_labels`/`svg-mcp_add_text` carry words; `svg-mcp_add_math` carries symbols and formulas. A mixed label is
   two nodes, or `svg-mcp_add_math` with `\text{…}`.
+- `svg-mcp_add_math(..., parent=group)` nests the formula in a group/layer (local coordinates); the
+  same `parent=` option is on the other creation tools.
 - **Strict case:** when the user's request already contains a symbol or formula, that symbol
   MUST appear in the figure via `svg-mcp_add_math` — never dropped or paraphrased.
 
