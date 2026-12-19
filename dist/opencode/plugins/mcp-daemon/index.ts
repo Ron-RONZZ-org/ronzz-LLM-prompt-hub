@@ -3,23 +3,33 @@
  *
  * Stateless MCP servers (brave-search) don't need per-session instances — they
  * serve all sessions equally. This plugin starts them as shared HTTP daemons
- * when the OpenCode server starts, and stops them when the plugin unloads.
+ * when the OpenCode server starts. The daemon is deliberately left running when
+ * the plugin unloads/reloads: killing it would break live sessions' SSE streams
+ * (and a reloaded plugin reuses the running daemon via the port check).
  *
  * API keys are read from files under ~/.local/share/opencode/.secrets/ — never
  * from this config or from the environment.
  */
 import { Plugin } from "@opencode/plugin"
 import { spawn } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { homedir } from "node:os"
 import { join } from "node:path"
 import * as net from "node:net"
 
 /**
- * Absolute path to the brave-search MCP server binary.
- * Resolved at init via os.homedir() — portable across Unix machines.
+ * Locate the brave-search MCP server binary: the desktop install uses the
+ * default npm prefix (~/.npm-global), while the server container installs it
+ * under /opt/npm-global. Fall back to the bare command name so PATH lookup
+ * covers any other layout.
  */
-const BRAVE_SEARCH_BIN = join(homedir(), ".npm-global", "bin", "brave-search-mcp-server")
+function findBraveSearchBin(): string {
+	const candidates = [
+		join(homedir(), ".npm-global", "bin", "brave-search-mcp-server"),
+		"/opt/npm-global/bin/brave-search-mcp-server",
+	]
+	return candidates.find((path) => existsSync(path)) ?? "brave-search-mcp-server"
+}
 
 /**
  * API keys live outside every repository, next to opencode's own data.
@@ -36,7 +46,7 @@ const DAEMONS: {
 	{
 		name: "brave-search",
 		port: 8124,
-		command: BRAVE_SEARCH_BIN,
+		command: findBraveSearchBin(),
 		args: [
 			"--transport", "http",
 			"--port", "8124",
@@ -95,8 +105,6 @@ function waitForPort(port: number, host: string, timeoutMs: number): Promise<boo
 export default Plugin.define({
 	id: "ronzz.mcp-daemon",
 	async setup() {
-		const pids: number[] = []
-
 		for (const daemon of DAEMONS) {
 			if (await portInUse(daemon.port)) {
 				log("info", `${daemon.name} already running on port ${daemon.port} — skipping`)
@@ -121,8 +129,6 @@ export default Plugin.define({
 				detached: false,
 			})
 
-			if (proc.pid) pids.push(proc.pid)
-
 			proc.on("error", (err) => {
 				log("error", `${daemon.name} failed: ${err.message}`)
 			})
@@ -133,16 +139,6 @@ export default Plugin.define({
 			const ready = await waitForPort(daemon.port, "127.0.0.1", 5000)
 			if (ready) log("info", `${daemon.name} ready on port ${daemon.port} (PID ${proc.pid})`)
 			else log("error", `${daemon.name} started (PID ${proc.pid}) but did not bind port ${daemon.port} within 5s — check PATH and binary`)
-		}
-
-		return () => {
-			for (const pid of pids) {
-				try {
-					process.kill(pid, "SIGTERM")
-				} catch {
-					// Process might already be dead
-				}
-			}
 		}
 	},
 })

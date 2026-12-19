@@ -64,7 +64,7 @@
       "url": "http://svg-mcp:8000/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": false,
       "timeout": 30000
     },
     "pdf-figures": {
@@ -72,7 +72,7 @@
       "url": "http://pdf-figures:8000/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": false,
       "timeout": 30000
     },
     // Paper search / Sci-Hub MCPs for the Veramiko Librarian (shared OWUI
@@ -82,7 +82,7 @@
       "url": "http://paper-search:8000/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": false,
       "timeout": 60000
     },
     "paper-search-scihub": {
@@ -90,7 +90,7 @@
       "url": "http://paper-search:8000/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": false,
       "timeout": 60000
     },
     "uml-mcp": {
@@ -98,7 +98,7 @@
       "url": "http://uml-mcp:8000/mcp/",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": false,
       "timeout": 30000
     },
     "playwright": {
@@ -106,7 +106,7 @@
       "url": "http://playwright-mcp:8931/mcp",
       "oauth": false,
       "codemode": false,
-      "disabled": true,
+      "enabled": false,
       "timeout": 60000
     }
   },
