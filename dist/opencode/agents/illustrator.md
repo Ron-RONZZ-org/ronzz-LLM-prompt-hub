@@ -272,6 +272,15 @@ permissions:
   - action: "mediawiki-mcp_apply_styles"
     resource: "*"
     effect: allow
+  - action: "mediawiki-mcp_edit_text"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_restyle"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_list_animations"
+    resource: "*"
+    effect: allow
   - action: "svg-mcp_render-svg"
     resource: "*"
     effect: allow
@@ -501,6 +510,15 @@ permissions:
     resource: "*"
     effect: allow
   - action: "svg-mcp_apply_styles"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_edit_text"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_restyle"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_list_animations"
     resource: "*"
     effect: allow
 ---

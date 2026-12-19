@@ -209,6 +209,18 @@ permissions:
   - action: "mediawiki-mcp_apply_styles"
     resource: "*"
     effect: allow
+  - action: "mediawiki-mcp_edit_text"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_restyle"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_list_animations"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_import_svg"
+    resource: "*"
+    effect: allow
   - action: "svg-mcp_render-svg"
     resource: "*"
     effect: allow
@@ -377,6 +389,18 @@ permissions:
   - action: "svg-mcp_apply_styles"
     resource: "*"
     effect: allow
+  - action: "svg-mcp_edit_text"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_restyle"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_list_animations"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_import_svg"
+    resource: "*"
+    effect: allow
   - action: "pdf-figures_render-svg"
     resource: "*"
     effect: allow
@@ -543,6 +567,18 @@ permissions:
     resource: "*"
     effect: allow
   - action: "pdf-figures_apply_styles"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_edit_text"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_restyle"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_list_animations"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_import_svg"
     resource: "*"
     effect: allow
 ---
