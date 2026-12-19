@@ -42,6 +42,15 @@ mkdir -p ~/.local/share/opencode/.secrets && chmod 700 ~/.local/share/opencode/.
 # then place brave-api-key and context7-api-key there (mode 600)
 ```
 
+opencode v2's config-directory watcher rejects a symlinked config dir
+(`inotify_add_watch … Not a directory`), which disables config hot-reload.
+Point `OPENCODE_CONFIG_DIR` at the real directory (in your shell profile or
+the service environment):
+
+```bash
+export OPENCODE_CONFIG_DIR="$HOME/ronzz-LLM-prompt-hub/dist/opencode"
+```
+
 A plain `python3 build-prompts.py` never deletes anything in `dist/opencode/`:
 `node_modules/` and the keys are runtime state, not build output. If a source
 file is removed, the build warns about the leftover and `--prune` deletes it.
