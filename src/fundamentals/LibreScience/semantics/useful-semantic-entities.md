@@ -1,6 +1,6 @@
 ### How to use this list
 
-Q-ids are instance-specific. **Never invent a Q-id.** Confirm an entity with `mediawiki-mcp_wikibase-search-entities` / `mediawiki-mcp_wikibase-get-entity` before reuse; call `mediawiki-mcp_embeddable-describe-entity-type` for the authoritative field and class list. The tables below are the classes, vocabularies and properties an LLM editor most often needs.
+Q-ids are instance-specific. **Never invent a Q-id.** Confirm an entity with `{{tool:mediawiki-mcp:wikibase-search-entities}}` / `{{tool:mediawiki-mcp:wikibase-get-entity}}` before reuse; call `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}` for the authoritative field and class list. The tables below are the classes, vocabularies and properties an LLM editor most often needs.
 
 ### 1. Agents and collective classes
 
@@ -31,7 +31,7 @@ Use these as the `instance of` (P1) value, or as `collectiveClass` when creating
 
 ### 2. Citation-source classes
 
-`classKey` is the value passed to `mediawiki-mcp_embeddable-add-citation-source`; the Q-id is the class item the Source is classified under.
+`classKey` is the value passed to `{{tool:mediawiki-mcp:embeddable-add-citation-source}}`; the Q-id is the class item the Source is classified under.
 
 | `classKey` | Entity | Q-id |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Pass the Q-id as `license` on upload and on image items.
 | Proprietary | **Q2726** |
 | All rights reserved | **Q2799** (internal-use, copyright-restricted files) |
 
-The full licence label → Q-id map is returned by `mediawiki-mcp_embeddable-describe-entity-type(kind='image-facts')`.
+The full licence label → Q-id map is returned by `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind='image-facts')`.
 
 ### 6. Properties
 

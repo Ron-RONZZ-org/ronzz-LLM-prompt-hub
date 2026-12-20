@@ -12,7 +12,7 @@ agent: illustrator
 
 ## REQUIREMENTS
 
-- Credit original and note our authorship, with `svg-mcp_add_attribution`:
+- Credit original and note our authorship, with `{{tool:svg-mcp:add_attribution}}`:
   - if completely redrawn: as datasource
     - `source_line`: `Data: Author (Year), retrieved from {source}`
     - `lead`: `Illustration by`

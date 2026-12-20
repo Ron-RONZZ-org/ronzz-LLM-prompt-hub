@@ -9,4 +9,4 @@ Publish with the dedicated media tool for the page's namespace (see the workflow
 - The item is labelled `<leaf> (Animation)` / `<leaf> (GeoGebra)` and classified `instance of animation` / `instance of GeoGebra worksheet`.
 - A port or adaptation keeps the source's credit and licence, and credits the adapter too (see ANIMATION PROVENANCE).
 - If the tool reports `missingAuthorship=true`, the item still lacks an author or a licence; fix the facts before announcing.
-- Fallback only for an existing page or an inline snippet with no page item: read it with `mediawiki-mcp_wikibase-get-entity`, then add only the missing statements with `mediawiki-mcp_wikibase-add-statement` or `mediawiki-mcp_wikibase-edit-entity` — `attributed to` (P6) → `Q147` and `Q4568`, `license` (P34) → `Q613`.
+- Fallback only for an existing page or an inline snippet with no page item: read it with `{{tool:mediawiki-mcp:wikibase-get-entity}}`, then add only the missing statements with `{{tool:mediawiki-mcp:wikibase-add-statement}}` or `{{tool:mediawiki-mcp:wikibase-edit-entity}}` — `attributed to` (P6) → `Q147` and `Q4568`, `license` (P34) → `Q613`.

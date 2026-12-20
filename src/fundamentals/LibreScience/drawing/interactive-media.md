@@ -6,7 +6,7 @@ painting) by hosting it **on the wiki**: upload the source image as its own
 frame CSP allows `img-src` only `data:` and the wiki origin — a Commons or
 third-party URL written into the page is blocked.
 
-1. **Find it.** `mediawiki-mcp_image-search(query=…, thumb_width=…)` returns
+1. **Find it.** `{{tool:mediawiki-mcp:image-search}}(query=…, thumb_width=…)` returns
    `title` (`File:…`), `fileUrl`, `thumbUrl`, `width`/`height`, `license`,
    `author`, `credit` and `pageUrl`. Prefer the **`thumbUrl`** rendition (a
    smaller file loads faster in the frame); for a plain URL from the user, it
@@ -21,17 +21,17 @@ third-party URL written into the page is blocked.
      source's licence, (b) draw an own-work SVG instead of using the image,
      or (c) another image. Never downgrade the licence silently.
 3. **Upload it as its own `File:`** with
-   `mediawiki-mcp_upload-file-from-url(url=<thumbUrl or fileUrl>,
+   `{{tool:mediawiki-mcp:upload-file-from-url}}(url=<thumbUrl or fileUrl>,
    title="File:<Kebab-case>.<ext>", text="<one sentence>\nSource: <pageUrl>\n\n{{#image-facts:}}",
    description=…, license=<the SOURCE licence's Q-id>, author=<the source's author
    string>, sourceUrl=<pageUrl>, licenseInfo=<attribution text the licence requires>)`.
-   Resolve the Q-id from `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")`
-   (label → Q-id map), `mediawiki-mcp_wikibase-search-entities` as the fallback —
+   Resolve the Q-id from `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")`
+   (label → Q-id map), `{{tool:mediawiki-mcp:wikibase-search-entities}}` as the fallback —
    never invent a Q-id. The File's licence is the **source's**, not `Q613`;
    `author` is the source's author string, not `Q147`/`Q4568`. The tool fetches
    the bytes server-side (SSRF-guarded) — do not pass an internal URL. Check
-   first with `mediawiki-mcp_get-file-info(title="File:<Name>.<ext>")`: an
-   existing file is kept; `mediawiki-mcp_update-file-from-url` is only for a
+   first with `{{tool:mediawiki-mcp:get-file-info}}(title="File:<Name>.<ext>")`: an
+   existing file is kept; `{{tool:mediawiki-mcp:update-file-from-url}}` is only for a
    deliberate new revision of the same media.
 4. **Reference it in the page** as
    `https://librescience.org/wiki/Special:Redirect/file/<Name>.<ext>` (or the
@@ -43,7 +43,7 @@ third-party URL written into the page is blocked.
    next to the image in the page. Do not hand-roll the animation's own
    authorship line — the wiki injects it.
 6. **Validate.** A URL on a foreign origin is a blocked request and a broken
-   image: check `playwright_browser_console_messages` and `playwright_browser_network_requests` for a
+   image: check `{{tool:playwright:browser_console_messages}}` and `{{tool:playwright:browser_network_requests}}` for a
    CSP violation and fix the URL. Confirming the image loads is part of
    VALIDATION.
 

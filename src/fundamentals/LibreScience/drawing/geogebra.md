@@ -35,14 +35,14 @@ renders the interactive applet; Edit and `action=raw` keep the raw commands.
 The page commands are served by `Special:GeoGebraCommands` to the player, so
 the command set is **not** bounded by the player URL.
 
-- Create: `mediawiki-mcp_geogebra-create(page="<Topic>/<Name>", content=<commands>,
+- Create: `{{tool:mediawiki-mcp:geogebra-create}}(page="<Topic>/<Name>", content=<commands>,
   attributedTo="Q147, Q4568", license="Q613", comment=…)`.
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
-- Edit the page: `mediawiki-mcp_geogebra-update` (content and/or facts); for a
-  targeted content edit use `mediawiki-mcp_get-page` + `mediawiki-mcp_update-page`
+- Edit the page: `{{tool:mediawiki-mcp:geogebra-update}}` (content and/or facts); for a
+  targeted content edit use `{{tool:mediawiki-mcp:get-page}}` + `{{tool:mediawiki-mcp:update-page}}`
   with `latestRevisionId`.
 - The page→item hook creates the `<leaf> (GeoGebra)` item on first save; publish
-  through `mediawiki-mcp_geogebra-create` / `mediawiki-mcp_geogebra-update` so its
+  through `{{tool:mediawiki-mcp:geogebra-create}}` / `{{tool:mediawiki-mcp:geogebra-update}}` so its
   author/licence/source facts are written in the same call (see AUTHORSHIP).
   Do not upload a `.ggb`.
 
@@ -98,22 +98,22 @@ SetConditionToShowObject(GeLU, false)
 
 ### VALIDATE — the exact snippet, in the real applet
 
-1. `mediawiki-mcp_parse-wikitext` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. The
+1. `{{tool:mediawiki-mcp:parse-wikitext}}` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. The
    output must contain `<iframe class="ggb-embed"` and must **not** contain
    `ggb-embed-error`.
-2. Copy the iframe's `src` (unescape `&amp;` to `&`) and `playwright_browser_navigate` to
+2. Copy the iframe's `src` (unescape `&amp;` to `&`) and `{{tool:playwright:browser_navigate}}` to
    it. This is the exact URL the wiki will serve.
-3. Wait for `window.ggbApplet`, then `playwright_browser_evaluate`:
+3. Wait for `window.ggbApplet`, then `{{tool:playwright:browser_evaluate}}`:
    - `window.ggbApplet.getAllObjectNames()` must contain every label the
      construction defines;
    - `document.getElementById('ggb-error').hidden` must be `true`;
    - the values and attributes you claimed (for example
      `window.ggbApplet.getValueString('A')`,
      `getLabelVisible('A')`, `getVisible('ReLU')`, `getCaption('A')`) must match.
-4. `playwright_browser_console_messages({level:"error"})` and `playwright_browser_network_requests`
+4. `{{tool:playwright:browser_console_messages}}({level:"error"})` and `{{tool:playwright:browser_network_requests}}`
    must be clean. Ignore benign GeoGebra noise
    (`No version information available for component`, favicon, jQuery UI).
-5. `playwright_browser_take_screenshot` and check the figure reads correctly.
+5. `{{tool:playwright:browser_take_screenshot}}` and check the figure reads correctly.
 6. Fix and repeat. A snippet that has not passed this check is not done.
 
 ### DELIVER
@@ -122,6 +122,6 @@ SetConditionToShowObject(GeLU, false)
   `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
 - **One-off:** reply with the `<geogebra>` tag in a code block and one sentence
   around it.
-- **Page edit (only when the user asks):** `mediawiki-mcp_get-page` first and pass its
-  `latestRevisionId` to `mediawiki-mcp_update-page`; `mediawiki-mcp_parse-wikitext` the final page text.
+- **Page edit (only when the user asks):** `{{tool:mediawiki-mcp:get-page}}` first and pass its
+  `latestRevisionId` to `{{tool:mediawiki-mcp:update-page}}`; `{{tool:mediawiki-mcp:parse-wikitext}}` the final page text.
 - Do not upload a `.ggb`; this workflow authors the tag or the `GeoGebra:` page.

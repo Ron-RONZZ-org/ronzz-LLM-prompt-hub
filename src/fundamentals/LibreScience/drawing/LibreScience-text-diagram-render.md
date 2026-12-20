@@ -35,7 +35,7 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
   (`diagram_type="plantuml"`, plus `graphviz`, `mscgen`, `mermaid` for the
   other tags) with the exact code you are about to publish, fix every reported
   error, and re-validate until clean. On the wiki,
-  `mediawiki-mcp_parse-wikitext` over the final page text is the last check
+  `{{tool:mediawiki-mcp:parse-wikitext}}` over the final page text is the last check
   that the tag renders instead of erroring.
 - The diagram-type listing tool on the same UML connection reports which
   `diagram_type` values and output formats the renderer backend supports — call
@@ -43,8 +43,8 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 
 **Delivering a diagram**
 
-- **In a wiki page** → write the tag with `mediawiki-mcp_update-page` (fetch the page first
-  and pass its `latestId`) or with `mediawiki-mcp_create-page` for a new page. Do not upload
+- **In a wiki page** → write the tag with `{{tool:mediawiki-mcp:update-page}}` (fetch the page first
+  and pass its `latestId`) or with `{{tool:mediawiki-mcp:create-page}}` for a new page. Do not upload
   a file the tag renders.
 - **As a page snippet** → when you cannot or should not edit the page, reply
   with the tag wikitext.

@@ -76,6 +76,8 @@ CONFIG_RUNTIME_ENTRIES = {
 INCLUDE_DIRECTIVE_RE = re.compile(r"\{\{include:([^{}]*)\}\}")
 # {{opencode_mcp_permissions:veramiko-animator}} — generated opencode permission list
 OPENCODE_PERMISSIONS_RE = re.compile(r"\{\{opencode_mcp_permissions:([A-Za-z0-9_.-]+)\}\}")
+# {{tool:<server>:<raw-tool>}} — MCP tool reference expanded per target client
+TOOL_REF_RE = re.compile(r"\{\{tool:([A-Za-z0-9_.-]+):([A-Za-z0-9_.-]+)\}\}")
 # {{!include:path/without/extension}} — literal text (escape hatch, rendered as-is)
 LITERAL_DIRECTIVE_RE = re.compile(r"\{\{!include:[^{}]*\}\}")
 
@@ -351,6 +353,39 @@ def strip_html_comments(text: str) -> str:
     return HTML_COMMENT_RE.sub("", text)
 
 
+def render_tool_refs(text: str, client: str) -> str:
+    """Expand ``{{tool:<server>:<raw-tool>}}`` placeholders for the target client.
+
+    Open WebUI keeps the registered prefixed tool name (<server>_<tool>).
+    opencode runs MCP tools through Code Mode, so the same tool is addressed as
+    ``tools["<server>"]["<tool>"]`` inside the execute tool.
+    """
+    known = set(collect_mcp_server_names())
+
+    def substitute(match: re.Match[str]) -> str:
+        server, tool = match.group(1), match.group(2)
+        if server not in known:
+            raise BuildError(
+                f"tool placeholder {match.group(0)!r} names unknown MCP server "
+                f"{server!r} (known: {', '.join(sorted(known))})"
+            )
+        if client == "owui":
+            return f"{server}_{tool}"
+        if client == "opencode":
+            return f'tools["{server}"]["{tool}"]'
+        raise BuildError(f"unknown tool-reference client: {client!r}")
+
+    rendered = TOOL_REF_RE.sub(substitute, text)
+    dangling = re.search(r"\{\{\s*tool:", rendered)
+    if dangling:
+        raise BuildError(
+            f"malformed tool placeholder near "
+            f"{rendered[max(0, dangling.start() - 20):dangling.end() + 20]!r}; "
+            f"syntax is {{{{tool:<server>:<raw-tool>}}}}"
+        )
+    return rendered
+
+
 def build_file(source: Path) -> str:
     """Expand a source file into its flat prompt content."""
     text = normalize_markdown(source.read_text(encoding="utf-8"))
@@ -361,7 +396,8 @@ def build_file(source: Path) -> str:
                                      source.relative_to(ROOT), (source.resolve(),)))
         else:
             parts.append(seg)
-    return GENERATED_HEADER.format(source=source.relative_to(ROOT)) + "".join(parts)
+    body = render_tool_refs("".join(parts), "owui")
+    return GENERATED_HEADER.format(source=source.relative_to(ROOT)) + body
 
 
 def _frontmatter_flat_list(frontmatter: str, key: str) -> list[str]:
@@ -493,7 +529,7 @@ def build_config_file(source: Path) -> str:
         rendered = OPENCODE_PERMISSIONS_RE.sub(
             lambda match: opencode_mcp_permissions(match.group(1)), rendered
         )
-        return rendered
+        return render_tool_refs(rendered, "opencode")
     return source.read_text(encoding="utf-8")
 
 
@@ -591,7 +627,7 @@ def _render_opencode_command_body(body: str, source: Path) -> str:
                 "{{include:" + dst_inc + "}}",
             )
         parts.append(expand_text(seg, source.relative_to(ROOT), (source.resolve(),)))
-    rendered = "".join(parts)
+    rendered = render_tool_refs("".join(parts), "opencode")
     segs = split_segments(rendered)
     names: list[str] = []
     for kind, seg in segs:

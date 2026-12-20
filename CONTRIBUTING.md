@@ -53,6 +53,33 @@ All fundamental style directives (e.g. "do not guess") live as `md` snippets in
 - **Never copy-paste a rule out of `src/fundamentals/` into a scenario file.**
   Include it, so the rule has a single source of truth instead of a million orphaned duplicates.
 
+### Tool references and `{{tool:…}}`
+
+Never write a raw MCP tool name in prompt prose (neither `mediawiki-mcp_get-page`
+nor `tools["mediawiki-mcp"]["get-page"]`). Use a client-neutral placeholder:
+
+```markdown
+{{tool:<server>:<raw-tool-name>}}
+```
+
+`<server>` is the MCP server key from `src/opencode/opencode.jsonc`
+(e.g. `mediawiki-mcp`, `svg-mcp`, `paper-search-scihub`); `<raw-tool-name>` is
+the MCP tool's raw name (e.g. `add_rect`, `get-page`). The build expands the
+placeholder per target:
+
+| Target | Expansion |
+| --- | --- |
+| Open WebUI prompts (`dist/system-prompt/*.prompt.md`, other prompt trees) | `<server>_<tool>` (e.g. `svg-mcp_add_rect`) |
+| opencode agents / commands / AGENTS.md (`dist/opencode/`) | `tools["<server>"]["<tool>"]` — the Code Mode path called inside the `execute` tool |
+
+- Placeholders are expanded in prose **and** fenced code blocks, after include
+  expansion; YAML frontmatter is left verbatim (`tool_filter` keeps bare tool
+  names).
+- An unknown server or a malformed `{{tool:…}}` fails the build.
+- All MCP servers use Code Mode (the opencode default); `codemode: false` is
+  not set. `src/fundamentals/opencode/tool-compat.md` explains the Code Mode
+  calling convention to opencode agents.
+
 ### System prompts → Open WebUI Models
 
 A file under `src/system-prompt/` becomes a custom **Model** on

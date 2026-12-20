@@ -12,7 +12,7 @@
    - To inspect a generated SVG, `read` it or preview it with `send_to_user`;
      do not upload a temporary PNG to the wiki for preview.
 2. Pass the writer-visible path (`/veramiko/<session-id>/<name>.<ext>`) verbatim
-   to `mediawiki-mcp_upload-file` (`filepath=…`, `title=File:…`, `text=…`).
+   to `{{tool:mediawiki-mcp:upload-file}}` (`filepath=…`, `title=File:…`, `text=…`).
    Never guess a path. Do not paste the bytes into chat, and do not use
-   `mediawiki-mcp_upload-file-from-url` for internal URLs — the SSRF guard
+   `{{tool:mediawiki-mcp:upload-file-from-url}}` for internal URLs — the SSRF guard
    blocks them.

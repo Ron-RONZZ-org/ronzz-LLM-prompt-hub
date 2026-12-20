@@ -37,9 +37,9 @@ stretching, before/after, exploded views.
   arrows are aimed at the solid deformed member — never at the undeformed position, never at
   the dashed ghost.
 - **Never eyeball the landing point on a curved member.** With svg-mcp call
-  `svg-mcp_add_loads(target=<deformed member>, kind="distributed", positions=[…] or count=…,
+  `{{tool:svg-mcp:add_loads}}(target=<deformed member>, kind="distributed", positions=[…] or count=…,
   length=…)` — it intersects the member's own outline, draws equal-length arrows whose tails
   follow the member and a tail line, and is re-callable (same `name`) after the member moves.
-  For one arrow or a custom shape, `svg-mcp_path_point(target, x=…, offset="surface")` returns
+  For one arrow or a custom shape, `{{tool:svg-mcp:path_point}}(target, x=…, offset="surface")` returns
   the exact surface point. In an HTML/JS frame compute the same point from the formula that
   produced the member.

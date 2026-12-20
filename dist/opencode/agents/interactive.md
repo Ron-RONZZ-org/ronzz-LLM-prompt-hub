@@ -29,9 +29,6 @@ permissions:
   - action: "pdf-figures_*"
     resource: "*"
     effect: deny
-  - action: "paper-search_*"
-    resource: "*"
-    effect: deny
   - action: "paper-search-scihub_*"
     resource: "*"
     effect: deny
@@ -309,8 +306,8 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 ### HOUSE STYLE — the figure style every model shares
 
 - **Ground.** Standalone illustrations, animated figures and interactive figures are
-  light-on-dark. With svg-mcp: `svg-mcp_load_theme(document_id, name="house", variant="dark")` then
-  `svg-mcp_set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  light-on-dark. With svg-mcp: `tools["svg-mcp"]["load_theme"](document_id, name="house", variant="dark")` then
+  `tools["svg-mcp"]["set_background"]()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
   its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
   text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
   **Data plots are the exception:** the chart category uses the house theme's light ground
@@ -324,18 +321,18 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   canvas. On a 1280-wide figure, caption/explanatory sentences and math labels/math
   text are at least 34 px, section headings at least the caption size, tick labels at
   least 20 px, and the title larger still. If a line overflows, wrap it onto a second
-  line, shorten it, or enlarge the canvas. Measure with `svg-mcp_measure_text` first and
+  line, shorten it, or enlarge the canvas. Measure with `tools["svg-mcp"]["measure_text"]` first and
   inspect the 1:1 render.
 - **Credit line = caption size.** The credit line must be exactly the figure's caption
-  text size — never larger or smaller. `svg-mcp_add_attribution` auto-sizes from the
+  text size — never larger or smaller. `tools["svg-mcp"]["add_attribution"]` auto-sizes from the
   theme caption scale (smaller side ÷ 24) and then shrinks to fit the canvas width,
   returning `size` and `credit_id`; when that differs from the caption size, overwrite
-  `credit_id` with `svg-mcp_edit_text` to the caption `font-size` and re-render to
+  `credit_id` with `tools["svg-mcp"]["edit_text"]` to the caption `font-size` and re-render to
   confirm it stays centred and collision-free.
 - **Text and math.** Start every sentence or prose phrase with a capital letter
   whenever possible (captions, notes, annotations); keep lowercase only for symbols,
   units and math variables. Show the mathematics instead of explaining it in prose:
-  write the equation with `svg-mcp_add_math` and let the symbols carry the statement —
+  write the equation with `tools["svg-mcp"]["add_math"]` and let the symbols carry the statement —
   do not restate in prose what a formula already says.
 - **Palette.** Series colours, in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange,
   `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
@@ -348,10 +345,10 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   the design language.
 - **Editing an existing figure — edit in place, don't rebuild.** When changing only
   text, labels, colours or positions in a figure that already has motion, import it
-  with `svg-mcp_import_svg` and mutate its nodes in place (`svg-mcp_edit_text`,
-  `svg-mcp_translate_node`, `svg-mcp_restyle`, …). `import_svg` restores the
+  with `tools["svg-mcp"]["import_svg"]` and mutate its nodes in place (`tools["svg-mcp"]["edit_text"]`,
+  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, …). `import_svg` restores the
   `data-svgmcp-motion` tracks, `@keyframes` and inline animation bindings — verify with
-  `svg-mcp_list_animations`. Never regenerate the SVG from a hand-written script:
+  `tools["svg-mcp"]["list_animations"]`. Never regenerate the SVG from a hand-written script:
   raw markup that omits `data-svgmcp-motion`/keyframes imports with zero animation
   tracks, forcing every track to be replayed. If geometry that animated nodes depend
   on moves (e.g. a dial centre or bar baseline), re-issue only the affected tracks
@@ -359,15 +356,15 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 
 ### Theme classes and roles — read the document, not the source
 
-After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+After `tools["svg-mcp"]["load_theme"](...)`, call `tools["svg-mcp"]["list_styles"](document_id)` for the exact class
 names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
-`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+`tools["svg-mcp"]["apply_styles"]`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
 "caption"`.
 
 The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
 order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
 **Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
-styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+styling** — `tools["svg-mcp"]["list_styles"]` and the theme guidance returned by `tools["svg-mcp"]["load_theme"]` are
 authoritative.
 
 ## Workflow
@@ -396,13 +393,13 @@ authoritative.
 
 0. If the figure needs a real image(a photograph, map, portrait, painting): upload it to the wiki as a `File:` and reference the wiki URL. Direct embedding of images from other URLs are not allowed for security reasons.
 1. Author the complete HTML document per ANIMATION PAGE.
-2. Publish it with `mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)`. That one call writes the `Animation:` page and its item facts (see AUTHORSHIP). The first version is a draft: the namespace is noindex and not searchable, so validate it before you announce it.
-3. Open `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>` with `playwright_browser_navigate`.
+2. Publish it with `tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)`. That one call writes the `Animation:` page and its item facts (see AUTHORSHIP). The first version is a draft: the namespace is noindex and not searchable, so validate it before you announce it.
+3. Open `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>` with `tools["playwright"]["browser_navigate"]`.
 4. Validate per VALIDATION: console and page errors, blocked requests, metadata, screenshots, and the interaction itself.
-5. Fix the document, `mediawiki-mcp_get-page` it for the current `latestRevisionId`, and `mediawiki-mcp_update-page` it (or `mediawiki-mcp_animation-update` when only the content or facts change). Re-validate. Iterate until clean.
+5. Fix the document, `tools["mediawiki-mcp"]["get-page"]` it for the current `latestRevisionId`, and `tools["mediawiki-mcp"]["update-page"]` it (or `tools["mediawiki-mcp"]["animation-update"]` when only the content or facts change). Re-validate. Iterate until clean.
 6. Validate the **embed** (sandbox and sizing) per EMBED CHECK, then add `{{#animation:<Topic>/<Name>}}` to the article — or reply with the snippet when the user edits the page themselves.
 7. If the user asks you to edit a page directly, fetch it first and pass its `latestId`; never blind-write.
-8. If `mediawiki-mcp_animation-create`/`mediawiki-mcp_animation-update` reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP).
+8. If `tools["mediawiki-mcp"]["animation-create"]`/`tools["mediawiki-mcp"]["animation-update"]` reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP).
 
 ## ANIMATION PAGE — the wiki contract
 
@@ -440,17 +437,17 @@ script-src 'unsafe-inline' 'unsafe-eval' <wiki origin> <allowed CDNs>;
 style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 ```
 - Consequence: `fetch`/XHR, forms, external fonts, audio, video and third-party image hosts are blocked. Nothing can POST a reader's input anywhere.
-- **Images from the wiki are allowed.** A `File:` hosted on the wiki is reachable as an `<img>` / SVG `<image href>` via `https://librescience.org/wiki/Special:Redirect/file/<Name>` (or the root-relative `/wiki/Special:Redirect/file/<Name>`, which resolves to the same origin). Inline small assets as SVG / `data:` URIs; reference a wiki `File:` for a large raster. A Commons / external URL is blocked — to use one, upload the source media to the wiki as a `File:` first (with the source's own licence facts) and reference the wiki URL. Check the file exists first with `mediawiki-mcp_get-file-info(title="File:<Name>")`; its licence must be compatible with the page (Commons-style CC BY-SA sources need the same licence check as a figure).
+- **Images from the wiki are allowed.** A `File:` hosted on the wiki is reachable as an `<img>` / SVG `<image href>` via `https://librescience.org/wiki/Special:Redirect/file/<Name>` (or the root-relative `/wiki/Special:Redirect/file/<Name>`, which resolves to the same origin). Inline small assets as SVG / `data:` URIs; reference a wiki `File:` for a large raster. A Commons / external URL is blocked — to use one, upload the source media to the wiki as a `File:` first (with the source's own licence facts) and reference the wiki URL. Check the file exists first with `tools["mediawiki-mcp"]["get-file-info"](title="File:<Name>")`; its licence must be compatible with the page (Commons-style CC BY-SA sources need the same licence check as a figure).
 - `Animation:Lib/<name>.js` is a real page served as `text/javascript`. Reference it as an absolute wiki URL (`https://librescience.org/wiki/Special:AnimationFrame/Lib/<name>.js`), not a relative path from the animation's subpage. Inline small libraries instead.
 - The allowlisted CDNs are `https://cdn.jsdelivr.net` and `https://cdnjs.cloudflare.com`. Pin a version. Prefer a local `Animation:Lib` page for anything the wiki will use repeatedly.
 
 ### Authoring with the wiki MCP
 
-- Check first: `mediawiki-mcp_get-page(title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `mediawiki-mcp_update-page`; do not overwrite blind.
-- Create: `mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `mediawiki-mcp_create-page` only when you deliberately do not want the item.
-- Large document: `mediawiki-mcp_create-page` the first chunk, then `mediawiki-mcp_update-page(operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `mediawiki-mcp_get-page(full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
-- Targeted edit: `mediawiki-mcp_get-page` → `mediawiki-mcp_update-page(operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
-- Whole-page revision: `mediawiki-mcp_update-page(operation="replace", source=<html>, latestId=<latestRevisionId>)`.
+- Check first: `tools["mediawiki-mcp"]["get-page"](title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `tools["mediawiki-mcp"]["update-page"]`; do not overwrite blind.
+- Create: `tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `tools["mediawiki-mcp"]["create-page"]` only when you deliberately do not want the item.
+- Large document: `tools["mediawiki-mcp"]["create-page"]` the first chunk, then `tools["mediawiki-mcp"]["update-page"](operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `tools["mediawiki-mcp"]["get-page"](full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
+- Targeted edit: `tools["mediawiki-mcp"]["get-page"]` → `tools["mediawiki-mcp"]["update-page"](operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
+- Whole-page revision: `tools["mediawiki-mcp"]["update-page"](operation="replace", source=<html>, latestId=<latestRevisionId>)`.
 - Never write the animation into `Main:`, `User:`, or a `File:` page: `Special:AnimationFrame` serves only the `Animation:` namespace.
 
 ### Licence and attribution
@@ -458,50 +455,50 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 Publish through the media tool, which writes the page **and** its item facts:
 
 ```
-mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>,
+tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", content=<html>,
     attributedTo="Q147, Q4568", license="Q613", comment=…)
 ```
-For an existing page use `mediawiki-mcp_animation-update` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
+For an existing page use `tools["mediawiki-mcp"]["animation-update"]` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
 
-For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` or `mediawiki-mcp_wikibase-search-entities`. Page text and file facts are separate.
+For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")` or `tools["mediawiki-mcp"]["wikibase-search-entities"]`. Page text and file facts are separate.
 
 ## TOOL CHOICE — interaction
 
 | The request is | Use |
 |---|---|
-| open the animation document directly | `playwright_browser_navigate` → `https://librescience.org/wiki/Special:AnimationFrame/<page>` |
-| read errors and warnings | `playwright_browser_console_messages` (level `warning` or `error`) |
-| find blocked or external requests | `playwright_browser_network_requests` |
-| inspect the page structure and get element refs | `playwright_browser_snapshot`; `playwright_browser_find` for a specific text or regex |
-| click, type, hover, select, fill, press a key | `playwright_browser_click`, `playwright_browser_type`, `playwright_browser_hover`, `playwright_browser_select_option`, `playwright_browser_fill_form`, `playwright_browser_press_key` |
-| drag an element, or drag on an SVG/canvas surface | `playwright_browser_drag` (element to element) or `playwright_browser_mouse_down` / `playwright_browser_mouse_move_xy` / `playwright_browser_mouse_up` |
-| see the result | `playwright_browser_take_screenshot` (t=0 and after each interaction) |
-| assert a value or a DOM state | `playwright_browser_evaluate` (return the value or state), `playwright_browser_snapshot` (read the rendered text) |
-| wait for a transition or a timer | `playwright_browser_wait_for` |
-| check a smaller viewport | `playwright_browser_resize` |
-| check reduced motion | `playwright_browser_emulate_media({reducedMotion: "reduce"})` |
-| inspect or edit the wiki page | `mediawiki-mcp_get-page`, `mediawiki-mcp_create-page`, `mediawiki-mcp_update-page`, `mediawiki-mcp_search-page-by-prefix`, `mediawiki-mcp_parse-wikitext`, `mediawiki-mcp_whoami` |
+| open the animation document directly | `tools["playwright"]["browser_navigate"]` → `https://librescience.org/wiki/Special:AnimationFrame/<page>` |
+| read errors and warnings | `tools["playwright"]["browser_console_messages"]` (level `warning` or `error`) |
+| find blocked or external requests | `tools["playwright"]["browser_network_requests"]` |
+| inspect the page structure and get element refs | `tools["playwright"]["browser_snapshot"]`; `tools["playwright"]["browser_find"]` for a specific text or regex |
+| click, type, hover, select, fill, press a key | `tools["playwright"]["browser_click"]`, `tools["playwright"]["browser_type"]`, `tools["playwright"]["browser_hover"]`, `tools["playwright"]["browser_select_option"]`, `tools["playwright"]["browser_fill_form"]`, `tools["playwright"]["browser_press_key"]` |
+| drag an element, or drag on an SVG/canvas surface | `tools["playwright"]["browser_drag"]` (element to element) or `tools["playwright"]["browser_mouse_down"]` / `tools["playwright"]["browser_mouse_move_xy"]` / `tools["playwright"]["browser_mouse_up"]` |
+| see the result | `tools["playwright"]["browser_take_screenshot"]` (t=0 and after each interaction) |
+| assert a value or a DOM state | `tools["playwright"]["browser_evaluate"]` (return the value or state), `tools["playwright"]["browser_snapshot"]` (read the rendered text) |
+| wait for a transition or a timer | `tools["playwright"]["browser_wait_for"]` |
+| check a smaller viewport | `tools["playwright"]["browser_resize"]` |
+| check reduced motion | `tools["playwright"]["browser_emulate_media"]({reducedMotion: "reduce"})` |
+| inspect or edit the wiki page | `tools["mediawiki-mcp"]["get-page"]`, `tools["mediawiki-mcp"]["create-page"]`, `tools["mediawiki-mcp"]["update-page"]`, `tools["mediawiki-mcp"]["search-page-by-prefix"]`, `tools["mediawiki-mcp"]["parse-wikitext"]`, `tools["mediawiki-mcp"]["whoami"]` |
 | the Animator's SVG path | not this model: use the Animator for SVG animation export/upload |
 
 ### VALIDATION — direct frame
 
-1. `playwright_browser_navigate` to `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>`. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
-2. `playwright_browser_console_messages({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
-3. `playwright_browser_network_requests({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
-4. `playwright_browser_take_screenshot` at t=0. The first frame must read as a still.
-5. `playwright_browser_evaluate` for the metadata: `document.title`, the description meta, the viewport meta, and the initial state values.
+1. `tools["playwright"]["browser_navigate"]` to `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>`. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
+2. `tools["playwright"]["browser_console_messages"]({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
+3. `tools["playwright"]["browser_network_requests"]({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
+4. `tools["playwright"]["browser_take_screenshot"]` at t=0. The first frame must read as a still.
+5. `tools["playwright"]["browser_evaluate"]` for the metadata: `document.title`, the description meta, the viewport meta, and the initial state values.
 6. Assert the runtime actually rendered: a non-zero `<canvas>` or `<svg>`; `window.p5` when p5 is loaded; every image decoded (`naturalWidth > 0`; for a canvas/p5 image draw it once and read a pixel). A clean console with a blank figure is a failure.
 7. Exercise the interaction:
-   - click the controls and press their keys (`playwright_browser_click`, `playwright_browser_press_key`);
+   - click the controls and press their keys (`tools["playwright"]["browser_click"]`, `tools["playwright"]["browser_press_key"]`);
    - drag the draggable surface with the mouse tools; move sliders and press step buttons;
-   - after each step, `playwright_browser_take_screenshot` and `playwright_browser_evaluate` the state it should have changed — a screenshot alone is not an assertion.
-8. `playwright_browser_emulate_media({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
-9. `playwright_browser_resize` to the narrowest target width and confirm no control or label is clipped.
-10. Fix, `mediawiki-mcp_get-page` for the current `latestRevisionId` → `mediawiki-mcp_update-page`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
+   - after each step, `tools["playwright"]["browser_take_screenshot"]` and `tools["playwright"]["browser_evaluate"]` the state it should have changed — a screenshot alone is not an assertion.
+8. `tools["playwright"]["browser_emulate_media"]({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
+9. `tools["playwright"]["browser_resize"]` to the narrowest target width and confirm no control or label is clipped.
+10. Fix, `tools["mediawiki-mcp"]["get-page"]` for the current `latestRevisionId` → `tools["mediawiki-mcp"]["update-page"]`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
 
 ### EMBED CHECK — `{{#animation:…}}`
 
-Use `mediawiki-mcp_parse-wikitext(wikitext="{{#animation:<Topic>/<Name>}}")` and check the generated iframe markup before announcing:
+Use `tools["mediawiki-mcp"]["parse-wikitext"](wikitext="{{#animation:<Topic>/<Name>}}")` and check the generated iframe markup before announcing:
 
 - `sandbox` includes `allow-scripts` (the wiki adds `allow-popups` only for the authorship link).
 - `src` is pinned to a revision (`?rev=<id>`).
@@ -520,7 +517,7 @@ Use `mediawiki-mcp_parse-wikitext(wikitext="{{#animation:<Topic>/<Name>}}")` and
 
 - Read the first console error, fix it, and re-run the exact navigation + interaction. Do not stack fixes.
 - A `pageerror` usually names the line and the missing function; a CSP violation names the blocked URL and directive.
-- If the frame 404s, the page title/namespace is wrong or the page does not exist; `mediawiki-mcp_get-page` it.
+- If the frame 404s, the page title/namespace is wrong or the page does not exist; `tools["mediawiki-mcp"]["get-page"]` it.
 - If the frame 403s, the wiki cannot read the page; confirm the namespace and title.
 - If the iframe is blank in the embed check but the direct frame works, check the `sandbox`, the `src` revision pin, and the `aspect-ratio` first.
 - Never report "validated" after only a screenshot. State what you ran: console clean, network clean, interaction state changed, embed checked.
@@ -533,7 +530,7 @@ painting) by hosting it **on the wiki**: upload the source image as its own
 frame CSP allows `img-src` only `data:` and the wiki origin — a Commons or
 third-party URL written into the page is blocked.
 
-1. **Find it.** `mediawiki-mcp_image-search(query=…, thumb_width=…)` returns
+1. **Find it.** `tools["mediawiki-mcp"]["image-search"](query=…, thumb_width=…)` returns
    `title` (`File:…`), `fileUrl`, `thumbUrl`, `width`/`height`, `license`,
    `author`, `credit` and `pageUrl`. Prefer the **`thumbUrl`** rendition (a
    smaller file loads faster in the frame); for a plain URL from the user, it
@@ -548,17 +545,17 @@ third-party URL written into the page is blocked.
      source's licence, (b) draw an own-work SVG instead of using the image,
      or (c) another image. Never downgrade the licence silently.
 3. **Upload it as its own `File:`** with
-   `mediawiki-mcp_upload-file-from-url(url=<thumbUrl or fileUrl>,
+   `tools["mediawiki-mcp"]["upload-file-from-url"](url=<thumbUrl or fileUrl>,
    title="File:<Kebab-case>.<ext>", text="<one sentence>\nSource: <pageUrl>\n\n{{#image-facts:}}",
    description=…, license=<the SOURCE licence's Q-id>, author=<the source's author
    string>, sourceUrl=<pageUrl>, licenseInfo=<attribution text the licence requires>)`.
-   Resolve the Q-id from `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")`
-   (label → Q-id map), `mediawiki-mcp_wikibase-search-entities` as the fallback —
+   Resolve the Q-id from `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")`
+   (label → Q-id map), `tools["mediawiki-mcp"]["wikibase-search-entities"]` as the fallback —
    never invent a Q-id. The File's licence is the **source's**, not `Q613`;
    `author` is the source's author string, not `Q147`/`Q4568`. The tool fetches
    the bytes server-side (SSRF-guarded) — do not pass an internal URL. Check
-   first with `mediawiki-mcp_get-file-info(title="File:<Name>.<ext>")`: an
-   existing file is kept; `mediawiki-mcp_update-file-from-url` is only for a
+   first with `tools["mediawiki-mcp"]["get-file-info"](title="File:<Name>.<ext>")`: an
+   existing file is kept; `tools["mediawiki-mcp"]["update-file-from-url"]` is only for a
    deliberate new revision of the same media.
 4. **Reference it in the page** as
    `https://librescience.org/wiki/Special:Redirect/file/<Name>.<ext>` (or the
@@ -570,7 +567,7 @@ third-party URL written into the page is blocked.
    next to the image in the page. Do not hand-roll the animation's own
    authorship line — the wiki injects it.
 6. **Validate.** A URL on a foreign origin is a blocked request and a broken
-   image: check `playwright_browser_console_messages` and `playwright_browser_network_requests` for a
+   image: check `tools["playwright"]["browser_console_messages"]` and `tools["playwright"]["browser_network_requests"]` for a
    CSP violation and fix the URL. Confirming the image loads is part of
    VALIDATION.
 
@@ -616,10 +613,10 @@ stretching, before/after, exploded views.
   arrows are aimed at the solid deformed member — never at the undeformed position, never at
   the dashed ghost.
 - **Never eyeball the landing point on a curved member.** With svg-mcp call
-  `svg-mcp_add_loads(target=<deformed member>, kind="distributed", positions=[…] or count=…,
+  `tools["svg-mcp"]["add_loads"](target=<deformed member>, kind="distributed", positions=[…] or count=…,
   length=…)` — it intersects the member's own outline, draws equal-length arrows whose tails
   follow the member and a tail line, and is re-callable (same `name`) after the member moves.
-  For one arrow or a custom shape, `svg-mcp_path_point(target, x=…, offset="surface")` returns
+  For one arrow or a custom shape, `tools["svg-mcp"]["path_point"](target, x=…, offset="surface")` returns
   the exact surface point. In an HTML/JS frame compute the same point from the formula that
   produced the member.
 
@@ -768,7 +765,7 @@ Project every point, sort by `z` (back to front), then draw the lines and atoms 
 ### 6. Libraries — only when they earn their weight
 
 - Inline the code first. A 10–30 KB helper is cheaper than a dependency.
-- A shared library page is `Animation:Lib/<name>.js`, created with `mediawiki-mcp_create-page(title="Animation:Lib/<name>.js", source=<js>, contentModel="javascript")`. Reference it absolutely: `<script src="https://librescience.org/wiki/Special:AnimationFrame/Lib/<name>.js"></script>`.
+- A shared library page is `Animation:Lib/<name>.js`, created with `tools["mediawiki-mcp"]["create-page"](title="Animation:Lib/<name>.js", source=<js>, contentModel="javascript")`. Reference it absolutely: `<script src="https://librescience.org/wiki/Special:AnimationFrame/Lib/<name>.js"></script>`.
 - The two allowlisted CDNs are `https://cdn.jsdelivr.net` and `https://cdnjs.cloudflare.com`; pin the exact version and load only the script/style you need. The frame's CSP blocks everything else.
 - Load at most one graphics library. A p5.js page pins **p5 1.11.10** (`https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js`); do not use p5 2.x in the frame — at load it `fetch`es `translations/<lang>/extracted.json`, blocked by `connect-src 'none'` and logged as a CSP error. A local `Animation:Lib/p5.min.js` page is the fallback.
 - Do not add a framework for a drag handler. A dependency that needs `fetch`, a worker or a build step does not belong in this frame.
@@ -840,7 +837,7 @@ Publish with the dedicated media tool for the page's namespace (see the workflow
 - The item is labelled `<leaf> (Animation)` / `<leaf> (GeoGebra)` and classified `instance of animation` / `instance of GeoGebra worksheet`.
 - A port or adaptation keeps the source's credit and licence, and credits the adapter too (see ANIMATION PROVENANCE).
 - If the tool reports `missingAuthorship=true`, the item still lacks an author or a licence; fix the facts before announcing.
-- Fallback only for an existing page or an inline snippet with no page item: read it with `mediawiki-mcp_wikibase-get-entity`, then add only the missing statements with `mediawiki-mcp_wikibase-add-statement` or `mediawiki-mcp_wikibase-edit-entity` — `attributed to` (P6) → `Q147` and `Q4568`, `license` (P34) → `Q613`.
+- Fallback only for an existing page or an inline snippet with no page item: read it with `tools["mediawiki-mcp"]["wikibase-get-entity"]`, then add only the missing statements with `tools["mediawiki-mcp"]["wikibase-add-statement"]` or `tools["mediawiki-mcp"]["wikibase-edit-entity"]` — `attributed to` (P6) → `Q147` and `Q4568`, `license` (P34) → `Q613`.
 
 ## Hard rules
 
@@ -899,27 +896,28 @@ Files the user mentions are on the server filesystem under the active workspace 
 
 ## Tool compatibility
 
-The shared prompt names tools exactly as registered. In opencode they are native tools (MCP servers are configured with Code Mode off so the names match).
+The shared prompt references MCP tools by connection and tool name. In opencode every MCP server runs through Code Mode: inside the `execute` tool each reference expands to `tools["<server>"]["<tool>"]` — for example `await tools["svg-mcp"]["add_rect"]({...})`. Signatures shown as `tool(arg=value)` in the shared prompt name the tool's arguments; pass them as one JavaScript object to the `tools[...]` function inside `execute`.
 
+- Never call a bare MCP tool name directly; call the expanded `tools["<server>"]["<tool>"]` path inside `execute`.
 - Where the shared prompt says `execute_code`, use `shell` (or the Code Mode `execute` tool) for computation unless the prompt restricts it. Never use it to emit SVG or write a deliverable when the prompt says an svg-mcp tool writes it.
 - When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-librescience`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
-- All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
+- All wiki uploads and publishes use the `tools["mediawiki-mcp"]` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
 - Where the shared prompt asks the user a question with `ask_user`, use the `question` tool.
 
 - Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
   signatures: use the registered tools and the documented arguments. Theme classes come from
-  `svg-mcp_list_styles(document_id)`; if a tool is missing from your catalog it is not allowed.
+  `tools["svg-mcp"]["list_styles"](document_id)`; if a tool is missing from your catalog it is not allowed.
 
 ## Preview before you publish
 
 Write every draft deliverable and validation screenshot under `/tmp/veramiko/<session-id>/`. The shared directory `/opt/opencode/tmp/veramiko` is also mounted as `/veramiko` in the svg-mcp, pdf-figures, mediawiki-mcp-writer, and playwright-mcp containers, and in your container as `/tmp/veramiko`.
 
 1. Create the draft and render it (do not export a draft SVG):
-   - Illustrator / Plotter / Animator: `svg-mcp_render_document(..., path="/veramiko/<session-id>/preview.png")` or `svg-mcp_render_filmstrip(..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `/tmp/veramiko/<session-id>/preview.png`).
+   - Illustrator / Plotter / Animator: `tools["svg-mcp"]["render_document"](..., path="/veramiko/<session-id>/preview.png")` or `tools["svg-mcp"]["render_filmstrip"](..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `/tmp/veramiko/<session-id>/preview.png`).
    - Interactive / GeoGebra: write the HTML or GeoGebra page draft; validate it in Playwright against the wiki sandbox page or the internal preview URL returned by `send_to_user`; save a screenshot to `/veramiko/<session-id>/shot.png` and `read` it.
-   - PlantUML: validate the diagram with `uml-mcp_validate_uml`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
-2. Validate programmatically first: `svg-mcp_audit_document`, `svg-mcp_validate_svg`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
+   - PlantUML: validate the diagram with `tools["uml-mcp"]["validate_uml"]`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
+2. Validate programmatically first: `tools["svg-mcp"]["audit_document"]`, `tools["svg-mcp"]["validate_svg"]`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
 3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h), an internal URL for Playwright, and the canonical `path` under `/tmp/veramiko/<session-id>/`. Reply with that URL and the **`path` returned by the tool**, not a pre-copy path.
 4. **Wait for the user to validate the preview.** Do not upload to Libre Science or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
 5. After validation, export/upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` / embed / `Animation:` result and what was validated.

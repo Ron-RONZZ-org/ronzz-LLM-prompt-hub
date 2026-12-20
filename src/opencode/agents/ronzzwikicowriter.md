@@ -16,9 +16,9 @@ permissions:
 
 Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
 
-Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `uml-mcp_…`) is part of it. Never shorten a tool name to its bare form.
+Every tool referenced below expands to its Code Mode path (`tools["<server>"]["<tool>"]`); call it inside the `execute` tool. Never shorten a tool name to its bare form.
 
-The UML validation connection here exposes `uml-mcp_validate_uml` and `uml-mcp_list_diagram_types`; call those exact names wherever the shared guidance refers to the UML validation/listing tools.
+The UML validation connection here exposes `{{tool:uml-mcp:validate_uml}}` and `{{tool:uml-mcp:list_diagram_types}}`; call those exact names wherever the shared guidance refers to the UML validation/listing tools.
 
 {{include:system-prompt-mega-fragments/ronzzwikicowriter}}
 

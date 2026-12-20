@@ -1,7 +1,7 @@
 ## RECIPES — motion
 
 Start from a still that already reads correctly, then add motion. One track is one animated
-property group on one node; `svg-mcp_add_animation` writes the stylesheet and the binding for you.
+property group on one node; `{{tool:svg-mcp:add_animation}}` writes the stylesheet and the binding for you.
 
 ### 1. Draw-on (a line, arrow or outline appears)
 
@@ -55,7 +55,7 @@ add_animation(
 ### 6. Seamless loop (float, rotate, breathe)
 
 `linear` for continuous rotation or travel, `ease-in-out` for a back-and-forth. A one-way loop
-must close — the last frame equals the first — and `svg-mcp_audit_document` warns when it does not
+must close — the last frame equals the first — and `{{tool:svg-mcp:audit_document}}` warns when it does not
 (`motion-loop-jump`). `direction="alternate"` closes automatically.
 
 Two different loops, two different settings:
@@ -86,7 +86,7 @@ For a vertical bar use `[x_center, baseline_y]`; for a horizontal gauge use `[le
 for a dial use its centre `[cx, cy]`. Passing `transform_origin` is enough: svg-mcp writes
 `transform-box:view-box` and `transform-origin:<x>px <y>px` into every keyframe stop, resolved for
 `"center"` exactly as the filmstrip sampler resolves it. (Hand-writing `transform-origin` in a
-keyframe overrides the track's origin.) `svg-mcp_audit_document` warns `motion-scale-origin` when
+keyframe overrides the track's origin.) `{{tool:svg-mcp:audit_document}}` warns `motion-scale-origin` when
 a `<rect>` scales about its centre, and raises the error `motion-css-origin` if the emitted
 `@keyframes` ever name no origin for a rotate/scale/skew track — the filmstrip bakes from the
 track metadata and cannot see a missing CSS origin itself.
@@ -109,13 +109,13 @@ a full sweep reads as a slide deck) and clip the canvas.
 Keep the whole piece 4–8 s. A figure that runs longer than the reader's patience is a video,
 not a figure.
 
-### Checklist before `svg-mcp_export_svg`
+### Checklist before `{{tool:svg-mcp:export_svg}}`
 
 - The first frame reads as a complete still (print, thumbnail, reduced-motion fallback).
 - The last frame of a one-way loop equals the first.
 - Text does not move while it is being read; move the frame, not the labels.
 - No sampled frame has an element half off the canvas (`motion-off-canvas`).
-- `svg-mcp_render_filmstrip` was looked at, not just `svg-mcp_render_document`.
+- `{{tool:svg-mcp:render_filmstrip}}` was looked at, not just `{{tool:svg-mcp:render_document}}`.
 - Bars/gauges scale from their baseline/edge (`motion-scale-origin` absent); the first and last
   frames sit on the same axis.
 - A continuous spin is `direction="normal"`, `linear`, `rotate(0deg)` → `rotate(360deg)`;
@@ -123,6 +123,6 @@ not a figure.
 - The emitted `@keyframes` carry `transform-origin` for every rotate/scale/skew track
   (`motion-css-origin` absent) — no need to hand-write it into the keyframes.
 - A deformation animation keeps the dashed ghost on the original pose and animates the solid shape — the dash never moves; caption and description agree (DEFORMATION FIGURES).
-- Loads end ON the member: use `svg-mcp_add_loads` (its tips are intersected with the target's surface); re-issue it when the member's geometry changes so the arrows follow.
-- `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
+- Loads end ON the member: use `{{tool:svg-mcp:add_loads}}` (its tips are intersected with the target's surface); re-issue it when the member's geometry changes so the arrows follow.
+- `{{tool:svg-mcp:audit_document}}` reports no error; `motion-many` is advisory for one coherent state
   (reduce >4 unrelated tracks), and any warning you keep is stated in the report.
