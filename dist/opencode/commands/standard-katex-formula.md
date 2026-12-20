@@ -201,6 +201,12 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $p$: pressure
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
+  - $\vec F$: force vector (including engineering loads of all kind)
+    - do not use $P,N$, etc. for forces
+    - $\vec F_\bot$ Axial force
+  - $\vec f(x)$: force density
+    - do NOT use $n(x)$, etc.
+      - use $f_\bot(x)$, etc. to emphasise dimension
 
 - For derivatives, use $\dot{}$, $\ddot{}$, ...
   - in spelt-out form: $\frac{da}{db}$
@@ -228,8 +234,7 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 
 - No word padding or extra explanation.
 
-- Formula then terms in a centered wikitable (Capitalise first letter of each term: "Proton", not "proton")
-  - list variables in their base form: (e.g., when $p^2$ appears in the equation, don't list $p^2$ as "squared momentum", but $p$ as momentum.
+#### First formula
 
 GOOD:
 
@@ -260,15 +265,16 @@ $$
 
 $$
 ```
+#### Then
+
+Terms in a centered wikitable (Capitalise first letter of each term: "Proton", not "proton")
+  - list variables in their base form: (e.g., when $p^2$ appears in the equation, don't list $p^2$ as "squared momentum", but $p$ as momentum.
+
 - Wikitable is for disambiguation: do not list the obvious where no ambiguity can arise.
 
 GOOD:
 
 ```wikitext
-$$
-\ce{Pol-COOH + HOOC-Pol' + MO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-M-OOC-Pol' + H2O}
-$$
-
 <div class="center">
 {| class="wikitable"
 |-
@@ -280,10 +286,6 @@ $$
 BAD:
 
 ```wikitext
-$$
-\ce{Pol-COOH + HOOC-Pol' + ZnO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-Zn-OOC-Pol' + H2O}
-$$
-
 <div class="center">
 {| class="wikitable"
 |-
@@ -316,7 +318,7 @@ $$
 |}
 </div>
 ```
-(Temperature, water, reaction conditions, ZnO... are unambiguously and obviously what they are. No need to state.)
+Temperature, water, reaction conditions, chemical species... are umbiguous. No need to restate.
 
 ## Prompt
 

@@ -140,5 +140,5 @@ Offset table with styling (polymer-synthesis classification reproduced from a so
 
 - No symbol should be introduced without explanation: if it is not immediately clear what the symbols are:
 
-{{!include:wikitext/wiki-symbols-table}}
+{{include:wikitext/wiki-symbols-table}}
 

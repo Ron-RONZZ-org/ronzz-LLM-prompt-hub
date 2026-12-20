@@ -31,4 +31,4 @@ $$
 
 #### Then
 
-{{!include:wikitext/wiki-symbols-table}}
+{{include:wikitext/wiki-symbols-table}}

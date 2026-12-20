@@ -752,8 +752,10 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $c_\text{air}$: speed of light in air
   - $\vec F$: force vector (including engineering loads of all kind)
     - do not use $P,N$, etc. for forces
+    - $\vec F_\bot$ Axial force
   - $\vec f(x)$: force density
     - do NOT use $n(x)$, etc.
+      - use $f_\bot(x)$, etc. to emphasise dimension
 
 - For derivatives, use $\dot{}$, $\ddot{}$, ...
   - in spelt-out form: $\frac{da}{db}$
