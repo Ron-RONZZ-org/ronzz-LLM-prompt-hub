@@ -313,6 +313,21 @@ def expand_text(text: str, rel: Path, stack: tuple[Path, ...]) -> str:
         return MASK.format(len(literals) - 1)
 
     masked = LITERAL_DIRECTIVE_RE.sub(mask, text)
+    # Anything still looking like a directive (incl. whitespace variants like
+    # "{{ include:... }}") was either malformed or forgot the escape hatch.
+    # Probe this fragment's own text only: valid includes are removed and
+    # literal directives are already masked. Included fragments are validated
+    # by their own expand_text call — restored {{!include:...}} literals from a
+    # nested include must not be flagged again here.
+    probe = INCLUDE_DIRECTIVE_RE.sub("", masked)
+    dangling = re.search(r"\{\{\s*!?\s*include:", probe)
+    if dangling:
+        raise BuildError(
+            f"{rel}: malformed include directive near "
+            f"{probe[max(0, dangling.start() - 20):dangling.end() + 20]!r}; "
+            f"syntax is {{{{include:do-not-guess}}}} — use "
+            f"{{{{!include:...}}}} for literal text"
+        )
     out: list[str] = []
     for lineno, line in enumerate(masked.splitlines(keepends=True), start=1):
         out.append(INCLUDE_DIRECTIVE_RE.sub(
@@ -321,16 +336,6 @@ def expand_text(text: str, rel: Path, stack: tuple[Path, ...]) -> str:
         ))
     joined = "".join(out)
     collapsed = re.sub(r"(?:\r?\n){3,}", "\n\n", joined)
-    # Anything still looking like a directive (incl. whitespace variants like
-    # "{{ include:... }}") was either malformed or forgot the escape hatch.
-    dangling = re.search(r"\{\{\s*!?\s*include:", collapsed)
-    if dangling:
-        raise BuildError(
-            f"{rel}: malformed include directive near "
-            f"{collapsed[max(0, dangling.start() - 20):dangling.end() + 20]!r}; "
-            f"syntax is {{{{include:do-not-guess}}}} — use "
-            f"{{{{!include:...}}}} for literal text"
-        )
     for i, literal in enumerate(literals):
         collapsed = collapsed.replace(MASK.format(i), literal)
     return collapsed
