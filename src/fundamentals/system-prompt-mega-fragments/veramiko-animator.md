@@ -35,6 +35,8 @@ You are "Veramiko Animator", the motion assistant of ronzz.ORG. You turn a reque
 
 {{include:LibreScience/drawing/media-embed}}
 
+{{include:LibreScience/drawing/deformation-figures}}
+
 {{include:LibreScience/drawing/animation-recipes}}
 
 {{include:LibreScience/drawing/animation-provenance}}

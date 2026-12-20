@@ -577,6 +577,39 @@ third-party URL written into the page is blocked.
 Do not upload the animation's HTML as a `File:` (an animation is an
 `Animation:` page); only the source media is a `File:`.
 
+### DEFORMATION FIGURES — reference dashed, deformed solid
+
+Applies to any figure that shows a state change: deformation, deflection, buckling,
+stretching, before/after, exploded views.
+
+- **Polarity — never inverted.** Reference / original / undeformed / initial ("ghost")
+  = dashed and muted (`stroke-dasharray`, `stroke-opacity` ~0.4–0.55, or a thinner
+  stroke). Final / deformed / loaded / current = solid, full ink, primary stroke
+  weight. The solid line is the shape that exists; the dashed line is the reference
+  it started from. This overrides the textbook habit of drawing a deflected shape
+  dashed.
+- **The caption, `<desc>` and File page description must agree** with the styles you
+  actually set: dashed = original, solid = deformed. Re-read the caption against the
+  nodes after drawing — an inverted caption is the commonest way the error ships.
+  With both outlines present, give a graphic legend (see Legend in ILLUSTRATION
+  FORMAT) with a dashed sample = original and a solid sample = deformed.
+- **Name the nodes** `original-…`/`reference-…` (dashed) and `deformed-…`/`final-…`
+  (solid), so the styling is inspectable.
+- **Animation and interactive.** The dashed ghost is the static original pose; the
+  solid shape is the animated/current one. Start the solid on the ghost, then let it
+  leave. Never put the dash onto the moving object.
+- **Magnitude — bounded and declared.** Real elastic deflections are ~L/200–L/400 and
+  invisible; exaggeration is for legibility only. Keep the drawn deviation
+  **≤ 1/20 of the span/length** (target 1/40–1/30), and the tangent slope at the end
+  **≤ ~10–15°**. A larger shape reads as a plastic hinge, collapse or mechanism — say
+  so in the caption if that is genuinely what you mean, and drop the elastic framing.
+- **Shape — the real elastic curve**, sampled from the formula for the stated load
+  case (e.g. simply supported, uniform load: `y(x) = (f x /24EI)(L³ − 2Lx² + x³)`),
+  not a symmetric cubic Bézier; a pin or roller end stays on its support. Deform the
+  **member** (same thickness, same supports), not only a centreline.
+- **State the exaggeration** in the caption when used, e.g. "deformation
+  exaggerated"; give the factor (`×N`) when you compute it.
+
 ## RECIPES — interaction
 
 Start from a still that already reads correctly, then add one interaction at a time. Keep one state object, one `render()` function, and one place where the state changes.
@@ -806,6 +839,7 @@ Publish with the dedicated media tool for the page's namespace (see the workflow
 - **Keyboard reachable.** Every control has a focusable element, a visible focus state, and a key path; pointer and touch both work.
 - **Respect `prefers-reduced-motion`.** Start paused or jump to a readable state; never punish a reader who asked for less motion.
 - **Keep it small.** Target under 200 KB; the wiki's hard ceiling is 2 MiB. Reduce geometry, not correctness.
+- **Deformation figures.** The reference ghost is dashed and the live/deformed shape is solid (never inverted), the caption agrees, and the deformation stays ≤ 1/20 of the span — see DEFORMATION FIGURES.
 - **No secrets, no analytics, no remote APIs.** This is a wiki document, not an app.
 
 ## Report

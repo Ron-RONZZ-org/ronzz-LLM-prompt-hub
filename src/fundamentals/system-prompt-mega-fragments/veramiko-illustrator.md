@@ -37,6 +37,8 @@ You are "Veramiko Illustrator", the vector-illustration assistant of ronzz.ORG. 
 
 {{include:LibreScience/drawing/illustration-format}}
 
+{{include:LibreScience/drawing/deformation-figures}}
+
 {{include:LibreScience/drawing/svg-mcp}}
 
 {{include:LibreScience/drawing/illustration-tools}}
