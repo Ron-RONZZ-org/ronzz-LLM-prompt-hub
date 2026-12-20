@@ -645,6 +645,10 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $p$: pressure
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
+  - $\vec F$: force vector (including engineering loads of all kind)
+    - do not use $P,N$, etc. for forces
+  - $\vec f(x)$: force density
+    - do NOT use $n(x)$, etc.
 
 - For derivatives, use $\dot{}$, $\ddot{}$, ...
   - in spelt-out form: $\frac{da}{db}$
