@@ -48,5 +48,6 @@
 - Prose labels are real text; every quantity label is an `svg-mcp_add_math` path node.
 - One polarity: nothing dark-on-dark; check the `svg-mcp_render_document` image.
 - A deformation figure passes DEFORMATION FIGURES: dashed = original/reference, solid = deformed, the caption and description agree with that, the deflection stays ≤ 1/20 of the span on the elastic curve, and any exaggeration is stated.
+- Every load arrow tip lands ON the solid deformed member (not in void, not on the dashed ghost): use `svg-mcp_add_loads` or `svg-mcp_path_point(offset="surface")` rather than guessing a y on a curved member.
 - The exported SVG is self-contained (embedded images, no external fonts or references).
 - `svg-mcp_validate_svg(path=…)` reports no error before upload.

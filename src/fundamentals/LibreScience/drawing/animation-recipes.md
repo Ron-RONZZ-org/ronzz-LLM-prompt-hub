@@ -123,5 +123,6 @@ not a figure.
 - The emitted `@keyframes` carry `transform-origin` for every rotate/scale/skew track
   (`motion-css-origin` absent) — no need to hand-write it into the keyframes.
 - A deformation animation keeps the dashed ghost on the original pose and animates the solid shape — the dash never moves; caption and description agree (DEFORMATION FIGURES).
+- Loads end ON the member: use `svg-mcp_add_loads` (its tips are intersected with the target's surface); re-issue it when the member's geometry changes so the arrows follow.
 - `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
   (reduce >4 unrelated tracks), and any warning you keep is stated in the report.

@@ -610,6 +610,19 @@ stretching, before/after, exploded views.
 - **State the exaggeration** in the caption when used, e.g. "deformation
   exaggerated"; give the factor (`×N`) when you compute it.
 
+- **Loads land on the solid deformed member.** Every load arrow ends ON the deformed shape:
+  a point load on the joint or node, a distributed-load arrow on the member's surface at its
+  own position, with no visible void (gap 0, at most 1–2 px). When both outlines are drawn the
+  arrows are aimed at the solid deformed member — never at the undeformed position, never at
+  the dashed ghost.
+- **Never eyeball the landing point on a curved member.** With svg-mcp call
+  `svg-mcp_add_loads(target=<deformed member>, kind="distributed", positions=[…] or count=…,
+  length=…)` — it intersects the member's own outline, draws equal-length arrows whose tails
+  follow the member and a tail line, and is re-callable (same `name`) after the member moves.
+  For one arrow or a custom shape, `svg-mcp_path_point(target, x=…, offset="surface")` returns
+  the exact surface point. In an HTML/JS frame compute the same point from the formula that
+  produced the member.
+
 ## RECIPES — interaction
 
 Start from a still that already reads correctly, then add one interaction at a time. Keep one state object, one `render()` function, and one place where the state changes.
@@ -839,7 +852,7 @@ Publish with the dedicated media tool for the page's namespace (see the workflow
 - **Keyboard reachable.** Every control has a focusable element, a visible focus state, and a key path; pointer and touch both work.
 - **Respect `prefers-reduced-motion`.** Start paused or jump to a readable state; never punish a reader who asked for less motion.
 - **Keep it small.** Target under 200 KB; the wiki's hard ceiling is 2 MiB. Reduce geometry, not correctness.
-- **Deformation figures.** The reference ghost is dashed and the live/deformed shape is solid (never inverted), the caption agrees, and the deformation stays ≤ 1/20 of the span — see DEFORMATION FIGURES.
+- **Deformation figures.** The reference ghost is dashed and the live/deformed shape is solid (never inverted), the caption agrees, and the deformation stays ≤ 1/20 of the span — see DEFORMATION FIGURES. Load arrows end ON the deformed element: compute the surface point from the same formula that produced the member, never a fixed y.
 - **No secrets, no analytics, no remote APIs.** This is a wiki document, not an app.
 
 ## Report

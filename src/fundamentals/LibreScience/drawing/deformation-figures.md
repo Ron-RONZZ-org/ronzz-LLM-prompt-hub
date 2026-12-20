@@ -30,3 +30,16 @@ stretching, before/after, exploded views.
   **member** (same thickness, same supports), not only a centreline.
 - **State the exaggeration** in the caption when used, e.g. "deformation
   exaggerated"; give the factor (`×N`) when you compute it.
+
+- **Loads land on the solid deformed member.** Every load arrow ends ON the deformed shape:
+  a point load on the joint or node, a distributed-load arrow on the member's surface at its
+  own position, with no visible void (gap 0, at most 1–2 px). When both outlines are drawn the
+  arrows are aimed at the solid deformed member — never at the undeformed position, never at
+  the dashed ghost.
+- **Never eyeball the landing point on a curved member.** With svg-mcp call
+  `svg-mcp_add_loads(target=<deformed member>, kind="distributed", positions=[…] or count=…,
+  length=…)` — it intersects the member's own outline, draws equal-length arrows whose tails
+  follow the member and a tail line, and is re-callable (same `name`) after the member moves.
+  For one arrow or a custom shape, `svg-mcp_path_point(target, x=…, offset="surface")` returns
+  the exact surface point. In an HTML/JS frame compute the same point from the formula that
+  produced the member.

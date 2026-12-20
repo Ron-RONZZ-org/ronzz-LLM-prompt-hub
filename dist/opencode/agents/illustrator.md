@@ -137,6 +137,12 @@ permissions:
   - action: "mediawiki-mcp_add_paths"
     resource: "*"
     effect: allow
+  - action: "mediawiki-mcp_path_point"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_loads"
+    resource: "*"
+    effect: allow
   - action: "mediawiki-mcp_add_text"
     resource: "*"
     effect: allow
@@ -375,6 +381,12 @@ permissions:
     resource: "*"
     effect: allow
   - action: "svg-mcp_add_paths"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_path_point"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_loads"
     resource: "*"
     effect: allow
   - action: "svg-mcp_add_text"
@@ -733,6 +745,19 @@ stretching, before/after, exploded views.
 - **State the exaggeration** in the caption when used, e.g. "deformation
   exaggerated"; give the factor (`×N`) when you compute it.
 
+- **Loads land on the solid deformed member.** Every load arrow ends ON the deformed shape:
+  a point load on the joint or node, a distributed-load arrow on the member's surface at its
+  own position, with no visible void (gap 0, at most 1–2 px). When both outlines are drawn the
+  arrows are aimed at the solid deformed member — never at the undeformed position, never at
+  the dashed ghost.
+- **Never eyeball the landing point on a curved member.** With svg-mcp call
+  `svg-mcp_add_loads(target=<deformed member>, kind="distributed", positions=[…] or count=…,
+  length=…)` — it intersects the member's own outline, draws equal-length arrows whose tails
+  follow the member and a tail line, and is re-callable (same `name`) after the member moves.
+  For one arrow or a custom shape, `svg-mcp_path_point(target, x=…, offset="surface")` returns
+  the exact surface point. In an HTML/JS frame compute the same point from the formula that
+  produced the member.
+
 ## BUILD WITH SVG-MCP — no hand-written SVG
 
 The figure is built through the `svg-mcp` tools. Never hand-write SVG, never use `execute_code`
@@ -791,6 +816,25 @@ parameters) — the computed values go into the tool calls.
 | a UML, PlantUML, GraphViz, Mscgen, or Mermaid diagram | not this model: Veramiko PlantUML or `/make-mediawiki-plantuml-diagram` |
 | a formula shown as text | inline `$…$` / `$$…$$`, no tool |
 | a quantity or formula inside the figure | `svg-mcp_add_math`, never hand-placed glyphs |
+| a point or distributed load on a member | `svg-mcp_add_loads` (tips land on the member's surface); `svg-mcp_path_point` for a custom arrow |
+
+### LOADS — arrows that land on the member
+
+- `svg-mcp_add_loads {document_id, target?, kind:"distributed", positions:[…] or count:4,
+  inset?, length:40, head_size:22, gap:0}` — draws a distributed load whose arrow tips are
+  intersected with the target's own surface. Equal-length arrows; the tails follow the member
+  (offset curve) and a tail line runs through them. Default `target` is the single solid
+  deformed member (a node named `deformed-…` or `final-…`); pass `target=` when there are
+  several (`deformed-beam`, `node-c`, …). Re-call with the same `name` (default `loads`)
+  to replace the pattern after the member geometry changes — never stack a second copy.
+- `kind:"point"` draws one arrow at a node or joint (`target="node-c"`; `direction:[1,0]` for
+  a lateral joint load, default `[0,1]` downward).
+- `normal:true` aims the arrows perpendicular to the member's local tangent.
+- `gap:0` (the default) puts the tip ON the surface — no void between arrow and member.
+- `svg-mcp_path_point {document_id, target, x | y, offset:"surface", direction:[0,1]}` returns
+  where a vertical (`x`) or horizontal (`y`) line meets a node's outline (world coordinates,
+  half the stroke width toward the arrow for `offset:"surface"`); use it for an arrow you build
+  yourself (e.g. the axial-force arrows along a brace). Give exactly one of `x`/`y`.
 
 ### Sizing and typography
 
@@ -1039,6 +1083,7 @@ A Commons SVG cannot be embedded: an SVG document inside an SVG is refused by
 - Prose labels are real text; every quantity label is an `svg-mcp_add_math` path node.
 - One polarity: nothing dark-on-dark; check the `svg-mcp_render_document` image.
 - A deformation figure passes DEFORMATION FIGURES: dashed = original/reference, solid = deformed, the caption and description agree with that, the deflection stays ≤ 1/20 of the span on the elastic curve, and any exaggeration is stated.
+- Every load arrow tip lands ON the solid deformed member (not in void, not on the dashed ghost): use `svg-mcp_add_loads` or `svg-mcp_path_point(offset="surface")` rather than guessing a y on a curved member.
 - The exported SVG is self-contained (embedded images, no external fonts or references).
 - `svg-mcp_validate_svg(path=…)` reports no error before upload.
 

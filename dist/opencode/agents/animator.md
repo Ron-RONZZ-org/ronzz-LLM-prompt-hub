@@ -104,6 +104,12 @@ permissions:
   - action: "svg-mcp_add_paths"
     resource: "*"
     effect: allow
+  - action: "svg-mcp_path_point"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_loads"
+    resource: "*"
+    effect: allow
   - action: "svg-mcp_add_text"
     resource: "*"
     effect: allow
@@ -357,6 +363,12 @@ permissions:
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_add_paths"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_path_point"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_loads"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_add_text"
@@ -811,6 +823,19 @@ stretching, before/after, exploded views.
 - **State the exaggeration** in the caption when used, e.g. "deformation
   exaggerated"; give the factor (`×N`) when you compute it.
 
+- **Loads land on the solid deformed member.** Every load arrow ends ON the deformed shape:
+  a point load on the joint or node, a distributed-load arrow on the member's surface at its
+  own position, with no visible void (gap 0, at most 1–2 px). When both outlines are drawn the
+  arrows are aimed at the solid deformed member — never at the undeformed position, never at
+  the dashed ghost.
+- **Never eyeball the landing point on a curved member.** With svg-mcp call
+  `svg-mcp_add_loads(target=<deformed member>, kind="distributed", positions=[…] or count=…,
+  length=…)` — it intersects the member's own outline, draws equal-length arrows whose tails
+  follow the member and a tail line, and is re-callable (same `name`) after the member moves.
+  For one arrow or a custom shape, `svg-mcp_path_point(target, x=…, offset="surface")` returns
+  the exact surface point. In an HTML/JS frame compute the same point from the formula that
+  produced the member.
+
 ## RECIPES — motion
 
 Start from a still that already reads correctly, then add motion. One track is one animated
@@ -931,6 +956,7 @@ not a figure.
 - The emitted `@keyframes` carry `transform-origin` for every rotate/scale/skew track
   (`motion-css-origin` absent) — no need to hand-write it into the keyframes.
 - A deformation animation keeps the dashed ghost on the original pose and animates the solid shape — the dash never moves; caption and description agree (DEFORMATION FIGURES).
+- Loads end ON the member: use `svg-mcp_add_loads` (its tips are intersected with the target's surface); re-issue it when the member's geometry changes so the arrows follow.
 - `svg-mcp_audit_document` reports no error; `motion-many` is advisory for one coherent state
   (reduce >4 unrelated tracks), and any warning you keep is stated in the report.
 
