@@ -5,7 +5,7 @@
 
 Generate a reveal.js presentation (10 min) on Lifecycle environmental impact analysis on consumer smartphones.
 
-Save to ~/tmp/smartphone-LCA.html
+Save to /tmp/smartphone-LCA.html
 
 ## REQUIREMENTS
 

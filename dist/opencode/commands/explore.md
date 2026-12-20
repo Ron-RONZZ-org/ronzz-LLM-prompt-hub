@@ -11,6 +11,8 @@ Use these efficient Gortex tools:
 - `gortex_search` operation:`"symbols"`: Find classes, methods by name
 - `gortex_relations` operation:`"references"`: Find symbol references
 
+If Gortex tools are unavailable (e.g. on the server), fall back to `glob`, `grep`/`rg` (ripgrep), and `read`.
+
 Provide clear, concise answers with file paths and relevant code snippets.
 
 Follow conventions in AGENTS.md.

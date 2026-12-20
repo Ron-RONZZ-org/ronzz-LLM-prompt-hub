@@ -1,3 +1,7 @@
+---
+agent: plantuml
+---
+
 ## TASK:
 
 respond with plantuml diagram(s) code snippet(s).

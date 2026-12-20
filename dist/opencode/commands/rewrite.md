@@ -2,7 +2,7 @@
 description: rewrite prose content
 agent: copilot
 ---
-Rewrite/enhance $1 following [style guide](https://wikibase.ronzz.org/wiki/Help:Contributing/styleGuide)
+Rewrite/enhance $1 following [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
 
 ## Requirements
 

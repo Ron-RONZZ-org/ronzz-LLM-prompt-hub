@@ -21,7 +21,7 @@ grouped by theme, with a one-click copy button.
 
 ## Veramiko
 
-If you use [Veramiko](https://wikibase.ronzz.org/wiki/RonzzInt:Veramiko/101), prompts from this repo are readily available there. Simply type `/` in a chat to list the prompts.
+If you use [Veramiko](https://librescience.org/wiki/RonzzInt:Veramiko/101), prompts from this repo are readily available there. Simply type `/` in a chat to list the prompts.
 
 ## Opencode (recommended desktop coding client)
 
@@ -40,6 +40,15 @@ cd ~/ronzz-LLM-prompt-hub/dist/opencode && npm install
 # API keys: outside every repository, never inside the config tree
 mkdir -p ~/.local/share/opencode/.secrets && chmod 700 ~/.local/share/opencode/.secrets
 # then place brave-api-key and context7-api-key there (mode 600)
+```
+
+opencode v2's config-directory watcher rejects a symlinked config dir
+(`inotify_add_watch … Not a directory`), which disables config hot-reload.
+Point `OPENCODE_CONFIG_DIR` at the real directory (in your shell profile or
+the service environment):
+
+```bash
+export OPENCODE_CONFIG_DIR="$HOME/ronzz-LLM-prompt-hub/dist/opencode"
 ```
 
 A plain `python3 build-prompts.py` never deletes anything in `dist/opencode/`:

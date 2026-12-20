@@ -14,7 +14,7 @@ Respond uniquely with a wikitext snippet according to the topic prompt.
 
 ## Example text
 
-{{include:RonzzWikiBase/samples/sample-text-physics-law}}
+{{include:LibreScience/samples/sample-text-physics-law}}
 
 {{include:writing/technical/end-style-example}}
 

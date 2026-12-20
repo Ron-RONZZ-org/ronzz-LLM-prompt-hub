@@ -35,6 +35,6 @@ Good references:
 - package.json/Makefile
 - recent git log
 - CI/CD config for build/test commands
-- github issues/pull requests (use `gh` CLI directly)
+- issues/pull requests on the detected forge (`tea` on Forgejo, `gh` on GitHub)
 
 Follow conventions in AGENTS.md.

@@ -1,3 +1,7 @@
+---
+agent: illustrator
+---
+
 ## TASK
 
 convert all illustration drafts enclosed by HTML comments (`<!-- illustration draft -->`...`<!-- end illustration draft -->` into actual illustrations

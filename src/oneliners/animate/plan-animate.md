@@ -1,3 +1,7 @@
+---
+agent: animator
+---
+
 ## TASK
 
 - Propose animation to illustrate concept.

@@ -1,7 +1,7 @@
 ## METHOD — programmatic first (mandatory)
 
 This contract is for hand-authored SVG illustrations. Data plots use
-`RonzzWikiBase/drawing/plot-style` and matplotlib instead.
+`LibreScience/drawing/plot-style` and matplotlib instead.
 
 Generate the SVG with a script (Python + `xml.etree.ElementTree`/plain string
 builder; `svgwrite` is not installed) rather than writing markup by hand. The script must:

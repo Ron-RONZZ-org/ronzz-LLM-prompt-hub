@@ -15,7 +15,7 @@ Respond uniquely with the requested katex content.
   - e.g, use $t_1$, $t_2$... not $t'$ for particular $t$ values
   - Nevertheless conventional and to be used: Chemical symbols (e.g, $\mathrm{Pol},\mathrm{Pol}',\mathrm{R},\mathrm{R}'$ when there are multiple polymers and organic groups)
 - Never put a spacing command (`\,`, `\:`, `\;`, `\quad`, `\!`) immediately before `^`
-  - Older KaTeX (Open WebUI 0.12 ships 0.16.x) throws `KaTeX parse error: Got group of unknown type: 'internal'`; KaTeX 0.19.1 accepts it, but write the portable form.
+  - Older KaTeX (e.g. 0.16.x as shipped in some clients) throws `KaTeX parse error: Got group of unknown type: 'internal'`; KaTeX 0.19.1 accepts it, but write the portable form.
   - GOOD: `80\,{}^{\circ}\mathrm{C}`, `x^{2}`, `\ce{... ->[150 ^\circ C] ...}`
   - BAD: `80\,^{\circ}\mathrm{C}`, `x\,^2`
 

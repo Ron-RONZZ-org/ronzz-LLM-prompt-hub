@@ -137,3 +137,8 @@ Offset table with styling (polymer-synthesis classification reproduced from a so
 | style="background:#4C1D95; color:#fff;" colspan="3" | [[Condensation reaction|<span style="color:#fff">Condensation reactions</span>]]
 |}
 ```
+
+- No symbol should be introduced without explanation: if it is not immediately clear what the symbols are:
+
+{{!include:wikitext/wiki-symbols-table}}
+

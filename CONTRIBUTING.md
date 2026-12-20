@@ -10,9 +10,19 @@ Just want to *use* the prompts? See **[USERGUIDE.md](USERGUIDE.md)** instead.
 | --- | --- |
 | `src/fundamentals/` | Shared behaviour fragments + org policy (`org-context.md`, `credential-policy.md`, `forge-posture.md`, …). Define each rule here, once. Not standalone prompts. |
 | `src/fundamentals/coding/` | Software-development snippets (git, worktree, forge ops, testing, …) — reusable by any LLM code client, not just opencode. |
+| `src/fundamentals/system-prompt-mega-fragments/` | Shared body of the Veramiko / Cowriter model prompts. Both `src/system-prompt/veramiko-*.md` (Open WebUI) and `src/opencode/agents/<model>.md` include the same mega fragment; each wrapper adds only its frontmatter, connection-prefix statement, export root (`/exports` vs `/veramiko`), and client-only includes. |
+| `src/fundamentals/opencode/` | Opencode-only behaviour fragments: agent protocol, file access, tool-name compatibility, and the Veramiko preview workflow (`send_to_user`, `/tmp/veramiko`). |
 | `src/<scenario>-prompts/` | Scenario prompts (`Help-Contributing.md`, system prompts, …). The files people actually work with. |
-| `src/system-prompt/` | **System prompts** for Open WebUI custom Models. Each file's YAML frontmatter declares the model (`name`, `description`, `tags`, `base_model`, `builtin_tools`, `tool_ids`, optionally `access_groups`); the body is the system prompt. |
-| `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagent definitions), `commands/` (slash commands), `opencode.jsonc`, plugins, proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism) into `dist/opencode/`. |
+| `src/system-prompt/` | **System prompts** for Open WebUI custom Models. Each file's YAML frontmatter declares the model (`name`, `description`, `tags`, `base_model`, `builtin_tools`, `tool_ids`, optionally `access_groups`, plus the opencode-only `opencode_additional_tools` / `opencode_tool_filter` overrides); the body is the system prompt. |
+| `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagents, including the Veramiko / Cowriter wrappers), `commands/` (hand-written commands; prompt sources also generate commands at build time), `opencode.jsonc`, plugins (including `veramiko-preview` for `send_to_user` and the shared preview server), proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism) into `dist/opencode/`. |
+| `src/fundamentals/templates/` | Reusable AGENTS.md templates included by the `AGENTSmd-init`, `docs`, and `init` commands. |
+
+Opencode Veramiko agent permissions are generated at build time from the matching Open WebUI system prompt (`src/system-prompt/veramiko-<model>.md`): a `{{opencode_mcp_permissions:veramiko-<model>}}` line in the agent frontmatter expands to deny `<server>_*` wildcards plus allow rules for the model's `tool_ids` + `tool_filter`. Change `tool_filter` in the system prompt, rebuild, and never hand-edit the generated permission list.
+
+For a model whose Open WebUI and opencode tool surfaces differ, add the optional flat frontmatter keys (ignored by `sync-owui.py`):
+- `opencode_additional_tools: [server:mcp:uml-mcp]` — extra opencode MCP servers appended to the `tool_ids` that resolve against `opencode.jsonc`. An Open WebUI `tool_ids` entry whose server is not configured in `opencode.jsonc` is dropped for opencode (the build prints a one-line notice); an entry in `opencode_additional_tools` that is not configured fails the build.
+- `opencode_tool_filter: [...]` — replaces `tool_filter` for the generated opencode permissions.
+The build fails if neither `tool_filter` nor `opencode_tool_filter` is present. The prompt's connection-prefix statement lives in each wrapper (Open WebUI vs opencode prefixes can differ), not in the shared mega fragment.
 | `dist/` | **Generated** flat prompts (`*.prompt.md`) **and** the generated opencode config tree (`opencode/`). Never hand-edit — rebuilt with `build-prompts.py`. |
 | `build-prompts.py` | The build script (pure stdlib Python, no dependencies). |
 | `lefthook.yml` | Pre-commit hook: rebuilds `dist/` and stages it with the commit. |
@@ -113,13 +123,24 @@ tool-server tools (`type` `mcp` or `external`); built-in tools such as
 ### Filenames become slash commands
 
 Every other `dist/**/*.prompt.md` becomes an Open WebUI **slash-command
-Prompt**. The command is the **slugified filename stem**: lowercased, with every
-run of non-alphanumeric characters collapsed to `-`. For example,
-`I-will-sudo.prompt.md` → `/i-will-sudo`.
+Prompt**, and the same prompt source also generates an opencode command at
+`dist/opencode/commands/<slug>.md` (unless its frontmatter sets
+`opencode_command: false`). The command is the **slugified filename stem**:
+lowercased, with every run of non-alphanumeric characters collapsed to `-`.
+For example, `I-will-sudo.prompt.md` → `/i-will-sudo`.
 
 - Keep filenames descriptive and unique — two files with the same basename (in
   different folders) produce the same command, and the sync **fails loudly** on
-  a collision, so rename one.
+  a collision, so rename one. Hand-written opencode commands under
+  `src/opencode/commands/` collide with a generated slug only if they share the
+  same stem (build fails); use `opencode_command: false` to opt a prompt source
+  out.
+- Optional prompt-source frontmatter controls the generated opencode command:
+  `description:` (menu text), `agent:` (the opencode agent to run; default
+  `copilot`), and `opencode_command: false`.
+- Open WebUI `{{variable}}` placeholders are mapped to opencode form in the
+  generated command: a single variable becomes `$ARGUMENTS`, multiple variables
+  become `$1`, `$2`, … in first-occurrence order.
 - The same slug rule derives the **model id** for system prompts.
 
 ### Placeholders
@@ -215,7 +236,7 @@ OWUI_API_KEY=sk-… python3 sync-owui.py             # rebuild dist/ and apply
 OWUI_API_KEY=$(cat .secrets/owui-api-key) python3 sync-owui.py --dry-run
 ```
 
-Deployment reference: [RonzzIT:Deployment/OpenWebUI → Prompt hub sync](https://wikibase.ronzz.org/wiki/RonzzIT:Deployment/OpenWebUI#Prompt_hub_sync_(ronzz-LLM-prompt-hub)).
+Deployment reference: [RonzzIT:Deployment/OpenWebUI → Prompt hub sync](https://librescience.org/wiki/RonzzIT:Deployment/OpenWebUI#Prompt_hub_sync_(ronzz-LLM-prompt-hub)).
 
 Every item the sync writes is tagged `meta.managed_by = "ronzz-LLM-prompt-hub"`.
 Managed items are updated in place, and **hard-deleted** when their source is

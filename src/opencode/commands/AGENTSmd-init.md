@@ -7,11 +7,17 @@ agent: copilot
 
 ### Create/update AGENTS.md files
 
-Fetch the templates and customise them:
+Use the templates and customise them:
 
-- [Root `AGENTS.md`](https://raw.githubusercontent.com/Rong-Zhou-FR/ronAI/refs/heads/main/context-files/AGENTS-root-template.md)
-- [Per-submodule `AGENTS.md`](https://raw.githubusercontent.com/Rong-Zhou-FR/ronAI/refs/heads/main/context-files/AGENTS-module-template.md)
-  - one per submodule directory
+#### Root `AGENTS.md` template
+
+{{include:templates/AGENTS-root-template}}
+
+#### Per-submodule `AGENTS.md` template
+
+{{include:templates/AGENTS-module-template}}
+
+- one per submodule directory
 
 If an AGENTS.md already exists but does not conform to the template style, reorganise the content into the templates' style
 

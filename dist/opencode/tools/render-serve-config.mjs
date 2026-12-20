@@ -4,8 +4,10 @@
  * shared opencode.jsonc not by hand-editing a duplicate.
  *
  * Server delta (everything else identical to the desktop config):
- *   - mediawiki-mcp-server: remote HTTP MCP → OWUI's shared `mediawiki-mcp-writer`
+ *   - mediawiki-mcp: remote HTTP MCP → OWUI's shared `mediawiki-mcp-writer`
  *     container on the openwebui_default network (no local clone/process).
+ *   - svg-mcp, pdf-figures, uml-mcp, playwright: the same shared OWUI MCP
+ *     containers, native tools (codemode:false), no duplicate processes.
  *   - context7, gortex: disabled on the server (held).
  *
  * Usage:
@@ -30,12 +32,45 @@ for (const held of ["context7", "gortex"]) {
   if (cfg.mcp[held]) cfg.mcp[held].enabled = false
 }
 
-if (cfg.mcp["mediawiki-mcp-server"]) {
-  cfg.mcp["mediawiki-mcp-server"] = {
-    type: "remote",
-    url: "http://mediawiki-mcp-writer:8080/mcp",
-    enabled: true,
+const sharedMcp = {
+  "mediawiki-mcp": {
+    url: process.env.MEDIAWIKI_MCP_URL || "http://mediawiki-mcp-writer:8080/mcp",
     timeout: 30000,
+  },
+  "svg-mcp": {
+    url: process.env.SVG_MCP_URL || "http://svg-mcp:8000/mcp",
+    timeout: 30000,
+  },
+  "pdf-figures": {
+    url: process.env.PDF_FIGURES_MCP_URL || "http://pdf-figures:8000/mcp",
+    timeout: 30000,
+  },
+  "paper-search": {
+    url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
+    timeout: 60000,
+  },
+  "paper-search-scihub": {
+    url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
+    timeout: 60000,
+  },
+  "uml-mcp": {
+    url: process.env.UML_MCP_URL || "http://uml-mcp:8000/mcp/",
+    timeout: 30000,
+  },
+  playwright: {
+    url: process.env.PLAYWRIGHT_MCP_URL || "http://playwright-mcp:8931/mcp",
+    timeout: 60000,
+  },
+}
+cfg.mcp = cfg.mcp || {}
+for (const [name, spec] of Object.entries(sharedMcp)) {
+  cfg.mcp[name] = {
+    type: "remote",
+    url: spec.url,
+    oauth: false,
+    codemode: false,
+    enabled: true,
+    timeout: spec.timeout,
   }
 }
 
