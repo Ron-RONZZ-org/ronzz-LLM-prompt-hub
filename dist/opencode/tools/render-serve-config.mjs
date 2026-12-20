@@ -10,6 +10,11 @@
  *     containers, native tools (codemode:false), no duplicate processes.
  *   - context7, gortex: disabled on the server (held).
  *
+ * `plugins` is omitted from the override: the shared config in
+ * OPENCODE_CONFIG_DIR already declares it, and relative plugin paths resolve
+ * against the override's own directory (/etc/opencode-serve/), not the base
+ * config's.
+ *
  * Usage:
  *   node tools/render-serve-config.mjs [output.json]
  * Without an argument it prints the JSON to stdout.
@@ -27,6 +32,13 @@ if (!cfg || typeof cfg !== "object" || !cfg.mcp) {
   console.error(`render-serve-config: failed to parse ${source}`)
   process.exit(1)
 }
+
+// Plugin paths are relative to the config file that declares them. The serve
+// override lives in /etc/opencode-serve/, so copying "./plugins/..." here would
+// resolve to /etc/opencode-serve/plugins/... (ENOENT: "failed to load plugin").
+// The shared opencode.jsonc in OPENCODE_CONFIG_DIR already loads the plugins
+// from the real dist/opencode directory; drop the key from the override.
+delete cfg.plugins
 
 for (const held of ["context7", "gortex"]) {
   if (cfg.mcp[held]) cfg.mcp[held].enabled = false
