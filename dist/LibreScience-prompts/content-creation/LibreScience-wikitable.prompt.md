@@ -146,7 +146,7 @@ Offset table with styling (polymer-synthesis classification reproduced from a so
 | style="background:#4C1D95; color:#fff;" colspan="3" | [[Condensation reaction|<span style="color:#fff">Condensation reactions</span>]]
 |}
 ```
-- No symbol should be introduced without explanation: if it is not immediately clear what the symbols are:
+- No symbol should be introduced without explanation: if it is not immediately clear what the symbols are, create a 2nd symbols table:
 
 Terms in a centered wikitable (Capitalise first letter of each term: "Proton", not "proton")
   - list variables in their base form: (e.g., when $p^2$ appears in the equation, don't list $p^2$ as "squared momentum", but $p$ as momentum.

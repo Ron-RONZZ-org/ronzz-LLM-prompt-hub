@@ -138,7 +138,7 @@ Offset table with styling (polymer-synthesis classification reproduced from a so
 |}
 ```
 
-- No symbol should be introduced without explanation: if it is not immediately clear what the symbols are:
+- No symbol should be introduced without explanation: if it is not immediately clear what the symbols are, create a 2nd symbols table:
 
 {{include:wikitext/wiki-symbols-table}}
 
