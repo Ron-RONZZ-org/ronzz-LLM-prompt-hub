@@ -42,7 +42,7 @@
       // Wikibase (librescience.org) read/write access. Desktop uses the
       // local clone; the server override points at the shared
       // mediawiki-mcp-writer container. The name matches the Open WebUI
-      // connection id so tool names (mediawiki-mcp_get-page) are identical.
+      // connection id so the tool namespace matches the shared prompts.
       // Fork of ProfessionalWiki/MediaWiki-MCP-Server with the
       // EmbeddableContent + WikibaseCitation extension packs:
       // https://github.com/Ron-RONZZ-org/mediawiki-mcp-server
@@ -52,18 +52,17 @@
       "environment": {
         "CONFIG": "{env:HOME}/.config/mediawiki-mcp/ronzz-wikibase.json"
       },
-      "codemode": false,
       "enabled": true,
       "timeout": 30000
     },
     // Server-only Veramiko drawing/tool MCPs (enabled by the serve config
     // override, which points at the shared OWUI containers on openwebui_default).
-    // codemode:false keeps native tool names identical to the shared prompts.
+    // All MCP servers use Code Mode (the default): tool schemas stay out of
+    // the context and shared prompts reference tools via {{tool:...}}.
     "svg-mcp": {
       "type": "remote",
       "url": "http://svg-mcp:8000/mcp",
       "oauth": false,
-      "codemode": false,
       "enabled": false,
       "timeout": 30000
     },
@@ -71,25 +70,15 @@
       "type": "remote",
       "url": "http://pdf-figures:8000/mcp",
       "oauth": false,
-      "codemode": false,
       "enabled": false,
       "timeout": 30000
     },
-    // Paper search / Sci-Hub MCPs for the Veramiko Librarian (shared OWUI
+    // Paper search / Sci-Hub MCP for the Veramiko Librarian (shared OWUI
     // paper-search container; enabled by the serve config override).
-    "paper-search": {
-      "type": "remote",
-      "url": "http://paper-search:8000/mcp",
-      "oauth": false,
-      "codemode": false,
-      "enabled": false,
-      "timeout": 60000
-    },
     "paper-search-scihub": {
       "type": "remote",
       "url": "http://paper-search:8000/mcp",
       "oauth": false,
-      "codemode": false,
       "enabled": false,
       "timeout": 60000
     },
@@ -97,7 +86,6 @@
       "type": "remote",
       "url": "http://uml-mcp:8000/mcp/",
       "oauth": false,
-      "codemode": false,
       "enabled": false,
       "timeout": 30000
     },
@@ -105,7 +93,6 @@
       "type": "remote",
       "url": "http://playwright-mcp:8931/mcp",
       "oauth": false,
-      "codemode": false,
       "enabled": false,
       "timeout": 60000
     }
