@@ -496,9 +496,22 @@ def opencode_mcp_permissions(model: str) -> str:
             "    effect: deny",
         ])
     for server in server_ids:
-        for tool in tool_filter:
+        for entry in tool_filter:
+            if ":" in entry:
+                # Scoped entry: "server:tool" allows the tool on that server
+                # only, "server:*" allows every tool of that server.
+                scope, _, name = entry.partition(":")
+                if scope not in known_servers:
+                    raise BuildError(
+                        f"{fmt_path(prompt)}: tool filter entry {entry!r} names unknown MCP server "
+                        f"{scope!r} (known: {', '.join(known_servers)})"
+                    )
+                if scope != server:
+                    continue
+            else:
+                scope, name = server, entry
             lines.extend([
-                f'  - action: "{server}_{tool}"',
+                f'  - action: "{scope}_{name}"',
                 '    resource: "*"',
                 "    effect: allow",
             ])

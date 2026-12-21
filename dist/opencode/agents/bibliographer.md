@@ -23,6 +23,9 @@ permissions:
   - action: "mediawiki-mcp_*"
     resource: "*"
     effect: deny
+  - action: "brickcad_*"
+    resource: "*"
+    effect: deny
   - action: "svg-mcp_*"
     resource: "*"
     effect: deny

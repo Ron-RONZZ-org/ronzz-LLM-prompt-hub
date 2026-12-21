@@ -192,6 +192,19 @@ def parse_builtin_tools(path: Path, frontmatter: dict) -> dict[str, bool]:
 # --- desired state --------------------------------------------------------
 
 
+def owui_compatible(frontmatter: dict) -> bool:
+    """``owui_compatible: false`` keeps a model out of Open WebUI.
+
+    Such a model lives in ``src/system-prompt/`` like every other one, but it
+    is an opencode-only agent: the sync never creates it in Open WebUI, and a
+    model that flips from true to false is pruned on the next run.
+    """
+    value = frontmatter.get("owui_compatible")
+    if value is None:
+        return True
+    return str(value).strip().lower() not in ("false", "no", "0")
+
+
 def collect_models() -> dict[str, dict]:
     """Desired Open WebUI models, keyed by model id."""
     items: list[tuple[str, dict]] = []
@@ -200,6 +213,8 @@ def collect_models() -> dict[str, dict]:
             stem = path.name[: -len(PROMPT_SUFFIX)]
             model_id = slugify(stem)
             frontmatter, body = read_built(path)
+            if not owui_compatible(frontmatter):
+                continue
             name = frontmatter.get("name") or stem
             capabilities = dict(CAPABILITIES)
             for capability in frontmatter.get("capabilities_off", []):
