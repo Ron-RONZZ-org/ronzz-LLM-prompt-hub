@@ -55,6 +55,17 @@
       "enabled": true,
       "timeout": 30000
     },
+    // brickcad: LDraw LEGO CAD (connector-accurate placement, collisions,
+    // stability, mechanisms, instructions, parts list, BrickLink wanted list).
+    // The server speaks MCP over stdio; it runs on ronzz-linux-server-2 and the
+    // wrapper sets BRICKCAD_* and works in the model project directory.
+    // https://github.com/yuezhouhu/brickcad — see RonzzIT:Runbook/BrickCAD.
+    "brickcad": {
+      "type": "local",
+      "command": ["ssh", "-T", "-o", "BatchMode=yes", "ronzz-linux-server-2", "/opt/opencode/sw/bin/brickcad-mcp.sh"],
+      "enabled": true,
+      "timeout": 120000
+    },
     // Server-only Veramiko drawing/tool MCPs (enabled by the serve config
     // override, which points at the shared OWUI containers on openwebui_default).
     // All MCP servers use Code Mode (the default): tool schemas stay out of

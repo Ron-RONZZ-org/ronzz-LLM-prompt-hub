@@ -110,6 +110,32 @@ Optional flat keys for guardrailed models:
 Without these, adopting an unmanaged model would drop its filter, re-enable
 web search and reset its token cap. The legal jurists use all four.
 
+#### opencode-only models (`owui_compatible: false`)
+
+A model can stay in `src/system-prompt/` and be **opencode-only**: the file
+keeps the familiar place and its frontmatter keeps the metadata the build
+needs, but the sync never publishes it to Open WebUI.
+
+```yaml
+---
+name: Veramiko Lego Builder
+owui_compatible: false
+tool_ids: [server:mcp:brickcad, server:mcp:mediawiki-mcp]
+tool_filter: [parts_search, part_info, …]
+opencode_tool_filter: ["brickcad:*", "mediawiki-mcp:get-page", …]
+---
+```
+
+- `owui_compatible: false` — `sync-owui.py` skips the model (and prunes it if
+  it was published before); the public prompt store does not list it as a
+  Veramiko model. The opencode agent still takes its permissions from the
+  same frontmatter.
+- `opencode_tool_filter` — the opencode-only permission list. A bare entry
+  applies to every server of the model (`server_tool`); a scoped entry
+  `server:tool` applies to that server only, and `server:*` allows every tool
+  of that server. Use it to open one server completely (`"brickcad:*"`) while
+  keeping the wiki locked to the tools the model really needs.
+
 Built-in tools are declared per model with `builtin_tools` (an **allow-list**
 over the categories in the model editor's *Builtin Tools* panel). When the key
 is present, a category is enabled only if it is listed, and every other known
