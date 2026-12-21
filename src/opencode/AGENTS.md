@@ -60,7 +60,7 @@ Always set the `workdir` parameter; don't use `cd`
 
 ### Documentation
 - `context7_resolve-library-id` + `context7_query-docs` – Search up-to-date library documentation
-- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `mediawiki-mcp_get-page`): {{include:ronzzIT-doc}}
+- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `{{tool:mediawiki-mcp:get-page}}`): {{include:ronzzIT-doc}}
 
 ### Command Execution
 {{include:coding/command-execution}}

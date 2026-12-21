@@ -7,7 +7,7 @@
  *   - mediawiki-mcp: remote HTTP MCP → OWUI's shared `mediawiki-mcp-writer`
  *     container on the openwebui_default network (no local clone/process).
  *   - svg-mcp, pdf-figures, uml-mcp, playwright: the same shared OWUI MCP
- *     containers, native tools (codemode:false), no duplicate processes.
+ *     containers, through Code Mode (default), no duplicate processes.
  *   - context7, gortex: disabled on the server (held).
  *
  * `plugins` is omitted from the override: the shared config in
@@ -57,10 +57,6 @@ const sharedMcp = {
     url: process.env.PDF_FIGURES_MCP_URL || "http://pdf-figures:8000/mcp",
     timeout: 30000,
   },
-  "paper-search": {
-    url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
-    timeout: 60000,
-  },
   "paper-search-scihub": {
     url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
     timeout: 60000,
@@ -80,7 +76,6 @@ for (const [name, spec] of Object.entries(sharedMcp)) {
     type: "remote",
     url: spec.url,
     oauth: false,
-    codemode: false,
     enabled: true,
     timeout: spec.timeout,
   }

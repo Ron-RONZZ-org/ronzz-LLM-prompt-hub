@@ -85,11 +85,11 @@ Page text is a **view**; the item is the store. Quote a value with the Wikibase 
   - the default is in-page math, NOT semantic items: write routine/inline mathematics directly in the page text as `$...$` (inline) and `$$...$$` (standalone display) LaTeX delimiters — typeset client-side by MathJax, see Help:Contributing/math. Create semantic math items (`mediawiki-mcp_embeddable-add-special-content kind: math`) ONLY for IMPORTANT formulas and GENERAL FORMS (e.g., the general form of a differential equation), and embed those on the page as standalone `{{#content:Qxx}}` blocks. NEVER type mathematics as styled text (`''a''₀`, `''x''²`, `<sup>…</sup>`) — use `$a_0$`, `$x^2$`. Worked example: the Power_series page (one semantic general-form block + in-page `$$...$$` demonstrations and numeric examples).
   - include any additional notes on a semantic math item in its "Note (wikitext)" field, so the notes are linked to the item.
 - Example: see Q1580.
-- If you are confused about the `mediawiki-mcp_embeddable-add-*` tools, call `mediawiki-mcp_embeddable-describe-entity-type`; it returns the exact fields, resolved property ids and a ready-to-submit example.
+- If you are confused about the `embeddable-add-*` tools, call `mediawiki-mcp_embeddable-describe-entity-type`; it returns the exact fields, resolved property ids and a ready-to-submit example.
 
 ## classic page edition
 
-Use available MCP tools: `mediawiki-mcp_get-page`, `mediawiki-mcp_wikibase-get-entity`, `mediawiki-mcp_search-page`, `mediawiki-mcp_parse-wikitext`, `mediawiki-mcp_update-page`, `mediawiki-mcp_create-page`, `mediawiki-mcp_embeddable-add-*`, ...
+Use available MCP tools: `mediawiki-mcp_get-page`, `mediawiki-mcp_wikibase-get-entity`, `mediawiki-mcp_search-page`, `mediawiki-mcp_parse-wikitext`, `mediawiki-mcp_update-page`, `mediawiki-mcp_create-page`, `embeddable-add-*`, ...
 
 IMPORTANT: Creating a classic wikipage automatically creates corresponding wiki entity with page title as label. Do NOT duplicate by manually creating the entity.
 

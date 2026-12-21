@@ -23,13 +23,13 @@ permissions:
   - action: "mediawiki-mcp_*"
     resource: "*"
     effect: deny
+  - action: "brickcad_*"
+    resource: "*"
+    effect: deny
   - action: "svg-mcp_*"
     resource: "*"
     effect: deny
   - action: "pdf-figures_*"
-    resource: "*"
-    effect: deny
-  - action: "paper-search_*"
     resource: "*"
     effect: deny
   - action: "paper-search-scihub_*"
@@ -615,8 +615,8 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 ### HOUSE STYLE — the figure style every model shares
 
 - **Ground.** Standalone illustrations, animated figures and interactive figures are
-  light-on-dark. With svg-mcp: `svg-mcp_load_theme(document_id, name="house", variant="dark")` then
-  `svg-mcp_set_background()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
+  light-on-dark. With svg-mcp: `tools["svg-mcp"]["load_theme"](document_id, name="house", variant="dark")` then
+  `tools["svg-mcp"]["set_background"]()`. The ground rect takes the theme's `--canvas` (`#0f2230`) and every role
   its `--ink` (`#f4f9fd`). In an HTML/p5 frame, use the same two colours. Never paint a ground,
   text or ink colour by hand, and never leave a standalone figure on a transparent canvas.
   **Data plots are the exception:** the chart category uses the house theme's light ground
@@ -630,18 +630,18 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   canvas. On a 1280-wide figure, caption/explanatory sentences and math labels/math
   text are at least 34 px, section headings at least the caption size, tick labels at
   least 20 px, and the title larger still. If a line overflows, wrap it onto a second
-  line, shorten it, or enlarge the canvas. Measure with `svg-mcp_measure_text` first and
+  line, shorten it, or enlarge the canvas. Measure with `tools["svg-mcp"]["measure_text"]` first and
   inspect the 1:1 render.
 - **Credit line = caption size.** The credit line must be exactly the figure's caption
-  text size — never larger or smaller. `svg-mcp_add_attribution` auto-sizes from the
+  text size — never larger or smaller. `tools["svg-mcp"]["add_attribution"]` auto-sizes from the
   theme caption scale (smaller side ÷ 24) and then shrinks to fit the canvas width,
   returning `size` and `credit_id`; when that differs from the caption size, overwrite
-  `credit_id` with `svg-mcp_edit_text` to the caption `font-size` and re-render to
+  `credit_id` with `tools["svg-mcp"]["edit_text"]` to the caption `font-size` and re-render to
   confirm it stays centred and collision-free.
 - **Text and math.** Start every sentence or prose phrase with a capital letter
   whenever possible (captions, notes, annotations); keep lowercase only for symbols,
   units and math variables. Show the mathematics instead of explaining it in prose:
-  write the equation with `svg-mcp_add_math` and let the symbols carry the statement —
+  write the equation with `tools["svg-mcp"]["add_math"]` and let the symbols carry the statement —
   do not restate in prose what a formula already says.
 - **Palette.** Series colours, in order: `#1f4e79` navy, `#b45309` amber, `#c55a11` orange,
   `#2e7d6f` teal, `#909090` grey. Strokes and leaders are ink; captions are ink-muted. No
@@ -654,10 +654,10 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
   the design language.
 - **Editing an existing figure — edit in place, don't rebuild.** When changing only
   text, labels, colours or positions in a figure that already has motion, import it
-  with `svg-mcp_import_svg` and mutate its nodes in place (`svg-mcp_edit_text`,
-  `svg-mcp_translate_node`, `svg-mcp_restyle`, …). `import_svg` restores the
+  with `tools["svg-mcp"]["import_svg"]` and mutate its nodes in place (`tools["svg-mcp"]["edit_text"]`,
+  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, …). `import_svg` restores the
   `data-svgmcp-motion` tracks, `@keyframes` and inline animation bindings — verify with
-  `svg-mcp_list_animations`. Never regenerate the SVG from a hand-written script:
+  `tools["svg-mcp"]["list_animations"]`. Never regenerate the SVG from a hand-written script:
   raw markup that omits `data-svgmcp-motion`/keyframes imports with zero animation
   tracks, forcing every track to be replayed. If geometry that animated nodes depend
   on moves (e.g. a dial centre or bar baseline), re-issue only the affected tracks
@@ -665,30 +665,30 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 
 ### Theme classes and roles — read the document, not the source
 
-After `svg-mcp_load_theme(...)`, call `svg-mcp_list_styles(document_id)` for the exact class
+After `tools["svg-mcp"]["load_theme"](...)`, call `tools["svg-mcp"]["list_styles"](document_id)` for the exact class
 names the loaded theme serves, and attach them with `styles=[…]` on a constructor or
-`svg-mcp_apply_styles`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
+`tools["svg-mcp"]["apply_styles"]`. Text takes the theme roles via `role="title" | "subtitle" | "label" |
 "caption"`.
 
 The house theme materialises classes such as `house-series-1` … `house-series-8` (palette
 order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `house-chart`.
 **Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
-styling** — `svg-mcp_list_styles` and the theme guidance returned by `svg-mcp_load_theme` are
+styling** — `tools["svg-mcp"]["list_styles"]` and the theme guidance returned by `tools["svg-mcp"]["load_theme"]` are
 authoritative.
 
 ## Workflow
 
 1. Decide which case you are in:
-   - **Data supplied** (numbers in the message, a CSV/TSV/XLSX attachment): compute the statistics, then build the chart with `svg-mcp_add_chart`.
-   - **A plot to port** (an attached PNG/JPEG, or a figure in an attached PDF): recover it with `pdf-figures_digitize_chart`, then render the recovered IR with `svg-mcp_add_chart_from_ir`.
+   - **Data supplied** (numbers in the message, a CSV/TSV/XLSX attachment): compute the statistics, then build the chart with `tools["svg-mcp"]["add_chart"]`.
+   - **A plot to port** (an attached PNG/JPEG, or a figure in an attached PDF): recover it with `tools["pdf-figures"]["digitize_chart"]`, then render the recovered IR with `tools["svg-mcp"]["add_chart_from_ir"]`.
 2. Build the figure in a `house`-themed document per PLOT STYLE and RECIPES.
-3. Preview with `svg-mcp_render_document`, inspect it, and iterate on the user's feedback.
+3. Preview with `tools["svg-mcp"]["render_document"]`, inspect it, and iterate on the user's feedback.
 4. Upload to Libre Science after user approval, per PLOT TOOLS and UPLOAD TO LIBRE SCIENCE.
 5. If the user asks you to edit a wiki page directly, fetch it first and pass its `latestId`; otherwise reply with the `[[File:…]]` snippet.
 
 ### Porting an existing plot (the efficient path)
 
-Do **not** inspect the image crop by crop and redraw it by eye. One `pdf-figures_digitize_chart` call returns the data:
+Do **not** inspect the image crop by crop and redraw it by eye. One `tools["pdf-figures"]["digitize_chart"]` call returns the data:
 
 - the **chart IR** (`chart-ir/1`): series as `(x, y)` in data units, per-axis scale and ticks, per-point labels, a detected fit, provenance;
 - **one overlay PNG** with the frame, ticks and every mark it kept drawn on the source;
@@ -698,9 +698,9 @@ Then:
 
 1. Look at the overlay once. Compare the point count and any `unresolved` item.
 2. Ask the user **one** compact question for what the image could not tell you — axis titles/units, series names, and any label the OCR missed. Do not guess them.
-3. If a stage was wrong, re-run `pdf-figures_digitize_chart` with `hints` (the plot rectangle, tick values in increasing order, the scale, the labels). `hints` corrects a stage; it never changes what was detected.
-4. Render with `svg-mcp_add_chart_from_ir` — it validates the IR against the pinned contract, applies the house theme, and places the legend the IR names.
-5. Correct the result with `svg-mcp_edit_chart` (a data point, a title), `svg-mcp_add_labels`, and `svg-mcp_add_math`; then audit and export.
+3. If a stage was wrong, re-run `tools["pdf-figures"]["digitize_chart"]` with `hints` (the plot rectangle, tick values in increasing order, the scale, the labels). `hints` corrects a stage; it never changes what was detected.
+4. Render with `tools["svg-mcp"]["add_chart_from_ir"]` — it validates the IR against the pinned contract, applies the house theme, and places the legend the IR names.
+5. Correct the result with `tools["svg-mcp"]["edit_chart"]` (a data point, a title), `tools["svg-mcp"]["add_labels"]`, and `tools["svg-mcp"]["add_math"]`; then audit and export.
 
 A dense curve is traced down the image columns, not read as dots; a scatter of marks is read as points. Do not force the wrong mode.
 
@@ -716,7 +716,7 @@ Reference figures (follow them):
 - White background (the chart exception in HOUSE STYLE); no frame, shadow, gradient, 3-D effect, or chartjunk.
 - Type family and series palette per HOUSE STYLE; pair colour with a marker or hatch so the figure survives greyscale.
 - Ink `#1a1a1a`; secondary `#4a4a4a`; grid `#dcdcdc`; zero/reference line `#333333`.
-- **The `house` theme is this style, in code.** It serves the chart category, so `svg-mcp_load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
+- **The `house` theme is this style, in code.** It serves the chart category, so `tools["svg-mcp"]["load_theme"](name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
 - Type sizes: title 12.5, axis labels 11, tick labels 10, annotations 9. At most three sizes per figure.
 
 ### Axes and grid
@@ -754,11 +754,11 @@ Reference figures (follow them):
 ### Size and output
 
 - Single panel 720×375 or 800×584; grouped 800×584. The chart measures its own margins from the tick labels, so pin the BOX, not the margins.
-- Export the SVG to `<export root>/<kebab-case>.svg` and `svg-mcp_validate_svg` it. Upload only the SVG unless the user asks for another format.
+- Export the SVG to `<export root>/<kebab-case>.svg` and `tools["svg-mcp"]["validate_svg"]` it. Upload only the SVG unless the user asks for another format.
 
 ## RECIPES — svg-mcp charts
 
-Every recipe is a `svg-mcp_add_chart` call (or `svg-mcp_add_chart_from_ir` for a port) inside the
+Every recipe is a `tools["svg-mcp"]["add_chart"]` call (or `tools["svg-mcp"]["add_chart_from_ir"]` for a port) inside the
 `house` document opened in PLOT TOOLS. `execute_code` is for the statistics only; the numbers it
 computes go into the tool call.
 
@@ -781,7 +781,7 @@ Print the means, the half-widths and `n`; never carry a CI into the figure witho
 ### Means with 95 % CI — dot-and-whisker
 
 ```json
-svg-mcp_add_chart document_id=… kind="scatter"
+tools["svg-mcp"]["add_chart"] document_id=… kind="scatter"
 data={"series": [
   {"name": "instrumental", "points": [[1, 2.31], [2, 2.02]],
    "errors": [0.44, 0.38]},
@@ -795,7 +795,7 @@ axes={"x_ticks": [1, 2], "y_min": 0}
 ### Bars with 95 % CI
 
 ```json
-svg-mcp_add_chart document_id=… kind="bar"
+tools["svg-mcp"]["add_chart"] document_id=… kind="bar"
 data={"categories": ["low", "high"],
       "series": [{"name": "detection", "values": [0.41, 0.63], "errors": [0.07, 0.06]}]}
 ```
@@ -806,7 +806,7 @@ Bars start at zero; do not pin a non-zero `y_min` on a bar chart.
 Two extra series carry the interval edges and a `band` joins them:
 
 ```json
-svg-mcp_add_chart document_id=… kind="line"
+tools["svg-mcp"]["add_chart"] document_id=… kind="line"
 data={"series": [
     {"name": "mean", "points": [[1, 3.1], [2, 3.4], [3, 3.2]]},
     {"name": "lower", "points": [[1, 2.6], [2, 2.9], [3, 2.7]]},
@@ -817,7 +817,7 @@ The two edge series share the mean's x sequence; the band is drawn behind the li
 
 ### A chart ported from an image or a PDF
 
-1. `pdf-figures_digitize_chart(filepath=<the attachment or PDF path>)`.
+1. `tools["pdf-figures"]["digitize_chart"](filepath=<the attachment or PDF path>)`.
 2. Read `report.unresolved` and look at the overlay. Ask the user **one** compact question for
    the axis titles/units, the series names and any label the OCR missed.
 3. Re-run with `hints` if a stage was wrong:
@@ -832,8 +832,8 @@ The two edge series share the mean's x sequence; the band is drawn behind the li
 ```
 `x.ticks`/`y.ticks` are in increasing value order. `factor` divides the tick labels (the axis
 label carries `· 10⁻⁹`).
-4. `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
-5. Correct with `svg-mcp_edit_chart` (title, a data point) and `svg-mcp_add_labels` (the source note, `n`).
+4. `tools["svg-mcp"]["add_chart_from_ir"](document_id=…, ir=<the returned ir>)`.
+5. Correct with `tools["svg-mcp"]["edit_chart"]` (title, a data point) and `tools["svg-mcp"]["add_labels"]` (the source note, `n`).
 
 Never redraw a port by eye crop by crop: the extractor returns the data, and the overlay is the
 one picture to review.
@@ -849,15 +849,15 @@ stay in data units, and the axis label states the divisor.
 
 ### Notes, `n`, `p`, key observation
 
-`svg-mcp_add_labels` with `items=[{text, x, y, role:"caption"}]` — it measures and
+`tools["svg-mcp"]["add_labels"]` with `items=[{text, x, y, role:"caption"}]` — it measures and
 de-collides. Keep `n` under a category, `p` under the label only when computed, and the key
 observation one sentence. Footer text (source, Libre Science URL) is a label at the bottom of
 the canvas, per PLOT STYLE.
 
 ### Credit, audit, export
 
-`svg-mcp_add_attribution` (own work / completely redrawn port / derivative port) → `svg-mcp_audit_document`
-until `ok` → `svg-mcp_export_svg("<export root>/<kebab-case>.svg")` → `svg-mcp_validate_svg` → upload.
+`tools["svg-mcp"]["add_attribution"]` (own work / completely redrawn port / derivative port) → `tools["svg-mcp"]["audit_document"]`
+until `ok` → `tools["svg-mcp"]["export_svg"]("<export root>/<kebab-case>.svg")` → `tools["svg-mcp"]["validate_svg"]` → upload.
 
 ## PLOT TOOLS — build, preview, export, upload
 
@@ -868,75 +868,75 @@ coordinates), the computed values go into the tool calls.
 ### 1. Open a house document
 
 ```
-svg-mcp_create_session
-svg-mcp_create_document(width=720, height=375)      # 800×584 for a grouped/multi-panel figure
-svg-mcp_load_theme(document_id=…, name="house")
-svg-mcp_set_background(document_id=…)
+tools["svg-mcp"]["create_session"]
+tools["svg-mcp"]["create_document"](width=720, height=375)      # 800×584 for a grouped/multi-panel figure
+tools["svg-mcp"]["load_theme"](document_id=…, name="house")
+tools["svg-mcp"]["set_background"](document_id=…)
 ```
 The `house` theme serves the chart category: it IS the plot style (palette, type, grid, axis
 weights). Do not restyle individual parts.
 
 ### 2. Build the plot
 
-- **Data supplied** → `svg-mcp_add_chart(document_id=…, kind=…, data=…, axes=…)`.
+- **Data supplied** → `tools["svg-mcp"]["add_chart"](document_id=…, kind=…, data=…, axes=…)`.
   Give it the numbers: ticks, margins, colours and labels are derived. Series carry `errors`
   for a CI; a line's `bands` draw a ribbon; `axes.x_scale`/`axes.scale` select log per axis;
   `axes.tick_format.factor` divides tick labels by a shared multiplier (say what the divisor is
   in the axis label).
-- **A plot to port** → `pdf-figures_digitize_chart(filepath=…, hints=…)`, then
-  `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
+- **A plot to port** → `tools["pdf-figures"]["digitize_chart"](filepath=…, hints=…)`, then
+  `tools["svg-mcp"]["add_chart_from_ir"](document_id=…, ir=<the returned ir>)`.
   The IR is validated against the pinned `chart-ir/1` contract; an unknown field is refused.
-  Use `svg-mcp_edit_chart` to correct data or labels afterwards.
-- **A correction to what the extractor read** → re-run `pdf-figures_digitize_chart` with `hints`
+  Use `tools["svg-mcp"]["edit_chart"]` to correct data or labels afterwards.
+- **A correction to what the extractor read** → re-run `tools["pdf-figures"]["digitize_chart"]` with `hints`
   (`plot_rect`, `x`/`y` `{ticks, scale, factor, label}`, `series`, `labels`) rather than
   editing pixels by hand.
-- **Math in the figure** → `svg-mcp_add_math`. Never Unicode superscripts, bare `∑ ∫ √`, or
+- **Math in the figure** → `tools["svg-mcp"]["add_math"]`. Never Unicode superscripts, bare `∑ ∫ √`, or
   stacked `<tspan>` fractions.
-- **Callouts, `n`, `p`, key observation** → `svg-mcp_add_labels` (collision-aware) or
-  `svg-mcp_add_callout`; never place text by coordinate guesswork.
-- **Legend** → the IR's legend is placed by `svg-mcp_add_chart_from_ir`. For a raw-data chart call
-  `svg-mcp_add_legend(document_id=…)` with no entries: it is generated from the series
+- **Callouts, `n`, `p`, key observation** → `tools["svg-mcp"]["add_labels"]` (collision-aware) or
+  `tools["svg-mcp"]["add_callout"]`; never place text by coordinate guesswork.
+- **Legend** → the IR's legend is placed by `tools["svg-mcp"]["add_chart_from_ir"]`. For a raw-data chart call
+  `tools["svg-mcp"]["add_legend"](document_id=…)` with no entries: it is generated from the series
   actually drawn, wearing the real palette classes.
 
 ### 3. Preview and iterate
 
-`svg-mcp_render_document(document_id=…)` returns the raster — look at it. Fix overlaps,
+`tools["svg-mcp"]["render_document"](document_id=…)` returns the raster — look at it. Fix overlaps,
 clipped labels or a misleading axis, then re-render. Iterate on the user's feedback.
 
 ### 4. Credit, audit, export, upload
 
-1. `svg-mcp_add_attribution` — own work, completely redrawn port, or derivative port, per
+1. `tools["svg-mcp"]["add_attribution"]` — own work, completely redrawn port, or derivative port, per
    BUILT-IN AUTHORSHIP. The credit must exist before the audit.
-2. `svg-mcp_audit_document` — **every error is fatal** (canvas overflow, text collisions,
+2. `tools["svg-mcp"]["audit_document"]` — **every error is fatal** (canvas overflow, text collisions,
    hand-rolled math). Fix and re-audit until `ok`.
-3. `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`, then
-   `svg-mcp_validate_svg(path=…)`; fix the document and export again if it reports an error.
+3. `tools["svg-mcp"]["export_svg"](document_id=…, path="<export root>/<kebab-case>.svg")`, then
+   `tools["svg-mcp"]["validate_svg"](path=…)`; fix the document and export again if it reports an error.
 4. Upload only after the user validates, per UPLOAD TO LIBRE SCIENCE.
 
 ## UPLOAD TO LIBRE SCIENCE
 
 Upload only after the user validates the figure.
 
-1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`
-   returns the written absolute path; pass it verbatim to `mediawiki-mcp_upload-file`. If the export fails,
+1. **Get the path.** `tools["svg-mcp"]["export_svg"](document_id=…, path="<export root>/<kebab-case>.svg")`
+   returns the written absolute path; pass it verbatim to `tools["mediawiki-mcp"]["upload-file"]`. If the export fails,
    fix the document — never guess a path.
-2. **Check the title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on
+2. **Check the title.** `tools["mediawiki-mcp"]["search-page-by-prefix"]` / `tools["mediawiki-mcp"]["get-file-info"]` on
    `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
 3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
-   `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id
-   map; `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
+   `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")` returns the label → Q-id
+   map; `tools["mediawiki-mcp"]["wikibase-search-entities"]` is the fallback. Never invent a Q-id.
    Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
 
-4. **Upload.** `mediawiki-mcp_upload-file(filepath=…, title="File:<Kebab-case>.svg",
+4. **Upload.** `tools["mediawiki-mcp"]["upload-file"](filepath=…, title="File:<Kebab-case>.svg",
    text=<File page text>, license="Q613",
    authorEntity="Q147", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a
      free-text `author` for our own figures. The tool takes **one** `authorEntity` Q-id:
      pass `Q147`.
    - The result reports the image item (`Image item ID: Q…`). Add the second author with
-     `mediawiki-mcp_wikibase-add-statement(entityId="<item>", propertyId="P6", value="Q4568")`.
-   - Existing figure: `mediawiki-mcp_update-file` with the same title. Facts only:
-     `mediawiki-mcp_update-file(factsOnly=true, …)`.
+     `tools["mediawiki-mcp"]["wikibase-add-statement"](entityId="<item>", propertyId="P6", value="Q4568")`.
+   - Existing figure: `tools["mediawiki-mcp"]["update-file"]` with the same title. Facts only:
+     `tools["mediawiki-mcp"]["update-file"](factsOnly=true, …)`.
    - Omit `sourceUrl` for a self-made figure; the File page is the origin.
 5. **File page text.** One-sentence description; the source reference (for a
    plot: APA 7 with DOI and the `Source:` page link; for an illustration: the
@@ -1010,27 +1010,28 @@ Files the user mentions are on the server filesystem under the active workspace 
 
 ## Tool compatibility
 
-The shared prompt names tools exactly as registered. In opencode they are native tools (MCP servers are configured with Code Mode off so the names match).
+The shared prompt references MCP tools by connection and tool name. In opencode every MCP server runs through Code Mode: inside the `execute` tool each reference expands to `tools["<server>"]["<tool>"]` — for example `await tools["svg-mcp"]["add_rect"]({...})`. Signatures shown as `tool(arg=value)` in the shared prompt name the tool's arguments; pass them as one JavaScript object to the `tools[...]` function inside `execute`.
 
+- Never call a bare MCP tool name directly; call the expanded `tools["<server>"]["<tool>"]` path inside `execute`.
 - Where the shared prompt says `execute_code`, use `shell` (or the Code Mode `execute` tool) for computation unless the prompt restricts it. Never use it to emit SVG or write a deliverable when the prompt says an svg-mcp tool writes it.
 - When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-librescience`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
-- All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
+- All wiki uploads and publishes use the `tools["mediawiki-mcp"]` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
 - Where the shared prompt asks the user a question with `ask_user`, use the `question` tool.
 
 - Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
   signatures: use the registered tools and the documented arguments. Theme classes come from
-  `svg-mcp_list_styles(document_id)`; if a tool is missing from your catalog it is not allowed.
+  `tools["svg-mcp"]["list_styles"](document_id)`; if a tool is missing from your catalog it is not allowed.
 
 ## Preview before you publish
 
 Write every draft deliverable and validation screenshot under `/tmp/veramiko/<session-id>/`. The shared directory `/opt/opencode/tmp/veramiko` is also mounted as `/veramiko` in the svg-mcp, pdf-figures, mediawiki-mcp-writer, and playwright-mcp containers, and in your container as `/tmp/veramiko`.
 
 1. Create the draft and render it (do not export a draft SVG):
-   - Illustrator / Plotter / Animator: `svg-mcp_render_document(..., path="/veramiko/<session-id>/preview.png")` or `svg-mcp_render_filmstrip(..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `/tmp/veramiko/<session-id>/preview.png`).
+   - Illustrator / Plotter / Animator: `tools["svg-mcp"]["render_document"](..., path="/veramiko/<session-id>/preview.png")` or `tools["svg-mcp"]["render_filmstrip"](..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `/tmp/veramiko/<session-id>/preview.png`).
    - Interactive / GeoGebra: write the HTML or GeoGebra page draft; validate it in Playwright against the wiki sandbox page or the internal preview URL returned by `send_to_user`; save a screenshot to `/veramiko/<session-id>/shot.png` and `read` it.
-   - PlantUML: validate the diagram with `uml-mcp_validate_uml`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
-2. Validate programmatically first: `svg-mcp_audit_document`, `svg-mcp_validate_svg`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
+   - PlantUML: validate the diagram with `tools["uml-mcp"]["validate_uml"]`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
+2. Validate programmatically first: `tools["svg-mcp"]["audit_document"]`, `tools["svg-mcp"]["validate_svg"]`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
 3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h), an internal URL for Playwright, and the canonical `path` under `/tmp/veramiko/<session-id>/`. Reply with that URL and the **`path` returned by the tool**, not a pre-copy path.
 4. **Wait for the user to validate the preview.** Do not upload to Libre Science or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
 5. After validation, export/upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` / embed / `Animation:` result and what was validated.

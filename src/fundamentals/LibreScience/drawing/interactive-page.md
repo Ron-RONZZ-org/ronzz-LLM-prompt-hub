@@ -35,17 +35,17 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 ```
 
 - Consequence: `fetch`/XHR, forms, external fonts, audio, video and third-party image hosts are blocked. Nothing can POST a reader's input anywhere.
-- **Images from the wiki are allowed.** A `File:` hosted on the wiki is reachable as an `<img>` / SVG `<image href>` via `https://librescience.org/wiki/Special:Redirect/file/<Name>` (or the root-relative `/wiki/Special:Redirect/file/<Name>`, which resolves to the same origin). Inline small assets as SVG / `data:` URIs; reference a wiki `File:` for a large raster. A Commons / external URL is blocked — to use one, upload the source media to the wiki as a `File:` first (with the source's own licence facts) and reference the wiki URL. Check the file exists first with `mediawiki-mcp_get-file-info(title="File:<Name>")`; its licence must be compatible with the page (Commons-style CC BY-SA sources need the same licence check as a figure).
+- **Images from the wiki are allowed.** A `File:` hosted on the wiki is reachable as an `<img>` / SVG `<image href>` via `https://librescience.org/wiki/Special:Redirect/file/<Name>` (or the root-relative `/wiki/Special:Redirect/file/<Name>`, which resolves to the same origin). Inline small assets as SVG / `data:` URIs; reference a wiki `File:` for a large raster. A Commons / external URL is blocked — to use one, upload the source media to the wiki as a `File:` first (with the source's own licence facts) and reference the wiki URL. Check the file exists first with `{{tool:mediawiki-mcp:get-file-info}}(title="File:<Name>")`; its licence must be compatible with the page (Commons-style CC BY-SA sources need the same licence check as a figure).
 - `Animation:Lib/<name>.js` is a real page served as `text/javascript`. Reference it as an absolute wiki URL (`https://librescience.org/wiki/Special:AnimationFrame/Lib/<name>.js`), not a relative path from the animation's subpage. Inline small libraries instead.
 - The allowlisted CDNs are `https://cdn.jsdelivr.net` and `https://cdnjs.cloudflare.com`. Pin a version. Prefer a local `Animation:Lib` page for anything the wiki will use repeatedly.
 
 ### Authoring with the wiki MCP
 
-- Check first: `mediawiki-mcp_get-page(title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `mediawiki-mcp_update-page`; do not overwrite blind.
-- Create: `mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `mediawiki-mcp_create-page` only when you deliberately do not want the item.
-- Large document: `mediawiki-mcp_create-page` the first chunk, then `mediawiki-mcp_update-page(operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `mediawiki-mcp_get-page(full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
-- Targeted edit: `mediawiki-mcp_get-page` → `mediawiki-mcp_update-page(operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
-- Whole-page revision: `mediawiki-mcp_update-page(operation="replace", source=<html>, latestId=<latestRevisionId>)`.
+- Check first: `{{tool:mediawiki-mcp:get-page}}(title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `{{tool:mediawiki-mcp:update-page}}`; do not overwrite blind.
+- Create: `{{tool:mediawiki-mcp:animation-create}}(page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `{{tool:mediawiki-mcp:create-page}}` only when you deliberately do not want the item.
+- Large document: `{{tool:mediawiki-mcp:create-page}}` the first chunk, then `{{tool:mediawiki-mcp:update-page}}(operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `{{tool:mediawiki-mcp:get-page}}(full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
+- Targeted edit: `{{tool:mediawiki-mcp:get-page}}` → `{{tool:mediawiki-mcp:update-page}}(operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
+- Whole-page revision: `{{tool:mediawiki-mcp:update-page}}(operation="replace", source=<html>, latestId=<latestRevisionId>)`.
 - Never write the animation into `Main:`, `User:`, or a `File:` page: `Special:AnimationFrame` serves only the `Animation:` namespace.
 
 ### Licence and attribution
@@ -53,10 +53,10 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 Publish through the media tool, which writes the page **and** its item facts:
 
 ```
-mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>,
+{{tool:mediawiki-mcp:animation-create}}(page="<Topic>/<Name>", content=<html>,
     attributedTo="Q147, Q4568", license="Q613", comment=…)
 ```
 
-For an existing page use `mediawiki-mcp_animation-update` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
+For an existing page use `{{tool:mediawiki-mcp:animation-update}}` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
 
-For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` or `mediawiki-mcp_wikibase-search-entities`. Page text and file facts are separate.
+For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")` or `{{tool:mediawiki-mcp:wikibase-search-entities}}`. Page text and file facts are separate.

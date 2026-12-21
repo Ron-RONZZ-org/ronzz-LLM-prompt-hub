@@ -1,6 +1,6 @@
 ## RECIPES — svg-mcp charts
 
-Every recipe is a `svg-mcp_add_chart` call (or `svg-mcp_add_chart_from_ir` for a port) inside the
+Every recipe is a `{{tool:svg-mcp:add_chart}}` call (or `{{tool:svg-mcp:add_chart_from_ir}}` for a port) inside the
 `house` document opened in PLOT TOOLS. `execute_code` is for the statistics only; the numbers it
 computes go into the tool call.
 
@@ -24,7 +24,7 @@ Print the means, the half-widths and `n`; never carry a CI into the figure witho
 ### Means with 95 % CI — dot-and-whisker
 
 ```json
-svg-mcp_add_chart document_id=… kind="scatter"
+{{tool:svg-mcp:add_chart}} document_id=… kind="scatter"
 data={"series": [
   {"name": "instrumental", "points": [[1, 2.31], [2, 2.02]],
    "errors": [0.44, 0.38]},
@@ -39,7 +39,7 @@ axes={"x_ticks": [1, 2], "y_min": 0}
 ### Bars with 95 % CI
 
 ```json
-svg-mcp_add_chart document_id=… kind="bar"
+{{tool:svg-mcp:add_chart}} document_id=… kind="bar"
 data={"categories": ["low", "high"],
       "series": [{"name": "detection", "values": [0.41, 0.63], "errors": [0.07, 0.06]}]}
 ```
@@ -51,7 +51,7 @@ Bars start at zero; do not pin a non-zero `y_min` on a bar chart.
 Two extra series carry the interval edges and a `band` joins them:
 
 ```json
-svg-mcp_add_chart document_id=… kind="line"
+{{tool:svg-mcp:add_chart}} document_id=… kind="line"
 data={"series": [
     {"name": "mean", "points": [[1, 3.1], [2, 3.4], [3, 3.2]]},
     {"name": "lower", "points": [[1, 2.6], [2, 2.9], [3, 2.7]]},
@@ -63,7 +63,7 @@ The two edge series share the mean's x sequence; the band is drawn behind the li
 
 ### A chart ported from an image or a PDF
 
-1. `pdf-figures_digitize_chart(filepath=<the attachment or PDF path>)`.
+1. `{{tool:pdf-figures:digitize_chart}}(filepath=<the attachment or PDF path>)`.
 2. Read `report.unresolved` and look at the overlay. Ask the user **one** compact question for
    the axis titles/units, the series names and any label the OCR missed.
 3. Re-run with `hints` if a stage was wrong:
@@ -79,8 +79,8 @@ The two edge series share the mean's x sequence; the band is drawn behind the li
 
 `x.ticks`/`y.ticks` are in increasing value order. `factor` divides the tick labels (the axis
 label carries `· 10⁻⁹`).
-4. `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
-5. Correct with `svg-mcp_edit_chart` (title, a data point) and `svg-mcp_add_labels` (the source note, `n`).
+4. `{{tool:svg-mcp:add_chart_from_ir}}(document_id=…, ir=<the returned ir>)`.
+5. Correct with `{{tool:svg-mcp:edit_chart}}` (title, a data point) and `{{tool:svg-mcp:add_labels}}` (the source note, `n`).
 
 Never redraw a port by eye crop by crop: the extractor returns the data, and the overlay is the
 one picture to review.
@@ -97,12 +97,12 @@ stay in data units, and the axis label states the divisor.
 
 ### Notes, `n`, `p`, key observation
 
-`svg-mcp_add_labels` with `items=[{text, x, y, role:"caption"}]` — it measures and
+`{{tool:svg-mcp:add_labels}}` with `items=[{text, x, y, role:"caption"}]` — it measures and
 de-collides. Keep `n` under a category, `p` under the label only when computed, and the key
 observation one sentence. Footer text (source, Libre Science URL) is a label at the bottom of
 the canvas, per PLOT STYLE.
 
 ### Credit, audit, export
 
-`svg-mcp_add_attribution` (own work / completely redrawn port / derivative port) → `svg-mcp_audit_document`
-until `ok` → `svg-mcp_export_svg("<export root>/<kebab-case>.svg")` → `svg-mcp_validate_svg` → upload.
+`{{tool:svg-mcp:add_attribution}}` (own work / completely redrawn port / derivative port) → `{{tool:svg-mcp:audit_document}}`
+until `ok` → `{{tool:svg-mcp:export_svg}}("<export root>/<kebab-case>.svg")` → `{{tool:svg-mcp:validate_svg}}` → upload.

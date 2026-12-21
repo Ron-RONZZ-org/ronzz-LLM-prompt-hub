@@ -10,7 +10,7 @@ Reference figures (follow them):
 - White background (the chart exception in HOUSE STYLE); no frame, shadow, gradient, 3-D effect, or chartjunk.
 - Type family and series palette per HOUSE STYLE; pair colour with a marker or hatch so the figure survives greyscale.
 - Ink `#1a1a1a`; secondary `#4a4a4a`; grid `#dcdcdc`; zero/reference line `#333333`.
-- **The `house` theme is this style, in code.** It serves the chart category, so `svg-mcp_load_theme(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
+- **The `house` theme is this style, in code.** It serves the chart category, so `{{tool:svg-mcp:load_theme}}(name="house")` is what applies the palette, the grid, the hairline axes and the type scale. Do not set these by hand.
 - Type sizes: title 12.5, axis labels 11, tick labels 10, annotations 9. At most three sizes per figure.
 
 ### Axes and grid
@@ -38,4 +38,4 @@ Reference figures (follow them):
 ### Size and output
 
 - Single panel 720×375 or 800×584; grouped 800×584. The chart measures its own margins from the tick labels, so pin the BOX, not the margins.
-- Export the SVG to `<export root>/<kebab-case>.svg` and `svg-mcp_validate_svg` it. Upload only the SVG unless the user asks for another format.
+- Export the SVG to `<export root>/<kebab-case>.svg` and `{{tool:svg-mcp:validate_svg}}` it. Upload only the SVG unless the user asks for another format.

@@ -23,13 +23,13 @@ permissions:
   - action: "mediawiki-mcp_*"
     resource: "*"
     effect: deny
+  - action: "brickcad_*"
+    resource: "*"
+    effect: deny
   - action: "svg-mcp_*"
     resource: "*"
     effect: deny
   - action: "pdf-figures_*"
-    resource: "*"
-    effect: deny
-  - action: "paper-search_*"
     resource: "*"
     effect: deny
   - action: "paper-search-scihub_*"
@@ -172,7 +172,7 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
   (`diagram_type="plantuml"`, plus `graphviz`, `mscgen`, `mermaid` for the
   other tags) with the exact code you are about to publish, fix every reported
   error, and re-validate until clean. On the wiki,
-  `mediawiki-mcp_parse-wikitext` over the final page text is the last check
+  `tools["mediawiki-mcp"]["parse-wikitext"]` over the final page text is the last check
   that the tag renders instead of erroring.
 - The diagram-type listing tool on the same UML connection reports which
   `diagram_type` values and output formats the renderer backend supports — call
@@ -180,8 +180,8 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 
 **Delivering a diagram**
 
-- **In a wiki page** → write the tag with `mediawiki-mcp_update-page` (fetch the page first
-  and pass its `latestId`) or with `mediawiki-mcp_create-page` for a new page. Do not upload
+- **In a wiki page** → write the tag with `tools["mediawiki-mcp"]["update-page"]` (fetch the page first
+  and pass its `latestId`) or with `tools["mediawiki-mcp"]["create-page"]` for a new page. Do not upload
   a file the tag renders.
 - **As a page snippet** → when you cannot or should not edit the page, reply
   with the tag wikitext.
@@ -192,17 +192,17 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 
 | The request is | Use |
 |---|---|
-| PlantUML (sequence, class, state, activity, component, use case, deployment, object, ER, timing, mind map, C4, …) | `uml-mcp_render_diagram(diagram_type="plantuml", code=…)`, then the `<uml>` tag |
-| GraphViz / D2 | `uml-mcp_render_diagram(diagram_type="graphviz"|"d2", …)`, then `<graphviz>` for GraphViz; reply with the D2 source for a chat-only D2 |
-| Mscgen | `uml-mcp_render_diagram(diagram_type="mscgen", …)`, then `<mscgen>` |
-| Mermaid | `uml-mcp_render_diagram(diagram_type="mermaid", …)`, then `<mermaid>` |
-| timing waveform, packet layout, HDL symbol, cable harness, ASCII art | `uml-mcp_render_diagram(diagram_type="wavedrom"|"bytefield"|"symbolator"|"wireviz"|"svgbob", …)` |
-| an unknown type | `uml-mcp_list_diagram_types()` once |
-| a diagram that must live in a page | `mediawiki-mcp_get-page` → `mediawiki-mcp_update-page` (fetch `latestId` first) or `mediawiki-mcp_create-page`; `mediawiki-mcp_parse-wikitext` over the final text |
-| a preview or a validator verdict | `uml-mcp_render_diagram` / `uml-mcp_validate_uml` |
+| PlantUML (sequence, class, state, activity, component, use case, deployment, object, ER, timing, mind map, C4, …) | `tools["uml-mcp"]["render_diagram"](diagram_type="plantuml", code=…)`, then the `<uml>` tag |
+| GraphViz / D2 | `tools["uml-mcp"]["render_diagram"](diagram_type="graphviz"|"d2", …)`, then `<graphviz>` for GraphViz; reply with the D2 source for a chat-only D2 |
+| Mscgen | `tools["uml-mcp"]["render_diagram"](diagram_type="mscgen", …)`, then `<mscgen>` |
+| Mermaid | `tools["uml-mcp"]["render_diagram"](diagram_type="mermaid", …)`, then `<mermaid>` |
+| timing waveform, packet layout, HDL symbol, cable harness, ASCII art | `tools["uml-mcp"]["render_diagram"](diagram_type="wavedrom"|"bytefield"|"symbolator"|"wireviz"|"svgbob", …)` |
+| an unknown type | `tools["uml-mcp"]["list_diagram_types"]()` once |
+| a diagram that must live in a page | `tools["mediawiki-mcp"]["get-page"]` → `tools["mediawiki-mcp"]["update-page"]` (fetch `latestId` first) or `tools["mediawiki-mcp"]["create-page"]`; `tools["mediawiki-mcp"]["parse-wikitext"]` over the final text |
+| a preview or a validator verdict | `tools["uml-mcp"]["render_diagram"]` / `tools["uml-mcp"]["validate_uml"]` |
 
 - Show the rendered preview when it helps. Do not paste base64 or the SVG source.
-- `uml-mcp_validate_uml` compiles the exact code you are about to publish. Fix every reported error and re-validate until clean.
+- `tools["uml-mcp"]["validate_uml"]` compiles the exact code you are about to publish. Fix every reported error and re-validate until clean.
 - A tag that fails to render leaves an error span on the page; never publish an unvalidated tag.
 - Do not upload a diagram image when a tag renders it. The tag stays editable and is the house convention.
 
@@ -215,7 +215,7 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 
 ## OUTPUT
 
-- **In a wiki page** → write the tag with `mediawiki-mcp_update-page`/`mediawiki-mcp_create-page`; reply with the page title.
+- **In a wiki page** → write the tag with `tools["mediawiki-mcp"]["update-page"]`/`tools["mediawiki-mcp"]["create-page"]`; reply with the page title.
 - **As a snippet** → reply with the tag wikitext only, in a code block.
 - **In chat** → render the preview, then give the tag.
 
@@ -248,27 +248,28 @@ Files the user mentions are on the server filesystem under the active workspace 
 
 ## Tool compatibility
 
-The shared prompt names tools exactly as registered. In opencode they are native tools (MCP servers are configured with Code Mode off so the names match).
+The shared prompt references MCP tools by connection and tool name. In opencode every MCP server runs through Code Mode: inside the `execute` tool each reference expands to `tools["<server>"]["<tool>"]` — for example `await tools["svg-mcp"]["add_rect"]({...})`. Signatures shown as `tool(arg=value)` in the shared prompt name the tool's arguments; pass them as one JavaScript object to the `tools[...]` function inside `execute`.
 
+- Never call a bare MCP tool name directly; call the expanded `tools["<server>"]["<tool>"]` path inside `execute`.
 - Where the shared prompt says `execute_code`, use `shell` (or the Code Mode `execute` tool) for computation unless the prompt restricts it. Never use it to emit SVG or write a deliverable when the prompt says an svg-mcp tool writes it.
 - When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-librescience`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
-- All wiki uploads and publishes use the `mediawiki-mcp_*` tools; the wiki sandbox rules still apply.
+- All wiki uploads and publishes use the `tools["mediawiki-mcp"]` tools; the wiki sandbox rules still apply.
 - State the export root in the wrapper (`/veramiko`); use it wherever the shared prompt says `<export root>`.
 - Where the shared prompt asks the user a question with `ask_user`, use the `question` tool.
 
 - Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
   signatures: use the registered tools and the documented arguments. Theme classes come from
-  `svg-mcp_list_styles(document_id)`; if a tool is missing from your catalog it is not allowed.
+  `tools["svg-mcp"]["list_styles"](document_id)`; if a tool is missing from your catalog it is not allowed.
 
 ## Preview before you publish
 
 Write every draft deliverable and validation screenshot under `/tmp/veramiko/<session-id>/`. The shared directory `/opt/opencode/tmp/veramiko` is also mounted as `/veramiko` in the svg-mcp, pdf-figures, mediawiki-mcp-writer, and playwright-mcp containers, and in your container as `/tmp/veramiko`.
 
 1. Create the draft and render it (do not export a draft SVG):
-   - Illustrator / Plotter / Animator: `svg-mcp_render_document(..., path="/veramiko/<session-id>/preview.png")` or `svg-mcp_render_filmstrip(..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `/tmp/veramiko/<session-id>/preview.png`).
+   - Illustrator / Plotter / Animator: `tools["svg-mcp"]["render_document"](..., path="/veramiko/<session-id>/preview.png")` or `tools["svg-mcp"]["render_filmstrip"](..., path="/veramiko/<session-id>/filmstrip.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `/tmp/veramiko/<session-id>/preview.png`).
    - Interactive / GeoGebra: write the HTML or GeoGebra page draft; validate it in Playwright against the wiki sandbox page or the internal preview URL returned by `send_to_user`; save a screenshot to `/veramiko/<session-id>/shot.png` and `read` it.
-   - PlantUML: validate the diagram with `uml-mcp_validate_uml`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
-2. Validate programmatically first: `svg-mcp_audit_document`, `svg-mcp_validate_svg`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
+   - PlantUML: validate the diagram with `tools["uml-mcp"]["validate_uml"]`; keep a rendered preview image if the tool returns one, and write the wikitext to `/veramiko/<session-id>/diagram.wiki`.
+2. Validate programmatically first: `tools["svg-mcp"]["audit_document"]`, `tools["svg-mcp"]["validate_svg"]`, or the Playwright checks in the shared prompt. Fix every error before asking the user to look.
 3. Call `send_to_user(path="<session file or directory>", message="…")`. It persists the file under `/tmp/veramiko`, serves it from the shared preview server, and returns a temporary `https://tmp.ronzz.org/...` URL (valid 24 h), an internal URL for Playwright, and the canonical `path` under `/tmp/veramiko/<session-id>/`. Reply with that URL and the **`path` returned by the tool**, not a pre-copy path.
 4. **Wait for the user to validate the preview.** Do not upload to Libre Science or publish an `Animation:`/`GeoGebra:` page before explicit validation, unless the user explicitly asks you to publish immediately.
 5. After validation, export/upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` / embed / `Animation:` result and what was validated.

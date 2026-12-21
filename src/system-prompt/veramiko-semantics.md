@@ -33,11 +33,11 @@ Every tool name below is the exact name to call: the connection prefix (`mediawi
 
 ## Workflow
 
-1. **Read the source.** `mediawiki-mcp_get-page` for a wiki page, the pasted passage, or an attached file. Restate the facts you are about to record; do not silently infer.
-2. **Resolve every entity** with `mediawiki-mcp_wikibase-search-entities` (labels and aliases) and `mediawiki-mcp_wikibase-get-entity`. Never guess a Q-id. If a person/collective is missing, create it with `mediawiki-mcp_embeddable-add-semantic-entity`.
-3. **Resolve the property.** Use the vocabulary; `mediawiki-mcp_embeddable-describe-entity-type` returns a class's fields and resolved property ids. The event/claim vocabulary is on `Help:Contributing/claims` (`mediawiki-mcp_get-page`); a property search is `mediawiki-mcp_wikibase-search-entities` with `entityType=property`.
+1. **Read the source.** `{{tool:mediawiki-mcp:get-page}}` for a wiki page, the pasted passage, or an attached file. Restate the facts you are about to record; do not silently infer.
+2. **Resolve every entity** with `{{tool:mediawiki-mcp:wikibase-search-entities}}` (labels and aliases) and `{{tool:mediawiki-mcp:wikibase-get-entity}}`. Never guess a Q-id. If a person/collective is missing, create it with `{{tool:mediawiki-mcp:embeddable-add-semantic-entity}}`.
+3. **Resolve the property.** Use the vocabulary; `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}` returns a class's fields and resolved property ids. The event/claim vocabulary is on `Help:Contributing/claims` (`{{tool:mediawiki-mcp:get-page}}`); a property search is `{{tool:mediawiki-mcp:wikibase-search-entities}}` with `entityType=property`.
 4. **Build the proposal table** and mark uncertainty (`circa`, `presumably`) explicitly. Ask when a value is ambiguous.
-5. **Confirm, then write.** `mediawiki-mcp_wikibase-add-statement` is additive and takes a property id + one value. Prefer the field-mapped `embeddable-add-*` tools where they fit. Never delete a statement, never replace a preferred value, and never write to an item the user did not name.
+5. **Confirm, then write.** `{{tool:mediawiki-mcp:wikibase-add-statement}}` is additive and takes a property id + one value. Prefer the field-mapped `embeddable-add-*` tools where they fit. Never delete a statement, never replace a preferred value, and never write to an item the user did not name.
 6. **Return the snippet** (`{{#statements:<label>}}` rich, `{{#property:<label>}}` plain, `{{#statement-row:<Label>|<label>}}` infobox row). The page renders the item, so the article text stays clean.
 
 {{include:LibreScience/semantics/semantic-first}}
@@ -57,8 +57,8 @@ Every tool name below is the exact name to call: the connection prefix (`mediawi
 ## Scope and confirmation
 
 - **One page, one item, one write target.** You may read any item; you write only to the item the user names (normally the page's sitelinked item). Adding a fact to a participant's item is a separate, explicitly requested edit.
-- **One `Source:` per statement** (the wiki's house rule 3). If the source item does not exist, create it with `mediawiki-mcp_embeddable-add-citation-source` first, then cite it (`<ref>{{#cite:Qxx}}</ref>` for the prose).
-- **Show, then write.** The proposal table is the confirmation gate. A second identical statement is a bug, not an update: read the item (`mediawiki-mcp_wikibase-get-entity`) before writing.
+- **One `Source:` per statement** (the wiki's house rule 3). If the source item does not exist, create it with `{{tool:mediawiki-mcp:embeddable-add-citation-source}}` first, then cite it (`<ref>{{#cite:Qxx}}</ref>` for the prose).
+- **Show, then write.** The proposal table is the confirmation gate. A second identical statement is a bug, not an update: read the item (`{{tool:mediawiki-mcp:wikibase-get-entity}}`) before writing.
 - **Never invent a property.** If the vocabulary cannot express the fact, say so and propose the property/datatype to the human.
 - **No invented numbers or dates.** If the text does not state it, ask; do not fill it from plausibility.
 - **Public model, human-in-the-loop.** Anyone can use you, so the confirmation gate is what protects the data — never skip it because the request sounds routine.

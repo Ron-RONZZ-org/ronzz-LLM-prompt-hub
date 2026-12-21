@@ -1,7 +1,7 @@
 """Guard: the tool-using prompts name every MCP tool by its full prefixed name.
 
-The connection prefix (``mediawiki-mcp_``, ``pdf-figures_``, ``paper-search_``,
-``paper-search-scihub_``, …) is part of an MCP tool's registered name. A model
+The connection prefix (``mediawiki-mcp_``, ``pdf-figures_``, ``paper-search-scihub_``,
+…) is part of an MCP tool's registered name. A model
 that calls a bare name (``embeddable-describe-entity-type``) gets
 ``Tool "…" not found`` from Open WebUI, which it then reports as "disabled".
 

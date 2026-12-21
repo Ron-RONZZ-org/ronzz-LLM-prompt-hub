@@ -78,6 +78,16 @@ def inline_list(value: str | None) -> list[str]:
     return [item.strip() for item in match.group(1).split(",") if item.strip()]
 
 
+def is_opencode_only(fields: dict[str, str]) -> bool:
+    """``owui_compatible: false`` marks a model that never reaches Open WebUI.
+
+    Such a model carries no Open WebUI chat-file section and no payload
+    guidance: it is read by opencode, where the file tools and the preview
+    workflow come from the opencode fragments instead.
+    """
+    return str(fields.get("owui_compatible", "true")).strip().lower() in ("false", "no", "0")
+
+
 def server_prefixes(tool_ids: list[str]) -> list[str]:
     prefixes = [tool_id[len("server:mcp:"):] for tool_id in tool_ids if tool_id.startswith("server:mcp:")]
     return sorted(prefixes, key=len, reverse=True)
@@ -101,6 +111,8 @@ class SystemPromptTools(unittest.TestCase):
         self.assertTrue(paths, f"no built system prompts in {DIST}")
         for path in paths:
             frontmatter, body = load_prompt(path)
+            if is_opencode_only(frontmatter):
+                continue
             builtin_tools = inline_list(frontmatter.get("builtin_tools"))
             capabilities_off = inline_list(frontmatter.get("capabilities_off"))
             if "files" not in builtin_tools:
@@ -117,6 +129,8 @@ class SystemPromptTools(unittest.TestCase):
         problems: list[str] = []
         for path in sorted(DIST.glob("*.prompt.md")):
             frontmatter, body = load_prompt(path)
+            if is_opencode_only(frontmatter):
+                continue
             builtin_tools = inline_list(frontmatter.get("builtin_tools"))
             if "payloads" not in builtin_tools:
                 problems.append(f"{path.name}: 'payloads' missing from builtin_tools")

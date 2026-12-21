@@ -7,10 +7,10 @@ coordinates), the computed values go into the tool calls.
 ### 1. Open a house document
 
 ```
-svg-mcp_create_session
-svg-mcp_create_document(width=720, height=375)      # 800×584 for a grouped/multi-panel figure
-svg-mcp_load_theme(document_id=…, name="house")
-svg-mcp_set_background(document_id=…)
+{{tool:svg-mcp:create_session}}
+{{tool:svg-mcp:create_document}}(width=720, height=375)      # 800×584 for a grouped/multi-panel figure
+{{tool:svg-mcp:load_theme}}(document_id=…, name="house")
+{{tool:svg-mcp:set_background}}(document_id=…)
 ```
 
 The `house` theme serves the chart category: it IS the plot style (palette, type, grid, axis
@@ -18,39 +18,39 @@ weights). Do not restyle individual parts.
 
 ### 2. Build the plot
 
-- **Data supplied** → `svg-mcp_add_chart(document_id=…, kind=…, data=…, axes=…)`.
+- **Data supplied** → `{{tool:svg-mcp:add_chart}}(document_id=…, kind=…, data=…, axes=…)`.
   Give it the numbers: ticks, margins, colours and labels are derived. Series carry `errors`
   for a CI; a line's `bands` draw a ribbon; `axes.x_scale`/`axes.scale` select log per axis;
   `axes.tick_format.factor` divides tick labels by a shared multiplier (say what the divisor is
   in the axis label).
-- **A plot to port** → `pdf-figures_digitize_chart(filepath=…, hints=…)`, then
-  `svg-mcp_add_chart_from_ir(document_id=…, ir=<the returned ir>)`.
+- **A plot to port** → `{{tool:pdf-figures:digitize_chart}}(filepath=…, hints=…)`, then
+  `{{tool:svg-mcp:add_chart_from_ir}}(document_id=…, ir=<the returned ir>)`.
   The IR is validated against the pinned `chart-ir/1` contract; an unknown field is refused.
-  Use `svg-mcp_edit_chart` to correct data or labels afterwards.
-- **A correction to what the extractor read** → re-run `pdf-figures_digitize_chart` with `hints`
+  Use `{{tool:svg-mcp:edit_chart}}` to correct data or labels afterwards.
+- **A correction to what the extractor read** → re-run `{{tool:pdf-figures:digitize_chart}}` with `hints`
   (`plot_rect`, `x`/`y` `{ticks, scale, factor, label}`, `series`, `labels`) rather than
   editing pixels by hand.
-- **Math in the figure** → `svg-mcp_add_math`. Never Unicode superscripts, bare `∑ ∫ √`, or
+- **Math in the figure** → `{{tool:svg-mcp:add_math}}`. Never Unicode superscripts, bare `∑ ∫ √`, or
   stacked `<tspan>` fractions.
-- **Callouts, `n`, `p`, key observation** → `svg-mcp_add_labels` (collision-aware) or
-  `svg-mcp_add_callout`; never place text by coordinate guesswork.
-- **Legend** → the IR's legend is placed by `svg-mcp_add_chart_from_ir`. For a raw-data chart call
-  `svg-mcp_add_legend(document_id=…)` with no entries: it is generated from the series
+- **Callouts, `n`, `p`, key observation** → `{{tool:svg-mcp:add_labels}}` (collision-aware) or
+  `{{tool:svg-mcp:add_callout}}`; never place text by coordinate guesswork.
+- **Legend** → the IR's legend is placed by `{{tool:svg-mcp:add_chart_from_ir}}`. For a raw-data chart call
+  `{{tool:svg-mcp:add_legend}}(document_id=…)` with no entries: it is generated from the series
   actually drawn, wearing the real palette classes.
 
 ### 3. Preview and iterate
 
-`svg-mcp_render_document(document_id=…)` returns the raster — look at it. Fix overlaps,
+`{{tool:svg-mcp:render_document}}(document_id=…)` returns the raster — look at it. Fix overlaps,
 clipped labels or a misleading axis, then re-render. Iterate on the user's feedback.
 
 ### 4. Credit, audit, export, upload
 
-1. `svg-mcp_add_attribution` — own work, completely redrawn port, or derivative port, per
+1. `{{tool:svg-mcp:add_attribution}}` — own work, completely redrawn port, or derivative port, per
    BUILT-IN AUTHORSHIP. The credit must exist before the audit.
-2. `svg-mcp_audit_document` — **every error is fatal** (canvas overflow, text collisions,
+2. `{{tool:svg-mcp:audit_document}}` — **every error is fatal** (canvas overflow, text collisions,
    hand-rolled math). Fix and re-audit until `ok`.
-3. `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`, then
-   `svg-mcp_validate_svg(path=…)`; fix the document and export again if it reports an error.
+3. `{{tool:svg-mcp:export_svg}}(document_id=…, path="<export root>/<kebab-case>.svg")`, then
+   `{{tool:svg-mcp:validate_svg}}(path=…)`; fix the document and export again if it reports an error.
 4. Upload only after the user validates, per UPLOAD TO LIBRE SCIENCE.
 
 {{include:LibreScience/drawing/upload-svg}}

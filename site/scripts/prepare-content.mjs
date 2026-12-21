@@ -158,11 +158,20 @@ function buildPrompt(file) {
   const [meta, bodyRaw] = parseFrontmatter(text);
   const body = `${bodyRaw.replace(/^\n+/, '').replace(/\s+$/, '')}\n`;
 
+  const isModel = groups[0] === 'system-prompt';
+  // `owui_compatible: false` marks an opencode-only agent: it is not a
+  // Veramiko model, so it does not belong in the public prompt store.
+  const owuiCompatible =
+    meta.owui_compatible === undefined || meta.owui_compatible === null
+      ? true
+      : String(meta.owui_compatible).trim().toLowerCase() !== 'false';
+
   return {
     slug,
     stem,
     groups,
-    kind: groups[0] === 'system-prompt' ? 'model' : 'prompt',
+    kind: isModel ? 'model' : 'prompt',
+    owuiCompatible,
     title: titleOf(stem, meta, body),
     description: meta.description ? String(meta.description) : null,
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
@@ -190,6 +199,7 @@ function main() {
 
   const prompts = walk(DIST)
     .map(buildPrompt)
+    .filter((p) => p.kind !== 'model' || p.owuiCompatible)
     .sort((a, b) => a.title.localeCompare(b.title));
 
   const searchIndex = prompts.map((p) => ({

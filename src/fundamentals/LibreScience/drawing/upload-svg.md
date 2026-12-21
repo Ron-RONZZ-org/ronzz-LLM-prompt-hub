@@ -2,25 +2,25 @@
 
 Upload only after the user validates the figure.
 
-1. **Get the path.** `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")`
-   returns the written absolute path; pass it verbatim to `mediawiki-mcp_upload-file`. If the export fails,
+1. **Get the path.** `{{tool:svg-mcp:export_svg}}(document_id=…, path="<export root>/<kebab-case>.svg")`
+   returns the written absolute path; pass it verbatim to `{{tool:mediawiki-mcp:upload-file}}`. If the export fails,
    fix the document — never guess a path.
-2. **Check the title.** `mediawiki-mcp_search-page-by-prefix` / `mediawiki-mcp_get-file-info` on
+2. **Check the title.** `{{tool:mediawiki-mcp:search-page-by-prefix}}` / `{{tool:mediawiki-mcp:get-file-info}}` on
    `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
 3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
-   `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id
-   map; `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
+   `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")` returns the label → Q-id
+   map; `{{tool:mediawiki-mcp:wikibase-search-entities}}` is the fallback. Never invent a Q-id.
    {{include:licence-requirements}}
-4. **Upload.** `mediawiki-mcp_upload-file(filepath=…, title="File:<Kebab-case>.svg",
+4. **Upload.** `{{tool:mediawiki-mcp:upload-file}}(filepath=…, title="File:<Kebab-case>.svg",
    text=<File page text>, license="Q613",
    authorEntity="Q147", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a
      free-text `author` for our own figures. The tool takes **one** `authorEntity` Q-id:
      pass `Q147`.
    - The result reports the image item (`Image item ID: Q…`). Add the second author with
-     `mediawiki-mcp_wikibase-add-statement(entityId="<item>", propertyId="P6", value="Q4568")`.
-   - Existing figure: `mediawiki-mcp_update-file` with the same title. Facts only:
-     `mediawiki-mcp_update-file(factsOnly=true, …)`.
+     `{{tool:mediawiki-mcp:wikibase-add-statement}}(entityId="<item>", propertyId="P6", value="Q4568")`.
+   - Existing figure: `{{tool:mediawiki-mcp:update-file}}` with the same title. Facts only:
+     `{{tool:mediawiki-mcp:update-file}}(factsOnly=true, …)`.
    - Omit `sourceUrl` for a self-made figure; the File page is the origin.
 5. **File page text.** One-sentence description; the source reference (for a
    plot: APA 7 with DOI and the `Source:` page link; for an illustration: the

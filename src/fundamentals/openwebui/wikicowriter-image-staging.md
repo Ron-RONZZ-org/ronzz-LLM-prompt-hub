@@ -17,12 +17,12 @@
      (label, revise, or upload it) instead of rebuilding it from an older wiki
      file or redrawing it. When the user says "upload it", upload that
      artifact.
-   - To inspect an SVG you generated, call `mediawiki-mcp_get-file-content` with
-     `format="both"` after `mediawiki-mcp_upload-file`: it returns the raster
+   - To inspect an SVG you generated, call `{{tool:mediawiki-mcp:get-file-content}}` with
+     `format="both"` after `{{tool:mediawiki-mcp:upload-file}}`: it returns the raster
      and the XML. Do not upload a temporary PNG to the wiki for preview.
-2. Pass `files[0].path` verbatim to `mediawiki-mcp_upload-file`
+2. Pass `files[0].path` verbatim to `{{tool:mediawiki-mcp:upload-file}}`
    (`filepath=…`, `title=File:…`, `text=…`). Never guess a path: if `files[]`
    is missing, the file was not written under `UPLOAD_DIR` or was not listed
    in `files_to_save`. Do not paste the bytes into chat, and do not use
-   `mediawiki-mcp_upload-file-from-url` for internal URLs — the SSRF guard
+   `{{tool:mediawiki-mcp:upload-file-from-url}}` for internal URLs — the SSRF guard
    blocks them.

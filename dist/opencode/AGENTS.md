@@ -127,7 +127,7 @@ Always set the `workdir` parameter; don't use `cd`
 
 ### Documentation
 - `context7_resolve-library-id` + `context7_query-docs` – Search up-to-date library documentation
-- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `mediawiki-mcp_get-page`): [ronzz.ORG internal IT doc](https://librescience.org/wiki/RonzzIT:Main)
+- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `tools["mediawiki-mcp"]["get-page"]`): [ronzz.ORG internal IT doc](https://librescience.org/wiki/RonzzIT:Main)
 
 ### Command Execution
 - **Use absolute paths for destructive commands** (`rm -rf`, `mv`, `chmod -R`). Relative paths are ambiguous — the working directory may not be what you think. Always write `rm -rf /absolute/path/to/target` to remove all doubt.

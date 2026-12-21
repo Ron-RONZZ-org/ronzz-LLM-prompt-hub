@@ -2,17 +2,17 @@
 
 | The request is | Use |
 |---|---|
-| move, fade, rotate, scale, draw-on, loop, build-up, camera pan | `svg-mcp_add_animation` |
-| an element travelling along a path, or a transform CSS replaces | `svg-mcp_add_smil_animation` |
-| judging the motion across time | `svg-mcp_render_filmstrip` |
-| one exact instant (layout, a still) | `svg-mcp_render_document(..., at=seconds)` |
-| what is live, and whether frames can show it | `svg-mcp_list_animations` |
-| removing one | `svg-mcp_delete_animation(name=…)` |
+| move, fade, rotate, scale, draw-on, loop, build-up, camera pan | `{{tool:svg-mcp:add_animation}}` |
+| an element travelling along a path, or a transform CSS replaces | `{{tool:svg-mcp:add_smil_animation}}` |
+| judging the motion across time | `{{tool:svg-mcp:render_filmstrip}}` |
+| one exact instant (layout, a still) | `{{tool:svg-mcp:render_document}}(..., at=seconds)` |
+| what is live, and whether frames can show it | `{{tool:svg-mcp:list_animations}}` |
+| removing one | `{{tool:svg-mcp:delete_animation}}(name=…)` |
 | a static illustration | not this model: Veramiko Illustrator |
 | a data plot | not this model: Veramiko Plotter |
 | an interactive HTML/JS figure | not this model: Veramiko Interactive |
 
-### `svg-mcp_add_animation`
+### `{{tool:svg-mcp:add_animation}}`
 
 - Input: `targets` (one handle or a list), `keyframes` (≥ 2 stops, each
   `{offset, properties}`; `offset` is 0–1, 0–100, or `"from"`/`"to"`), `duration`
@@ -20,7 +20,7 @@
   `transform_origin`, `stagger`, `name`, `dash`.
 - `targets` accepts the handle grammar (`id:`, `name:`, `path:`); a group animates as one node.
 - `stagger` offsets a target list — the build-up recipe is one call, not N.
-- Re-adding a name **replaces** that track, so iterate freely; `svg-mcp_add_animation` never stacks.
+- Re-adding a name **replaces** that track, so iterate freely; `{{tool:svg-mcp:add_animation}}` never stacks.
 - `transform_origin="center"` (the default) rotates/scales about the node's bounding-box centre;
   a translate is origin-independent. `[x, y]` pins a point, `null` uses the coordinate origin.
   For a track that rotates or scales, the emitter writes `transform-box:view-box` and
@@ -33,7 +33,7 @@
 - Several tracks on one node compose (a draw-on plus a pulse), and several tracks can share a
   node without classes.
 
-### `svg-mcp_add_smil_animation`
+### `{{tool:svg-mcp:add_smil_animation}}`
 
 Reserve it for what CSS cannot express:
 
@@ -45,13 +45,13 @@ Reserve it for what CSS cannot express:
 
 `repeat_count="indefinite"` loops; `fill_mode="freeze"` holds the last state. A path morph
 (`attribute_name="d"`) is accepted but **not samplable**: filmstrip frames show the base path,
-`svg-mcp_list_animations` reports `samplable: false`, and the audit raises `motion-smil-unsampled`.
+`{{tool:svg-mcp:list_animations}}` reports `samplable: false`, and the audit raises `motion-smil-unsampled`.
 
-### `svg-mcp_render_filmstrip`
+### `{{tool:svg-mcp:render_filmstrip}}`
 
 `{frames: 2–10, width, path}` returns one labelled strip of frozen frames plus a text summary
 (the sample times and any frame notes). This is the only way to judge motion: a single
-`svg-mcp_render_document` proves nothing about movement. Use 6 frames by default.
+`{{tool:svg-mcp:render_document}}` proves nothing about movement. Use 6 frames by default.
 
 ### Limits and errors
 
@@ -59,4 +59,4 @@ Reserve it for what CSS cannot express:
 - An unknown target is `NodeNotFound`; a bad offset, duration, easing enum or a single-stop
   keyframe list is rejected with the offending field named — fix that field, do not retry the
   same call.
-- A rejected `svg-mcp_add_animation` changes nothing in the document.
+- A rejected `{{tool:svg-mcp:add_animation}}` changes nothing in the document.

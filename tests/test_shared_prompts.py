@@ -35,6 +35,13 @@ GRAPHIC_MODELS = {
     "veramiko-interactive", "veramiko-illustrator", "veramiko-plotter",
     "veramiko-animator", "veramiko-geogebra", "veramiko-plantuml",
 }
+# Opencode-only models: (mega name, system-prompt stem, opencode agent stem).
+# They live in src/system-prompt/ like the others but carry
+# ``owui_compatible: false``, so the Open WebUI sync never publishes them.
+OPENCODE_ONLY_MODELS = [
+    ("veramiko-lego-builder", "veramiko-lego-builder", "lego-builder"),
+]
+ALL_MODELS = MODELS + OPENCODE_ONLY_MODELS
 
 GENERATED_HEADER_RE = re.compile(r"\A(?:<!--[^\n]*-->\n)*\n?")
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
@@ -130,6 +137,23 @@ def effective_tools(fields: dict[str, str]) -> list[str]:
     return tools
 
 
+def expected_actions(fields: dict[str, str], server_ids: list[str]) -> set[str]:
+    """Permission actions the tool filter asks for.
+
+    A bare entry applies to every server of the model; a scoped entry
+    ``server:tool`` (or ``server:*``) applies to that server only.
+    """
+    actions: set[str] = set()
+    for entry in effective_tools(fields):
+        if ":" in entry:
+            scope, _, name = entry.partition(":")
+            actions.add(f"{scope}_{name}")
+        else:
+            for server in server_ids:
+                actions.add(f"{server}_{entry}")
+    return actions
+
+
 class SharedPrompts(unittest.TestCase):
     def test_each_model_pair_includes_same_mega_fragment(self):
         problems: list[str] = []
@@ -184,12 +208,12 @@ class SharedPrompts(unittest.TestCase):
     def test_opencode_agents_filter_mcp_tools_like_owui(self):
         problems: list[str] = []
         known_servers = set(mcp_servers_from_config())
-        for mega, owui_stem, agent_stem in MODELS:
+        for mega, owui_stem, agent_stem in ALL_MODELS:
             owui_path = SRC / "system-prompt" / f"{owui_stem}.md"
             owui_fm, _ = split_frontmatter(owui_path.read_text(encoding="utf-8"))
             fields = frontmatter_fields(owui_fm)
             server_ids = effective_servers(fields, list(known_servers))
-            allowed_tools = set(effective_tools(fields))
+            allowed_actions = expected_actions(fields, server_ids)
             agent_path = DIST / "opencode" / "agents" / f"{agent_stem}.md"
             agent_fm, _ = split_frontmatter(agent_path.read_text(encoding="utf-8"))
             rules = parse_permissions(agent_fm)
@@ -204,35 +228,79 @@ class SharedPrompts(unittest.TestCase):
             for server in server_ids:
                 if server not in known_servers:
                     problems.append(f"{mega}: effective server {server} not in opencode.jsonc")
-                for tool in sorted(allowed_tools):
-                    name = f"{server}_{tool}"
-                    allow_index = next(
-                        (i for i, (a, e) in enumerate(actions) if a == name and e == "allow"),
-                        None,
-                    )
-                    if allow_index is None:
-                        problems.append(f"{mega}: missing allow rule for {name}")
-                    else:
-                        deny_index = next(
-                            (i for i, (a, e) in enumerate(actions) if a == f"{server}_*" and e == "deny"),
-                            None,
-                        )
-                        if deny_index is not None and allow_index < deny_index:
-                            problems.append(f"{mega}: allow rule for {name} appears before its server deny")
+            for name in sorted(allowed_actions):
+                allow_index = next(
+                    (i for i, (a, e) in enumerate(actions) if a == name and e == "allow"),
+                    None,
+                )
+                if allow_index is None:
+                    problems.append(f"{mega}: missing allow rule for {name}")
+                    continue
+                prefix = max((s for s in known_servers if name.startswith(f"{s}_")), key=len, default="")
+                if not prefix:
+                    problems.append(f"{mega}: allow rule {name} names no known server")
+                    continue
+                deny_index = next(
+                    (i for i, (a, e) in enumerate(actions) if a == f"{prefix}_*" and e == "deny"),
+                    None,
+                )
+                if deny_index is not None and allow_index < deny_index:
+                    problems.append(f"{mega}: allow rule for {name} appears before its server deny")
             for action, effect in actions:
                 if effect != "allow":
                     continue
-                if any(action.startswith(f"{server}_") and action != f"{server}_*" for server in known_servers):
-                    prefix = max((s for s in known_servers if action.startswith(f"{s}_")), key=len)
-                    raw = action[len(prefix) + 1:]
-                    if raw not in allowed_tools:
-                        problems.append(f"{mega}: allows {action} not in effective tool filter")
+                if not any(action.startswith(f"{s}_") for s in known_servers):
+                    continue  # not an MCP tool action (the agent's own edit rule)
+                if action not in allowed_actions:
+                    problems.append(f"{mega}: allows {action} not in effective tool filter")
             # A dropped Open WebUI connection must not produce an allow rule.
             for dropped in ("uml-mcp-validate",):
                 if dropped not in known_servers and any(
                     a.startswith(f"{dropped}_") and e == "allow" for a, e in actions
                 ):
                     problems.append(f"{mega}: allows dropped server {dropped}")
+        self.assertEqual(problems, [], "\n".join(problems))
+
+    def test_opencode_only_models_stay_out_of_open_web_ui(self):
+        problems: list[str] = []
+        for mega, stem, agent_stem in OPENCODE_ONLY_MODELS:
+            src = SRC / "system-prompt" / f"{stem}.md"
+            agent_src = SRC / "opencode" / "agents" / f"{agent_stem}.md"
+            mega_path = SRC / "fundamentals" / "system-prompt-mega-fragments" / f"{mega}.md"
+            for path in (src, agent_src, mega_path):
+                if not path.is_file():
+                    problems.append(f"{path}: missing")
+            if not src.is_file():
+                continue
+            text = src.read_text(encoding="utf-8")
+            fields = frontmatter_fields(split_frontmatter(text)[0])
+            if str(fields.get("owui_compatible", "")).strip().lower() != "false":
+                problems.append(f"{src}: owui_compatible: false missing")
+            include = f"{{{{include:system-prompt-mega-fragments/{mega}}}}}"
+            if include not in text:
+                problems.append(f"{src}: missing {include}")
+            agent_text = agent_src.read_text(encoding="utf-8") if agent_src.is_file() else ""
+            if include not in agent_text:
+                problems.append(f"{agent_src}: missing {include}")
+            if "Export root: `/veramiko`" not in agent_text:
+                problems.append(f"{agent_src}: missing opencode export root")
+            built = DIST / "opencode" / "agents" / f"{agent_stem}.md"
+            if not built.is_file():
+                problems.append(f"{built}: missing built agent")
+                continue
+            built_fm, built_body = split_frontmatter(built.read_text(encoding="utf-8"))
+            if "{{include:" in built_body:
+                problems.append(f"{built.name}: unexpanded include remains")
+            if "{{opencode_mcp_permissions" in built_fm:
+                problems.append(f"{built.name}: unexpanded permission directive")
+            rules = parse_permissions(built_fm)
+            allows = {a for a, _r, e in rules if e == "allow"}
+            if "brickcad_*" not in allows:
+                problems.append(f"{built.name}: no wildcard allow for brickcad")
+            for forbidden in ("mediawiki-mcp_delete-page", "mediawiki-mcp_undelete-page",
+                              "mediawiki-mcp_move-page", "mediawiki-mcp_protect-page"):
+                if forbidden in allows:
+                    problems.append(f"{built.name}: allows destructive tool {forbidden}")
         self.assertEqual(problems, [], "\n".join(problems))
 
 
