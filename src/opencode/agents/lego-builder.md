@@ -5,8 +5,13 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  # The model package lives in the project directory. Both forms are listed:
+  # {env:HOME} is machine-independent, the absolute path is the server's.
   - action: edit
     resource: "{env:HOME}/repo/lego-set/*"
+    effect: allow
+  - action: edit
+    resource: "/home/rongzhou/repo/lego-set/*"
     effect: allow
   - action: shell
     resource: "sudo *"
