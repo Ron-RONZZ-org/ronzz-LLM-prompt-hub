@@ -193,7 +193,7 @@ InteractiveSvg extension. Build the contract with svg-mcp tools; never hand-buil
   nested inside its hotspot automatically; bullets wrap and the hover/focus CSS (the popup stays
   open while the pointer is over it) is generated.
 - Popup illustrations — upload first, then reference:
-  1. Create the diagram and upload it to Libre Science as a `File:` (`upload-file`, own-work
+  1. Create the diagram and upload it to Libre Science as a `File:` (`mediawiki-mcp_upload-file`, own-work
      facts; the File page keeps `{{#image-facts:}}`).
   2. Reference the wiki File: URL from the figure:
      `add_bubble(..., diagram={href: "/wiki/Special:Redirect/file/<Name>.svg", height: …})`
