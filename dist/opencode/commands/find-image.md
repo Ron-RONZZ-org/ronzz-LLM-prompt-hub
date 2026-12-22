@@ -5,7 +5,7 @@ agent: copilot
 
 ## TASK
 
-Locate CC 4.0 BY-SA-NC (our wiki instance licence) licence-compatible images, upload to Libre Science, and replace `[[!File:]]` placeholders with actual images.
+Locate licence-compatible images for the wiki's default licence (CC BY-NC-SA 4.0), upload to Libre Science, and replace `[[!File:]]` placeholders with actual images.
 
 ## Target page
 
