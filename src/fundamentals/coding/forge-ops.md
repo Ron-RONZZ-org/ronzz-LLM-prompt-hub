@@ -4,6 +4,9 @@
 
 - **Always use file-based bodies** — write the body to a file, then `tea issues create --description "$(cat body.md)"` on Forgejo (tea has no `--description-file` flag), `gh issue create --body-file` on GitHub. Never inline markdown in a shell one-liner.
 - **PR/issue bodies explain first, then detail** — open with a plain-language paragraph for a reader who has not seen the branch: what the change is and does, the feature/problem it addresses, and why it is worth having. Then give the details (`## What changed`), evidence (`## Verification`: tests/CI), and caveats (`## Notes`). Never open with file-by-file internals. Every commit the PR carries must be accounted for — call out incidental or unrelated fixes explicitly, with their commit hash and reason.
+TEMPLATE:
+
+{{templates/PR-template}}
 - **Labels must exist before use** — manage them with `tea labels` (or the web UI).
 - **REST API fallback** (scripting where tea cannot do the job): write the JSON body to a file, then POST it with `curl`. Never inline markdown in a shell one-liner:
   ```bash
