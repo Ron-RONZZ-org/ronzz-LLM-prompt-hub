@@ -211,6 +211,8 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\vec f(x)$: force density
     - do NOT use $n(x)$, etc.
       - use $f_\bot(x)$, etc. to emphasise dimension
+  - for forces/force densities always use $\vec$, and $\| \| for magnitudes
+    - e.g, $\| \vec F \|$, NOT $F$ for magnitude of $\vec F$
 
 - For derivatives, use $\dot{}$, $\ddot{}$, ...
   - in spelt-out form: $\frac{da}{db}$

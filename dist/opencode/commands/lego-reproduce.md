@@ -45,8 +45,9 @@ $ARGUMENTS
      `tools["brickcad"]["seats"](part, onto=[id1, id2], to_all=True)` — e.g. a 3455 arch spanning two 40066
      frames is one of the seats with joints on both — then `tools["brickcad"]["attach"](part, color, onto=[...],
      seat=k)` (same arguments as seats). Never guess a `level=` on another part's top.
-   - A **refused** placement (`error: refused: ... would join nothing - it rests on the smooth top ...` or
-     floats) places nothing: fix it (seat it on a stud with `seats`/`attach`, or lay a studded part under it).
+   - A **refused** placement (`error: refused: ... would join nothing - it rests on the smooth top ...`) places
+     nothing: fix it (seat it on a stud with `seats`/`attach`, or lay a studded part under it). A part that
+     floats or sits off the studs keeps its warning and `check()` reports it loose - fix that too.
      `allow_unjoined=True` is only for a part the user means to lie loose (e.g. a tipper bed); use it sparingly.
    - Verify each stage with `tools["brickcad"]["check"]` (zero collisions, every part joined) and
      `tools["brickcad"]["sturdiness"]`; `tools["brickcad"]["assembly_check"]` for the building order.
