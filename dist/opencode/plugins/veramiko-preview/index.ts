@@ -30,6 +30,7 @@ import {
 } from "node:fs"
 import { homedir } from "node:os"
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path"
+import { deflateRawSync } from "node:zlib"
 
 const PREVIEW_ROOT = "/tmp/veramiko"
 const DATA_DIR = join(homedir(), ".local", "share", "opencode")
@@ -167,6 +168,110 @@ function copyTree(src: string, dst: string) {
 		if (entry.isDirectory()) copyTree(s, d)
 		else if (entry.isFile()) copyFileSync(s, d)
 	}
+}
+
+const CRC_TABLE = (() => {
+	const table = new Uint32Array(256)
+	for (let n = 0; n < 256; n++) {
+		let c = n
+		for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+		table[n] = c >>> 0
+	}
+	return table
+})()
+
+function crc32(buf: Buffer): number {
+	let c = 0xffffffff
+	for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8)
+	return (c ^ 0xffffffff) >>> 0
+}
+
+function dosDateTime(mtimeMs: number): { time: number; date: number } {
+	const d = new Date(mtimeMs)
+	const year = Math.max(1980, d.getFullYear())
+	const date = ((year - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()
+	const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)
+	return { time, date }
+}
+
+/** Pack a directory into a standard ZIP (deflated entries, stored when smaller). */
+function zipDirectory(srcDir: string, zipPath: string) {
+	const entries: { name: string; data: Buffer; mtimeMs: number }[] = []
+	const walk = (dir: string, prefix: string) => {
+		const children = readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
+			a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+		)
+		for (const entry of children) {
+			if (entry.name === ".git" || entry.name === "node_modules") continue
+			const s = join(dir, entry.name)
+			const name = prefix ? `${prefix}/${entry.name}` : entry.name
+			if (entry.isDirectory()) walk(s, name)
+			else if (entry.isFile()) entries.push({ name, data: readFileSync(s), mtimeMs: statSync(s).mtimeMs })
+		}
+	}
+	walk(srcDir, "")
+
+	const parts: Buffer[] = []
+	const central: Buffer[] = []
+	let offset = 0
+	for (const entry of entries) {
+		const nameBytes = Buffer.from(entry.name, "utf-8")
+		const raw = entry.data
+		const deflated = deflateRawSync(raw)
+		const useDeflate = deflated.length < raw.length
+		const body = useDeflate ? deflated : raw
+		const method = useDeflate ? 8 : 0
+		const checksum = crc32(raw)
+		const { time, date } = dosDateTime(entry.mtimeMs)
+
+		const local = Buffer.alloc(30)
+		local.writeUInt32LE(0x04034b50, 0)
+		local.writeUInt16LE(20, 4)
+		local.writeUInt16LE(0x0800, 6)
+		local.writeUInt16LE(method, 8)
+		local.writeUInt16LE(time, 10)
+		local.writeUInt16LE(date, 12)
+		local.writeUInt32LE(checksum, 14)
+		local.writeUInt32LE(body.length, 18)
+		local.writeUInt32LE(raw.length, 22)
+		local.writeUInt16LE(nameBytes.length, 26)
+		local.writeUInt16LE(0, 28)
+		parts.push(local, nameBytes, body)
+
+		const centralHeader = Buffer.alloc(46)
+		centralHeader.writeUInt32LE(0x02014b50, 0)
+		centralHeader.writeUInt16LE(20, 4)
+		centralHeader.writeUInt16LE(20, 6)
+		centralHeader.writeUInt16LE(0x0800, 8)
+		centralHeader.writeUInt16LE(method, 10)
+		centralHeader.writeUInt16LE(time, 12)
+		centralHeader.writeUInt16LE(date, 14)
+		centralHeader.writeUInt32LE(checksum, 16)
+		centralHeader.writeUInt32LE(body.length, 20)
+		centralHeader.writeUInt32LE(raw.length, 24)
+		centralHeader.writeUInt16LE(nameBytes.length, 28)
+		centralHeader.writeUInt16LE(0, 30)
+		centralHeader.writeUInt16LE(0, 32)
+		centralHeader.writeUInt16LE(0, 34)
+		centralHeader.writeUInt16LE(0, 36)
+		centralHeader.writeUInt32LE((0o100644 << 16) >>> 0, 38)
+		centralHeader.writeUInt32LE(offset, 42)
+		central.push(centralHeader, nameBytes)
+
+		offset += local.length + nameBytes.length + body.length
+	}
+
+	const centralBuf = Buffer.concat(central)
+	const end = Buffer.alloc(22)
+	end.writeUInt32LE(0x06054b50, 0)
+	end.writeUInt16LE(0, 4)
+	end.writeUInt16LE(0, 6)
+	end.writeUInt16LE(entries.length, 8)
+	end.writeUInt16LE(entries.length, 10)
+	end.writeUInt32LE(centralBuf.length, 12)
+	end.writeUInt32LE(offset, 16)
+	end.writeUInt16LE(0, 20)
+	writeFileSync(zipPath, Buffer.concat([...parts, centralBuf, end]))
 }
 
 function cleanupOld() {
@@ -351,7 +456,9 @@ export default Plugin.define({
 						path: {
 							type: "string",
 							description:
-								"File or directory to show (under /tmp/veramiko or /veramiko; other paths are copied under /tmp/veramiko/incoming/)",
+								"File to show, or a directory: a directory with an index.html at its root is served as a site, " +
+								"any other directory is zipped automatically and the .zip URL is returned (under /tmp/veramiko or " +
+								"/veramiko; other paths are copied under /tmp/veramiko/incoming/)",
 						},
 						message: { type: "string", description: "Short note shown alongside the preview link" },
 					},
@@ -376,7 +483,19 @@ export default Plugin.define({
 						else copyFileSync(target, dest)
 						rel = relative(rootReal, dest)
 					}
-					const isDir = statSync(join(rootReal, rel)).isDirectory()
+					let served = join(rootReal, rel)
+					let isDir = statSync(served).isDirectory()
+					let zippedFrom: string | undefined
+					// A directory is served as a site only when it has a root index.html;
+					// any other directory is packed as a ZIP so the returned link works.
+					if (isDir && !existsSync(join(served, "index.html"))) {
+						const zipPath = join(dirname(served), basename(served) + ".zip")
+						zipDirectory(served, zipPath)
+						zippedFrom = `/tmp/veramiko/${rel}`
+						rel = relative(rootReal, zipPath)
+						served = zipPath
+						isDir = false
+					}
 					const relDir = isDir ? rel : dirname(rel)
 					const name = isDir ? "" : basename(rel)
 					const expMs = Date.now() + TTL_MS
@@ -387,14 +506,18 @@ export default Plugin.define({
 					const internalUrl = `${INTERNAL_BASE}/raw/${internalDir}${internalDir ? "/" : ""}${
 						isDir ? "" : encodeURIComponent(name)
 					}`
-					const payload = {
+					const payload: Record<string, unknown> = {
 						ok: true,
 						url: publicUrl,
 						internal_url: internalUrl,
-						path: target.startsWith(PREVIEW_ROOT) ? `/tmp/veramiko/${rel}` : target,
+						path: `/tmp/veramiko/${rel}`,
 						expires_at: new Date(expMs).toISOString(),
 						valid_hours: 24,
 						message: input?.message || undefined,
+					}
+					if (zippedFrom) {
+						payload.zipped_from = zippedFrom
+						payload.note = "The directory has no root index.html; it was zipped and the .zip URL is returned."
 					}
 					log("info", `send_to_user session=${session} file=${rel}`)
 					return { content: JSON.stringify(payload, null, 2) }
