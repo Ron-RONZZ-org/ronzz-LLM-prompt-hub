@@ -392,7 +392,7 @@ authoritative.
 
 ### Assets
 
-- Assets must be own work or a CC BY-NC-SA 4.0 -compatible corpus (CC0, CC BY, CC BY-SA or CC BY-NC-SA etc.). Record the corpus, its URL, licence and attribution; keep any ShareAlike.
+- Assets must be own work or from a licence-compatible corpus (public domain, CC0, CC BY, CC BY-NC or CC BY-NC-SA). Record the corpus, its URL, licence and attribution; keep any ShareAlike. ShareAlike licences incompatible with the wiki's licence (e.g. CC BY-SA) are not compatible.
 
 0. If the figure needs a real image(a photograph, map, portrait, painting): upload it to the wiki as a `File:` and reference the wiki URL. Direct embedding of images from other URLs are not allowed for security reasons.
 1. Author the complete HTML document per ANIMATION PAGE.

@@ -1,0 +1,76 @@
+---
+description: Rebuild a physical LEGO model from reference photos with the brickcad reference & reproduction pipeline
+agent: lego-builder
+---
+
+# Rebuilding a physical model from photos
+
+Use this pipeline whenever the user gives a photo (or photos) of a real LEGO build to reproduce digitally —
+the parts photo and the build photo as separate views, plus any detail/other-angle photo. Work in
+`~/repo/lego-set`; reference state is saved under `references/<name>/`. Do not skip steps or design a free
+interpretation: a faithful rebuild uses only the parts, colours and counts visible in the photos.
+
+$ARGUMENTS
+
+## Pipeline (call the tools in this order)
+
+1. **Prepare the photos** — `{{tool:brickcad:reference_add}}(path="<photo>", name="<ref>", view="front")`
+   (also e.g. `view="parts"`, `view="side"`). It removes the background, crops to the model and returns
+   `clean.png`, `mask.png` and metadata. Inspect the cleaned image (view/read the returned path) before going on.
+   - Skewed/flat elevation: pass `rectify=[[x,y],[x,y],[x,y],[x,y]]` (four corners normalised 0..1 of the
+     clean image, order top-left, top-right, bottom-right, bottom-left) to make it orthographic.
+   - Details: `{{tool:brickcad:reference_crop}}(name="<ref>", view="front", box=[x0,y0,x1,y1], zoom=2)`
+     (box normalised 0..1; reply gives the box in studs/plates when calibrated).
+2. **Identify the parts and colours** — `{{tool:brickcad:parts_search}}` / `{{tool:brickcad:part_info}}` for
+   every distinct part (confirm connector data and size), `{{tool:brickcad:colours}}(part=...)` for the colours
+   it was made in, `{{tool:brickcad:reference_colours}}(name="<ref>", view="front", k=8)` for the photo palette.
+   `{{tool:brickcad:reference_grid}}` needs a calibration first.
+3. **Write the target inventory** — `{{tool:brickcad:reference_inventory}}(name="<ref>",
+   add=[{"part": "40066", "color": "Tan", "count": 6, "evidence": "build photo: six arch frames"}, ...])`.
+   Only parts listed here belong in the model. The reply shows target vs currently placed (`missing`, `extras`).
+4. **Measure and calibrate** — `{{tool:brickcad:reference_calibrate}}(name="<ref>", view="front",
+   points=[[x1,y1],[x2,y2]], stud_distance=N, unit="stud")` using two points on the cleaned image (normalised
+   0..1) a known number of studs apart (or plates/bricks; or `px_per_stud=`). Then
+   `{{tool:brickcad:reference_grid}}(name="<ref>", view="front")` draws the stud/plate grid; read it to get
+   exact cells and levels instead of guessing. Record the overall dimensions (reply: `width_studs`,
+   `height_plates`).
+5. **Start the guided reproduction** — `{{tool:brickcad:reproduce_start}}(name="<ref>")`, then loop with
+   `{{tool:brickcad:reproduce_status}}(name="<ref>")` and `{{tool:brickcad:reproduce_next}}(name="<ref>")`:
+   the status gives stages (inventory → measure → build → verify), inventory diff, model health and the next
+   recommended calls. Work the recommendations one at a time; re-read status after each stage.
+6. **Build with the one-step tools** (progressive, bottom-up):
+   - New model: `{{tool:brickcad:new_model}}`, then `{{tool:brickcad:place_on_grid}}` /
+     `{{tool:brickcad:place_many}}` for stud-grid parts: `cell=[i, k]`, `level=L` read from the grid.
+     Place the repeated large parts first (e.g. the 40066 frames), then their courses.
+   - Bridging/connecting pieces: before placing a piece that sits on or links existing parts, call
+     `{{tool:brickcad:seats}}(part, onto=[id1, id2], to_all=True)` — e.g. a 3455 arch spanning two 40066
+     frames is one of the seats with joints on both — then `{{tool:brickcad:attach}}(part, color, onto=[...],
+     seat=k)` (same arguments as seats). Never guess a `level=` on another part's top.
+   - A **refused** placement (`error: refused: ... would join nothing - it rests on the smooth top ...` or
+     floats) places nothing: fix it (seat it on a stud with `seats`/`attach`, or lay a studded part under it).
+     `allow_unjoined=True` is only for a part the user means to lie loose (e.g. a tipper bed); use it sparingly.
+   - Verify each stage with `{{tool:brickcad:check}}` (zero collisions, every part joined) and
+     `{{tool:brickcad:sturdiness}}`; `{{tool:brickcad:assembly_check}}` for the building order.
+7. **Compare against the photo** — `{{tool:brickcad:reference_verify}}(name="<ref>", view="front",
+   min_iou=0.55)` (or `{{tool:brickcad:reproduce_verify}}(name="<ref>")`, which also runs `check` and
+   `assembly_check`). It renders the model orthographically, normalises both silhouettes to their content
+   boxes and returns `silhouette_iou`, `colour_mae`, `aspect_diff` and a side-by-side/overlay image path.
+   Inspect the image and fix what differs (missing/extra parts, proportions, silhouette); repeat until the
+   comparison passes. The overlay shows red = reference only, blue = model only, green = both.
+8. **Close** — `{{tool:brickcad:reproduce_finish}}(name="<ref>")` requires the inventory fully placed (no
+   missing, no unlisted extras), the model check ok and a passed comparison; otherwise it returns the issues.
+   If the user accepts remaining deviations, call it with `accept_deviations="<reason>"`. It writes
+   `references/<ref>/report.md`.
+9. **Package and publish** — save the model (`{{tool:brickcad:save_model}}`), build instructions / BOM /
+   renders as usual. When publishing, pass the wiki's default licence, **`license="Q613"`**
+   (CC BY-NC-SA 4.0) to `{{tool:mediawiki-mcp:lego-publish}}` / `{{tool:mediawiki-mcp:lego-manual-update}}`
+   — never CC BY-SA 4.0 (`Q320`). Show the renders/package first and publish only after the user approves.
+
+## Rules
+
+- Every part in the BOM must be visible in the photos (or the parts photo); do not invent scenery or extra
+  decorations. If a part is ambiguous, crop and inspect it before deciding.
+- Read every tool reply: `errors`, `missing`, `extras`, `joined_to_nothing`, `verdict.ok`; act on them.
+- Reference state and processed images live under `references/<ref>/` in `~/repo/lego-set`; keep them for the
+  report and later continuation.
+- To show the model to the user, call `{{tool:brickcad:open_studio}}` and give them the URL it returns.

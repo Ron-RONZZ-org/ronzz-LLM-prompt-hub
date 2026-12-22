@@ -947,7 +947,7 @@ Upload only after the user validates the figure and `tools["svg-mcp"]["audit_doc
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")` returns the label → Q-id map;
    `tools["mediawiki-mcp"]["wikibase-search-entities"]` is the fallback. Never invent a Q-id.
-   Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
+   Figures we created from scratch carry the wiki's default licence (`Q613`, CC BY-NC-SA 4.0). Figures adapted from works of others keep the source's licence terms where required (e.g. ShareAlike); otherwise they also carry the wiki's default licence (`Q613`). Resolve any licence label to its Q-id from the wiki's licence vocabulary rather than guessing.
 
 6. **Upload.** `tools["mediawiki-mcp"]["upload-file"](filepath="<export root>/<kebab-case>.svg", title="File:<Kebab-case>.svg",
    text=<File page text>, license="Q613", authorEntity="Q147", description=…)`.
