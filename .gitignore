@@ -9,6 +9,7 @@ bun.lock
 # opencode v2 per-machine runtime state in the live config dir
 dist/opencode/cli.json
 dist/opencode/service.json
+dist/opencode/opencode-notifier-state.json
 
 # Python bytecode
 __pycache__/

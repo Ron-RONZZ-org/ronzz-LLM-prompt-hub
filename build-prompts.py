@@ -70,6 +70,8 @@ CONFIG_RUNTIME_ENTRIES = {
     "cli.json",
     # v2 managed-service state (password) written into the config dir at runtime
     "service.json",
+    # v2 notifier per-machine turn state written into the config dir at runtime
+    "opencode-notifier-state.json",
 }
 
 # {{include:path/without/extension}} — expanded
