@@ -342,6 +342,15 @@ TEMPLATE:
 - **Issue relationships (blocked-by, sub-issues)**: use the web UI, or the REST API endpoint `POST /api/v1/repos/{owner}/{repo}/issues/{index}/dependencies` with `{"depends_on": [<issue-index>]}` in the body (confirm the exact shape in the Forgejo API docs).
 - **Forgejo has no CI runner** — CI runs on the GitHub mirror via GitHub Actions; use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).
 
+- **Multiple PRs per repository are allowed.**
+- **Large, self-contained issue/feature → its own dedicated PR**
+- **Small fixes → batch them into one PR.** Typos, tiny bugs, lint/cleanup and trivial follow-ups belong in a single grouped PR; do not open a PR for every few-line change.
+- Link the PR to relevant issues
+- When you have finished a PR, push it to trigger CI, then continue onto the next PR.
+
+- **Poll PR CI in the background** — always call the shell tool with `background: true` when polling or watching PR CI status (e.g. `gh run watch`, `gh pr checks --watch`, CI status loops). Never block the session with foreground polling.
+- **Work on the next PR while CI runs**: do not wait idly.
+
 #### GitHub mirror (`gh`)
 
 `gh` is used **only** for the GitHub mirror of a Forgejo project — GitHub Actions and external contributions. `tea` cannot talk to GitHub and `gh` cannot talk to Forgejo, so the two never substitute for each other. Forgejo issues/PRs stay on `tea` (see above).

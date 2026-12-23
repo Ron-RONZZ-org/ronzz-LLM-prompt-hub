@@ -1,0 +1,5 @@
+- **Multiple PRs per repository are allowed.**
+- **Large, self-contained issue/feature → its own dedicated PR**
+- **Small fixes → batch them into one PR.** Typos, tiny bugs, lint/cleanup and trivial follow-ups belong in a single grouped PR; do not open a PR for every few-line change.
+- Link the PR to relevant issues
+- When you have finished a PR, push it to trigger CI, then continue onto the next PR.
