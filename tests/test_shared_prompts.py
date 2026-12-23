@@ -194,6 +194,9 @@ class SharedPrompts(unittest.TestCase):
                 problems.append(f"{path.name}: shared prompt body missing")
             if "send_to_user" not in body:
                 problems.append(f"{path.name}: preview workflow missing send_to_user")
+            for required in ("Revision number", "revision_note", "revision_type", "force: true", "verbatim"):
+                if required not in body:
+                    problems.append(f"{path.name}: preview workflow missing {required}")
             for forbidden in (
                 "## Subagent protocol",
                 "## Attached files — read them, do not assume",
