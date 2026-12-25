@@ -74,6 +74,10 @@ Most laws of nature are stated as rules about how quantities change, so differen
 - always begin discussion with abstract general-case definitions
 - then provide concrete examples
 
+### For important formulae worth emphasising (e.g, mathematical expression well known laws like $E=\gammamc^2$)
+
+{{include:writing/standard-katex-formula-requirements}}
+
 ### Good examples to imitate
 
 - https://librescience.org/wiki/Ring_(mathematical_concept)
