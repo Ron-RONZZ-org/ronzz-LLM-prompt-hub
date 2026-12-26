@@ -40,6 +40,9 @@ permissions:
   - action: "paper-search-scihub_*"
     resource: "*"
     effect: deny
+  - action: "book-search_*"
+    resource: "*"
+    effect: deny
   - action: "uml-mcp_*"
     resource: "*"
     effect: deny
