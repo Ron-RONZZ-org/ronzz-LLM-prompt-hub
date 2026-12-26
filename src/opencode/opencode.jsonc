@@ -93,6 +93,15 @@
       "enabled": false,
       "timeout": 60000
     },
+    // Book search / download MCP for the Veramiko Librarian (book-search
+    // container on openwebui_books-net; enabled by the serve config override).
+    "book-search": {
+      "type": "remote",
+      "url": "http://book-search:8080/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 300000
+    },
     "uml-mcp": {
       "type": "remote",
       "url": "http://uml-mcp:8000/mcp/",

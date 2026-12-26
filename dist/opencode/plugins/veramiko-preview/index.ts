@@ -31,10 +31,22 @@ import {
 import { homedir } from "node:os"
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path"
 import { deflateRawSync } from "node:zlib"
+import {
+	emptyState,
+	findSimilarTitle,
+	latestRows,
+	nextRevision,
+	normalizeTitle,
+	renderPreviewTable,
+	type PreviewState,
+	type PreviewRow,
+} from "./revisions.ts"
 
 const PREVIEW_ROOT = "/tmp/veramiko"
 const DATA_DIR = join(homedir(), ".local", "share", "opencode")
 const SECRET_FILE = join(DATA_DIR, "veramiko-preview-secret")
+const STATE_DIR = join(DATA_DIR, "veramiko-preview-state")
+const STATE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 const PREVIEW_PORT = Number(process.env.VERAMIKO_PREVIEW_PORT || 4097)
 const PUBLIC_BASE = (process.env.VERAMIKO_PREVIEW_PUBLIC_URL || "https://tmp.ronzz.org").replace(/\/+$/, "")
 const INTERNAL_BASE = (
@@ -275,8 +287,18 @@ function zipDirectory(srcDir: string, zipPath: string) {
 }
 
 function cleanupOld() {
-	if (!existsSync(PREVIEW_ROOT)) return
 	const now = Date.now()
+	if (existsSync(STATE_DIR)) {
+		for (const name of readdirSync(STATE_DIR)) {
+			const file = join(STATE_DIR, name)
+			try {
+				if (now - statSync(file).mtimeMs > STATE_TTL_MS) unlinkSync(file)
+			} catch (e) {
+				log("warn", `state cleanup failed file=${file}: ${String(e)}`)
+			}
+		}
+	}
+	if (!existsSync(PREVIEW_ROOT)) return
 	const walk = (dir: string) => {
 		let entries
 		try {
@@ -310,9 +332,63 @@ function mimeFor(file: string): string {
 	return MIME[extname(file).toLowerCase()] || "application/octet-stream"
 }
 
-function sessionIDOf(context: unknown): string {
+function rawSessionIDOf(context: unknown): string {
 	const value = (context as { sessionID?: unknown } | undefined)?.sessionID
-	return typeof value === "string" && value ? safeSegment(value) : "default"
+	return typeof value === "string" && value ? value : "default"
+}
+
+function sessionIDOf(context: unknown): string {
+	return safeSegment(rawSessionIDOf(context))
+}
+
+function stateFile(sessionID: string): string {
+	return join(STATE_DIR, safeSegment(sessionID) + ".json")
+}
+
+function loadState(sessionID: string): PreviewState {
+	const file = stateFile(sessionID)
+	if (!existsSync(file)) return emptyState()
+	try {
+		const parsed = JSON.parse(readFileSync(file, "utf-8")) as Partial<PreviewState>
+		if (!parsed || typeof parsed !== "object" || !parsed.titles || typeof parsed.titles !== "object") {
+			throw new Error("invalid state shape")
+		}
+		return {
+			titles: parsed.titles,
+			nextOrder: typeof parsed.nextOrder === "number" ? parsed.nextOrder : Object.keys(parsed.titles).length,
+		}
+	} catch (e) {
+		log("warn", `state read failed session=${sessionID}: ${String(e)}`)
+		return emptyState()
+	}
+}
+
+function saveState(sessionID: string, state: PreviewState) {
+	mkdirSync(STATE_DIR, { recursive: true })
+	writeFileSync(stateFile(sessionID), JSON.stringify(state, null, 2) + "\n")
+}
+
+/** Preview titles are tracked on the top-level session so subagent previews join the parent table. */
+async function rootSessionOf(ctx: any, sessionID: string): Promise<string> {
+	if (!sessionID || sessionID === "default") return "default"
+	let current = sessionID
+	const seen = new Set<string>()
+	for (let depth = 0; depth < 10; depth++) {
+		if (seen.has(current)) break
+		seen.add(current)
+		try {
+			const info = await ctx.session.get({ sessionID: current })
+			const parent = (info as { parentID?: unknown } | undefined)?.parentID
+			if (typeof parent === "string" && parent) {
+				current = parent
+				continue
+			}
+		} catch (e) {
+			log("warn", `root session lookup failed session=${current}: ${String(e)}`)
+		}
+		break
+	}
+	return current
 }
 
 export default Plugin.define({
@@ -447,28 +523,95 @@ export default Plugin.define({
 			editor.add({
 				name: "send_to_user",
 				description:
-					"Persist a draft deliverable under /tmp/veramiko and return a temporary signed public preview URL " +
-					"(https://tmp.ronzz.org, valid 24 h) plus an internal URL for Playwright. Use after programmatic " +
-					"validation and before publishing to Libre Science; wait for the user to validate the preview.",
+					"Show the user a preview of a finished draft artifact (rendered image, HTML page, document, table, or a " +
+					"small zip of a preview package) after programmatic validation. The plugin persists it under /tmp/veramiko, " +
+					"serves it on a temporary signed preview link (https://tmp.ronzz.org/..., valid 24 h) and returns the " +
+					"Title | URL | Revision number | Revision note markdown table (latest revision per title). End your final " +
+					"reply with that table verbatim and do not re-describe it elsewhere. Give each deliverable a short stable " +
+					"title; later revisions of an existing title need force: true (revision_type defaults to minor). Never pass " +
+					"source repositories or working trees: never ~/repo, a project root, or a path containing .git, " +
+					"node_modules, or credentials.",
 				input: {
 					type: "object",
 					properties: {
 						path: {
 							type: "string",
 							description:
-								"File to show, or a directory: a directory with an index.html at its root is served as a site, " +
-								"any other directory is zipped automatically and the .zip URL is returned (under /tmp/veramiko or " +
-								"/veramiko; other paths are copied under /tmp/veramiko/incoming/)",
+								"Preview artifact to show, or a small directory: a directory with an index.html at its root is served " +
+								"as a site, any other directory is zipped automatically (under /tmp/veramiko or /veramiko; other " +
+								"paths are copied under /tmp/veramiko/incoming/)",
 						},
-						message: { type: "string", description: "Short note shown alongside the preview link" },
+						title: {
+							type: "string",
+							description: "Short, stable human-readable name of the deliverable (reuse it for revisions)",
+						},
+						revision_note: {
+							type: "string",
+							description: "Concise note: what this version is, or what changed since the previous revision",
+						},
+						revision_type: {
+							type: "string",
+							enum: ["major", "minor"],
+							description:
+								"Revision kind on updates: major for a substantial redesign, minor for a small fix (default minor). " +
+								"Ignored on the first send.",
+						},
+						force: {
+							type: "boolean",
+							description:
+								"Required to send a newer revision under an existing title; replaces the tracked path and " +
+								"continues the revision chain",
+						},
+						message: {
+							type: "string",
+							description: "Deprecated alias for revision_note",
+						},
 					},
-					required: ["path"],
+					required: ["path", "title"],
 					additionalProperties: false,
 				},
 				options: { codemode: false },
 				execute: async (input: any, context: any) => {
-					const target = resolvePreviewInput(String(input?.path || ""))
-					const session = sessionIDOf(context)
+					const rawPath = String(input?.path || "").trim()
+					if (!rawPath) throw new Error("send_to_user: path is required")
+					const title = String(input?.title || "").trim()
+					if (!title) throw new Error("send_to_user: title is required — use a short, stable deliverable name")
+					const revisionNote = String(input?.revision_note ?? input?.message ?? "").trim()
+					if (!revisionNote) throw new Error("send_to_user: revision_note is required — describe this version or what changed")
+					const revisionType =
+						input?.revision_type === undefined || input?.revision_type === null
+							? undefined
+							: String(input.revision_type)
+					if (revisionType !== undefined && revisionType !== "major" && revisionType !== "minor") {
+						throw new Error('send_to_user: revision_type must be "major" or "minor"')
+					}
+
+					const rawSession = rawSessionIDOf(context)
+					const session = safeSegment(rawSession)
+					const rootSession = await rootSessionOf(ctx, rawSession)
+					const state = loadState(rootSession)
+					const key = normalizeTitle(title)
+					const existing = state.titles[key]
+					if (existing && !input?.force) {
+						throw new Error(
+							`send_to_user: title "${title}" is already tracked for ${existing.latest.path} (revision ${existing.latest.revision}). ` +
+								"If this is a newer revision of the same file, pass force: true (replaces the tracked path and continues " +
+								"the revision chain) or choose a different title.",
+						)
+					}
+					if (!existing) {
+						const similar = findSimilarTitle(title, Object.values(state.titles))
+						if (similar) {
+							throw new Error(
+								`send_to_user: title "${title}" is similar to existing title "${similar.title}" (revision ${similar.latest.revision}). ` +
+									`If this is the same deliverable, call send_to_user with title="${similar.title}" with force: true. ` +
+									"Elsewise choose a different title to avoid confusion.",
+							)
+						}
+					}
+					const revision = nextRevision(existing, revisionType)
+
+					const target = resolvePreviewInput(rawPath)
 					// Prefer the caller's session directory when the file is elsewhere in the preview root.
 					const rootReal = realpathSync(PREVIEW_ROOT)
 					let rel = relative(rootReal, target)
@@ -485,13 +628,11 @@ export default Plugin.define({
 					}
 					let served = join(rootReal, rel)
 					let isDir = statSync(served).isDirectory()
-					let zippedFrom: string | undefined
 					// A directory is served as a site only when it has a root index.html;
-					// any other directory is packed as a ZIP so the returned link works.
+					// any other directory is packed as a ZIP so the preview link works.
 					if (isDir && !existsSync(join(served, "index.html"))) {
 						const zipPath = join(dirname(served), basename(served) + ".zip")
 						zipDirectory(served, zipPath)
-						zippedFrom = `/tmp/veramiko/${rel}`
 						rel = relative(rootReal, zipPath)
 						served = zipPath
 						isDir = false
@@ -506,21 +647,27 @@ export default Plugin.define({
 					const internalUrl = `${INTERNAL_BASE}/raw/${internalDir}${internalDir ? "/" : ""}${
 						isDir ? "" : encodeURIComponent(name)
 					}`
-					const payload: Record<string, unknown> = {
-						ok: true,
+					const row: PreviewRow = {
+						title,
 						url: publicUrl,
-						internal_url: internalUrl,
+						revision: revision.revision,
+						revisionNote,
 						path: `/tmp/veramiko/${rel}`,
-						expires_at: new Date(expMs).toISOString(),
-						valid_hours: 24,
-						message: input?.message || undefined,
+						time: new Date().toISOString(),
 					}
-					if (zippedFrom) {
-						payload.zipped_from = zippedFrom
-						payload.note = "The directory has no root index.html; it was zipped and the .zip URL is returned."
+					state.titles[key] = {
+						title,
+						major: revision.major,
+						minor: revision.minor,
+						order: existing?.order ?? state.nextOrder++,
+						latest: row,
 					}
-					log("info", `send_to_user session=${session} file=${rel}`)
-					return { content: JSON.stringify(payload, null, 2) }
+					saveState(rootSession, state)
+					log(
+						"info",
+						`send_to_user session=${rootSession} title="${title}" revision=${revision.revision} file=${rel} internal=${internalUrl}`,
+					)
+					return { content: renderPreviewTable(latestRows(state)) }
 				},
 			})
 		})

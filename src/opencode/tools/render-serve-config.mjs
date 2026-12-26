@@ -61,6 +61,10 @@ const sharedMcp = {
     url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
     timeout: 60000,
   },
+  "book-search": {
+    url: process.env.BOOK_SEARCH_MCP_URL || "http://book-search:8080/mcp",
+    timeout: 300000,
+  },
   "uml-mcp": {
     url: process.env.UML_MCP_URL || "http://uml-mcp:8000/mcp/",
     timeout: 30000,

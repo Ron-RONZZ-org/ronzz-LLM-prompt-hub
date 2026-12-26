@@ -1,1 +1,1 @@
-Figures we created by scratch carry CC BY-NC-SA 4.0 (`Q613`), figures adapted from works of others inherit their licence terms if required (e.g., CC SA), elsewise also CC BY-NC-SA 4.0 (`Q613`).
+Figures we created from scratch carry the wiki's default licence (`Q613`, CC BY-NC-SA 4.0). Figures adapted from works of others keep the source's licence terms where required (e.g. ShareAlike); otherwise they also carry the wiki's default licence (`Q613`). Resolve any licence label to its Q-id from the wiki's licence vocabulary rather than guessing.

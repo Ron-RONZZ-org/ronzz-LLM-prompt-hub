@@ -325,6 +325,27 @@ Installation is the user's job — never install it yourself.
 
 - **Always use file-based bodies** — write the body to a file, then `tea issues create --description "$(cat body.md)"` on Forgejo (tea has no `--description-file` flag), `gh issue create --body-file` on GitHub. Never inline markdown in a shell one-liner.
 - **PR/issue bodies explain first, then detail** — open with a plain-language paragraph for a reader who has not seen the branch: what the change is and does, the feature/problem it addresses, and why it is worth having. Then give the details (`## What changed`), evidence (`## Verification`: tests/CI), and caveats (`## Notes`). Never open with file-by-file internals. Every commit the PR carries must be accounted for — call out incidental or unrelated fixes explicitly, with their commit hash and reason.
+TEMPLATE:
+
+```wikitext
+Added ...
+
+With this, ...
+
+{make a case the PR is useful!}
+
+## What changed
+
+{changes per commit}
+
+## Testing
+
+{testing results}
+
+## Notes
+
+```
+
 - **Labels must exist before use** — manage them with `tea labels` (or the web UI).
 - **REST API fallback** (scripting where tea cannot do the job): write the JSON body to a file, then POST it with `curl`. Never inline markdown in a shell one-liner:
 
@@ -338,6 +359,15 @@ Installation is the user's job — never install it yourself.
   ```
 - **Issue relationships (blocked-by, sub-issues)**: use the web UI, or the REST API endpoint `POST /api/v1/repos/{owner}/{repo}/issues/{index}/dependencies` with `{"depends_on": [<issue-index>]}` in the body (confirm the exact shape in the Forgejo API docs).
 - **Forgejo has no CI runner** — CI runs on the GitHub mirror via GitHub Actions; use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).
+
+- **Multiple PRs per repository are allowed.**
+- **Large, self-contained issue/feature → its own dedicated PR**
+- **Small fixes → batch them into one PR.** Typos, tiny bugs, lint/cleanup and trivial follow-ups belong in a single grouped PR; do not open a PR for every few-line change.
+- Link the PR to relevant issues
+- When you have finished a PR, push it to trigger CI, then continue onto the next PR.
+
+- **Poll PR CI in the background** — always call the shell tool with `background: true` when polling or watching PR CI status (e.g. `gh run watch`, `gh pr checks --watch`, CI status loops). Never block the session with foreground polling.
+- **Work on the next PR while CI runs**: do not wait idly.
 
 #### GitHub mirror (`gh`)
 
@@ -445,6 +475,7 @@ offer to deploy to production server when CI all green. Reminder: ASK for user a
 - Define custom error classes in one centralised location (see existing module if already defined)
 - **Fatal errors** — always raise with a specific error type and clear message; never use generic exceptions or swallow silently.
 - **Non-fatal errors** — never swallow silently (`except: pass` is forbidden). Log at WARNING level with diagnostic context so failures are observable without crashing.
+- **Never silently drop extraneous arguments.** A function, CLI parser, or config loader that receives extra/unknown arguments (`**kwargs`, unknown flags, unmatched keys) must not discard them quietly. If the extra argument is an error, raise a specific error; if tolerating it is intentional, log at WARNING with the ignored argument names and caller context.
 - Examples:
 
   ```
@@ -464,6 +495,21 @@ offer to deploy to production server when CI all green. Reminder: ASK for user a
   # GOOD — non-fatal, logged with context
   except TimeoutError:
       log.warning("request to %s timed out after %ds", url, timeout)
+  ```
+  ```
+  # BAD — unknown kwargs dropped silently
+  def handler(name, **kwargs):
+      return process(name)
+
+  # GOOD — non-fatal, warned with context
+  def handler(name, **kwargs):
+      if kwargs:
+          log.warning("handler %s ignoring unknown arguments: %s", name, sorted(kwargs))
+      return process(name)
+
+  # GOOD — fatal, specific
+  def configure(unknown_option):
+      raise ConfigurationError(f"unrecognized option: {unknown_option}")
   ```
 
 ### Troubleshooting

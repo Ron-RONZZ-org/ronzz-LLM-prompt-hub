@@ -1,0 +1,2 @@
+- **Poll PR CI in the background** — always call the shell tool with `background: true` when polling or watching PR CI status (e.g. `gh run watch`, `gh pr checks --watch`, CI status loops). Never block the session with foreground polling.
+- **Work on the next PR while CI runs**: do not wait idly.

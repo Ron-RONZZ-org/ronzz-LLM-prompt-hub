@@ -4,6 +4,9 @@ The download tools write PDFs under `/downloads`, a directory this server
 shares read-only with the wiki writer. A returned `/downloads/...` path is an
 allowed upload path; any other returned string is an error message.
 
+A book's PDF/EPUB is fetched with the book-search `download` tool, not these
+paper tools — see BOOK SEARCH.
+
 1. Prefer an open copy. `{{tool:paper-search-scihub:download_with_fallback}}` tries, in order: the source's
    own download, open repositories (OpenAIRE/CORE/Europe PMC/PMC), then
    Unpaywall. Only after those fail does it try Sci-Hub.

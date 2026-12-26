@@ -10,7 +10,8 @@ resolves; it does not replace that search.
    counts matter, and `google_scholar` only as a fallback (it is frequently
    rate-limited).
 2. For a known DOI or ISBN, call `{{tool:paper-search-scihub:get_crossref_paper_by_doi}}` or
-   `{{tool:paper-search-scihub:search_unpaywall}}` instead of searching. Use `{{tool:paper-search-scihub:get_citing_papers}}` /
+   `{{tool:paper-search-scihub:search_unpaywall}}` instead of searching. A book
+   (ISBN, publisher, edition) goes through the book-search tools — see BOOK SEARCH. Use `{{tool:paper-search-scihub:get_citing_papers}}` /
    `{{tool:paper-search-scihub:get_referenced_papers}}` only when the user asks about citations.
 3. Show the top candidates as a table (title, authors, year, venue, DOI,
    source, OA status) and ask the user which work they mean when several

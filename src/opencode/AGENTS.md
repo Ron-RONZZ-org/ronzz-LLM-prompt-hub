@@ -127,6 +127,10 @@ Rationale: why this decision was made (if applicable).
 ### Forge operations
 {{include:forge-posture}} {{include:coding/forge-ops}}
 
+{{include:coding/pr-policy}}
+
+{{include:opencode/parallel-prs}}
+
 {{include:coding/github-cli}}
 
 ### Interacting with External APIs
