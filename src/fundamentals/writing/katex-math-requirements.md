@@ -25,7 +25,7 @@ $$\Phi(\mathbf r)
 =-G\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}d^3r'$$
 ```
 
-- Use $\vec u$ for vectors ($\hat$ for unit vectors) and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
+- Use $\vec u$ for vectors ($\hat x, \hat y, \hat z, \hat n$ ... for unit vectors) and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
 
 - Use ${}$
 
