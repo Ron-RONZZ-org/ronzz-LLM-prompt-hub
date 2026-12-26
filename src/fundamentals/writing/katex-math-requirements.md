@@ -186,6 +186,8 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\mathrm{h}$: height
   - $\mathrm{r},\mathrm{d}$: radius/diameter
   - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
+  - $\mathrm{A}$: area
+  - $\mathrm{V}$: volume
 
 - For physical quantities, use
   - $p$: pressure
