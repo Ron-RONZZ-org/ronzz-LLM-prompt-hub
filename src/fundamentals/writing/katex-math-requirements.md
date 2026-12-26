@@ -214,6 +214,7 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 |Concept|Name|Remarks|
 |:---:|:---:|:---:|
 |Linear elasticity modulus $E$ (also commonly referred to as Young's modulus) | [[Euler-Riccati-Young modulus]] | |
+| Poisson ratio | [[Poisson ratio]] ||
 |Pressure| [[pressure]] | |
 |Volume| [[volume]] | |
 |(some known constant/parameter) | (Non possessive form name, e.g, [[Hubble parameter]], [[Boltzmann constant]], etc.)| |
