@@ -193,6 +193,8 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\mathrm{T}$: system
      - avoid $S$, which is used for solid
 
+- For infinitesimal elements, use $d$ in regular font.
+  - $d\mathrm{A}$: infinitesimal area element (NOT $\mathrm{dA}$
 - For physical quantities, use
   - $p$: pressure
   - $\vec v$: velocity, velocity field
