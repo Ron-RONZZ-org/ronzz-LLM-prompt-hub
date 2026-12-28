@@ -186,11 +186,17 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\mathrm{h}$: height
   - $\mathrm{r},\mathrm{d}$: radius/diameter
   - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
-  - $\mathrm{A}$: area
+  - $\mathrm{A}$: area/surface
+    - avoid $S$, which is used for solid
   - $\mathrm{V}$: volume
+  - $\mathrm{S}$: solid
+  - $\mathrm{T}$: system
+     - avoid $S$, which is used for solid
 
 - For physical quantities, use
   - $p$: pressure
+  - $\vec v$: velocity, velocity field
+    - avoid $\vec u$ unless $\vec v$ is taken
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
   - $\vec F$: force vector (including engineering loads of all kind)
