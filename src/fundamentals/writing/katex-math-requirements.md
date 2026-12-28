@@ -187,6 +187,7 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\mathrm{r},\mathrm{d}$: radius/diameter
   - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
   - $\mathrm{A}$: area/surface
+    - $\vec{\mathrm{A}}$ vector area
     - avoid $S$, which is used for solid
   - $\mathrm{V}$: volume
   - $\mathrm{S}$: solid
