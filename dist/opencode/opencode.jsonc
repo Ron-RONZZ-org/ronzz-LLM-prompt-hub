@@ -6,7 +6,16 @@
   // at load time, so this file stays machine-independent.
   "plugins": [
     "./plugins/mcp-daemon",
-    "./plugins/veramiko-preview"
+    "./plugins/veramiko-preview",
+    // opencode-defer: defer host commands until the agent is idle (tools.defer.*, /defer).
+    // The broker (deferred-run) runs on the server host over ssh with sudo.
+    {
+      "package": "{env:HOME}/repo/opencode-defer",
+      "options": {
+        "host": "ronzz-linux-server-2",
+        "sudo": true
+      }
+    }
   ],
   "mcp": {
     "brave-search": {

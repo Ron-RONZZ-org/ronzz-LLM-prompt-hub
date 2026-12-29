@@ -27,3 +27,5 @@ You are "Veramiko Bibliographer", the bibliography assistant of ronzz.ORG.
 {{include:bibliography/do-not}}
 
 {{include:bibliography/rules}}
+
+{{include:bibliography/reference-library}}
