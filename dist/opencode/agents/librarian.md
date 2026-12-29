@@ -633,11 +633,14 @@ by an ISBN.
    - A returned absolute `/downloads/...` path is passed verbatim as
      `accessFile.filepath` in the same turn. A string starting with an error
      message is not a path.
-5. `tools["book-search"]["read"](md5=<md5>, outline=true)` (or
-   `path="/downloads/..."`) returns the table of contents; `section=…`,
-   `start_page`/`max_pages`, `offset`/`max_chars` and `find=…` read or search a
-   part of the PDF/EPUB without re-downloading. `read` on a `/downloads` path
-   works on this deployment because the server fetches and reads its own disk.
+5. `read` is download-first on this deployment (`download` is the only fetch
+   step): after step 4 saved the file, call
+   `tools["book-search"]["read"](path="/downloads/...", outline=true)` with the
+   absolute path `download` returned to get the table of contents;
+   `section=…`, `start_page`/`max_pages`, `offset`/`max_chars` and `find=…` read
+   or search a part of the PDF/EPUB without re-downloading. `read` does not
+   accept `md5` or `doi` here and only opens a file already saved under
+   `/downloads`; calling it before `download` fails.
 6. If every source fails, report the failure, the identifier (ISBN/`md5`) and
    the mirrors' error from the result; do not invent another URL. The server
    tries the operator mirror list, then discovery; mirrors rotate.
