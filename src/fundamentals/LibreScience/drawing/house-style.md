@@ -1,4 +1,4 @@
-### HOUSE STYLE — the figure style every model shares
+### HOUSE STYLE
 
 - **Ground.** Standalone illustrations, animated figures and interactive figures are
   light-on-dark. With svg-mcp: `{{tool:svg-mcp:load_theme}}(document_id, name="house", variant="dark")` then
@@ -62,3 +62,11 @@ order), `house-axis`, `house-gridline`, `house-reference`, `house-ground` and `h
 **Never read the svg-mcp repository or its CSS files (`styles.css`, `dark.css`) to discover
 styling** — `{{tool:svg-mcp:list_styles}}` and the theme guidance returned by `{{tool:svg-mcp:load_theme}}` are
 authoritative.
+
+### Math
+
+{{include:writing/katex-math-requirements}}
+
+### Caption/text comment
+
+{{include:writing/English}}
