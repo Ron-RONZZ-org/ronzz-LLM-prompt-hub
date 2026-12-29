@@ -39,7 +39,7 @@ BAD:
 $$\Phi(\mathbf r)
 =-G\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}d^3r'$$
 ```
-- Use $\vec u$ for vectors and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
+- Use $\vec u$ for vectors ($\hat x, \hat y, \hat z, \hat n$ ... for unit vectors) and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
 
 - Use ${}$
 
@@ -199,9 +199,20 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\mathrm{h}$: height
   - $\mathrm{r},\mathrm{d}$: radius/diameter
   - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
+  - $\mathrm{A}$: area/surface
+    - $\vec{\mathrm{A}}$ vector area
+    - avoid $S$, which is used for solid
+  - $\mathrm{V}$: volume
+  - $\mathrm{S}$: solid
+  - $\mathrm{T}$: system
+     - avoid $S$, which is used for solid
 
+- For infinitesimal elements, use $d$ in regular font.
+  - $d\mathrm{A}$: infinitesimal area element (NOT $\mathrm{dA}$
 - For physical quantities, use
   - $p$: pressure
+  - $\vec v$: velocity, velocity field
+    - avoid $\vec u$ unless $\vec v$ is taken
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
   - $\vec F$: force vector (including engineering loads of all kind)
@@ -227,6 +238,7 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 |Concept|Name|Remarks|
 |:---:|:---:|:---:|
 |Linear elasticity modulus $E$ (also commonly referred to as Young's modulus) | [[Euler-Riccati-Young modulus]] | |
+| Poisson ratio | [[Poisson ratio]] ||
 |Pressure| [[pressure]] | |
 |Volume| [[volume]] | |
 |(some known constant/parameter) | (Non possessive form name, e.g, [[Hubble parameter]], [[Boltzmann constant]], etc.)| |
@@ -310,6 +322,94 @@ Most laws of nature are stated as rules about how quantities change, so differen
 
 - always begin discussion with abstract general-case definitions
 - then provide concrete examples
+
+### For important formulae worth emphasising (e.g, mathematical expression well known laws like $E=\gammamc^2$)
+
+#### First formula
+
+GOOD:
+
+```wikitext
+$$
+\rho_c(t)=\frac{3c^2H^2(t)}{8\pi G}
+$$
+
+<div class="center">
+{| class="wikitable"
+|-
+| $\rho_c(t)$
+| Critical density
+|-
+| $H(t)=\dot{a}/a$
+| Hubble parameter
+|-
+| $a(t)$
+| Cosmological scale factor
+|-
+| $G$
+| Gravitational constant
+|-
+| $c$
+| Speed of light
+|}
+</div>
+
+$$
+```
+#### Then
+
+Terms in a centered wikitable (Capitalise first letter of each term: "Proton", not "proton")
+  - list variables in their base form: (e.g., when $p^2$ appears in the equation, don't list $p^2$ as "squared momentum", but $p$ as momentum.
+
+- Wikitable is for disambiguation: do not list the obvious where no ambiguity can arise.
+
+GOOD:
+
+```wikitext
+<div class="center">
+{| class="wikitable"
+|-
+| $\mathrm{Pol},\mathrm{Pol}'$
+| Generic polymer chains
+|}
+</div>
+```
+BAD:
+
+```wikitext
+<div class="center">
+{| class="wikitable"
+|-
+| $\mathrm{Pol{-}COOH}$
+| Carboxy-terminated polymer
+|-
+| $\mathrm{HOOC{-}Pol}'$
+| Carboxy-terminated polymer chain
+|-
+| $\mathrm{ZnO}$
+| Zinc oxide
+|-
+| $\mathrm{Pol{-}COO{-}Zn{-}OOC{-}Pol}'$
+| Zinc carboxylate-linked polymer
+|-
+| $\mathrm{H_2O}$
+| Water
+|-
+| $\mathrm{Pol},\mathrm{Pol}'$
+| Generic polymer chains
+|-
+| $\mathrm{Zn}$
+| Network-forming metal (zinc)
+|-
+| $\text{150 }^{\circ}\mathrm{C}$
+| Temperature
+|-
+| $\text{Ionic, exchangeable; moisture-sensitive, acid-labile}$
+| Reaction conditions
+|}
+</div>
+```
+Temperature, water, reaction conditions, chemical species... are umbiguous. No need to restate.
 
 ### Good examples to imitate
 

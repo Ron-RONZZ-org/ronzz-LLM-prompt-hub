@@ -1,5 +1,5 @@
 ---
-description: MediaWiki illustrate
+description: HTML comments to illustrations
 agent: illustrator
 ---
 
