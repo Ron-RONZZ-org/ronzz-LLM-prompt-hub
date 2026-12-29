@@ -227,6 +227,37 @@ Most older systems — CVS, Subversion, and Perforce — are centralized.
 - Use oxford commas
   - bread, wine, and apple, not bread, wine and apple
 
+### Wikitext conventions
+
+- Categories go on **top**: `[[Category:…]]` is the 1st line of a full page, immediately before the lead paragraph, with no blank line between them — never at the bottom, in contrast with Wikipedia.
+  - Singular category names, most descriptive only: if an article is in category $A$ and $A \subset B$, do not also add $B$.
+  - Emit category lines only when writing a whole page (or when asked). A snippet, a section edit, or a conversion emits none.
+- Prefer structure over prose
+  - formulas: $…$ inline, `$$…$$` standalone on its own line
+  - enumerations, steps, divisions, properties: bulleted or numbered lists
+  - comparable data, classifications: `wikitable`
+  - relationships, processes, anatomy: diagram or graphic
+  - a paragraph only connects points: if it enumerates or compares, turn it into a list or table; no long prose walls.
+
+#### GOOD
+
+```wikitext
+[[Category:Heuristic]]
+'''Availability heuristic''' is a [[heuristic]] ...
+
+== Experimental observations ==
+
+* $p(X)$ increases with ...
+* ...
+```
+#### BAD
+
+```wikitext
+... several long prose paragraphs enumerating and comparing the forms in running text ...
+
+[[Category:Heuristic]]
+```
+
 ### Use appropriate tags
 
 - standalone code block is <syntaxhighlight lang="" copy></syntaxhighlight>
@@ -284,8 +315,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 
 ### `Main:` namespace conventions
 
-- titles/category names: singular, unless conventionally plural
-- use most descriptive categories only: If an article is added to category A, do not add it to B given $A \subset B$.
+- titles: singular, unless conventionally plural
 
 ### Respect symbolic notations at Libre Science
 

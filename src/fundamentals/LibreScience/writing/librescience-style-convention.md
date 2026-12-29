@@ -14,6 +14,8 @@ Most older systems — CVS, Subversion, and Perforce — are centralized.
 
 {{include:writing/English}}
 
+{{include:wikitext/wikitext-conventions}}
+
 ### Use appropriate tags
 
 - standalone code block is <syntaxhighlight lang="" copy></syntaxhighlight>
@@ -73,8 +75,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 
 ### `Main:` namespace conventions
 
-- titles/category names: singular, unless conventionally plural
-- use most descriptive categories only: If an article is added to category A, do not add it to B given $A \subset B$.
+- titles: singular, unless conventionally plural
 
 ### Respect symbolic notations at Libre Science
 

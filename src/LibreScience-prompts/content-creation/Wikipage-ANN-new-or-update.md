@@ -4,6 +4,8 @@
 
 ## Requirements
 
+{{include:wikitext/wikitext-conventions}}
+
 {{include:LibreScience/math/math-wikipage-requirements}}
 
 ## Style examples

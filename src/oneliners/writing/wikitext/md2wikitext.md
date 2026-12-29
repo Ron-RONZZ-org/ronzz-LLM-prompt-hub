@@ -4,6 +4,10 @@ Convert text to formatted wikitext. Respond uniquely with the converted wikitext
 
 ## REQUIREMENTS
 
+{{include:wikitext/wikitext-conventions}}
+
+- Preserve the source structure: do not restructure prose into lists or tables.
+
 {{include:writing/katex-math-requirements}}
 
 {{include:writing/English}}
@@ -13,4 +17,3 @@ Convert text to formatted wikitext. Respond uniquely with the converted wikitext
 {{include:LibreScience/samples/sample-text}}
 
 ## md text to convert
-

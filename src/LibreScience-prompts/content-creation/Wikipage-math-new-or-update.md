@@ -9,6 +9,8 @@
 
 ## Requirements
 
+{{include:wikitext/wikitext-conventions}}
+
 {{include:writing/katex-math-requirements}}
 {{include:LibreScience/math/math-wikipage-requirements}}
 

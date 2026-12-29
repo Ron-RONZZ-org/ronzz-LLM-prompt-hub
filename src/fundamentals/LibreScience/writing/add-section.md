@@ -7,3 +7,5 @@
 ## Requirements
 
 - imitate style of existing content on the page
+
+{{include:wikitext/wikitext-conventions}}
