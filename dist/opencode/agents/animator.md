@@ -320,6 +320,45 @@ permissions:
   - action: "svg-mcp_apply_styles"
     resource: "*"
     effect: allow
+  - action: "svg-mcp_add_arrow"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_arrows"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_ellipse"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_arc"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_star"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_polyline"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_polygon"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_rects"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_circles"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_lines"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_text_block"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_edit_text_block"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_path_bbox"
+    resource: "*"
+    effect: allow
   - action: "mediawiki-mcp_create_session"
     resource: "*"
     effect: allow
@@ -594,6 +633,45 @@ permissions:
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_apply_styles"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_arrow"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_arrows"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_ellipse"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_arc"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_star"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_polyline"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_polygon"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_rects"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_circles"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_lines"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_text_block"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_edit_text_block"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_path_bbox"
     resource: "*"
     effect: allow
 ---
