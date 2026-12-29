@@ -153,11 +153,14 @@ by an ISBN.
    - A returned absolute `/downloads/...` path is passed verbatim as
      `accessFile.filepath` in the same turn. A string starting with an error
      message is not a path.
-5. `book-search_read(md5=<md5>, outline=true)` (or
-   `path="/downloads/..."`) returns the table of contents; `section=…`,
-   `start_page`/`max_pages`, `offset`/`max_chars` and `find=…` read or search a
-   part of the PDF/EPUB without re-downloading. `read` on a `/downloads` path
-   works on this deployment because the server fetches and reads its own disk.
+5. `read` is download-first on this deployment (`download` is the only fetch
+   step): after step 4 saved the file, call
+   `book-search_read(path="/downloads/...", outline=true)` with the
+   absolute path `download` returned to get the table of contents;
+   `section=…`, `start_page`/`max_pages`, `offset`/`max_chars` and `find=…` read
+   or search a part of the PDF/EPUB without re-downloading. `read` does not
+   accept `md5` or `doi` here and only opens a file already saved under
+   `/downloads`; calling it before `download` fails.
 6. If every source fails, report the failure, the identifier (ISBN/`md5`) and
    the mirrors' error from the result; do not invent another URL. The server
    tries the operator mirror list, then discovery; mirrors rotate.
@@ -638,7 +641,7 @@ BAD:
 $$\Phi(\mathbf r)
 =-G\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}d^3r'$$
 ```
-- Use $\vec u$ for vectors and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
+- Use $\vec u$ for vectors ($\hat x, \hat y, \hat z, \hat n$ ... for unit vectors) and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
 
 - Use ${}$
 
@@ -798,9 +801,20 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
   - $\mathrm{h}$: height
   - $\mathrm{r},\mathrm{d}$: radius/diameter
   - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
+  - $\mathrm{A}$: area/surface
+    - $\vec{\mathrm{A}}$ vector area
+    - avoid $S$, which is used for solid
+  - $\mathrm{V}$: volume
+  - $\mathrm{S}$: solid
+  - $\mathrm{T}$: system
+     - avoid $S$, which is used for solid
 
+- For infinitesimal elements, use $d$ in regular font.
+  - $d\mathrm{A}$: infinitesimal area element (NOT $\mathrm{dA}$
 - For physical quantities, use
   - $p$: pressure
+  - $\vec v$: velocity, velocity field
+    - avoid $\vec u$ unless $\vec v$ is taken
   - $c_0$: speed of light in vaccum
   - $c_\text{air}$: speed of light in air
   - $\vec F$: force vector (including engineering loads of all kind)
@@ -826,6 +840,7 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 |Concept|Name|Remarks|
 |:---:|:---:|:---:|
 |Linear elasticity modulus $E$ (also commonly referred to as Young's modulus) | [[Euler-Riccati-Young modulus]] | |
+| Poisson ratio | [[Poisson ratio]] ||
 |Pressure| [[pressure]] | |
 |Volume| [[volume]] | |
 |(some known constant/parameter) | (Non possessive form name, e.g, [[Hubble parameter]], [[Boltzmann constant]], etc.)| |
