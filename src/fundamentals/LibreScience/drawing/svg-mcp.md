@@ -12,9 +12,10 @@ parameters) — the computed values go into the tool calls.
 2. Build:
    - structured figures: `{{tool:svg-mcp:add_box3d}}` / `{{tool:svg-mcp:add_sphere3d}}` / `{{tool:svg-mcp:add_cone3d}}` / `{{tool:svg-mcp:add_cylinder3d}}`
      (one shared projection; wireframe, hidden edges dashed), `{{tool:svg-mcp:add_callout}}`, `{{tool:svg-mcp:add_legend}}`;
-   - free-form figures: `{{tool:svg-mcp:add_rect}}` / `{{tool:svg-mcp:add_circle}}` / `{{tool:svg-mcp:add_line}}` / `{{tool:svg-mcp:add_path}}` / `{{tool:svg-mcp:add_paths}}` /
+   - free-form figures: `{{tool:svg-mcp:add_rect}}` / `{{tool:svg-mcp:add_circle}}` / `{{tool:svg-mcp:add_ellipse}}` / `{{tool:svg-mcp:add_line}}` / `{{tool:svg-mcp:add_path}}` / `{{tool:svg-mcp:add_paths}}` /
      `{{tool:svg-mcp:add_text}}` / `{{tool:svg-mcp:create_group}}` / `{{tool:svg-mcp:add_image}}`, plus `{{tool:svg-mcp:boolean}}`, `{{tool:svg-mcp:offset_path}}`,
      `{{tool:svg-mcp:add_variable_width_path}}`, `{{tool:svg-mcp:add_squircle}}`, `{{tool:svg-mcp:add_rounded_polygon}}`, `{{tool:svg-mcp:add_pill}}`;
+   - arrows: `{{tool:svg-mcp:add_arrow}}` / `{{tool:svg-mcp:add_arrows}}` (one node per arrow, head built in; `{{tool:svg-mcp:edit_arrow}}` re-aims it) — not three hand-built paths;
    - an image the user supplied: get its server path from the attached files (`list_chat_files` in Open WebUI; in opencode, the path the user gives or a workspace path), then
      `{{tool:svg-mcp:add_image}}(path=…)` (embedded as a data URI; never redraw it).
 3. Labels: `{{tool:svg-mcp:add_labels}}` — real font metrics, collision-aware placement, leader lines. Never
@@ -34,6 +35,7 @@ parameters) — the computed values go into the tool calls.
    - `{{tool:svg-mcp:set_description}}(document_id, target="id:<root-id>", text=…)` adds the root
      `<desc>` long description. Get the root id from `{{tool:svg-mcp:outline}}(document_id, depth=1)`;
      `target` must be an explicit handle (`id:…` / `name:…`).
+6c. To fix a figure, edit it in place: `{{tool:svg-mcp:edit_text}}`, `{{tool:svg-mcp:restyle}}`, `{{tool:svg-mcp:translate_node}}`, `{{tool:svg-mcp:edit_arrow}}`, and `{{tool:svg-mcp:delete_node}}` / `{{tool:svg-mcp:delete_nodes}}` for a node that should not be there. Rebuild the document only when its geometry is wrong as a whole.
 7. `{{tool:svg-mcp:render_document}}` to see the result; iterate.
 8. `{{tool:svg-mcp:audit_document}}` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
    math, upload-unsafe content). Fix and re-audit until `ok` is true.

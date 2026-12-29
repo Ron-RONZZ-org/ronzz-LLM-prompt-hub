@@ -109,7 +109,8 @@ document must be traceable to a passage you read.
 - **Editing an existing figure — edit in place, don't rebuild.** When changing only
   text, labels, colours or positions in a figure that already has motion, import it
   with `svg-mcp_import_svg` and mutate its nodes in place (`svg-mcp_edit_text`,
-  `svg-mcp_translate_node`, `svg-mcp_restyle`, …). `import_svg` restores the
+  `svg-mcp_translate_node`, `svg-mcp_restyle`, `svg-mcp_edit_arrow`,
+  `svg-mcp_delete_node`, …). `import_svg` restores the
   `data-svgmcp-motion` tracks, `@keyframes` and inline animation bindings — verify with
   `svg-mcp_list_animations`. Never regenerate the SVG from a hand-written script:
   raw markup that omits `data-svgmcp-motion`/keyframes imports with zero animation

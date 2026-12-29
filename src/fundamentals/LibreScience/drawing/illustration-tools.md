@@ -12,6 +12,9 @@
 | a formula shown as text | inline `$…$` / `$$…$$`, no tool |
 | a quantity or formula inside the figure | `{{tool:svg-mcp:add_math}}`, never hand-placed glyphs |
 | a point or distributed load on a member | `{{tool:svg-mcp:add_loads}}` (tips land on the member's surface); `{{tool:svg-mcp:path_point}}` for a custom arrow |
+| a straight arrow or a set of arrows | `{{tool:svg-mcp:add_arrow}}` / `{{tool:svg-mcp:add_arrows}}` — one `<path>` per arrow, head included; `{{tool:svg-mcp:edit_arrow}}` re-aims or resizes it in place |
+| an ellipse, star, or arc | `{{tool:svg-mcp:add_ellipse}}` / `{{tool:svg-mcp:add_star}}` / `{{tool:svg-mcp:add_arc}}` |
+| removing or replacing a node in an existing figure | `{{tool:svg-mcp:delete_node}}` / `{{tool:svg-mcp:delete_nodes}}` (target id or name) — never rebuild the document for one wrong node |
 
 ### LOADS — arrows that land on the member
 
@@ -39,6 +42,7 @@
   theme's canvas-relative scale automatically on canvases ≥ 200 units; the stylesheet's px ramp
   is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
 - Keep the drawing inside the canvas; `{{tool:svg-mcp:audit_document}}` reports any overflow.
+- Multi-line or styled text: `{{tool:svg-mcp:add_text_block}}` / `{{tool:svg-mcp:edit_text_block}}`; a single line uses `{{tool:svg-mcp:add_text}}`.
 
 ### BUILT-IN AUTHORSHIP (own work and ports)
 

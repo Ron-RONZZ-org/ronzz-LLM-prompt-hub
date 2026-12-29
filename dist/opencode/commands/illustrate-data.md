@@ -84,7 +84,8 @@ Files the user mentions are on the server filesystem under the active workspace 
 - **Editing an existing figure — edit in place, don't rebuild.** When changing only
   text, labels, colours or positions in a figure that already has motion, import it
   with `tools["svg-mcp"]["import_svg"]` and mutate its nodes in place (`tools["svg-mcp"]["edit_text"]`,
-  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, …). `import_svg` restores the
+  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, `tools["svg-mcp"]["edit_arrow"]`,
+  `tools["svg-mcp"]["delete_node"]`, …). `import_svg` restores the
   `data-svgmcp-motion` tracks, `@keyframes` and inline animation bindings — verify with
   `tools["svg-mcp"]["list_animations"]`. Never regenerate the SVG from a hand-written script:
   raw markup that omits `data-svgmcp-motion`/keyframes imports with zero animation

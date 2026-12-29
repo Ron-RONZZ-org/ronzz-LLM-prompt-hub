@@ -290,6 +290,57 @@ permissions:
   - action: "mediawiki-mcp_list_animations"
     resource: "*"
     effect: allow
+  - action: "mediawiki-mcp_delete_node"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_delete_nodes"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_arrow"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_arrows"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_edit_arrow"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_ellipse"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_text_block"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_edit_text_block"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_polyline"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_polygon"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_rects"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_circles"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_lines"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_arc"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_star"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_get_bbox"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_path_bbox"
+    resource: "*"
+    effect: allow
   - action: "svg-mcp_render-svg"
     resource: "*"
     effect: allow
@@ -536,6 +587,57 @@ permissions:
   - action: "svg-mcp_list_animations"
     resource: "*"
     effect: allow
+  - action: "svg-mcp_delete_node"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_delete_nodes"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_arrow"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_arrows"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_edit_arrow"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_ellipse"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_text_block"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_edit_text_block"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_polyline"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_polygon"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_rects"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_circles"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_lines"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_arc"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_add_star"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_get_bbox"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_path_bbox"
+    resource: "*"
+    effect: allow
 ---
 Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
 
@@ -610,7 +712,8 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 - **Editing an existing figure — edit in place, don't rebuild.** When changing only
   text, labels, colours or positions in a figure that already has motion, import it
   with `tools["svg-mcp"]["import_svg"]` and mutate its nodes in place (`tools["svg-mcp"]["edit_text"]`,
-  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, …). `import_svg` restores the
+  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, `tools["svg-mcp"]["edit_arrow"]`,
+  `tools["svg-mcp"]["delete_node"]`, …). `import_svg` restores the
   `data-svgmcp-motion` tracks, `@keyframes` and inline animation bindings — verify with
   `tools["svg-mcp"]["list_animations"]`. Never regenerate the SVG from a hand-written script:
   raw markup that omits `data-svgmcp-motion`/keyframes imports with zero animation
@@ -888,7 +991,8 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
    - 3D solids: `tools["svg-mcp"]["add_box3d"]` / `tools["svg-mcp"]["add_sphere3d"]` / `tools["svg-mcp"]["add_cone3d"]` / `tools["svg-mcp"]["add_cylinder3d"]`;
    - labels: `tools["svg-mcp"]["add_labels"]`; notes: `tools["svg-mcp"]["add_callout"]`/`tools["svg-mcp"]["add_legend"]`;
    - quantities and formulas: `tools["svg-mcp"]["add_math"]` (see MATH IN A FIGURE);
-   - free-form geometry: primitives plus `tools["svg-mcp"]["boolean"]`/`tools["svg-mcp"]["offset_path"]`/`tools["svg-mcp"]["add_variable_width_path"]`.
+   - free-form geometry: primitives plus `tools["svg-mcp"]["boolean"]`/`tools["svg-mcp"]["offset_path"]`/`tools["svg-mcp"]["add_variable_width_path"]`;
+   - arrows: `tools["svg-mcp"]["add_arrow"]`/`tools["svg-mcp"]["add_arrows"]` (one node per arrow; `tools["svg-mcp"]["edit_arrow"]` re-aims it); ellipses: `tools["svg-mcp"]["add_ellipse"]`; remove a node in place with `tools["svg-mcp"]["delete_node"]`.
 4. If you used `tools["svg-mcp"]["add_callout"]`/`tools["svg-mcp"]["add_legend"]`, call `tools["svg-mcp"]["set_theme_variant"](document_id, variant="dark")` once after them: it flips any fallback theme they installed, so the whole figure stays on the HOUSE STYLE ground.
 4b. If the request needs a real image you cannot draw (a photograph, map, portrait, logo, painting): `tools["mediawiki-mcp"]["image-search"]` → `tools["mediawiki-mcp"]["fetch-media"](thumbUrl)` → `tools["svg-mcp"]["add_image"](path=…, max_px=…)` per MEDIA FROM THE WEB, including the licence check.
 5. Fix the `File:` title, then add the built-in credit with `tools["svg-mcp"]["add_attribution"]` per BUILT-IN AUTHORSHIP (own work, redrawn port, derivative port). It must be in the SVG before audit/export.
@@ -1024,9 +1128,10 @@ parameters) — the computed values go into the tool calls.
 2. Build:
    - structured figures: `tools["svg-mcp"]["add_box3d"]` / `tools["svg-mcp"]["add_sphere3d"]` / `tools["svg-mcp"]["add_cone3d"]` / `tools["svg-mcp"]["add_cylinder3d"]`
      (one shared projection; wireframe, hidden edges dashed), `tools["svg-mcp"]["add_callout"]`, `tools["svg-mcp"]["add_legend"]`;
-   - free-form figures: `tools["svg-mcp"]["add_rect"]` / `tools["svg-mcp"]["add_circle"]` / `tools["svg-mcp"]["add_line"]` / `tools["svg-mcp"]["add_path"]` / `tools["svg-mcp"]["add_paths"]` /
+   - free-form figures: `tools["svg-mcp"]["add_rect"]` / `tools["svg-mcp"]["add_circle"]` / `tools["svg-mcp"]["add_ellipse"]` / `tools["svg-mcp"]["add_line"]` / `tools["svg-mcp"]["add_path"]` / `tools["svg-mcp"]["add_paths"]` /
      `tools["svg-mcp"]["add_text"]` / `tools["svg-mcp"]["create_group"]` / `tools["svg-mcp"]["add_image"]`, plus `tools["svg-mcp"]["boolean"]`, `tools["svg-mcp"]["offset_path"]`,
      `tools["svg-mcp"]["add_variable_width_path"]`, `tools["svg-mcp"]["add_squircle"]`, `tools["svg-mcp"]["add_rounded_polygon"]`, `tools["svg-mcp"]["add_pill"]`;
+   - arrows: `tools["svg-mcp"]["add_arrow"]` / `tools["svg-mcp"]["add_arrows"]` (one node per arrow, head built in; `tools["svg-mcp"]["edit_arrow"]` re-aims it) — not three hand-built paths;
    - an image the user supplied: get its server path from the attached files (`list_chat_files` in Open WebUI; in opencode, the path the user gives or a workspace path), then
      `tools["svg-mcp"]["add_image"](path=…)` (embedded as a data URI; never redraw it).
 3. Labels: `tools["svg-mcp"]["add_labels"]` — real font metrics, collision-aware placement, leader lines. Never
@@ -1046,6 +1151,7 @@ parameters) — the computed values go into the tool calls.
    - `tools["svg-mcp"]["set_description"](document_id, target="id:<root-id>", text=…)` adds the root
      `<desc>` long description. Get the root id from `tools["svg-mcp"]["outline"](document_id, depth=1)`;
      `target` must be an explicit handle (`id:…` / `name:…`).
+6c. To fix a figure, edit it in place: `tools["svg-mcp"]["edit_text"]`, `tools["svg-mcp"]["restyle"]`, `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["edit_arrow"]`, and `tools["svg-mcp"]["delete_node"]` / `tools["svg-mcp"]["delete_nodes"]` for a node that should not be there. Rebuild the document only when its geometry is wrong as a whole.
 7. `tools["svg-mcp"]["render_document"]` to see the result; iterate.
 8. `tools["svg-mcp"]["audit_document"]` — **every error is fatal** (canvas overflow, text collisions, hand-rolled
    math, upload-unsafe content). Fix and re-audit until `ok` is true.
@@ -1069,6 +1175,9 @@ parameters) — the computed values go into the tool calls.
 | a formula shown as text | inline `$…$` / `$$…$$`, no tool |
 | a quantity or formula inside the figure | `tools["svg-mcp"]["add_math"]`, never hand-placed glyphs |
 | a point or distributed load on a member | `tools["svg-mcp"]["add_loads"]` (tips land on the member's surface); `tools["svg-mcp"]["path_point"]` for a custom arrow |
+| a straight arrow or a set of arrows | `tools["svg-mcp"]["add_arrow"]` / `tools["svg-mcp"]["add_arrows"]` — one `<path>` per arrow, head included; `tools["svg-mcp"]["edit_arrow"]` re-aims or resizes it in place |
+| an ellipse, star, or arc | `tools["svg-mcp"]["add_ellipse"]` / `tools["svg-mcp"]["add_star"]` / `tools["svg-mcp"]["add_arc"]` |
+| removing or replacing a node in an existing figure | `tools["svg-mcp"]["delete_node"]` / `tools["svg-mcp"]["delete_nodes"]` (target id or name) — never rebuild the document for one wrong node |
 
 ### LOADS — arrows that land on the member
 
@@ -1096,6 +1205,7 @@ parameters) — the computed values go into the tool calls.
   theme's canvas-relative scale automatically on canvases ≥ 200 units; the stylesheet's px ramp
   is the icon-scale fallback, **not** the size for an 800–1200 unit figure.
 - Keep the drawing inside the canvas; `tools["svg-mcp"]["audit_document"]` reports any overflow.
+- Multi-line or styled text: `tools["svg-mcp"]["add_text_block"]` / `tools["svg-mcp"]["edit_text_block"]`; a single line uses `tools["svg-mcp"]["add_text"]`.
 
 ### BUILT-IN AUTHORSHIP (own work and ports)
 
@@ -1375,6 +1485,7 @@ Files the user mentions are on the server filesystem under the active workspace 
 The shared prompt references MCP tools by connection and tool name. In opencode every MCP server runs through Code Mode: inside the `execute` tool each reference expands to `tools["<server>"]["<tool>"]` — for example `await tools["svg-mcp"]["add_rect"]({...})`. Signatures shown as `tool(arg=value)` in the shared prompt name the tool's arguments; pass them as one JavaScript object to the `tools[...]` function inside `execute`.
 
 - Never call a bare MCP tool name directly; call the expanded `tools["<server>"]["<tool>"]` path inside `execute`.
+- The Code Mode sandbox has no `process` or `env` object. For the session id and other runtime facts use the plugin namespace `tools.env.session()` → `{ sessionID, cwd, home, previewRoot }`, or `tools.env.get("OPENCODE_SESSION_ID")` (whitelist: `OPENCODE_SESSION_ID`, `HOME`, `PWD`).
 - Where the shared prompt says `execute_code`, use `shell` (or the Code Mode `execute` tool) for computation unless the prompt restricts it. Never use it to emit SVG or write a deliverable when the prompt says an svg-mcp tool writes it.
 - When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-librescience`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
 - All wiki uploads and publishes use the `tools["mediawiki-mcp"]` tools; the wiki sandbox rules still apply.
