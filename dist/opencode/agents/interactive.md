@@ -352,7 +352,8 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 - **Editing an existing figure — edit in place, don't rebuild.** When changing only
   text, labels, colours or positions in a figure that already has motion, import it
   with `tools["svg-mcp"]["import_svg"]` and mutate its nodes in place (`tools["svg-mcp"]["edit_text"]`,
-  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, …). `import_svg` restores the
+  `tools["svg-mcp"]["translate_node"]`, `tools["svg-mcp"]["restyle"]`, `tools["svg-mcp"]["edit_arrow"]`,
+  `tools["svg-mcp"]["delete_node"]`, …). `import_svg` restores the
   `data-svgmcp-motion` tracks, `@keyframes` and inline animation bindings — verify with
   `tools["svg-mcp"]["list_animations"]`. Never regenerate the SVG from a hand-written script:
   raw markup that omits `data-svgmcp-motion`/keyframes imports with zero animation
@@ -1154,6 +1155,7 @@ Files the user mentions are on the server filesystem under the active workspace 
 The shared prompt references MCP tools by connection and tool name. In opencode every MCP server runs through Code Mode: inside the `execute` tool each reference expands to `tools["<server>"]["<tool>"]` — for example `await tools["svg-mcp"]["add_rect"]({...})`. Signatures shown as `tool(arg=value)` in the shared prompt name the tool's arguments; pass them as one JavaScript object to the `tools[...]` function inside `execute`.
 
 - Never call a bare MCP tool name directly; call the expanded `tools["<server>"]["<tool>"]` path inside `execute`.
+- The Code Mode sandbox has no `process` or `env` object. For the session id and other runtime facts use the plugin namespace `tools.env.session()` → `{ sessionID, cwd, home, previewRoot }`, or `tools.env.get("OPENCODE_SESSION_ID")` (whitelist: `OPENCODE_SESSION_ID`, `HOME`, `PWD`).
 - Where the shared prompt says `execute_code`, use `shell` (or the Code Mode `execute` tool) for computation unless the prompt restricts it. Never use it to emit SVG or write a deliverable when the prompt says an svg-mcp tool writes it.
 - When a shared prompt names a slash command (`/illustrate-data`, `/make-mediawiki-plantuml-diagram`, `/svg-librescience`), tell the user or calling agent to invoke the corresponding `illustrator`, `plotter`, `interactive`, `animator`, `geogebra`, or `plantuml` agent instead.
 - All wiki uploads and publishes use the `tools["mediawiki-mcp"]` tools; the wiki sandbox rules still apply.

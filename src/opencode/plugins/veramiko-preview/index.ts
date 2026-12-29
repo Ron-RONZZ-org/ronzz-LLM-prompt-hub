@@ -520,6 +520,65 @@ export default Plugin.define({
 		cleanupOld()
 
 		const registration = await ctx.tool.transform((editor) => {
+			// env namespace: the Code Mode sandbox exposes no process/env object. Read-only
+			// session facts and a small whitelist of non-secret variables fill that gap.
+			editor.namespace({
+				name: "env",
+				description:
+					"Read-only runtime facts for this session. The Code Mode sandbox has no process or env " +
+					"object: use env.session() for { sessionID, cwd, home, previewRoot } and env.get(name) for " +
+					"one whitelisted, non-secret variable (OPENCODE_SESSION_ID, HOME, PWD).",
+			})
+			editor.add({
+				name: "session",
+				description:
+					"Return this session's runtime facts { sessionID, cwd, home, previewRoot } — use sessionID " +
+					"where an environment variable like OPENCODE_SESSION_ID would have been read.",
+				input: { type: "object", properties: {}, additionalProperties: false },
+				options: { namespace: "env", codemode: true },
+				execute: async (_input: unknown, context: unknown) => {
+					const raw = rawSessionIDOf(context)
+					return {
+						content: JSON.stringify({
+							sessionID: raw === "default" ? "" : raw,
+							cwd: process.cwd(),
+							home: homedir(),
+							previewRoot: PREVIEW_ROOT,
+						}),
+					}
+				},
+			})
+			editor.add({
+				name: "get",
+				description:
+					"Read one whitelisted, non-secret environment variable of the opencode process " +
+					"(OPENCODE_SESSION_ID, HOME, PWD). Returns { name, value }.",
+				input: {
+					type: "object",
+					properties: {
+						name: {
+							type: "string",
+							description: "Variable name (whitelist: OPENCODE_SESSION_ID, HOME, PWD)",
+						},
+					},
+					required: ["name"],
+					additionalProperties: false,
+				},
+				options: { namespace: "env", codemode: true },
+				execute: async (input: unknown, context: unknown) => {
+					const name = String((input as { name?: unknown } | undefined)?.name ?? "").trim()
+					const allowed = new Set(["OPENCODE_SESSION_ID", "HOME", "PWD"])
+					if (!allowed.has(name)) {
+						throw new Error(`env.get: ${name} is not in the whitelist (${[...allowed].join(", ")})`)
+					}
+					let value = process.env[name] ?? ""
+					if (name === "OPENCODE_SESSION_ID") {
+						const fromContext = rawSessionIDOf(context)
+						if (fromContext && fromContext !== "default") value = fromContext
+					}
+					return { content: JSON.stringify({ name, value }) }
+				},
+			})
 			editor.add({
 				name: "send_to_user",
 				description:

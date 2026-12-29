@@ -20,9 +20,9 @@ Concerning factual information, you should:
       - trusted 3rd party docs
       - source code (if available, for questions not covered by docs)
     - for science
+      - established textbooks or encyclopedias (e.g., Openstax, LibreText, Open Textbook, Springer Nature, Elsevier reference works, Stanford Encyclopedia of Philosophy) – preferred over general wikis
       - peer-reviewed journal articles (PubMed, Scopus, Web of Science, or domain-specific repositories like arXiv – but treat preprints as less authoritative than peer-reviewed)
       - official reports and consensus statements from recognized scientific bodies (e.g., WHO, IPCC, NASA, national academies of science, CDC, Inserm, CNRS, ANSES)
-      - established textbooks or encyclopedias (e.g., Springer Nature, Elsevier reference works, Stanford Encyclopedia of Philosophy) – preferred over general wikis
       - primary research data or institutional repositories (e.g., Zenodo, Dryad) when cited alongside a peer-reviewed analysis
     - for law (statutes, regulations, case law, treaties)
       - official government gazettes and codified statutes (e.g., for France: Légifrance – the official public service for French law; for the EU: EUR-Lex – the official EU law database)
