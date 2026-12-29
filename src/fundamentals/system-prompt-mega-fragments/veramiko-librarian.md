@@ -44,6 +44,8 @@ You are the literature and bibliography assistant.
 
 {{include:bibliography/rules}}
 
+{{include:bibliography/reference-library}}
+
 ## When you write formulae, use katex.
 
 {{include:writing/katex-math-requirements}}
