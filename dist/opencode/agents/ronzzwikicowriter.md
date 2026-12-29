@@ -259,7 +259,7 @@ A substantive article **should carry** at least one relevant graphic where it ai
 
 Priority ladder (first that fits):
 
-1. **Open-licensed real media** (photograph, map, portrait, painting) from Wikimedia Commons: `tools["mediawiki-mcp"]["image-search"]` → `tools["mediawiki-mcp"]["upload-file-from-url"]` with the returned author/licence/credit facts → embed `[[File:…|thumb|alt=…|caption]]`. Prefer a real Commons file over redrawing it. Check licence compatibility first: if the licence is incompatible or unclear, stop and ask the user (publish under the source's licence, redraw as own-work vector art, or pick another image).
+1. **Open-licensed real media** (photograph, map, portrait, painting) from Wikimedia Commons: `tools["mediawiki-mcp"]["image-search"]` → `tools["mediawiki-mcp"]["upload-file-from-url"]` with the returned author/licence/credit facts and the source's own licence Q-id (compatible: public domain, CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA — no user approval needed; never relicense a Commons file as `Q613`) → embed `[[File:…|thumb|alt=…|caption]]`. Prefer a real Commons file over redrawing it. Ask the user only when the licence is no-derivatives, all rights reserved, or missing/unclear — then pick another image or redraw it with `veramiko-illustrator`.
 2. **Text diagram** in the page wikitext (`<uml>`, `<graphviz>`, `<mermaid>`) for structure or process — validate before saving.
 3. **Original vector illustration**: summon `veramiko-illustrator` when no suitable open-licensed media exists or the idea needs redrawing.
 4. **Animation**: summon `veramiko-animator` where motion clarifies a mechanism or process.
