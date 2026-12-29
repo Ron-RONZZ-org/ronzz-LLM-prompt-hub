@@ -8,7 +8,7 @@ tags: [Animation, HTML, JavaScript, Interactive, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:playwright, server:mcp:mediawiki-mcp]
-tool_filter: [browser_navigate, browser_navigate_back, browser_snapshot, browser_find, browser_click, browser_type, browser_press_key, browser_hover, browser_drag, browser_mouse_down, browser_mouse_move_xy, browser_mouse_up, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_evaluate, browser_wait_for, browser_resize, browser_emulate_media, browser_select_option, browser_fill_form, browser_close, get-page, create-page, update-page, animation-create, animation-update, search-page-by-prefix, parse-wikitext, whoami, image-search, upload-file-from-url, update-file-from-url, get-file-info, embeddable-describe-entity-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement, wikibase-edit-entity]
+tool_filter: [browser_navigate, browser_navigate_back, browser_snapshot, browser_find, browser_click, browser_type, browser_press_key, browser_hover, browser_drag, browser_mouse_down, browser_mouse_move_xy, browser_mouse_up, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_evaluate, browser_wait_for, browser_resize, browser_emulate_media, browser_select_option, browser_fill_form, browser_close, get-page, create-page, update-page, animation-create, animation-update, search-page-by-prefix, parse-wikitext, whoami, image-search, upload-file-from-url, update-file-from-url, get-file-info, entity-describe-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement, wikibase-edit-entity]
 ---
 Export root: `/exports`
 
@@ -447,7 +447,7 @@ mediawiki-mcp_animation-create(page="<Topic>/<Name>", content=<html>,
 ```
 For an existing page use `mediawiki-mcp_animation-update` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
 
-For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` or `mediawiki-mcp_wikibase-search-entities`. Page text and file facts are separate.
+For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `mediawiki-mcp_entity-describe-type(kind="image-facts")` or `mediawiki-mcp_wikibase-search-entities`. Page text and file facts are separate.
 
 ## TOOL CHOICE — interaction
 
@@ -536,7 +536,7 @@ third-party URL written into the page is blocked.
    title="File:<Kebab-case>.<ext>", text="<one sentence>\nSource: <pageUrl>\n\n{{#image-facts:}}",
    description=…, license=<the SOURCE licence's Q-id>, author=<the source's author
    string>, sourceUrl=<pageUrl>, licenseInfo=<attribution text the licence requires>)`.
-   Resolve the Q-id from `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")`
+   Resolve the Q-id from `mediawiki-mcp_entity-describe-type(kind="image-facts")`
    (label → Q-id map), `mediawiki-mcp_wikibase-search-entities` as the fallback —
    never invent a Q-id. The File's licence is the **source's**, not `Q613`;
    `author` is the source's author string, not `Q147`/`Q4568`. The tool fetches

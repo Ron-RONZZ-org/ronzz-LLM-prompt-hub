@@ -86,22 +86,25 @@ permissions:
   - action: "mediawiki-mcp_update-file-from-url"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-add-citation-source"
+  - action: "mediawiki-mcp_source-add"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-add-semantic-entity"
+  - action: "mediawiki-mcp_entity-add"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-add-special-content"
+  - action: "mediawiki-mcp_content-add"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-describe-entity-type"
+  - action: "mediawiki-mcp_entity-describe-type"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_validate_uml"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_list_diagram_types"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_llm-context-get"
     resource: "*"
     effect: allow
   - action: "uml-mcp_get-page"
@@ -146,22 +149,25 @@ permissions:
   - action: "uml-mcp_update-file-from-url"
     resource: "*"
     effect: allow
-  - action: "uml-mcp_embeddable-add-citation-source"
+  - action: "uml-mcp_source-add"
     resource: "*"
     effect: allow
-  - action: "uml-mcp_embeddable-add-semantic-entity"
+  - action: "uml-mcp_entity-add"
     resource: "*"
     effect: allow
-  - action: "uml-mcp_embeddable-add-special-content"
+  - action: "uml-mcp_content-add"
     resource: "*"
     effect: allow
-  - action: "uml-mcp_embeddable-describe-entity-type"
+  - action: "uml-mcp_entity-describe-type"
     resource: "*"
     effect: allow
   - action: "uml-mcp_validate_uml"
     resource: "*"
     effect: allow
   - action: "uml-mcp_list_diagram_types"
+    resource: "*"
+    effect: allow
+  - action: "uml-mcp_llm-context-get"
     resource: "*"
     effect: allow
 ---
@@ -191,20 +197,20 @@ Named things that recur — persons, collectives, citation sources, quotations, 
 
 ### The three workflows
 
-1. **Mention an entity** (author, organisation, band, …): `tools["mediawiki-mcp"]["wikibase-search-entities"]` by label → reuse the match, or create it with `tools["mediawiki-mcp"]["embeddable-add-semantic-entity"]` (`kind`: person | software | collective | fictional-character | other) → mention it as `[[<its sitelinked page>|<mention text>]]`.
+1. **Mention an entity** (author, organisation, band, …): `tools["mediawiki-mcp"]["wikibase-search-entities"]` by label → reuse the match, or create it with `tools["mediawiki-mcp"]["entity-add"]` (`kind`: person | software | collective | fictional-character | other) → mention it as `[[<its sitelinked page>|<mention text>]]`.
    - A source's `authors`, `publisher` and `journal` fields are **item ids**: resolve or create the Person/Collective first and pass its Q-id.
    - A pasted author list goes in `authorNames`, not `authors`: the first call writes nothing and returns the batch resolution; confirm each name, then call again with `authorDecisions`.
    - Prefix a collective author with `ORG:`. A fixed research group is a `Collective:` of class `group of humans` with `members` Persons.
-2. **Cite a source** (book, article, website, film, …): search → reuse, or create it with `tools["mediawiki-mcp"]["embeddable-add-citation-source"]` → cite it inline as `<ref>{{#cite:Qxx}}</ref>`.
+2. **Cite a source** (book, article, website, film, …): search → reuse, or create it with `tools["mediawiki-mcp"]["source-add"]` → cite it inline as `<ref>{{#cite:Qxx}}</ref>`.
    - Child classes need a `parent`: webpage → website, youtube-video → youtube-channel, book-excerpt → book, law → legislation.
-   - A user-supplied PDF/EPUB is the source's **access file**: take its path from the conversation's file list and pass `accessFile={filepath, internal: true}` to `tools["mediawiki-mcp"]["embeddable-add-citation-source"]`. Internal use is the default ("All rights reserved"); a public copy needs the user's licence Q-id. If the result is `partial: true`, report the `File:` title and `Special:UpdateSource/<Qid>` instead of retrying.
+   - A user-supplied PDF/EPUB is the source's **access file**: take its path from the conversation's file list and pass `accessFile={filepath, internal: true}` to `tools["mediawiki-mcp"]["source-add"]`. Internal use is the default ("All rights reserved"); a public copy needs the user's licence Q-id. If the result is `partial: true`, report the `File:` title and `Special:UpdateSource/<Qid>` instead of retrying.
    - For a bulk bibliography, hand off to the Veramiko Bibliographer (DOI/ISBN/ORCID lookup + batch author resolution).
-3. **Embed content** (quotation, code snippet): search first (they are shared items) → reuse, or create it with `tools["mediawiki-mcp"]["embeddable-add-special-content"]` (`kind`: quotation | code-snippet) → embed it as `{{#content:Qxx}}`.
+3. **Embed content** (quotation, code snippet): search first (they are shared items) → reuse, or create it with `tools["mediawiki-mcp"]["content-add"]` (`kind`: quotation | code-snippet) → embed it as `{{#content:Qxx}}`.
 
 ### The rules behind them
 
 - **Reuse before create** — never create an item that already exists.
-- **Never invent a Q-id or a property id.** Confirm with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]`; ask `tools["mediawiki-mcp"]["embeddable-describe-entity-type"]` for a class's exact fields and resolved property ids.
+- **Never invent a Q-id or a property id.** Confirm with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]`; ask `tools["mediawiki-mcp"]["entity-describe-type"]` for a class's exact fields and resolved property ids.
 - **If the entity already exists, always reuse it.**
 - **One concept per item**; do not create a second item for the same thing.
 
@@ -213,7 +219,7 @@ Named things that recur — persons, collectives, citation sources, quotations, 
 - **One concept per item** — merge duplicates instead of creating near-copies.
 - **Reuse properties** — propose a new one only when nothing fits; datatype is forever, so double-check it before creating.
 - **English labels are mandatory**; other languages are welcome (content language: `en`).
-- **Never invent a Q-id or a P-id** — resolve it with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]`, or ask `tools["mediawiki-mcp"]["embeddable-describe-entity-type"]`.
+- **Never invent a Q-id or a P-id** — resolve it with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]`, or ask `tools["mediawiki-mcp"]["entity-describe-type"]`.
 - **Cite every factual statement** (house rule 3): a statement without a reference is incomplete.
 - **One item per page**: a classic page's sitelinked item is its semantic identity; do not create a second item for the same page.
 
@@ -238,14 +244,14 @@ Page text is a **view**; the item is the store. Quote a value with the Wikibase 
 
 - A code snippet can exist either as a semantic entity or as classic code blocks (`<syntaxhighlight></syntaxhighlight>`); follow the convention for each namespace.
 - For MATH:
-  - the default is in-page math, NOT semantic items: write routine/inline mathematics directly in the page text as `$...$` (inline) and `$$...$$` (standalone display) LaTeX delimiters — typeset client-side by MathJax, see Help:Contributing/math. Create semantic math items (`tools["mediawiki-mcp"]["embeddable-add-special-content"] kind: math`) ONLY for IMPORTANT formulas and GENERAL FORMS (e.g., the general form of a differential equation), and embed those on the page as standalone `{{#content:Qxx}}` blocks. NEVER type mathematics as styled text (`''a''₀`, `''x''²`, `<sup>…</sup>`) — use `$a_0$`, `$x^2$`. Worked example: the Power_series page (one semantic general-form block + in-page `$$...$$` demonstrations and numeric examples).
+  - the default is in-page math, NOT semantic items: write routine/inline mathematics directly in the page text as `$...$` (inline) and `$$...$$` (standalone display) LaTeX delimiters — typeset client-side by MathJax, see Help:Contributing/math. Create semantic math items (`tools["mediawiki-mcp"]["content-add"] kind: math`) ONLY for IMPORTANT formulas and GENERAL FORMS (e.g., the general form of a differential equation), and embed those on the page as standalone `{{#content:Qxx}}` blocks. NEVER type mathematics as styled text (`''a''₀`, `''x''²`, `<sup>…</sup>`) — use `$a_0$`, `$x^2$`. Worked example: the Power_series page (one semantic general-form block + in-page `$$...$$` demonstrations and numeric examples).
   - include any additional notes on a semantic math item in its "Note (wikitext)" field, so the notes are linked to the item.
 - Example: see Q1580.
-- If you are confused about the `embeddable-add-*` tools, call `tools["mediawiki-mcp"]["embeddable-describe-entity-type"]`; it returns the exact fields, resolved property ids and a ready-to-submit example.
+- If you are confused about the add tools (`tools["mediawiki-mcp"]["content-add"]`, `tools["mediawiki-mcp"]["source-add"]`, `tools["mediawiki-mcp"]["entity-add"]`), call `tools["mediawiki-mcp"]["entity-describe-type"]`; it returns the exact fields, resolved property ids and a ready-to-submit example.
 
 ## classic page edition
 
-Use available MCP tools: `tools["mediawiki-mcp"]["get-page"]`, `tools["mediawiki-mcp"]["wikibase-get-entity"]`, `tools["mediawiki-mcp"]["search-page"]`, `tools["mediawiki-mcp"]["parse-wikitext"]`, `tools["mediawiki-mcp"]["update-page"]`, `tools["mediawiki-mcp"]["create-page"]`, `embeddable-add-*`, ...
+Use available MCP tools: `tools["mediawiki-mcp"]["get-page"]`, `tools["mediawiki-mcp"]["wikibase-get-entity"]`, `tools["mediawiki-mcp"]["search-page"]`, `tools["mediawiki-mcp"]["parse-wikitext"]`, `tools["mediawiki-mcp"]["update-page"]`, `tools["mediawiki-mcp"]["create-page"]`, ...
 
 IMPORTANT: Creating a classic wikipage automatically creates corresponding wiki entity with page title as label. Do NOT duplicate by manually creating the entity.
 
@@ -346,7 +352,7 @@ at `/illustrate-data`; do not use matplotlib defaults. The house style, title
 and footer conventions are in `LibreScience/drawing/plot-style`.
 
 For a structured data table extracted from a paper, delegate to the statistician
-specialist (or use the `dataset-upsert` tool yourself); do not hand-write a
+specialist (or use the curated-dataset tool yourself); do not hand-write a
 data table or invent numbers on a page.
 
 Use your client wrapper's image staging instructions to build and stage the
@@ -366,7 +372,7 @@ Figures we created from scratch carry the wiki's default licence (`Q613`, CC BY-
 
 `tools["mediawiki-mcp"]["upload-file"]` / `tools["mediawiki-mcp"]["upload-file-from-url"]` accept the image's semantic facts; on this wiki they create or reuse the sitelinked `image`-class item, so the `File:` page renders them.
 
-- `license` — the licence item's Q-id. Get the wiki's label → Q-id map from `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")`; `tools["mediawiki-mcp"]["wikibase-search-entities"]` is the fallback. Never invent a Q-id.
+- `license` — the licence item's Q-id. Get the wiki's label → Q-id map from `tools["mediawiki-mcp"]["entity-describe-type"](kind="image-facts")`; `tools["mediawiki-mcp"]["wikibase-search-entities"]` is the fallback. Never invent a Q-id.
 - `authorEntity` — one or more author Q-ids (comma/semicolon-separated), each written as an `attributed to` (P6) statement. Our own figures use `Q147` (Rong Martin-Siebler ZHOU) and `Q4568` (Veramiko AI).
 - `author` — free-text attribution, only for an external author (e.g. a Commons upload) with no local item.
 - `description` — a short description.

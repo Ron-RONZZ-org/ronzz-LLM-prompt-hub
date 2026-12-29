@@ -13,7 +13,7 @@ Upload only after the user validates the figure and `{{tool:svg-mcp:audit_docume
    path + byte count (not the XML unless `include_svg=true`); `execute_code` never writes the SVG.
 4. **Validate.** `{{tool:svg-mcp:validate_svg}}(path="<export root>/<kebab-case>.svg")` — it must report no error.
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
-   `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")` returns the label → Q-id map;
+   `{{tool:mediawiki-mcp:entity-describe-type}}(kind="image-facts")` returns the label → Q-id map;
    `{{tool:mediawiki-mcp:wikibase-search-entities}}` is the fallback. Never invent a Q-id.
    {{include:licence-requirements}}
 6. **Upload.** `{{tool:mediawiki-mcp:upload-file}}(filepath="<export root>/<kebab-case>.svg", title="File:<Kebab-case>.svg",

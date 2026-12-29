@@ -75,10 +75,10 @@ A cell-by-cell human pass is `verified`; a spot-check is `checked`; machine-only
 
 ## Upload
 
-1. `{{tool:mediawiki-mcp:embeddable-dataset-upsert}}(manifest=<envelope>, mode='validate')` — the dry run, which writes nothing. Fix errors and re-validate until the report is clean enough to apply.
-2. `{{tool:mediawiki-mcp:embeddable-dataset-upsert}}(manifest=<envelope>, mode='apply')` — saves `Dataset:<slug>/manifest` and queues the `datasetApply` job; returns `status: queued`, `runId`, `manifestTitle`, `manifestRevision`.
-3. `{{tool:mediawiki-mcp:embeddable-dataset-status}}(run_id)` — poll until `ok`, `partial` or `failed`. Report `step`, `message`, `page_title`, `revision` and `row_counts`. A `partial` run means the stored rows differ from the manifest: investigate it, do not wave it through.
-4. `{{tool:mediawiki-mcp:embeddable-dataset-query}}(dataset_id=…, table_id=…)` — spot-check the stored rows. The wiki enforces the access tier.
+1. `{{tool:mediawiki-mcp:dataset-upsert}}(manifest=<envelope>, mode='validate')` — the dry run, which writes nothing. Fix errors and re-validate until the report is clean enough to apply.
+2. `{{tool:mediawiki-mcp:dataset-upsert}}(manifest=<envelope>, mode='apply')` — saves `Dataset:<slug>/manifest` and queues the `datasetApply` job; returns `status: queued`, `runId`, `manifestTitle`, `manifestRevision`.
+3. `{{tool:mediawiki-mcp:dataset-status}}(run_id)` — poll until `ok`, `partial` or `failed`. Report `step`, `message`, `page_title`, `revision` and `row_counts`. A `partial` run means the stored rows differ from the manifest: investigate it, do not wave it through.
+4. `{{tool:mediawiki-mcp:dataset-query}}(dataset_id=…, table_id=…)` — spot-check the stored rows. The wiki enforces the access tier.
 5. Report the `Dataset:` page title, the run status, the item ids (search the dataset title and table caption with `{{tool:mediawiki-mcp:wikibase-search-entities}}`) and every open question.
 
 The caps are 2,000 cells per dataset and 1 MB per manifest; beyond that, split the dataset.

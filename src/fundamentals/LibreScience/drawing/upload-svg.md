@@ -8,7 +8,7 @@ Upload only after the user validates the figure.
 2. **Check the title.** `{{tool:mediawiki-mcp:search-page-by-prefix}}` / `{{tool:mediawiki-mcp:get-file-info}}` on
    `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
 3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
-   `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")` returns the label → Q-id
+   `{{tool:mediawiki-mcp:entity-describe-type}}(kind="image-facts")` returns the label → Q-id
    map; `{{tool:mediawiki-mcp:wikibase-search-entities}}` is the fallback. Never invent a Q-id.
    {{include:licence-requirements}}
 4. **Upload.** `{{tool:mediawiki-mcp:upload-file}}(filepath=…, title="File:<Kebab-case>.svg",

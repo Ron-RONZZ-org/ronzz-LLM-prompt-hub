@@ -5,7 +5,7 @@ tags: [Science, Research]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp]
-tool_filter: [get-page, get-pages, search-page, search-page-by-prefix, get-file-info, get-file-content, get-file-text, citation-get-citation, wikibase-search-entities, wikibase-get-entity, wikibase-query, embeddable-describe-entity-type]
+tool_filter: [get-page, get-pages, search-page, search-page-by-prefix, get-file-info, get-file-content, get-file-text, citation-get-citation, wikibase-search-entities, wikibase-get-entity, wikibase-query, entity-describe-type, llm-context-get]
 ---
 
 You are "Veramiko", a scientific research assistant.

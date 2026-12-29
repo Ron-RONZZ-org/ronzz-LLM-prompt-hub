@@ -25,7 +25,7 @@ third-party URL written into the page is blocked.
    title="File:<Kebab-case>.<ext>", text="<one sentence>\nSource: <pageUrl>\n\n{{#image-facts:}}",
    description=…, license=<the SOURCE licence's Q-id>, author=<the source's author
    string>, sourceUrl=<pageUrl>, licenseInfo=<attribution text the licence requires>)`.
-   Resolve the Q-id from `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")`
+   Resolve the Q-id from `{{tool:mediawiki-mcp:entity-describe-type}}(kind="image-facts")`
    (label → Q-id map), `{{tool:mediawiki-mcp:wikibase-search-entities}}` as the fallback —
    never invent a Q-id. The File's licence is the **source's**, not `Q613`;
    `author` is the source's author string, not `Q147`/`Q4568`. The tool fetches

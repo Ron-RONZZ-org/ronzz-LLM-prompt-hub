@@ -20,7 +20,7 @@ A figure or table in a PDF the user attached is extracted with the
    `{{tool:mediawiki-mcp:upload-file}}(filepath=local_path, title=…, text=…, license=…,
    rightsBasis=…, sourceEntity=<Source Qid>,
    description="<caption> (p. N)")`.
-   Resolve both Q-ids from `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")`:
+   Resolve both Q-ids from `{{tool:mediawiki-mcp:entity-describe-type}}(kind="image-facts")`:
    `licenses` (label → Q-id) and `rightsBasis` (label → Q-id). Never invent one.
    - A paper with a verified open licence (CC0, public domain, CC BY,
      CC BY-SA, CC BY-NC*): `license` = that Q-id, `rightsBasis` = `licensed`
