@@ -27,6 +27,10 @@ IMPORTANT: Creating a classic wikipage automatically creates corresponding wiki 
 
 ## rich media: diagrams, images and files
 
+### include a graphic
+
+{{include:LibreScience/drawing/include-graphics}}
+
 ### diagrams — write them in the page text
 
 {{include:LibreScience/drawing/LibreScience-text-diagram-render}}

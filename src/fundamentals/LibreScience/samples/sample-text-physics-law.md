@@ -8,6 +8,8 @@ For a closed system $\text{(S)}$,
 
 $$\Delta U = Q - W_{\text{by (S)}}.$$
 
+[[File:Thermodynamic systems and surroundings.svg|thumb|alt=Diagram of a thermodynamic system exchanging heat and work with its surroundingsA thermodynamic system exchanges heat $Q$ and work $W$ with its surroundings.]]
+
 <div class="center">
 {| class="wikitable"
 |-

@@ -95,6 +95,26 @@ IMPORTANT: Creating a classic wikipage automatically creates corresponding wiki 
 
 ## rich media: diagrams, images and files
 
+### include a graphic
+
+### Include a graphic
+
+A substantive article **should carry** at least one relevant graphic where it aids understanding — not decoration. Short definition/stub entries are exempt.
+
+Priority ladder (first that fits):
+
+1. **Open-licensed real media** (photograph, map, portrait, painting) from Wikimedia Commons: `mediawiki-mcp_image-search` → `mediawiki-mcp_upload-file-from-url` with the returned author/licence/credit facts → embed `[[File:…|thumb|alt=…|caption]]`. Prefer a real Commons file over redrawing it. Check licence compatibility first: if the licence is incompatible or unclear, stop and ask the user (publish under the source's licence, redraw as own-work vector art, or pick another image).
+2. **Text diagram** in the page wikitext (`<uml>`, `<graphviz>`, `<mermaid>`) for structure or process — validate before saving.
+3. **Original vector illustration**: summon `veramiko-illustrator` when no suitable open-licensed media exists or the idea needs redrawing.
+4. **Animation**: summon `veramiko-animator` where motion clarifies a mechanism or process.
+5. **Data plot**: summon `veramiko-plotter` for quantitative data.
+
+Rules:
+
+- Always give a caption and `alt=` text.
+- Never invent a `File:` name; if a graphic cannot be produced, do not fake it — leave it out.
+- Before publishing, check: does the page have a graphic? If the subject has a visual or structural dimension and it has none, add one.
+
 ### diagrams — write them in the page text
 
 Libre Science runs the Diagrams extension: a text-heavy or structural diagram
@@ -720,6 +740,7 @@ delegate to them instead of attempting yourself:
 | Curate a paper's table into the structured dataset store | `veramiko-statistician` | Source Q-id/page, PDF `File:` or download path, page/bbox/caption, target dataset, rights/access tier |
 | Data plotting | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
+| Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
 
 The `delegate_task` tool description lists every subagent you can currently summon, with the model id and its description. Use that list to confirm the exact `agent` id; the table above is the house routing preference, not the full set of targets.
