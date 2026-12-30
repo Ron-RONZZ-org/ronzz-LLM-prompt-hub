@@ -40,6 +40,7 @@ GRAPHIC_MODELS = {
 # ``owui_compatible: false``, so the Open WebUI sync never publishes them.
 OPENCODE_ONLY_MODELS = [
     ("veramiko-lego-builder", "veramiko-lego-builder", "lego-builder"),
+    ("ronzzwikireviewer", "ronzzwikireviewer", "ronzzwikireviewer"),
 ]
 ALL_MODELS = MODELS + OPENCODE_ONLY_MODELS
 
@@ -285,8 +286,6 @@ class SharedPrompts(unittest.TestCase):
             agent_text = agent_src.read_text(encoding="utf-8") if agent_src.is_file() else ""
             if include not in agent_text:
                 problems.append(f"{agent_src}: missing {include}")
-            if "Export root: `/veramiko`" not in agent_text:
-                problems.append(f"{agent_src}: missing opencode export root")
             built = DIST / "opencode" / "agents" / f"{agent_stem}.md"
             if not built.is_file():
                 problems.append(f"{built}: missing built agent")
@@ -298,13 +297,44 @@ class SharedPrompts(unittest.TestCase):
                 problems.append(f"{built.name}: unexpanded permission directive")
             rules = parse_permissions(built_fm)
             allows = {a for a, _r, e in rules if e == "allow"}
-            if "brickcad_*" not in allows:
-                problems.append(f"{built.name}: no wildcard allow for brickcad")
+            if mega == "veramiko-lego-builder":
+                if "Export root: `/veramiko`" not in agent_text:
+                    problems.append(f"{agent_src}: missing opencode export root")
+                if "brickcad_*" not in allows:
+                    problems.append(f"{built.name}: no wildcard allow for brickcad")
             for forbidden in ("mediawiki-mcp_delete-page", "mediawiki-mcp_undelete-page",
                               "mediawiki-mcp_move-page", "mediawiki-mcp_protect-page"):
                 if forbidden in allows:
                     problems.append(f"{built.name}: allows destructive tool {forbidden}")
         self.assertEqual(problems, [], "\n".join(problems))
+
+    def test_wikireviewer_is_read_only_and_limited_shell(self):
+        """The content reviewer reads the wiki and runs python3; it never edits."""
+        src = SRC / "system-prompt" / "ronzzwikireviewer.md"
+        fields = frontmatter_fields(split_frontmatter(src.read_text(encoding="utf-8"))[0])
+        tools = effective_tools(fields)
+        expected = {
+            "get-page", "get-revision", "parse-wikitext", "search-page",
+            "search-page-by-prefix", "wikibase-get-entity",
+            "wikibase-search-entities", "llm-context-get", "get-file-content",
+        }
+        self.assertEqual(set(tools), expected)
+        built = DIST / "opencode" / "agents" / "ronzzwikireviewer.md"
+        built_fm, body = split_frontmatter(built.read_text(encoding="utf-8"))
+        rules = parse_permissions(built_fm)
+        self.assertIn(("edit", "*", "deny"), rules)
+        shell_rules = [(r, e) for a, r, e in rules if a == "shell"]
+        self.assertEqual(shell_rules, [("sudo *", "deny")],
+                         "shell is allowed except sudo")
+        allowed = {a for a, _r, e in rules if e == "allow"}
+        for action in allowed:
+            if action.startswith("mediawiki-mcp_"):
+                tool = action[len("mediawiki-mcp_"):]
+                self.assertIn(tool, expected)
+        for write_tool in ("create-page", "update-page", "delete-page", "upload-file",
+                           "update-file", "wikibase-add-statement"):
+            self.assertNotIn(f"mediawiki-mcp_{write_tool}", allowed)
+        self.assertIn("mode: all", built_fm)
 
 
 if __name__ == "__main__":
