@@ -25,8 +25,6 @@ permission:
   task:
     "*": ask
     explore: allow
-    githubber: allow
-    huggingfacer: ask
     expert: ask
 
   # DENY: Use specialized agents for these

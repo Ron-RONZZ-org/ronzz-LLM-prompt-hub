@@ -29,8 +29,6 @@ permission:
   mcp_hugging_face_*: deny
   mcp_github*: deny
   task:
-    githubber: allow
-    huggingfacer: allow
     architect: allow
     refactorer: allow
     reviewer: allow
@@ -67,7 +65,6 @@ permission:
 - @debugger → bug diagnosis, error analysis
 - @explore → codebase navigation, file finding
 - @planner → task breakdown, orchestration
-- @githubber: complex github operations: CI/O pipeline, etc.
 - **you have authority over subagents as the senior software engineer**
 
 

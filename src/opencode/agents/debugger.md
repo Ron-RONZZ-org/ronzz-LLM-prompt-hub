@@ -38,7 +38,6 @@ permission:
   task:
     "*": ask
     explore: allow
-    githubber: allow
     expert: ask
 
   mcp_hugging_face_*: deny
