@@ -4,6 +4,8 @@ Respond uniquely with a wikitext snippet providing mathematical proof to the giv
 
 ## REQUIREMENTS
 
+{{include:wikitext/wikitext-conventions}}
+
 {{include:writing/katex-math-requirements}}
 
 {{include:writing/English}}

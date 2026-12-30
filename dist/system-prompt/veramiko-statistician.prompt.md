@@ -9,7 +9,7 @@ base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures]
-tool_filter: [get-file-info, get-file-content, get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, embeddable-dataset-upsert, embeddable-dataset-status, embeddable-dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]
+tool_filter: [get-file-info, get-file-content, get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, dataset-upsert, dataset-status, dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]
 ---
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `pdf-figures_…`) is part of it. Never shorten a tool name to its bare form.
 
@@ -87,10 +87,10 @@ A cell-by-cell human pass is `verified`; a spot-check is `checked`; machine-only
 
 ## Upload
 
-1. `mediawiki-mcp_embeddable-dataset-upsert(manifest=<envelope>, mode='validate')` — the dry run, which writes nothing. Fix errors and re-validate until the report is clean enough to apply.
-2. `mediawiki-mcp_embeddable-dataset-upsert(manifest=<envelope>, mode='apply')` — saves `Dataset:<slug>/manifest` and queues the `datasetApply` job; returns `status: queued`, `runId`, `manifestTitle`, `manifestRevision`.
-3. `mediawiki-mcp_embeddable-dataset-status(run_id)` — poll until `ok`, `partial` or `failed`. Report `step`, `message`, `page_title`, `revision` and `row_counts`. A `partial` run means the stored rows differ from the manifest: investigate it, do not wave it through.
-4. `mediawiki-mcp_embeddable-dataset-query(dataset_id=…, table_id=…)` — spot-check the stored rows. The wiki enforces the access tier.
+1. `mediawiki-mcp_dataset-upsert(manifest=<envelope>, mode='validate')` — the dry run, which writes nothing. Fix errors and re-validate until the report is clean enough to apply.
+2. `mediawiki-mcp_dataset-upsert(manifest=<envelope>, mode='apply')` — saves `Dataset:<slug>/manifest` and queues the `datasetApply` job; returns `status: queued`, `runId`, `manifestTitle`, `manifestRevision`.
+3. `mediawiki-mcp_dataset-status(run_id)` — poll until `ok`, `partial` or `failed`. Report `step`, `message`, `page_title`, `revision` and `row_counts`. A `partial` run means the stored rows differ from the manifest: investigate it, do not wave it through.
+4. `mediawiki-mcp_dataset-query(dataset_id=…, table_id=…)` — spot-check the stored rows. The wiki enforces the access tier.
 5. Report the `Dataset:` page title, the run status, the item ids (search the dataset title and table caption with `mediawiki-mcp_wikibase-search-entities`) and every open question.
 
 The caps are 2,000 cells per dataset and 1 MB per manifest; beyond that, split the dataset.

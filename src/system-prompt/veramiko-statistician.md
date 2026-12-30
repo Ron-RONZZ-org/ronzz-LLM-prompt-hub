@@ -6,7 +6,7 @@ base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures]
-tool_filter: [get-file-info, get-file-content, get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, embeddable-dataset-upsert, embeddable-dataset-status, embeddable-dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]
+tool_filter: [get-file-info, get-file-content, get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, dataset-upsert, dataset-status, dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]
 ---
 
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `pdf-figures_…`) is part of it. Never shorten a tool name to its bare form.

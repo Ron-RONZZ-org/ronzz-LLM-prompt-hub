@@ -4,7 +4,7 @@
 
 - **ronzz.ORG Internal IT docs**: https://librescience.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp-server` MCP tools, e.g. `mediawiki-mcp-server_get-page`).
   - **the Wiki is the single source of truth** for IT operations;
-- **Git hosting**: Forgejo (`forgejo.ronzz.org`) is the primary forge and source of truth for code at ronzz.ORG. GitHub (account `Ron-RONZZ-org`) is the legacy, currently positioned as a mirror — CI runs on GitHub Actions and external issue/PR contributions are accepted there, while migration to Forgejo is in progress.
+- **Git hosting**: GitHub (account `Ron-RONZZ-org`) is the **source of truth for code repos** — pull requests, GitHub Actions CI and merges happen there; the default branch is protected (PR required, checks must be green, no direct push). Forgejo (`forgejo.ronzz.org`) keeps **read-only pull mirrors** of the code repos, and remains the source of truth for `ronzz-LLM-prompt-hub` (direct pushes, no PR gate) and for non-code repos.
 - **Machines**: `ronzz-linux-desktop-xxx` and `ronzz-linux-server-xxx` are desktop/server machines at ronzz.org. Code repositories on both live under `~/repo`; desktop machines also mount the shared Nextcloud space at `~/shared-ronzz-nextcloud`, with some legacy IT docs/logs at `~/shared-ronzz-nextcloud/docs/IT`.
 - **Code agents**: opencode is the officially-recommended desktop coding client at ronzz.ORG. Open WebUI (llm.ronzz.org) is the hosted chat UI for non-coding use.
 
@@ -264,13 +264,12 @@ There are often **multiple AI coding agents running concurrently** on a machine 
 - **A failed `git worktree remove` leaves a half-removed state.** Removal deregisters the worktree *before* deleting the directory — a permission failure on root-owned files leaves the directory present but unregistered. Verify with `git worktree list` + `git branch --list`, then `sudo git worktree remove` (handles the root-owned files), or remove the leftover directory + `git worktree prune`.
 
 ### Forge operations
-ronzz.ORG is migrating from GitHub to Forgejo — GitHub is legacy, Forgejo is the future and the **source of truth**.
+**GitHub** (account `Ron-RONZZ-org`) is the source of truth for code repos; **Forgejo** (forgejo.ronzz.org) keeps read-only pull mirrors of them.
 
-- **Forgejo** (forgejo.ronzz.org) is the primary forge: new repos live here; issues, PRs, labels, and releases go through the `tea` CLI (usage below).
-- **GitHub** (account `Ron-RONZZ-org`) is a legacy mirror: repos are mirrored there for **CI** (GitHub Actions — our Forgejo has no CI runner yet) and to **accept external issues/PR contributions**.
-- When a repo exists on both forges, **Forgejo is normally the source of truth**;
-  - however, beware of contributors accidentally pushing to Github and makes Forgejo fall behind
-- Migration is gradual: existing GitHub repos move over to Forgejo one at a time.
+- **GitHub**: source of truth for code repos — pull requests, GitHub Actions CI and merges happen here (`gh` CLI). The default branch is protected: PR required, required checks must be green, no direct push.
+- **Forgejo**: read-only **pull mirrors** of the code repos (auto-synced from GitHub every 10 min). Never push to a Forgejo repo that mirrors GitHub. Forgejo remains the source of truth for `ronzz-LLM-prompt-hub` (direct pushes, no PR gate; its CI/deploy flows are tied to pushes) and for non-code / Forgejo-only repos (`ronzz-dotfiles`, `ulysse-fetch`, `custom-lego-sets`).
+- CI runs on GitHub Actions only (Forgejo has no runner): open a PR on GitHub, wait for the required check to be green, then merge (`gh pr merge`).
+- `ronzz-LLM-prompt-hub` is the exception: commit and push directly to its Forgejo `main`; its push mirror syncs to GitHub where the deploy workflows run.
  Common Forgejo operations with `tea` (Gitea's official CLI, works with Forgejo instances). Login once with `tea login add`; tea reads the repo in `$PWD` from its git remote:
 
 ```bash
@@ -324,7 +323,7 @@ With this, ...
        -H "Authorization: token <PAT>" -H "Content-Type: application/json" -d @/tmp/issue.json
   ```
 - **Issue relationships (blocked-by, sub-issues)**: use the web UI, or the REST API endpoint `POST /api/v1/repos/{owner}/{repo}/issues/{index}/dependencies` with `{"depends_on": [<issue-index>]}` in the body (confirm the exact shape in the Forgejo API docs).
-- **Forgejo has no CI runner** — CI runs on the GitHub mirror via GitHub Actions; use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).
+- **Forgejo has no CI runner** — CI runs on GitHub Actions (the code repos' source of truth, or the GitHub mirror for `ronzz-LLM-prompt-hub`); use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).
 
 - **Multiple PRs per repository are allowed.**
 - **Large, self-contained issue/feature → its own dedicated PR**
@@ -335,13 +334,14 @@ With this, ...
 - **Poll PR CI in the background** — always call the shell tool with `background: true` when polling or watching PR CI status (e.g. `gh run watch`, `gh pr checks --watch`, CI status loops). Never block the session with foreground polling.
 - **Work on the next PR while CI runs**: do not wait idly.
 
-#### GitHub mirror (`gh`)
+#### GitHub (`gh`)
 
-`gh` is used **only** for the GitHub mirror of a Forgejo project — GitHub Actions and external contributions. `tea` cannot talk to GitHub and `gh` cannot talk to Forgejo, so the two never substitute for each other. Forgejo issues/PRs stay on `tea` (see above).
+`gh` is the primary forge for ronzz.ORG **code repos** (source of truth): PRs, CI and merges happen on GitHub. `tea` cannot talk to GitHub and `gh` cannot talk to Forgejo, so the two never substitute for each other. Forgejo holds read-only pull mirrors of the code repos; the exception is `ronzz-LLM-prompt-hub` (Forgejo source of truth, direct push).
 
 **Mandatory rules:**
 
-- **Never push to the GitHub mirror — Forgejo auto-syncs it.** Repos with a GitHub mirror have a Forgejo push mirror (deploy-key auth, `sync_on_commit` + periodic interval) that pushes branches/tags to GitHub; GitHub repository rulesets reject direct pushes (`GH013`, read-only mirror). Push to Forgejo `origin`, then verify the mirror caught up with `git ls-remote github` or `gh api`; GitHub Actions runs on the mirrored commit.
+- **Default branch is protected** — no direct push; open a PR, wait for the required checks to be green, then merge (`gh pr merge --squash --delete-branch`). Do not bypass protection (`--admin`).
+- **Never push to a Forgejo repo that is a pull mirror** — Forgejo pulls from GitHub every 10 min; pushes there are rejected and would fork history.
 - **File-based bodies, always** — write the body to a file, then `gh issue create --body-file /tmp/body.md` (or `gh pr create --body-file`). Never inline markdown in a shell one-liner.
 - **Labels must exist** before `--add-label` — create them first with `gh label create`.
 - **Sub-issues and blocked-by are GraphQL-only** — `gh issue edit` cannot set them.
@@ -413,10 +413,10 @@ Shift processing from the browser to the build step whenever the data is known a
 When in doubt, ask: *"Is this computation per-visitor or per-build?"* If the data is fixed at build time, process it there. If it changes per request, keep it on the client or server.
 
 ### CI First — <30s local, >30s delegate
-Before running any build or test that will take **>30 seconds**, check if the repo's GitHub mirror has CI workflows that can do it on GitHub runners instead:
+Before running any build or test that will take **>30 seconds**, check if the repo's GitHub has CI workflows that can do it on GitHub runners instead:
 
 ```bash
-gh workflow list   # only in a repo with a GitHub mirror
+gh workflow list   # in a repo with GitHub Actions CI
 ```
 | Runtime | What to do | |---------|-----------| | **<30s** (format check, single-package unit test, interactive debug) | Fine to run locally | | **>30s** (full build, integration tests, E2E, multi-package suite) | Use the mirror's CI (`gh workflow run <name> -f scope=...`) or **propose new CI for user approval** if none exists |
 
@@ -485,7 +485,7 @@ offer to deploy to production server when CI all green. Reminder: ASK for user a
 
 ## Testing
 
-Before running any test suite that takes >30s locally, check if the repo's GitHub mirror has CI:
+Before running any test suite that takes >30s locally, check if the repo's GitHub CI exists:
 
 ```bash
 gh workflow list
@@ -579,7 +579,7 @@ If in doubt about whether a process is yours to kill, see Maintain Standards.
    Globally cached browsers live at `~/.cache/ms-playwright/<browser>-<revision>/`. Point test scripts at the cached binary — no need to re-install.
 3. **Pre-warm Vite cache** (Vite projects only) — Vite compiles modules on first request, which can trigger OOM kills on memory-constrained systems. Fetch the page via `curl` to trigger initial compilation before Playwright. Monitor `dmesg -T` for OOM killer messages if the dev server crashes without error logs.
 4. **Assess** — Read found test files. Are they relevant to the change? Do their selectors/locators still match the current UI?
-5. **Run via CI when possible** — If the repo's GitHub mirror has CI with E2E coverage, trigger it and wait for results. If CI is unavailable or the test needs interactive debugging, run locally.
+5. **Run via CI when possible** — If the repo's GitHub Actions has CI with E2E coverage, trigger it and wait for results. If CI is unavailable or the test needs interactive debugging, run locally.
 6. **Write or update tests** (when no CI or when adding new coverage): if tests exist but selectors are stale, **update the test file** to match the current UI, then run. If no relevant tests exist, write a new automated test file, add it to the project, run it, and commit it alongside code changes.
 
 #### Verify Test Selectors Match Current UI

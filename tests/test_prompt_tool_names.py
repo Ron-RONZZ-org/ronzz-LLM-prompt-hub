@@ -2,7 +2,7 @@
 
 The connection prefix (``mediawiki-mcp_``, ``pdf-figures_``, ``paper-search-scihub_``,
 …) is part of an MCP tool's registered name. A model
-that calls a bare name (``embeddable-describe-entity-type``) gets
+that calls a bare name (``entity-describe-type``) gets
 ``Tool "…" not found`` from Open WebUI, which it then reports as "disabled".
 
 The ``tool_filter`` frontmatter intentionally keeps the bare names: it is
@@ -40,11 +40,11 @@ BARE_TOOL_NAMES = frozenset(
     """
     wikibase-search-entities wikibase-get-entity wikibase-query
     wikibase-add-statement wikibase-edit-entity wikibase-remove-statement wikibase-setsitelink
-    embeddable-authority-search embeddable-resolve-authors
-    embeddable-describe-entity-type embeddable-add-semantic-entity
-    embeddable-add-citation-source embeddable-add-special-content
-    embeddable-get-embed-content embeddable-dataset-upsert
-    embeddable-dataset-status embeddable-dataset-query
+    source-authority-search source-resolve-authors
+    entity-describe-type entity-add
+    source-add content-add
+    content-get-embed dataset-upsert
+    dataset-status dataset-query
     citation-get-citation
     get-page get-pages search-page search-page-by-prefix parse-wikitext
     get-file-info get-file-content get-file-text get-file get-file-data

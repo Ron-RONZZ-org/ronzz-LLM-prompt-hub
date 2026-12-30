@@ -59,4 +59,4 @@ Publish through the media tool, which writes the page **and** its item facts:
 
 For an existing page use `{{tool:mediawiki-mcp:animation-update}}` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
 
-For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `{{tool:mediawiki-mcp:embeddable-describe-entity-type}}(kind="image-facts")` or `{{tool:mediawiki-mcp:wikibase-search-entities}}`. Page text and file facts are separate.
+For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `{{tool:mediawiki-mcp:entity-describe-type}}(kind="image-facts")` or `{{tool:mediawiki-mcp:wikibase-search-entities}}`. Page text and file facts are separate.

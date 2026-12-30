@@ -8,6 +8,8 @@
 
 ## Requirements
 
+{{include:wikitext/wikitext-conventions}}
+
 - imitate the examples
   - https://librescience.org/wiki/Dark_energy (primary)
   - https://librescience.org/wiki/Universe

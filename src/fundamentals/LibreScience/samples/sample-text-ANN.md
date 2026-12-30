@@ -1,6 +1,5 @@
 ```wikitext
 [[Category:Artificial neural network]]
-
 '''Backpropagation''' is an algorithm used to train [[artificial neural network (ANN)|ANNs]].
 
 == Definition ==

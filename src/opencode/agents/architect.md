@@ -24,8 +24,6 @@ permission:
     explore: allow
     refactorer: allow
     tester: ask
-    huggingfacer: ask
-    githubber: ask
     expert: ask
 
   # DENY: Use specialized agents for these

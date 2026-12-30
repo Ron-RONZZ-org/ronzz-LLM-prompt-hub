@@ -228,17 +228,12 @@
   // Default model for all agents — DeepSeek direct API (key in auth.json).
   // v2 model catalog ID: deepseek/deepseek-flash (v1 used deepseek-v4-flash).
   "model": "deepseek/deepseek-flash",
-  // Lightweight tasks (title generation, etc.) — use opencode's free model
-  // instead of auto-deriving a small model from the main provider's pool.
-  "small_model": "opencode/deepseek-v4.1-flash-free",
-  "agent": {
-    // All other agents inherit the global "model" above; only exceptions are
-    // listed here.
-    "githubber": {
-      "model": "github-copilot/auto"
-    },
-    "huggingfacer": {
-      "model": "opencode/deepseek-v4.1-flash-free"
-    }
+  // Hidden maintenance agents use opencode's free DeepSeek V4.1 Flash 1214
+  // (model ID `opencode/deepseek-v4.1-flash-free`; there is no
+  // `-1214-free` model ID in the catalog). "title" is the v2 replacement for
+  // the deprecated v1 "small_model".
+  "agents": {
+    "title": { "model": "opencode/deepseek-v4.1-flash-free" },
+    "compaction": { "model": "opencode/deepseek-v4.1-flash-free" }
   }
 }

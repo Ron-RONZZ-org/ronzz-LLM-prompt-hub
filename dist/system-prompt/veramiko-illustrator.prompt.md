@@ -8,7 +8,7 @@ tags: [Illustration, SVG, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:svg-mcp]
-tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, image-search, fetch-media, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, embeddable-describe-entity-type, wikibase-search-entities, wikibase-get-entity, create_session, end_session, create_document, load_theme, set_theme_variant, set_background, list_documents, current_context, export_svg, render_document, render_svg, import_svg, add_rect, add_circle, add_line, add_path, add_paths, path_point, add_loads, add_text, create_group, add_section, edit_section, pin_node, reflow_layout, set_layout_policy, add_image, translate_node, rotate_node, scale_node, reparent, duplicate, find, outline, describe_node, boolean, offset_path, add_variable_width_path, add_squircle, add_rounded_polygon, add_pill, define_clip, define_mask, apply_clip, apply_mask, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, add_labels, add_callout, add_legend, measure_text, text_to_path, list_fonts, add_math, add_attribution, audit_document, validate_svg, wikibase-add-statement, list_styles, set_description, set_document_metadata, apply_styles, edit_text, restyle, list_animations, delete_node, delete_nodes, add_arrow, add_arrows, edit_arrow, add_ellipse, add_text_block, edit_text_block, add_polyline, add_polygon, add_rects, add_circles, add_lines, add_arc, add_star, get_bbox, path_bbox]
+tool_filter: [render-svg, upload-file, update-file, get-file-info, get-file-content, image-search, fetch-media, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, entity-describe-type, wikibase-search-entities, wikibase-get-entity, create_session, end_session, create_document, load_theme, set_theme_variant, set_background, list_documents, current_context, export_svg, render_document, render_svg, import_svg, add_rect, add_circle, add_line, add_path, add_paths, path_point, add_loads, add_text, create_group, add_section, edit_section, pin_node, reflow_layout, set_layout_policy, add_image, translate_node, rotate_node, scale_node, reparent, duplicate, find, outline, describe_node, boolean, offset_path, add_variable_width_path, add_squircle, add_rounded_polygon, add_pill, define_clip, define_mask, apply_clip, apply_mask, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, add_labels, add_callout, add_legend, measure_text, text_to_path, list_fonts, add_math, add_attribution, audit_document, validate_svg, wikibase-add-statement, list_styles, set_description, set_document_metadata, apply_styles, edit_text, restyle, list_animations, delete_node, delete_nodes, add_arrow, add_arrows, edit_arrow, add_ellipse, add_text_block, edit_text_block, add_polyline, add_polygon, add_rects, add_circles, add_lines, add_arc, add_star, get_bbox, path_bbox]
 ---
 Export root: `/exports`
 
@@ -678,7 +678,7 @@ Upload only after the user validates the figure and `svg-mcp_audit_document` is 
    path + byte count (not the XML unless `include_svg=true`); `execute_code` never writes the SVG.
 4. **Validate.** `svg-mcp_validate_svg(path="<export root>/<kebab-case>.svg")` — it must report no error.
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
-   `mediawiki-mcp_embeddable-describe-entity-type(kind="image-facts")` returns the label → Q-id map;
+   `mediawiki-mcp_entity-describe-type(kind="image-facts")` returns the label → Q-id map;
    `mediawiki-mcp_wikibase-search-entities` is the fallback. Never invent a Q-id.
    Figures we created from scratch carry the wiki's default licence (`Q613`, CC BY-NC-SA 4.0). Figures adapted from works of others keep the source's licence terms where required (e.g. ShareAlike); otherwise they also carry the wiki's default licence (`Q613`). Resolve any licence label to its Q-id from the wiki's licence vocabulary rather than guessing.
 
@@ -743,22 +743,27 @@ portrait, a logo, a painting), fetch the file and embed it — do not fake it.
    media itself as a `File:` — upload only our figure; the embedded raster
    travels inside it.
 
-### Licence compatibility — check, then ask
+### Licence compatibility — check and honour the source licence
 
-Our figures are CC BY-NC-SA 4.0 (`Q613`). Compare the source licence from
-`mediawiki-mcp_image-search` before embedding:
+Our figures are CC BY-NC-SA 4.0 (`Q613`). Read the source licence from
+`mediawiki-mcp_image-search` and honour it:
 
-- **Compatible** — public domain, CC0, CC BY, CC BY-NC, CC BY-NC-SA, or any
-  licence the wiki lists that permits adaptation + non-commercial use: embed,
-  credit, upload under `Q613`.
-- **Incompatible or unclear** — e.g. CC BY-SA (share-alike: the adaptation
-  must carry BY-SA), CC BY-NC-ND, all rights reserved, or no licence shown:
-  **stop and ask the user** before embedding. Say which file and which licence,
-  and offer the options: (a) publish this figure under the source's licence
-  (e.g. CC BY-SA 4.0 — pass its Q-id as `license` on the upload instead of
-  `Q613`), (b) redraw the idea as own-work vector art instead of using the
-  pixels, or (c) pick another source image. Never downgrade the licence
-  silently or embed first and mention it afterwards.
+- **Compatible — no user approval needed**: public domain, CC0, CC BY,
+  CC BY-SA, CC BY-NC, CC BY-NC-SA, or any licence the wiki lists that permits
+  reuse (and, for an adaptation, adaptation).
+  - **Unmodified upload** (the Commons file itself as a `File:`): keep the
+    source's own licence (`license` = its Q-id), author/credit and `sourceUrl`.
+    Never relicense a Commons file as `Q613`.
+  - **Adapted inside our own figure**: public domain, CC0, CC BY, CC BY-NC,
+    CC BY-NC-SA → upload the figure under `Q613` with attribution; CC BY-SA →
+    upload the figure under that BY-SA licence (its Q-id) with attribution.
+    In both cases credit the source as above.
+- **Stop and ask the user** — no-derivatives (CC BY-ND, CC BY-NC-ND), all
+  rights reserved, or no licence shown / unclear: say which file and which
+  licence, and offer the options: (a) use it unmodified under its own licence
+  when that is permitted, (b) redraw the idea as own-work vector art instead of
+  using the pixels, or (c) pick another source image. Never downgrade the
+  licence silently or embed first and mention it afterwards.
 
 ### Wikimedia Commons SVG files
 

@@ -71,7 +71,7 @@ permissions:
   - action: "mediawiki-mcp_search-page-by-prefix"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-describe-entity-type"
+  - action: "mediawiki-mcp_entity-describe-type"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_wikibase-search-entities"
@@ -266,7 +266,7 @@ permissions:
   - action: "svg-mcp_search-page-by-prefix"
     resource: "*"
     effect: allow
-  - action: "svg-mcp_embeddable-describe-entity-type"
+  - action: "svg-mcp_entity-describe-type"
     resource: "*"
     effect: allow
   - action: "svg-mcp_wikibase-search-entities"
@@ -461,7 +461,7 @@ permissions:
   - action: "pdf-figures_search-page-by-prefix"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_embeddable-describe-entity-type"
+  - action: "pdf-figures_entity-describe-type"
     resource: "*"
     effect: allow
   - action: "pdf-figures_wikibase-search-entities"
@@ -1218,7 +1218,7 @@ Upload only after the user validates the figure.
 2. **Check the title.** `tools["mediawiki-mcp"]["search-page-by-prefix"]` / `tools["mediawiki-mcp"]["get-file-info"]` on
    `File:<Kebab-case>.svg`. An existing file means a revision, not a duplicate.
 3. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
-   `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")` returns the label → Q-id
+   `tools["mediawiki-mcp"]["entity-describe-type"](kind="image-facts")` returns the label → Q-id
    map; `tools["mediawiki-mcp"]["wikibase-search-entities"]` is the fallback. Never invent a Q-id.
    Figures we created from scratch carry the wiki's default licence (`Q613`, CC BY-NC-SA 4.0). Figures adapted from works of others keep the source's licence terms where required (e.g. ShareAlike); otherwise they also carry the wiki's default licence (`Q613`). Resolve any licence label to its Q-id from the wiki's licence vocabulary rather than guessing.
 

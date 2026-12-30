@@ -35,8 +35,6 @@ permission:
   mcp_hugging_face_*: deny
   mcp_github*: deny
   task:
-    githubber: allow
-    huggingfacer: allow
     architect: ask
     refactorer: allow
     reviewer: allow

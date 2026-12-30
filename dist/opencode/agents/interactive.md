@@ -143,7 +143,7 @@ permissions:
   - action: "playwright_get-file-info"
     resource: "*"
     effect: allow
-  - action: "playwright_embeddable-describe-entity-type"
+  - action: "playwright_entity-describe-type"
     resource: "*"
     effect: allow
   - action: "playwright_wikibase-search-entities"
@@ -260,7 +260,7 @@ permissions:
   - action: "mediawiki-mcp_get-file-info"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-describe-entity-type"
+  - action: "mediawiki-mcp_entity-describe-type"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_wikibase-search-entities"
@@ -713,7 +713,7 @@ tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", content=<html>
 ```
 For an existing page use `tools["mediawiki-mcp"]["animation-update"]` with the same facts. Pass `source="<Qid>"` / `sourceUrl="<url>"` for a port or inspiration; pass the adapter in `attributedTo` too. The wiki injects the in-frame authorship line from the item, so **do not write an authorship/licence line in the document**. An `Animation:` page is a page, not a file; there is no upload.
 
-For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")` or `tools["mediawiki-mcp"]["wikibase-search-entities"]`. Page text and file facts are separate.
+For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`), resolved via `tools["mediawiki-mcp"]["entity-describe-type"](kind="image-facts")` or `tools["mediawiki-mcp"]["wikibase-search-entities"]`. Page text and file facts are separate.
 
 ## TOOL CHOICE — interaction
 
@@ -802,7 +802,7 @@ third-party URL written into the page is blocked.
    title="File:<Kebab-case>.<ext>", text="<one sentence>\nSource: <pageUrl>\n\n{{#image-facts:}}",
    description=…, license=<the SOURCE licence's Q-id>, author=<the source's author
    string>, sourceUrl=<pageUrl>, licenseInfo=<attribution text the licence requires>)`.
-   Resolve the Q-id from `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")`
+   Resolve the Q-id from `tools["mediawiki-mcp"]["entity-describe-type"](kind="image-facts")`
    (label → Q-id map), `tools["mediawiki-mcp"]["wikibase-search-entities"]` as the fallback —
    never invent a Q-id. The File's licence is the **source's**, not `Q613`;
    `author` is the source's author string, not `Q147`/`Q4568`. The tool fetches

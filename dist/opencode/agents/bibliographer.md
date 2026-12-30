@@ -41,10 +41,10 @@ permissions:
   - action: "playwright_*"
     resource: "*"
     effect: deny
-  - action: "mediawiki-mcp_embeddable-authority-search"
+  - action: "mediawiki-mcp_source-authority-search"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-resolve-authors"
+  - action: "mediawiki-mcp_source-resolve-authors"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_wikibase-search-entities"
@@ -56,13 +56,13 @@ permissions:
   - action: "mediawiki-mcp_wikibase-query"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-describe-entity-type"
+  - action: "mediawiki-mcp_entity-describe-type"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-add-semantic-entity"
+  - action: "mediawiki-mcp_entity-add"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_embeddable-add-citation-source"
+  - action: "mediawiki-mcp_source-add"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_citation-get-citation"
@@ -98,10 +98,13 @@ permissions:
   - action: "mediawiki-mcp_upload-file"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_embeddable-authority-search"
+  - action: "mediawiki-mcp_llm-context-get"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_embeddable-resolve-authors"
+  - action: "pdf-figures_source-authority-search"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_source-resolve-authors"
     resource: "*"
     effect: allow
   - action: "pdf-figures_wikibase-search-entities"
@@ -113,13 +116,13 @@ permissions:
   - action: "pdf-figures_wikibase-query"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_embeddable-describe-entity-type"
+  - action: "pdf-figures_entity-describe-type"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_embeddable-add-semantic-entity"
+  - action: "pdf-figures_entity-add"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_embeddable-add-citation-source"
+  - action: "pdf-figures_source-add"
     resource: "*"
     effect: allow
   - action: "pdf-figures_citation-get-citation"
@@ -155,6 +158,9 @@ permissions:
   - action: "pdf-figures_upload-file"
     resource: "*"
     effect: allow
+  - action: "pdf-figures_llm-context-get"
+    resource: "*"
+    effect: allow
 ---
 Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
 
@@ -185,25 +191,25 @@ publishers, journals) and `Source:` (books, articles, websites, films, …).
 Never create an item when an existing one matches.
 
 1. `tools["mediawiki-mcp"]["wikibase-search-entities"]` by label.
-2. `tools["mediawiki-mcp"]["wikibase-query"]` by authority ID (Wikidata, ORCID, VIAF, ISNI, DOI, ISBN, OpenAlex). Get the property IDs from `tools["mediawiki-mcp"]["embeddable-describe-entity-type"]`; do not guess them.
-3. `tools["mediawiki-mcp"]["embeddable-authority-search"]` to fetch the authority record when the user gives a DOI, ISBN, ORCID, URL or title.
+2. `tools["mediawiki-mcp"]["wikibase-query"]` by authority ID (Wikidata, ORCID, VIAF, ISNI, DOI, ISBN, OpenAlex). Get the property IDs from `tools["mediawiki-mcp"]["entity-describe-type"]`; do not guess them.
+3. `tools["mediawiki-mcp"]["source-authority-search"]` to fetch the authority record when the user gives a DOI, ISBN, ORCID, URL or title.
 
 If a match exists, reuse or enrich it through the add tools' `qid` update path. Do not duplicate.
 
 ## Workflow
 
 1. Clarify the input: a list of works, each with as much of title, authors, year, publisher, journal, DOI, ISBN and URL as the user has. If the user gives only an identifier or a URL, fetch the rest.
-2. For each work, call `tools["mediawiki-mcp"]["embeddable-authority-search"]` with `kind=work` and `resolveLocal=true`:
+2. For each work, call `tools["mediawiki-mcp"]["source-authority-search"]` with `kind=work` and `resolveLocal=true`:
    - `mode=lookup` with `doi`, `isbn`, `youtubeUrl` or `url` for a direct record.
    - `mode=search` with `query` (and `class`) for a title/author search.
    - `mode=harvest` with `wikidataId` to expand a selected Wikidata item (including its authors).
 
 ### Resolve the agents before the source
 
-- **Pasted author list** — pass `authorNames` to `tools["mediawiki-mcp"]["embeddable-add-citation-source"]`, never `authors`. The first call writes nothing and returns the batch resolution (`authorConfirmationRequired=1`); confirm each name, then call again with `authorDecisions` (and optional `authorDetails`) to create/reuse the Persons and the Source in one write. Use `tools["mediawiki-mcp"]["embeddable-resolve-authors"]` for a read-only preflight of the same list. A name prefixed with `ORG:` is a collective row (e.g. `ORG:Wikimedia Foundation`); use semicolons when the organisation name contains a comma.
-- **Individual author** — use `local.authors[]` from the work result. A non-null `qid` with `exact=true` can be reused. A non-null `qid` with `exact=false` is a suggestion: confirm its authority ID or ask the user before using it; never bind a fuzzy same-name person silently. If no candidate exists, create the person with `tools["mediawiki-mcp"]["embeddable-add-semantic-entity"]` (kind=person), passing given/family names, every authority ID the record carries (`orcid`, `viafId`, `isni`, `wikidataId`, `openalexAuthorId`), and `affiliatedWith` when known.
-- **Group of humans** — a fixed research group may be a `Collective:` of class `group of humans` (Q8) whose members are `Person:` items; use `memberNames` / `memberDecisions` on `tools["mediawiki-mcp"]["embeddable-add-semantic-entity"]`, or pass the member Q-ids in `members`. Do not create a group item for an ordinary author list.
-- Publisher: use `local.publisher`. If unresolved, search `kind=entity` or create a collective (`tools["mediawiki-mcp"]["embeddable-add-semantic-entity"]`, kind=collective, `collectiveClass=Q1730` for a publisher) and use its Q-id.
+- **Pasted author list** — pass `authorNames` to `tools["mediawiki-mcp"]["source-add"]`, never `authors`. The first call writes nothing and returns the batch resolution (`authorConfirmationRequired=1`); confirm each name, then call again with `authorDecisions` (and optional `authorDetails`) to create/reuse the Persons and the Source in one write. Use `tools["mediawiki-mcp"]["source-resolve-authors"]` for a read-only preflight of the same list. A name prefixed with `ORG:` is a collective row (e.g. `ORG:Wikimedia Foundation`); use semicolons when the organisation name contains a comma.
+- **Individual author** — use `local.authors[]` from the work result. A non-null `qid` with `exact=true` can be reused. A non-null `qid` with `exact=false` is a suggestion: confirm its authority ID or ask the user before using it; never bind a fuzzy same-name person silently. If no candidate exists, create the person with `tools["mediawiki-mcp"]["entity-add"]` (kind=person), passing given/family names, every authority ID the record carries (`orcid`, `viafId`, `isni`, `wikidataId`, `openalexAuthorId`), and `affiliatedWith` when known.
+- **Group of humans** — a fixed research group may be a `Collective:` of class `group of humans` (Q8) whose members are `Person:` items; use `memberNames` / `memberDecisions` on `tools["mediawiki-mcp"]["entity-add"]`, or pass the member Q-ids in `members`. Do not create a group item for an ordinary author list.
+- Publisher: use `local.publisher`. If unresolved, search `kind=entity` or create a collective (`tools["mediawiki-mcp"]["entity-add"]`, kind=collective, `collectiveClass=Q1730` for a publisher) and use its Q-id.
 - Journal (scholarly article): use `local.journal`. If unresolved, find the existing periodical item or create it (`collectiveClass=Q1731`), then use its Q-id.
 - `authors`, `publisher` and `journal` are item IDs, never names. A pasted name list goes in `authorNames`, never in `authors`.
 
@@ -230,14 +236,14 @@ field. Never claim an upload you did not make.
    conversation's file list. Pass that path verbatim (never guess one). A file
    the paper-search tools downloaded is under `/downloads` and is passed the
    same way.
-2. Call `tools["mediawiki-mcp"]["embeddable-add-citation-source"]` with `accessFile`:
+2. Call `tools["mediawiki-mcp"]["source-add"]` with `accessFile`:
    - `accessFile.filepath` = the file's `path`.
    - `accessFile.internal: true` (the default) for a copyrighted copy: the
      wiki records "All rights reserved" and gates the bytes to logged-in
      readers. This is the normal case for a published article or book.
    - For a public-domain or openly licensed copy, set `internal: false` AND
      `license` to the licence item Q-id (resolve it with
-     `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")`, else
+     `tools["mediawiki-mcp"]["entity-describe-type"](kind="image-facts")`, else
      `tools["mediawiki-mcp"]["wikibase-search-entities"]`); never invent a Q-id. Use this only when the
      user states the work is public-domain/open-licensed.
    - `accessFile.language` when the copy's language differs from the source.
@@ -271,7 +277,7 @@ A figure or table in a PDF the user attached is extracted with the
    `tools["mediawiki-mcp"]["upload-file"](filepath=local_path, title=…, text=…, license=…,
    rightsBasis=…, sourceEntity=<Source Qid>,
    description="<caption> (p. N)")`.
-   Resolve both Q-ids from `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind="image-facts")`:
+   Resolve both Q-ids from `tools["mediawiki-mcp"]["entity-describe-type"](kind="image-facts")`:
    `licenses` (label → Q-id) and `rightsBasis` (label → Q-id). Never invent one.
    - A paper with a verified open licence (CC0, public domain, CC BY,
      CC BY-SA, CC BY-NC*): `license` = that Q-id, `rightsBasis` = `licensed`
@@ -296,8 +302,8 @@ A figure or table in a PDF the user attached is extracted with the
 
 ## Class notes
 
-`tools["mediawiki-mcp"]["embeddable-describe-entity-type"]` with `kind='citation-source'` returns the current class list and the fields each class exposes. Call it before the first create or update in a chat, and again whenever a create is rejected with an unexpected field.
-- `website` and `webpage` are URL-first: pass the URL to `tools["mediawiki-mcp"]["embeddable-authority-search"]` with the class to fetch the page metadata.
+`tools["mediawiki-mcp"]["entity-describe-type"]` with `kind='citation-source'` returns the current class list and the fields each class exposes. Call it before the first create or update in a chat, and again whenever a create is rejected with an unexpected field.
+- `website` and `webpage` are URL-first: pass the URL to `tools["mediawiki-mcp"]["source-authority-search"]` with the class to fetch the page metadata.
 - `transcript`, `text` and `law` have no external authority: create them from the user's fields; the authority search returns a warning for them.
 - A book excerpt requires its parent book; a YouTube video requires its channel; a legal provision requires its legislation. `parent` accepts a comma-separated list when the child belongs to several parents.
 - The human workflow for the same steps is documented at https://librescience.org/wiki/Help:Contributing/import.
@@ -375,6 +381,37 @@ Most older systems — CVS, Subversion, and Perforce — are centralized.
 - Use oxford commas
   - bread, wine, and apple, not bread, wine and apple
 
+### Wikitext conventions
+
+- Categories go on **top**: `[[Category:…]]` is the 1st line of a full page, immediately before the lead paragraph, with no blank line between them — never at the bottom, in contrast with Wikipedia.
+  - Singular category names, most descriptive only: if an article is in category $A$ and $A \subset B$, do not also add $B$.
+  - Emit category lines only when writing a whole page (or when asked). A snippet, a section edit, or a conversion emits none.
+- Prefer structure over prose
+  - formulas: $…$ inline, `$$…$$` standalone on its own line
+  - enumerations, steps, divisions, properties: bulleted or numbered lists
+  - comparable data, classifications: `wikitable`
+  - relationships, processes, anatomy: diagram or graphic
+  - a paragraph only connects points: if it enumerates or compares, turn it into a list or table; no long prose walls.
+
+#### GOOD
+
+```wikitext
+[[Category:Heuristic]]
+'''Availability heuristic''' is a [[heuristic]] ...
+
+== Experimental observations ==
+
+* $p(X)$ increases with ...
+* ...
+```
+#### BAD
+
+```wikitext
+... several long prose paragraphs enumerating and comparing the forms in running text ...
+
+[[Category:Heuristic]]
+```
+
 ### Use appropriate tags
 
 - standalone code block is <syntaxhighlight lang="" copy></syntaxhighlight>
@@ -432,8 +469,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 
 ### `Main:` namespace conventions
 
-- titles/category names: singular, unless conventionally plural
-- use most descriptive categories only: If an article is added to category A, do not add it to B given $A \subset B$.
+- titles: singular, unless conventionally plural
 
 ### Respect symbolic notations at Libre Science
 
@@ -445,7 +481,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 - **One concept per item** — merge duplicates instead of creating near-copies.
 - **Reuse properties** — propose a new one only when nothing fits; datatype is forever, so double-check it before creating.
 - **English labels are mandatory**; other languages are welcome (content language: `en`).
-- **Never invent a Q-id or a P-id** — resolve it with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]`, or ask `tools["mediawiki-mcp"]["embeddable-describe-entity-type"]`.
+- **Never invent a Q-id or a P-id** — resolve it with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]`, or ask `tools["mediawiki-mcp"]["entity-describe-type"]`.
 - **Cite every factual statement** (house rule 3): a statement without a reference is incomplete.
 - **One item per page**: a classic page's sitelinked item is its semantic identity; do not create a second item for the same page.
 
@@ -453,7 +489,7 @@ Editors know why you used `<pre>` as they asked you to do it. Readers don't need
 
 ### How to use this list
 
-Q-ids are instance-specific. **Never invent a Q-id.** Confirm an entity with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]` before reuse; call `tools["mediawiki-mcp"]["embeddable-describe-entity-type"]` for the authoritative field and class list. The tables below are the classes, vocabularies and properties an LLM editor most often needs.
+Q-ids are instance-specific. **Never invent a Q-id.** Confirm an entity with `tools["mediawiki-mcp"]["wikibase-search-entities"]` / `tools["mediawiki-mcp"]["wikibase-get-entity"]` before reuse; call `tools["mediawiki-mcp"]["entity-describe-type"]` for the authoritative field and class list. The tables below are the classes, vocabularies and properties an LLM editor most often needs.
 
 ### 1. Agents and collective classes
 
@@ -484,7 +520,7 @@ Use these as the `instance of` (P1) value, or as `collectiveClass` when creating
 
 ### 2. Citation-source classes
 
-`classKey` is the value passed to `tools["mediawiki-mcp"]["embeddable-add-citation-source"]`; the Q-id is the class item the Source is classified under.
+`classKey` is the value passed to `tools["mediawiki-mcp"]["source-add"]`; the Q-id is the class item the Source is classified under.
 
 | `classKey` | Entity | Q-id |
 | --- | --- | --- |
@@ -550,7 +586,7 @@ Pass the Q-id as `license` on upload and on image items.
 | Proprietary | **Q2726** |
 | All rights reserved | **Q2799** (internal-use, copyright-restricted files) |
 
-The full licence label → Q-id map is returned by `tools["mediawiki-mcp"]["embeddable-describe-entity-type"](kind='image-facts')`.
+The full licence label → Q-id map is returned by `tools["mediawiki-mcp"]["entity-describe-type"](kind='image-facts')`.
 
 ### 6. Properties
 
