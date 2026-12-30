@@ -1,6 +1,5 @@
 ---
 description: write wikitext physics law
-agent: copilot
 ---
 
 ## TASK

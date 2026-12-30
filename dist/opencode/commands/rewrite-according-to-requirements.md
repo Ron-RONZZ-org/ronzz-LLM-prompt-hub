@@ -1,6 +1,5 @@
 ---
 description: rewrite according to requirements
-agent: copilot
 ---
 
 ## Article

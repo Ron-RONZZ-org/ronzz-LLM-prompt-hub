@@ -90,7 +90,11 @@
       "url": "http://paper-search:8000/mcp",
       "oauth": false,
       "enabled": false,
-      "timeout": 60000
+      // 300 s like book-search: download_with_fallback runs an OA chain
+      // (repositories, Unpaywall, Sci-Hub mirrors) that can take minutes;
+      // 60 s cancelled the call server-side mid-chain
+      // (PAPER_SEARCH_MCP_DOWNLOAD_DEADLINE_SECONDS bounds it server-side).
+      "timeout": 300000
     },
     // Book search / download MCP for the Veramiko Librarian (book-search
     // container on openwebui_books-net; enabled by the serve config override).

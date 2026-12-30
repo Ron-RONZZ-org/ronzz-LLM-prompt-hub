@@ -1,6 +1,5 @@
 ---
 description: HowItWorks new or update
-agent: copilot
 ---
 
 ## Task

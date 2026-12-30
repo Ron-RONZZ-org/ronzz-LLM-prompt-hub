@@ -1,6 +1,5 @@
 ---
 description: Wikipage new or update
-agent: copilot
 ---
 
 ## Task

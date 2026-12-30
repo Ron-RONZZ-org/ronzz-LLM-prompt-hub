@@ -1,6 +1,5 @@
 ---
 description: standard katex formula
-agent: copilot
 ---
 
 ## TASK

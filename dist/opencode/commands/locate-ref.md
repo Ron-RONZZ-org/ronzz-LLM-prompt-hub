@@ -1,6 +1,5 @@
 ---
 description: locate ref
-agent: copilot
 ---
 
 ## TASK

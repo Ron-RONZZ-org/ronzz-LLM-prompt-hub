@@ -1,6 +1,5 @@
 ---
 description: live test
-agent: copilot
 ---
 
 Live test with RonzzWikiCowriter model to make sure the tool description, system prompt and everything work correctly together and LLM is able to understand user request and perform expected task without any guess/unnecessary detour.

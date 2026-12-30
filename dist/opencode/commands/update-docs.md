@@ -1,6 +1,5 @@
 ---
 description: update docs
-agent: copilot
 ---
 
 ## Task

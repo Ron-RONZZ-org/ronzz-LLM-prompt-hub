@@ -1,6 +1,5 @@
 ---
 description: LibreScience wikitable
-agent: copilot
 ---
 
 ## TASK

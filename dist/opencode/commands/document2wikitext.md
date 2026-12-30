@@ -1,6 +1,5 @@
 ---
 description: document2wikitext
-agent: copilot
 ---
 
 ## TASK

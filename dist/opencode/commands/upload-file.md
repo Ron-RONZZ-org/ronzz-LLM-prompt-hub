@@ -1,6 +1,5 @@
 ---
 description: Upload file
-agent: copilot
 ---
 
 ## TASK

@@ -9,7 +9,7 @@ base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures, server:mcp:paper-search-scihub, server:mcp:book-search]
-tool_filter: [source-authority-search, source-resolve-authors, wikibase-search-entities, wikibase-get-entity, wikibase-query, wikibase-remove-statement, entity-describe-type, entity-add, source-add, citation-get-citation, get-file-info, get-page, get-pages, search-page, search-page-by-prefix, parse-wikitext, list_pdf_figures, extract_pdf_figure, render_pdf_region, upload-file, search_papers, get_crossref_paper_by_doi, search_unpaywall, get_citing_papers, get_referenced_papers, read_arxiv_paper, read_biorxiv_paper, read_medrxiv_paper, read_iacr_paper, read_semantic_paper, download_with_fallback, download_scihub, extract_sections, search, get_details, download, read, llm-context-get]
+tool_filter: [source-authority-search, source-resolve-authors, wikibase-search-entities, wikibase-get-entity, wikibase-query, wikibase-remove-statement, entity-describe-type, entity-add, source-add, citation-get-citation, get-file-info, get-page, get-pages, search-page, search-page-by-prefix, parse-wikitext, list_pdf_figures, extract_pdf_figure, render_pdf_region, upload-file, search_papers, get_crossref_paper_by_doi, search_unpaywall, get_citing_papers, get_referenced_papers, read_arxiv_paper, read_biorxiv_paper, read_medrxiv_paper, read_iacr_paper, read_semantic_paper, download_with_fallback, download_url, download_scihub, extract_sections, search, get_details, download, read, llm-context-get]
 ---
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `pdf-figures_…`, `paper-search-scihub_…`, `book-search_…`) is part of it. Never shorten a tool name to its bare form.
 
@@ -86,7 +86,7 @@ A book's PDF/EPUB is fetched with the book-search `download` tool, not these
 paper tools — see BOOK SEARCH.
 
 1. Prefer an open copy. `paper-search-scihub_download_with_fallback` tries, in order: the source's
-   own download, open repositories (OpenAIRE/CORE/Europe PMC/PMC), then
+   own download, open repositories (Europe PMC, OpenAlex, CORE, OpenAIRE, PMC), then
    Unpaywall. Only after those fail does it try Sci-Hub.
 2. Call it as:
    `paper-search-scihub_download_with_fallback(source="crossref", paper_id=<DOI>, doi=<DOI>,
@@ -107,10 +107,23 @@ paper tools — see BOOK SEARCH.
 5. The result is either a `/downloads/...` path or an error string. Pass the
    path verbatim as `accessFile.filepath` in the same turn (see ACCESS FILES),
    before the 24 h prune. A string starting with `Download failed` is an
-   error, not a path.
-6. For a PDF already under `/downloads`, `paper-search-scihub_extract_sections(pdf_path)` splits it
+   error, not a path. The whole call is bounded (90 s by default); the error
+   lists every stage as `stage:reason elapsed, detail`, with reason
+   `blocked_by_bot_challenge`, `rate_limited`, `timeout`, `not_held`, `skipped`
+   or `failed`. A `blocked_by_bot_challenge` (PMC, Europe PMC serve one) or a
+   `not_held` stage is not worth repeating: change route (step 6) instead.
+6. When the chain finds no copy but you have a public https PDF URL (an
+   archived publisher page, an OA repository link, a fetch tool's result), use
+   `paper-search-scihub_download_url(url=..., expected_title=<title>,
+   expected_doi=<DOI>, save_path="/downloads")`. Give at least one of
+   `expected_title` / `expected_doi`: the tool refuses an unverified PDF. It
+   fetches only public https addresses and returns `path`, `bytes`, `sha256`,
+   `verified`, `source_url`, `retrieved_at`; report the source URL with the
+   copy (it is an archived copy, not an open-access one). Prefer an OA
+   repository or the publisher's own copy over a third-party archive.
+7. For a PDF already under `/downloads`, `paper-search-scihub_extract_sections(pdf_path)` splits it
    into heading-based sections; the path is relative to `/downloads`.
-7. The server tries `sci-hub.ru`, `sci-hub.st` and `sci-hub.se` in order
+8. The server tries `sci-hub.ru`, `sci-hub.st` and `sci-hub.se` in order
    (the operator can override the list). If every mirror fails, report the
    failure and the DOI; do not invent another URL.
 

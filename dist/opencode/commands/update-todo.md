@@ -1,6 +1,5 @@
 ---
 description: update todo
-agent: copilot
 ---
 
 Please update TODO list

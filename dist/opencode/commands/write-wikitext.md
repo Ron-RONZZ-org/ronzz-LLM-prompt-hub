@@ -1,6 +1,5 @@
 ---
 description: write wikitext
-agent: copilot
 ---
 
 ## TASK

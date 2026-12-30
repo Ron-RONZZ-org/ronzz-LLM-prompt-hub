@@ -1,6 +1,5 @@
 ---
 description: Wikipage new math example
-agent: copilot
 ---
 
 ## TASK

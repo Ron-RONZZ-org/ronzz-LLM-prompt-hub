@@ -1,6 +1,5 @@
 ---
 description: extract info
-agent: copilot
 ---
 
 ## TASK

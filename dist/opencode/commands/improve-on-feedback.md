@@ -1,6 +1,5 @@
 ---
 description: improve on feedback
-agent: copilot
 ---
 
 ## Concerned repo

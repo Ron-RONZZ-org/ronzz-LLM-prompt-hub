@@ -1,6 +1,5 @@
 ---
 description: RonzzIT doc update
-agent: copilot
 ---
 
 ## Task

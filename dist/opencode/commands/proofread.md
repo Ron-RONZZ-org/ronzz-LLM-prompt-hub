@@ -1,6 +1,5 @@
 ---
 description: proofread
-agent: copilot
 ---
 
 ## TASK

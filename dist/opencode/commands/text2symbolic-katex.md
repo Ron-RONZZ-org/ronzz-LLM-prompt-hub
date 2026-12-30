@@ -1,6 +1,5 @@
 ---
 description: text2symbolic katex
-agent: copilot
 ---
 
 ## TASK

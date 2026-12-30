@@ -1,6 +1,5 @@
 ---
 description: special division
-agent: copilot
 ---
 
 ## TASK

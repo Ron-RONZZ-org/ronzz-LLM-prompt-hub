@@ -189,8 +189,10 @@ For example, `I-will-sudo.prompt.md` → `/i-will-sudo`.
   same stem (build fails); use `opencode_command: false` to opt a prompt source
   out.
 - Optional prompt-source frontmatter controls the generated opencode command:
-  `description:` (menu text), `agent:` (the opencode agent to run; default
-  `copilot`), and `opencode_command: false`.
+  `description:` (menu text), `agent:` (the opencode agent to run; when omitted
+  the command inherits the currently active agent — it does not switch), and
+  `opencode_command: false`. A declared `agent:` must match a file in
+  `src/opencode/agents/`; an unknown name fails the build.
 - Open WebUI `{{variable}}` placeholders are mapped to opencode form in the
   generated command: a single variable becomes `$ARGUMENTS`, multiple variables
   become `$1`, `$2`, … in first-occurrence order.

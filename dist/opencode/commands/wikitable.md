@@ -1,6 +1,5 @@
 ---
 description: wikitable
-agent: copilot
 ---
 
 ## Task

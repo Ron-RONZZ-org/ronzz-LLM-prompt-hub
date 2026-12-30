@@ -57,9 +57,11 @@ const sharedMcp = {
     url: process.env.PDF_FIGURES_MCP_URL || "http://pdf-figures:8000/mcp",
     timeout: 30000,
   },
+  // 300 s like book-search: download_with_fallback runs an OA chain that can
+  // take minutes; 60 s cancelled the call mid-chain.
   "paper-search-scihub": {
     url: process.env.PAPER_SEARCH_MCP_URL || "http://paper-search:8000/mcp",
-    timeout: 60000,
+    timeout: 300000,
   },
   "book-search": {
     url: process.env.BOOK_SEARCH_MCP_URL || "http://book-search:8080/mcp",

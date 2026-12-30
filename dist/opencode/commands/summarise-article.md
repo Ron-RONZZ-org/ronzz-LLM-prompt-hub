@@ -1,6 +1,5 @@
 ---
 description: summarise article
-agent: copilot
 ---
 
 ## TASK

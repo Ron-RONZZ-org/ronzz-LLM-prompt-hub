@@ -1,6 +1,5 @@
 ---
 description: write wikitext psychology
-agent: copilot
 ---
 
 ## TASK

@@ -1,6 +1,5 @@
 ---
 description: LibreScience create citation
-agent: copilot
 ---
 
 ## TASK

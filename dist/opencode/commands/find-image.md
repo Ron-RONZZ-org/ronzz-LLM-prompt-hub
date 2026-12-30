@@ -1,6 +1,5 @@
 ---
 description: find image
-agent: copilot
 ---
 
 ## TASK

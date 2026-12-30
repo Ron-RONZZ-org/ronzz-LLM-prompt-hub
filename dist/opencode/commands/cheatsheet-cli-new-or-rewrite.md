@@ -1,6 +1,5 @@
 ---
 description: Cheatsheet CLI new or rewrite
-agent: copilot
 ---
 
 ## Task

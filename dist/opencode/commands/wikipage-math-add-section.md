@@ -1,6 +1,5 @@
 ---
 description: Wikipage math add section
-agent: copilot
 ---
 
 ## Task

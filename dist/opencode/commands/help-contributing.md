@@ -1,6 +1,5 @@
 ---
 description: Help Contributing
-agent: copilot
 ---
 
 ## Task

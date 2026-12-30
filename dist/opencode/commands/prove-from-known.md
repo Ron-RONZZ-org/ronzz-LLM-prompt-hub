@@ -1,6 +1,5 @@
 ---
 description: prove from known
-agent: copilot
 ---
 
 ## Task

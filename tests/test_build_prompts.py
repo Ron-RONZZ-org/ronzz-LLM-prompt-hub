@@ -60,5 +60,48 @@ class ExpandTextTest(unittest.TestCase):
                 self._expand(bad + "\n")
 
 
+class OpencodeCommandAgentTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp = Path(self._tmp.name)
+        self._old_root = bp.ROOT
+        self._old_fundamentals = bp.FUNDAMENTALS
+        self._old_config = bp.CONFIG_SRC
+        bp.ROOT = tmp
+        bp.FUNDAMENTALS = tmp / "src" / "fundamentals"
+        bp.CONFIG_SRC = tmp / "src" / "opencode"
+        bp.FUNDAMENTALS.mkdir(parents=True)
+        (bp.CONFIG_SRC / "agents").mkdir(parents=True)
+        (bp.CONFIG_SRC / "agents" / "bibliographer.md").write_text("---\ndescription: x\n---\n", encoding="utf-8")
+
+    def tearDown(self) -> None:
+        bp.ROOT = self._old_root
+        bp.FUNDAMENTALS = self._old_fundamentals
+        bp.CONFIG_SRC = self._old_config
+        self._tmp.cleanup()
+
+    def _build(self, body: str) -> str:
+        source = bp.ROOT / "src" / "some-prompt.md"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text(body, encoding="utf-8")
+        result = bp.build_opencode_command(source)
+        self.assertIsNotNone(result)
+        return result[1]
+
+    def test_agent_line_omitted_when_source_declares_none(self):
+        out = self._build("Do the thing.\n")
+        self.assertTrue(out.startswith("---\ndescription: some prompt\n---\n\n"))
+        self.assertNotIn("\nagent:", out)
+
+    def test_declared_agent_is_emitted(self):
+        out = self._build("---\nagent: bibliographer\ndescription: cite it\n---\n\nCite it.\n")
+        self.assertIn("\nagent: bibliographer\n", out)
+
+    def test_unknown_agent_fails_the_build(self):
+        with self.assertRaises(bp.BuildError) as ctx:
+            self._build("---\nagent: does-not-exist\n---\n\nBody.\n")
+        self.assertIn("does-not-exist", str(ctx.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,5 @@
 ---
 description: fact check and cite
-agent: copilot
 ---
 
 # TASK: fact-check, revise, and cite

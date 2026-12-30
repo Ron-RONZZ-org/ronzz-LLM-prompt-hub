@@ -34,6 +34,17 @@ def frontmatter_fields(text: str) -> dict[str, str]:
     return fields
 
 
+def source_agent(source: Path) -> str | None:
+    match = FRONTMATTER_RE.match(source.read_text(encoding="utf-8"))
+    if match is None:
+        return None
+    for line in match.group(1).splitlines():
+        if line.startswith("agent:"):
+            value = line.partition(":")[2].strip().strip("'\"")
+            return value or None
+    return None
+
+
 def prompt_sources() -> list[Path]:
     fundamentals = SRC / "fundamentals"
     config = SRC / "opencode"
@@ -66,8 +77,11 @@ class OpencodeCommands(unittest.TestCase):
             fields = frontmatter_fields(body)
             if not fields.get("description"):
                 problems.append(f"{out.name}: missing description")
-            if not fields.get("agent"):
-                problems.append(f"{out.name}: missing agent")
+            expected_agent = source_agent(source)
+            if fields.get("agent") != expected_agent:
+                problems.append(
+                    f"{out.name}: agent {fields.get('agent')!r} != source {expected_agent!r}"
+                )
             if "Open WebUI" in body or "list_chat_files" in body:
                 problems.append(f"{out.name}: Open WebUI-only text leaked")
         self.assertGreater(generated, 50)
@@ -82,7 +96,8 @@ class OpencodeCommands(unittest.TestCase):
             "create-interactive.md": "interactive",
             "wikipage-geogebra.md": "geogebra",
             "curate-data.md": "statistician",
-            "proofread.md": "copilot",
+            # No agent declared in the source: the command inherits the active agent.
+            "proofread.md": None,
         }
         for name, expected in cases.items():
             fields = frontmatter_fields((COMMANDS / name).read_text(encoding="utf-8"))

@@ -1,6 +1,5 @@
 ---
 description: two way comparison table
-agent: copilot
 ---
 
 {{!include academic-research/extract-info}}

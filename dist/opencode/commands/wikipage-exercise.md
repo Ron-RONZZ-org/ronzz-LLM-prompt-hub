@@ -1,6 +1,5 @@
 ---
 description: Wikipage exercise
-agent: copilot
 ---
 
 ## TASK
