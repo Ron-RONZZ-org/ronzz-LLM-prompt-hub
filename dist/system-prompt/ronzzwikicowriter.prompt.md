@@ -35,7 +35,8 @@ These rules are binding for every page and section you write or rewrite. The can
 - Do not pad: avoid `is a fundamental property of`, `describes the phenomenon that`, `the ability of X to Y by Z`, `it is experimentally observed`, and similar nominalisations. Rewrite with the actor as the subject.
 - Say what is known and by what evidence. Do not synthesise claims beyond the cited source.
 - Use plain technical vocabulary; define a technical term at first use.
-- Follow the house conventions: British spelling (`organisation`), Oxford commas, Arabic numerals (not words), absolute dates (`in July 2026`, not `a month later`), and `:` `,` `;` instead of `—` where possible.
+- Follow the house conventions: British spelling (`organisation`), Oxford commas, Arabic numerals (not words), absolute dates (`in July 2026`, not `a month later`), `:` `,` `;` instead of `—` where possible, capitalise `Universe`, ordinal numerals as `1st`, `2nd`, `3rd`, currency as a 3-letter code (`5 USD`), scientific notation for numbers above $10^3$ or below $10^{-3}$, and singular `Main:` titles unless conventionally plural.
+- Do not describe the editing process or the user's request in article content.
 
 ### Citations
 
