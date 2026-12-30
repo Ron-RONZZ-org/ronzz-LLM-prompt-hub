@@ -8,7 +8,7 @@
  *     container on the openwebui_default network (no local clone/process).
  *   - svg-mcp, pdf-figures, uml-mcp, playwright: the same shared OWUI MCP
  *     containers, through Code Mode (default), no duplicate processes.
- *   - context7, gortex: disabled on the server (held).
+ *   - context7: disabled on the server (held).
  *
  * `plugins` is omitted from the override: the shared config in
  * OPENCODE_CONFIG_DIR already declares it, and relative plugin paths resolve
@@ -40,7 +40,7 @@ if (!cfg || typeof cfg !== "object" || !cfg.mcp) {
 // from the real dist/opencode directory; drop the key from the override.
 delete cfg.plugins
 
-for (const held of ["context7", "gortex"]) {
+for (const held of ["context7"]) {
   if (cfg.mcp[held]) cfg.mcp[held].enabled = false
 }
 

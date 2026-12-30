@@ -1,6 +1,6 @@
 ---
 mode: subagent
-description: Fast codebase exploration using gortex tools
+description: Fast codebase exploration
 permission:
   # Deny all modification tools
   edit: deny
@@ -8,8 +8,6 @@ permission:
   write_memory: deny
   bash: deny
   task: deny
-  # Allow all gortex tools (they are read-focused)
-  gortex_*: allow
 
   # DENY: This subagent is uniquely for codebase exploration
   mcp_hugging_face_*: deny
@@ -41,7 +39,7 @@ For code findings:
 - File finding by name patterns
 - Symbol lookup and references
 - Code structure understanding
-- Indexed documentation search
+- Documentation search
 
 **Delegate to**:
 - @copilot or @refactorer → implementation

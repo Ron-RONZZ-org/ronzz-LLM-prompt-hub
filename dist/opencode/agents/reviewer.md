@@ -6,9 +6,6 @@ permission:
   # Read-only for code analysis
   read: allow
   # Deny modifications - review only (do NOT use these tools even if available)
-  gortex_edit: deny
-  gortex_refactor: deny
-  gortex_write: deny
   edit: deny
   write: deny
 

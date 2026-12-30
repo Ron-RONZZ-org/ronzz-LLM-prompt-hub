@@ -17,9 +17,6 @@ permissions:
   - action: "context7_*"
     resource: "*"
     effect: deny
-  - action: "gortex_*"
-    resource: "*"
-    effect: deny
   - action: "mediawiki-mcp_*"
     resource: "*"
     effect: deny

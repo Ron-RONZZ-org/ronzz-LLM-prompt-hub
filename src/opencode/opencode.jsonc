@@ -37,16 +37,6 @@
       "enabled": true,
       "timeout": 30000
     },
-    "gortex": {
-      // Gortex: single-binary Go daemon for multi-repo code intelligence.
-      // One daemon for all repos (~64 MiB) vs serena's ~600 MB per instance.
-      // Tree-sitter based, 100+ MCP tools, session isolation, structured memories.
-      // https://github.com/zzet/gortex
-      "type": "local",
-      "command": ["gortex", "mcp"],
-      "enabled": true,
-      "timeout": 30000
-    },
     "mediawiki-mcp": {
       // Wikibase (librescience.org) read/write access. Desktop uses the
       // local clone; the server override points at the shared

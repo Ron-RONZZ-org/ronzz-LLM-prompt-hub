@@ -30,7 +30,6 @@ permission:
     "*": allow
   # MCP fine-grained control
   context7_*: allow
-  gortex_*: allow
 
   # DENY: Use specialized agents for these
   mcp_hugging_face_*: deny
