@@ -7,6 +7,8 @@ permission:
   write: deny
   write_memory: deny
   bash: deny
+  # v2.7: opencode:// API fetch is its own permission; this subagent is read-only
+  opencode_api: deny
   task: deny
 
   # DENY: This subagent is uniquely for codebase exploration

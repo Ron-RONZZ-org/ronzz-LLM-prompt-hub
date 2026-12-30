@@ -11,6 +11,9 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+  - action: opencode_api
+    resource: "*"
+    effect: deny
   - action: "brave-search_*"
     resource: "*"
     effect: deny

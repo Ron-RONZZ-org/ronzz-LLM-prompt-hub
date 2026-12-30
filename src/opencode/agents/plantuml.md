@@ -11,6 +11,9 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+  - action: opencode_api
+    resource: "*"
+    effect: deny
 {{opencode_mcp_permissions:veramiko-plantuml}}
 ---
 
