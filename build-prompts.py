@@ -629,6 +629,19 @@ def _yaml_scalar(value: str) -> str:
     return value
 
 
+# Hidden maintenance agents configured in opencode.jsonc (`agents.title`,
+# `agents.compaction`) are not valid command targets.
+HIDDEN_OPENCODE_AGENTS = {"title", "compaction"}
+
+
+def opencode_agent_names() -> set[str]:
+    """Agent names available to commands (files in src/opencode/agents/)."""
+    agent_dir = CONFIG_SRC / "agents"
+    if not agent_dir.is_dir():
+        return set()
+    return {p.stem for p in agent_dir.glob("*.md")} - HIDDEN_OPENCODE_AGENTS
+
+
 def _render_opencode_command_body(body: str, source: Path) -> str:
     parts: list[str] = []
     for kind, seg in split_segments(body):
@@ -676,13 +689,20 @@ def build_opencode_command(source: Path) -> tuple[str, str] | None:
     rendered = _render_opencode_command_body(body, source).strip("\n") + "\n"
     slug = slugify_command(source.stem)
     description = meta.get("description") or source.stem.replace("-", " ").replace("_", " ")
-    agent = meta.get("agent") or "copilot"
+    agent = str(meta.get("agent") or "").strip()
+    frontmatter = [f"description: {_yaml_scalar(description)}"]
+    if agent:
+        if agent not in opencode_agent_names():
+            raise BuildError(
+                f"{fmt_path(source)}: unknown opencode agent {agent!r} "
+                f"(no {fmt_path(CONFIG_SRC / 'agents')}/{agent}.md)"
+            )
+        frontmatter.append(f"agent: {_yaml_scalar(agent)}")
     content = (
-        f"---\n"
-        f"description: {_yaml_scalar(description)}\n"
-        f"agent: {_yaml_scalar(agent)}\n"
-        f"---\n\n"
-        f"{rendered}"
+        "---\n"
+        + "\n".join(frontmatter)
+        + "\n---\n\n"
+        + rendered
     )
     return slug, content
 

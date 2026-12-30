@@ -1,6 +1,5 @@
 ---
 description: RonzzIT new user need
-agent: copilot
 ---
 
 ## TODO

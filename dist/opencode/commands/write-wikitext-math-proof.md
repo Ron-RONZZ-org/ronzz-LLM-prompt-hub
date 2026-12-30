@@ -1,6 +1,5 @@
 ---
 description: write wikitext math proof
-agent: copilot
 ---
 
 ## TASK

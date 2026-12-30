@@ -1,6 +1,5 @@
 ---
 description: katex math
-agent: copilot
 ---
 
 ### Katex math requirements

@@ -1,6 +1,5 @@
 ---
 description: LibreScience task
-agent: copilot
 ---
 
 ## Context

@@ -1,6 +1,5 @@
 ---
 description: Wikipage math new or update
-agent: copilot
 ---
 
 ## Task

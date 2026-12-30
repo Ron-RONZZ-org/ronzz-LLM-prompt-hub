@@ -1,6 +1,5 @@
 ---
 description: Cheatsheet add section
-agent: copilot
 ---
 
 ## Task

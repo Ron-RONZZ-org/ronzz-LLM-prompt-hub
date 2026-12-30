@@ -1,6 +1,5 @@
 ---
 description: just katex
-agent: copilot
 ---
 
 ## TASK

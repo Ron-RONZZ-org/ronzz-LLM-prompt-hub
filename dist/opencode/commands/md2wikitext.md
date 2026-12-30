@@ -1,6 +1,5 @@
 ---
 description: md2wikitext
-agent: copilot
 ---
 
 ## TASK

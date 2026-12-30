@@ -1,6 +1,5 @@
 ---
 description: reveal js
-agent: copilot
 ---
 
 ## TASK

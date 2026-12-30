@@ -1,6 +1,5 @@
 ---
 description: recommend learning material
-agent: copilot
 ---
 
 ## Context

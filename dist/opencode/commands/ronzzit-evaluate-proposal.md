@@ -1,6 +1,5 @@
 ---
 description: RonzzIT evaluate proposal
-agent: copilot
 ---
 
 ## Context: a new proposal has been made to improve IT stack at ronzz.ORG

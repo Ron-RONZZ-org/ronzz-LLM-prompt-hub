@@ -1,6 +1,5 @@
 ---
 description: explain concept
-agent: copilot
 ---
 
 ## TASK

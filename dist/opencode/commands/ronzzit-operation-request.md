@@ -1,6 +1,5 @@
 ---
 description: RonzzIT operation request
-agent: copilot
 ---
 
 ## Relevant documentation

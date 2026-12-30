@@ -1,6 +1,5 @@
 ---
 description: reflect and propose
-agent: copilot
 ---
 
 Reflect: have you encountered any difficulty in this session due to

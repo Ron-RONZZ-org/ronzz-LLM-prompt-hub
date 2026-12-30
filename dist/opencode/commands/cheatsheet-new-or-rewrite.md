@@ -1,6 +1,5 @@
 ---
 description: Cheatsheet new or rewrite
-agent: copilot
 ---
 
 ## Task

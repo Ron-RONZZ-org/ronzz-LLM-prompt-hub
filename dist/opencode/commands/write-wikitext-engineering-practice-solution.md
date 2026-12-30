@@ -1,6 +1,5 @@
 ---
 description: write wikitext engineering practice solution
-agent: copilot
 ---
 
 ## TASK

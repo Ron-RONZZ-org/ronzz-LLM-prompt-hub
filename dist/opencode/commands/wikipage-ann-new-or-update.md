@@ -1,6 +1,5 @@
 ---
 description: Wikipage ANN new or update
-agent: copilot
 ---
 
 ## References
