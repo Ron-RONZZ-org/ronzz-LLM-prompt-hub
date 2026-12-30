@@ -15,12 +15,8 @@ The UML validation connection here exposes `uml-mcp-validate_validate_uml` and `
 
 {{include:system-prompt-mega-fragments/ronzzwikicowriter}}
 
-{{include:openwebui/wikicowriter-image-staging}}
-
 {{include:chat-file-tools}}
 
 {{include:openwebui/tool-payloads}}
 
 {{include:openwebui/subagent-protocol}}
-
-{{include:openwebui/delegation}}
