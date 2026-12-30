@@ -183,7 +183,10 @@ After any structural or UI change, update the relevant documentation to match th
 3. **Verify** — run `rg` to check for stale references to old names, paths, or patterns. A mention of a deleted command or renamed module is a bug.
 
 For ronzz.ORG internal documentation, follow:
-- [writing style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
+- Follow the Libre Science editorial rules, published live on the wiki:
+
+- [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide?action=raw&templates=expand)
+- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand)
 
 - established style, formatting, content organization conventions in the "RonzzIT" MediaWiki namespace (check existing pages in the namespace)
 

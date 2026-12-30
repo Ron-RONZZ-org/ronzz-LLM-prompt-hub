@@ -39,7 +39,10 @@ Explain your intention/action plan and ask for user permission before you modify
 
 ### Update documentation when done
 
-- Follow [writing style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
+- Follow Follow the Libre Science editorial rules, published live on the wiki:
+
+- [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide?action=raw&templates=expand)
+- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand)
 
 - Update all relevant docs
   - Runbooks/Deployment/ronzz-linux-server-2 documentation

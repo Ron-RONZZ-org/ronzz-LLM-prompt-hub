@@ -17,13 +17,13 @@ In this opencode session approval has three gates. Where the shared approval tex
    - the Gate 1 approved plan verbatim.
 
    Do not pass your own assessment of the draft. Keep the returned session id: it is the reviewer session for this task.
-3. Wait for the reviewer's reply (the subagent result). One message at a time: do not send another message to the reviewer before its reply arrives.
+3. Wait for the reviewer's reply (the subagent result). One message at a time: do not send another message to the reviewer before its reply arrives. If the reviewer replies `HARD STOP: rubric fetch failed …`, stop and report it to the user; do not present the draft or proceed to Gate 3.
 4. Answer the open findings on the same session (`subagent` with the same `sessionID`): for each finding `fixed` (with the new sandbox revision id) or `rebut` (reason and evidence), then what else changed. Apply the fixes to the sandbox first and report the new revision id.
 5. The review closes when the reviewer reports no open findings. A finding deadlocked after 2 rounds stops being negotiated: carry it to Gate 3 with both positions.
 6. After a Gate 3 human send-back, apply the change to the sandbox and settle it with the same reviewer session before returning to Gate 3.
 
 ### Gate 3 — sandbox preview approval
 
-Do not paste the draft into chat: give the sandbox page link, its revision id, the reviewer session id, the findings settled, and any open or deadlocked findings with both positions. Do not present the draft without the reviewer's "no open findings", unless it is a deadlock escalation. Then follow the shared sandbox preview procedure (its Gate 2, here Gate 3): wait for explicit approval, refetch the live page and its latest revision, rebase, apply the approved changes, and include `AI-assisted (RonzzWikiCowriter)` in the edit summary. Report back briefly.
+Do not paste the draft into chat: give the sandbox page link, its revision id, the reviewer session id, the rubric revision reviewed, the reviewer's score summary, the findings settled, and any open or deadlocked findings with both positions. Do not present the draft without the reviewer's "no open findings", unless it is a deadlock escalation. Then follow the shared sandbox preview procedure (its Gate 2, here Gate 3): wait for explicit approval, refetch the live page and its latest revision, rebase, apply the approved changes, and include `AI-assisted (RonzzWikiCowriter)` in the edit summary. Report back briefly.
 
 {{include:LibreScience/review/review-protocol}}
