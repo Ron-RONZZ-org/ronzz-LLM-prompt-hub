@@ -66,7 +66,8 @@
       "timeout": 120000
     },
     // Server-only Veramiko drawing/tool MCPs (enabled by the serve config
-    // override, which points at the shared OWUI containers on openwebui_default).
+    // override, which points at the shared MCP containers on the neutral "mcp"
+    // network — /opt/mcp project since 2026-12-30).
     // All MCP servers use Code Mode (the default): tool schemas stay out of
     // the context and shared prompts reference tools via {{tool:...}}.
     "svg-mcp": {
@@ -115,6 +116,39 @@
     "playwright": {
       "type": "remote",
       "url": "http://playwright-mcp:8931/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    },
+    // Tika MCP (tika-mcp, /opt/mcp project): text + metadata for non-PDF
+    // formats (docx, pptx, xlsx, email, HTML, images). OCR of scanned PDFs in
+    // the agent workspace is pdf-figures; see opencode/file-access.
+    "tika": {
+      "type": "remote",
+      "url": "http://tika-mcp:8000/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 300000
+    },
+    // Legal MCPs for the Veramiko Jurist agents (legal-net). Same containers
+    // Open WebUI calls; enabled by the serve config override.
+    "legal-fr-legifrance": {
+      "type": "remote",
+      "url": "http://legal-fr-legifrance:6503/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    },
+    "legal-fr-judilibre": {
+      "type": "remote",
+      "url": "http://legal-fr-judilibre:6501/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    },
+    "legal-eu-eurlex": {
+      "type": "remote",
+      "url": "http://legal-eu-eurlex:3010/mcp",
       "oauth": false,
       "enabled": false,
       "timeout": 60000

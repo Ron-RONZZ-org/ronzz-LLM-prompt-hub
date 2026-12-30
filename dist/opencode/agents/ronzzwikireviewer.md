@@ -41,6 +41,18 @@ permissions:
   - action: "playwright_*"
     resource: "*"
     effect: deny
+  - action: "tika_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-fr-legifrance_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-fr-judilibre_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-eu-eurlex_*"
+    resource: "*"
+    effect: deny
   - action: "mediawiki-mcp_get-page"
     resource: "*"
     effect: allow

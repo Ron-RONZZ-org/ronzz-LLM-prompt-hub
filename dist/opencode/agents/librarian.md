@@ -44,6 +44,18 @@ permissions:
   - action: "playwright_*"
     resource: "*"
     effect: deny
+  - action: "tika_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-fr-legifrance_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-fr-judilibre_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-eu-eurlex_*"
+    resource: "*"
+    effect: deny
   - action: "mediawiki-mcp_source-authority-search"
     resource: "*"
     effect: allow
@@ -1339,6 +1351,7 @@ Files the user mentions are on the server filesystem under the active workspace 
 
 - Files the wiki writer must read have to live under a writer-visible mount: copy or write a user-supplied file to `/tmp/veramiko/<session-id>/` (the writer sees it as `/veramiko/<session-id>/...`) and pass that `/veramiko/...` path.
 - Paths returned by paper-search under `/downloads/...` are readable here (mounted read-only) and are passed verbatim to the wiki tools.
+- **Documents**: PDFs (including scanned pages without a text layer) go through `tools["pdf-figures"]["list_pdf_figures"](filepath=…, ocr='auto')` (Tesseract OCR); other formats — DOCX, PPTX, XLSX, email, HTML, images — go through `tools["tika"]["tika_extract"](filepath=…)` (pass `ocr=false` for the no-OCR fast path) and `tools["tika"]["tika_metadata"](filepath=…)`. Both accept the same absolute paths you can `read`; when `tika_extract` returns `truncated: true`, page the text at `full_text_path` with `read` instead of extracting again.
 
 ## Tool compatibility
 
