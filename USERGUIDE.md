@@ -31,11 +31,11 @@ If you use [Veramiko](https://librescience.org/wiki/RonzzInt:Veramiko/101), prom
 
 ```bash
 # one-time setup — everyone at ronzz.ORG is on Linux
-git clone https://forgejo.ronzz.org/ronzz-org/ronzz-LLM-prompt-hub.git ~/ronzz-LLM-prompt-hub
-ln -s ~/ronzz-LLM-prompt-hub/dist/opencode ~/.config/opencode
+git clone https://forgejo.ronzz.org/ronzz-org/ronzz-LLM-prompt-hub.git ~/repo/ronzz-LLM-prompt-hub
+ln -s ~/repo/ronzz-LLM-prompt-hub/dist/opencode ~/.config/opencode
 
 # plugin dependencies (opencode-notify, @opencode-ai/plugin) + the notify patch
-cd ~/ronzz-LLM-prompt-hub/dist/opencode && npm install
+cd ~/repo/ronzz-LLM-prompt-hub/dist/opencode && npm install
 
 # API keys: outside every repository, never inside the config tree
 mkdir -p ~/.local/share/opencode/.secrets && chmod 700 ~/.local/share/opencode/.secrets
@@ -48,7 +48,7 @@ Point `OPENCODE_CONFIG_DIR` at the real directory (in your shell profile or
 the service environment):
 
 ```bash
-export OPENCODE_CONFIG_DIR="$HOME/ronzz-LLM-prompt-hub/dist/opencode"
+export OPENCODE_CONFIG_DIR="$HOME/repo/ronzz-LLM-prompt-hub/dist/opencode"
 ```
 
 A plain `python3 build-prompts.py` never deletes anything in `dist/opencode/`:

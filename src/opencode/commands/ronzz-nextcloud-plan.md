@@ -4,7 +4,7 @@ agent: copilot
 ---
 
 
-[**Single source of truth**](~/shared-ronzz-nextcloud/docs/IT/ronzz-nextcloud.md)
+[**Single source of truth**](~/repo/ronzz-nextcloud/README.md)
 
 Ronzz's nextcloud instance is up and running.
 

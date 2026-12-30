@@ -214,6 +214,7 @@
       "~/.opencode/**": "allow",
       "~/.config/**": "allow",
       "~/kodo/**": "allow",
+      "~/repo/**": "allow",
       "~/shared-ronzz-nextcloud/**": "allow",
       "~/ron-ronzz-nextcloud/0ron-stuff/**": "allow"
     },
