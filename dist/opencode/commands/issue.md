@@ -6,21 +6,22 @@ We are working on issue $1.
 
 ## Forge detection (Forgejo or GitHub)
 
-Ronzz.ORG repos are migrating from GitHub to Forgejo; third-party repos we
-contribute to stay on GitHub. Determine the target before running any remote
-tooling:
+Ronzz.ORG code repos live on **GitHub** (PRs, CI, merges); Forgejo carries
+read-only pull mirrors of them - except `ronzz-LLM-prompt-hub` (Forgejo source
+of truth, direct pushes). Third-party repos stay on GitHub. Determine the
+target before running any remote tooling:
 
 1. Run `git remote -v`.
-2. **Forgejo** (`tea`) — if `origin` (or another ronzz-owned remote) points to
-   `forgejo.ronzz.org`. Forgejo is the source of truth for ronzz.ORG repos:
-   file issues, push branches and open PRs there. Never file issues, push
-   branches, or open PRs on the GitHub mirror remote (`github`) unless the user
-   explicitly asks for that.
-3. **GitHub** (`gh`) — if `origin` / `upstream` points to `github.com`. This
-   covers ronzz.ORG repos not yet migrated and third-party upstream repos.
-4. If a repo has **both** a Forgejo remote and a GitHub remote, default to
-   Forgejo. If the request clearly targets GitHub (e.g. external contribution,
-   CI workflow), confirm with the user first.
+2. **GitHub** (`gh`) — if a ronzz-owned remote points to
+   `github.com/Ron-RONZZ-org/<repo>` **and** the Forgejo repo is a mirror
+   (all code repos except `ronzz-LLM-prompt-hub`): push branches, open PRs and
+   merge on GitHub. Default branch is protected (PR + green required checks).
+3. **Forgejo** (`tea`) — the exception `ronzz-LLM-prompt-hub` (commit+push
+   directly to `main`) and Forgejo-only repos such as `ronzz-dotfiles`,
+   `ulysse-fetch`, `custom-lego-sets`: push branches, open PRs and manage
+   issues there. Never push to a Forgejo repo that is a pull mirror of GitHub.
+4. If the request clearly targets the other forge (e.g. external contribution,
+   issue on a Forgejo mirror), confirm with the user first.
 5. With `tea` in a checkout that has several remotes, pass `-R forgejo` (or
    `-r ronzz-org/<repo>`) when needed so tea does not pick the GitHub mirror.
 6. CI still runs on the GitHub mirror (GitHub Actions): keep `gh workflow run`

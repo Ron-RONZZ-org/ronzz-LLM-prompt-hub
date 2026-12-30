@@ -1,4 +1,4 @@
-Before running any test suite that takes >30s locally, check if the repo's GitHub mirror has CI:
+Before running any test suite that takes >30s locally, check if the repo's GitHub CI exists:
 
 ```bash
 gh workflow list
@@ -90,7 +90,7 @@ If in doubt about whether a process is yours to kill, see Maintain Standards.
    Globally cached browsers live at `~/.cache/ms-playwright/<browser>-<revision>/`. Point test scripts at the cached binary — no need to re-install.
 3. **Pre-warm Vite cache** (Vite projects only) — Vite compiles modules on first request, which can trigger OOM kills on memory-constrained systems. Fetch the page via `curl` to trigger initial compilation before Playwright. Monitor `dmesg -T` for OOM killer messages if the dev server crashes without error logs.
 4. **Assess** — Read found test files. Are they relevant to the change? Do their selectors/locators still match the current UI?
-5. **Run via CI when possible** — If the repo's GitHub mirror has CI with E2E coverage, trigger it and wait for results. If CI is unavailable or the test needs interactive debugging, run locally.
+5. **Run via CI when possible** — If the repo's GitHub Actions has CI with E2E coverage, trigger it and wait for results. If CI is unavailable or the test needs interactive debugging, run locally.
 6. **Write or update tests** (when no CI or when adding new coverage): if tests exist but selectors are stale, **update the test file** to match the current UI, then run. If no relevant tests exist, write a new automated test file, add it to the project, run it, and commit it alongside code changes.
 
 #### Verify Test Selectors Match Current UI
