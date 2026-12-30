@@ -8,8 +8,8 @@ Upload file to librescience.
 
 ## REQUIREMENTS
 
-- minimum attribution: source OR author - ask user if neither author or source is known
-- appropriate licence: signal to user if not sure
+- minimum attribution: at least source OR author - ask user if neither author or source is known
+- appropriate licence: signal to user if really not sure
 - respond briefly, no prose
 
 ```response template
