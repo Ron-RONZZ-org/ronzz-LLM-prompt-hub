@@ -25,8 +25,6 @@ The UML validation connection here exposes `{{tool:uml-mcp:validate_uml}}` and `
 
 {{include:system-prompt-mega-fragments/ronzzwikicowriter}}
 
-{{include:opencode/review-gate}}
-
 {{include:opencode/wikicowriter-image-staging}}
 
 {{include:opencode/agent-protocol}}
