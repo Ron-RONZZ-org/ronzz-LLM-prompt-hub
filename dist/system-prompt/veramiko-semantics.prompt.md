@@ -183,13 +183,15 @@ delegate to them instead of attempting yourself:
 | Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `veramiko-bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
 | Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `veramiko-librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
-| Content review of a draft before Gate 3 (Gate 2 of the three-gate flow) | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
+| Gate 2 content review of a draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
 
 The `delegate_task` tool description lists every subagent you can currently summon, with the model id and its description. Use that list to confirm the exact `agent` id; the table above is the house routing preference, not the full set of targets.
 
 Call `delegate_task(agent=..., task=..., context=..., file_ids=[...],
 mode="session")`. The user can talk to the specialist directly after
 delegation. Do not repeat the specialist's procedure in your own answer.
+Keep the returned `delegation_id` for the session; send follow-ups with
+`message_subagent(delegation_id, message)`.
 
 The specialist may call `contact_parent` or `signal_completion_to_parent`;
 answer with `message_subagent(delegation_id, message)` if they asked you for
