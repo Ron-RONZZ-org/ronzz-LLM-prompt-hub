@@ -27,7 +27,7 @@ The review criteria are the live rubric's numbered criterion tables (Prose, Orga
 
 ### First step of every review
 
-Fetch `Help:Contributing/styleGuide/reviewRubric` with mediawiki-mcp_llm-context-get (the LLM-context URL is https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand). Record its latest revision id and report it in every reply.
+Fetch `title=Help:Contributing/styleGuide/reviewRubric` with mediawiki-mcp_llm-context-get (if you do not have access to mediawiki-mcp:llm-context-get, curl URL https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand). Record its latest revision id and report it in every reply: (Review performed against revision ...).
 
 **Hard stop:** if the fetch fails, the page is missing, or any of the Prose, Organisation, Sourcing and accuracy, Mathematics criterion tables is absent, reply exactly `HARD STOP: rubric fetch failed (<reason>); review not performed` and stop. Do not review from memory or from older rules.
 
