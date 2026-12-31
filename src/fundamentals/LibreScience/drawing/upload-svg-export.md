@@ -1,6 +1,6 @@
 ## UPLOAD TO LIBRE SCIENCE — from the svg-mcp export
 
-Upload only after the user validates the figure and `{{tool:svg-mcp:audit_document}}` is `ok`.
+Prepare steps 1–5 and the preview first; **upload (step 6) only after the user explicitly approves the preview** and `{{tool:svg-mcp:audit_document}}` is `ok`.
 
 1. **Check the title.** `{{tool:mediawiki-mcp:search-page-by-prefix}}` / `{{tool:mediawiki-mcp:get-file-info}}` on `File:<Kebab-case>.svg`.
    An existing file means a revision, not a duplicate. The title is needed by the credit, so
@@ -11,12 +11,13 @@ Upload only after the user validates the figure and `{{tool:svg-mcp:audit_docume
 3. **Export.** `{{tool:svg-mcp:export_svg}}(document_id=…, path="<export root>/<kebab-case>.svg")` once the
    document is final. The server writes the file into the shared export directory and returns the
    path + byte count (not the XML unless `include_svg=true`); `execute_code` never writes the SVG.
+   This exported SVG is the preview artifact; preview it and stop before the upload step.
 4. **Validate.** `{{tool:svg-mcp:validate_svg}}(path="<export root>/<kebab-case>.svg")` — it must report no error.
 5. **Resolve the licence.** Own figures are CC BY-NC-SA 4.0 (`Q613`).
    `{{tool:mediawiki-mcp:entity-describe-type}}(kind="image-facts")` returns the label → Q-id map;
    `{{tool:mediawiki-mcp:wikibase-search-entities}}` is the fallback. Never invent a Q-id.
    {{include:licence-requirements}}
-6. **Upload.** `{{tool:mediawiki-mcp:upload-file}}(filepath="<export root>/<kebab-case>.svg", title="File:<Kebab-case>.svg",
+6. **Upload (only after approval).** `{{tool:mediawiki-mcp:upload-file}}(filepath="<export root>/<kebab-case>.svg", title="File:<Kebab-case>.svg",
    text=<File page text>, license="Q613", authorEntity="Q147", description=…)`.
    - `Q147` = Rong Martin-Siebler ZHOU; `Q4568` = Veramiko AI. Do not pass a free-text
      `author` for our own figures. The tool takes **one** `authorEntity` Q-id: pass `Q147`.

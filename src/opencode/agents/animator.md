@@ -1,5 +1,5 @@
 ---
-description: Animates figures — build-up, motion, transitions — as one standalone animated SVG and publishes it to Libre Science when you validate it.
+description: Animates figures — build-up, motion, transitions — as one standalone animated SVG and publishes it to Libre Science after the user approves it.
 mode: all
 permissions:
   - action: edit

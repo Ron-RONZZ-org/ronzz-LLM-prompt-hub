@@ -2,7 +2,7 @@
 
 | The request is | Use |
 |---|---|
-| open the animation document directly | `{{tool:playwright:browser_navigate}}` → `https://librescience.org/wiki/Special:AnimationFrame/<page>` |
+| open the animation document directly | `{{tool:playwright:browser_navigate}}` → `https://librescience.org/wiki/Special:AnimationFrame/<page>` (sandbox `Sandbox/<Name>` before approval; final `<Topic>/<Name>` after) |
 | read errors and warnings | `{{tool:playwright:browser_console_messages}}` (level `warning` or `error`) |
 | find blocked or external requests | `{{tool:playwright:browser_network_requests}}` |
 | inspect the page structure and get element refs | `{{tool:playwright:browser_snapshot}}`; `{{tool:playwright:browser_find}}` for a specific text or regex |
@@ -18,7 +18,7 @@
 
 ### VALIDATION — direct frame
 
-1. `{{tool:playwright:browser_navigate}}` to `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>`. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
+1. `{{tool:playwright:browser_navigate}}` to the live frame: `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>` while drafting, and `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>` after publishing. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
 2. `{{tool:playwright:browser_console_messages}}({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
 3. `{{tool:playwright:browser_network_requests}}({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
 4. `{{tool:playwright:browser_take_screenshot}}` at t=0. The first frame must read as a still.
@@ -30,11 +30,11 @@
    - after each step, `{{tool:playwright:browser_take_screenshot}}` and `{{tool:playwright:browser_evaluate}}` the state it should have changed — a screenshot alone is not an assertion.
 8. `{{tool:playwright:browser_emulate_media}}({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
 9. `{{tool:playwright:browser_resize}}` to the narrowest target width and confirm no control or label is clipped.
-10. Fix, `{{tool:mediawiki-mcp:get-page}}` for the current `latestRevisionId` → `{{tool:mediawiki-mcp:update-page}}`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
+10. Fix the current draft page (sandbox before approval; final page after approval): `{{tool:mediawiki-mcp:get-page}}` for the current `latestRevisionId` → `{{tool:mediawiki-mcp:update-page}}`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
 
 ### EMBED CHECK — `{{#animation:…}}`
 
-Use `{{tool:mediawiki-mcp:parse-wikitext}}(wikitext="{{#animation:<Topic>/<Name>}}")` and check the generated iframe markup before announcing:
+Use `{{tool:mediawiki-mcp:parse-wikitext}}(wikitext="{{#animation:Sandbox/<Name>}}")` for the sandbox draft before approval and `{{tool:mediawiki-mcp:parse-wikitext}}(wikitext="{{#animation:<Topic>/<Name>}}")` after publishing, and check the generated iframe markup before announcing:
 
 - `sandbox` includes `allow-scripts` (the wiki adds `allow-popups` only for the authorship link).
 - `src` is pinned to a revision (`?rev=<id>`).

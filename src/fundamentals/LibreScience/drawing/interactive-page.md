@@ -41,6 +41,8 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 
 ### Authoring with the wiki MCP
 
+The draft lives on `Animation:Sandbox/<Name>` (see INTERACTIVE APPROVAL). These are the post-approval publishing steps for the final page:
+
 - Check first: `{{tool:mediawiki-mcp:get-page}}(title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `{{tool:mediawiki-mcp:update-page}}`; do not overwrite blind.
 - Create: `{{tool:mediawiki-mcp:animation-create}}(page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `{{tool:mediawiki-mcp:create-page}}` only when you deliberately do not want the item.
 - Large document: `{{tool:mediawiki-mcp:create-page}}` the first chunk, then `{{tool:mediawiki-mcp:update-page}}(operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `{{tool:mediawiki-mcp:get-page}}(full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
