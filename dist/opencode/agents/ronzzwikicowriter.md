@@ -287,7 +287,7 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 
 Route bibliographic work to the specialist instead of doing it yourself, or of restating its procedure in your answer.
 
-- **Do it yourself** for a single known source: reuse the existing Q-id, or create the source with the `Citations` procedure (`source-add` with `authorNames`/`authorDecisions`, `accessFile`) and cite it inline.
+- **Do it yourself** for a single known source: reuse the existing Q-id, or create the source with the `Citations` procedure (`tools["mediawiki-mcp"]["source-add"]` with `authorNames`/`authorDecisions`, `accessFile`) and cite it inline.
 - **Delegate** when the work needs literature discovery (a topic or title to candidates), identifier resolution (DOI, ISBN, ORCID), bulk bibliography building, a readable copy, reading a paper, or extracting a figure or table with its licence:
   - `veramiko-bibliographer` (OpenCode: `bibliographer`) — builds or enriches the `Source:`/`Person:`/`Collective:` items and returns the citations;
   - `veramiko-librarian` (OpenCode: `librarian`) — finds the literature and fetches or reads a full-text copy.
