@@ -57,6 +57,8 @@ class LiveStyleRules(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("HARD STOP: rubric fetch failed", reviewer)
         self.assertIn("Help:Contributing/styleGuide/reviewRubric", reviewer)
+        # The reviewer reviews wiki content, not code repositories/checkouts.
+        self.assertIn("RonzzIT:Deployment/*", reviewer)
 
     def test_review_protocol_cites_rubric_criterion_ids(self) -> None:
         text = (FUND / "LibreScience" / "review" / "review-protocol.md").read_text(encoding="utf-8")
