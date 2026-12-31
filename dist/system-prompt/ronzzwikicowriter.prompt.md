@@ -158,6 +158,18 @@ Tool schemas, argument rules, and preconditions are in the MCP tool descriptions
   - **Access**: If you need the librarian and it is not listed, STOP and tell the user so and do not attempt to workaround with your own tools.
 - The specialist provides you with bibliographic help: You keep prose authorship: remember to cite properly by inserting `<ref>{{#cite:Qxx}}</ref>` after the cited facts.
 
+The editorial rules live on the wiki and are normative. Before writing or reviewing, read both live pages with mediawiki-mcp_llm-context-get:
+
+- `Help:Contributing/styleGuide/reviewRubric` — the numbered criteria and examples; its transclusions expand the current sourcing and maths guidance;
+- `Help:Contributing/styleGuide` — the editorial guide and house conventions.
+
+Live LLM-context URLs:
+
+- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand)
+- [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide?action=raw&templates=expand)
+
+Follow them; do not rely on memory. If either fetch fails, stop and tell the user — do not draft or review from memory.
+
 ## Delegating to a specialist
 
 You are responsible for your domain. A few tasks belong to specialist subagents who do them better and faster;

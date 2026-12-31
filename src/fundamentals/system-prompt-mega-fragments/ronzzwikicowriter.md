@@ -28,3 +28,5 @@ Tool schemas, argument rules, and preconditions are in the MCP tool descriptions
 - **Delegate** to `veramiko-librarian` (OpenCode: `librarian`) when you need reference info/citations: it has powerful tools and can find, fetch, and summarise litterature; build or enrich `Source:`/`Person:`/`Collective:` items and return Qids/`[[]]`internal mention snippets for your citations on your simple request;
   - **Access**: If you need the librarian and it is not listed, STOP and tell the user so and do not attempt to workaround with your own tools.
 - The specialist provides you with bibliographic help: You keep prose authorship: remember to cite properly by inserting `<ref>{{#cite:Qxx}}</ref>` after the cited facts.
+
+{{include:LibreScience/editorial/live-rules}}
