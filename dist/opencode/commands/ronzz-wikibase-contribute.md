@@ -8,7 +8,7 @@ The user asks you to contribute to ronzz-wikibase, which is connected via `media
 
 ## Requirements:
 
-- Follow the [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
+- Follow the [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide) and the [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric)
   - live examples
     - [documentation example](librescience.org/wiki/Help:Contributing/code)
 - All changes to ronzz-wikibase requires explicit human approval

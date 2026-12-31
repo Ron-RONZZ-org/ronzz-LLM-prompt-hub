@@ -11,6 +11,9 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+  - action: opencode_api
+    resource: "*"
+    effect: deny
 {{opencode_mcp_permissions:ronzzwikicowriter}}
 ---
 
@@ -21,6 +24,8 @@ Every tool referenced below expands to its Code Mode path (`tools["<server>"]["<
 The UML validation connection here exposes `{{tool:uml-mcp:validate_uml}}` and `{{tool:uml-mcp:list_diagram_types}}`; call those exact names wherever the shared guidance refers to the UML validation/listing tools.
 
 {{include:system-prompt-mega-fragments/ronzzwikicowriter}}
+
+{{include:opencode/review-gate}}
 
 {{include:opencode/wikicowriter-image-staging}}
 

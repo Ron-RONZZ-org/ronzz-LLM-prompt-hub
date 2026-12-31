@@ -29,7 +29,10 @@ Verify your work before reporting back to user
   - Runbook(s)?
   - Deployment(s)?
   - Deployment log(s)?
-- Follow [writing style guide](https://librescience.org/wiki/Help:Contributing/styleGuide)
+- Follow Follow the Libre Science editorial rules, published live on the wiki:
+
+- [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide?action=raw&templates=expand)
+- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand)
 
 - Follow established style, formatting, content organization conventions in the "RonzzIT" MediaWiki namespace (check existing pages in the namespace)
 

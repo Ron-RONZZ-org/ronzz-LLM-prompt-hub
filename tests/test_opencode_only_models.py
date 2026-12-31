@@ -18,7 +18,7 @@ DIST = ROOT / "dist"
 SYSTEM_DIST = DIST / "system-prompt"
 
 # opencode-only models (system-prompt stem).
-OPENCODE_ONLY = ["veramiko-lego-builder"]
+OPENCODE_ONLY = ["veramiko-lego-builder", "ronzzwikireviewer"]
 
 
 def load_sync_module():

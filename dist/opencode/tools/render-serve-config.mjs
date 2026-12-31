@@ -4,10 +4,12 @@
  * shared opencode.jsonc not by hand-editing a duplicate.
  *
  * Server delta (everything else identical to the desktop config):
- *   - mediawiki-mcp: remote HTTP MCP → OWUI's shared `mediawiki-mcp-writer`
- *     container on the openwebui_default network (no local clone/process).
- *   - svg-mcp, pdf-figures, uml-mcp, playwright: the same shared OWUI MCP
- *     containers, through Code Mode (default), no duplicate processes.
+ *   - mediawiki-mcp: remote HTTP MCP → the neutral `mediawiki-mcp-writer`
+ *     container in the "mcp" compose project (/opt/mcp, network "mcp";
+ *     moved out of the Open WebUI project on 2026-12-30).
+ *   - svg-mcp, pdf-figures, uml-mcp, playwright, tika, legal-*: the shared
+ *     MCP containers in the same "mcp" project, through Code Mode (default),
+ *     no duplicate processes.
  *   - context7: disabled on the server (held).
  *
  * `plugins` is omitted from the override: the shared config in
@@ -73,6 +75,25 @@ const sharedMcp = {
   },
   playwright: {
     url: process.env.PLAYWRIGHT_MCP_URL || "http://playwright-mcp:8931/mcp",
+    timeout: 60000,
+  },
+  // tika-mcp (neutral mcp project): Tika text + metadata for non-PDF formats.
+  // 300 s aligns with Tika's own 5-minute task limit (tika-config.json).
+  tika: {
+    url: process.env.TIKA_MCP_URL || "http://tika-mcp:8000/mcp",
+    timeout: 300000,
+  },
+  // Legal MCPs for the Veramiko Jurist agents (legal-net).
+  "legal-fr-legifrance": {
+    url: process.env.LEGAL_LEGIFRANCE_MCP_URL || "http://legal-fr-legifrance:6503/mcp",
+    timeout: 60000,
+  },
+  "legal-fr-judilibre": {
+    url: process.env.LEGAL_JUDILIBRE_MCP_URL || "http://legal-fr-judilibre:6501/mcp",
+    timeout: 60000,
+  },
+  "legal-eu-eurlex": {
+    url: process.env.LEGAL_EURLEX_MCP_URL || "http://legal-eu-eurlex:3010/mcp",
     timeout: 60000,
   },
 }

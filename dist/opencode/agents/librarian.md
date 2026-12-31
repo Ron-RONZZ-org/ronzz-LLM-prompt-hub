@@ -11,6 +11,9 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
+  - action: opencode_api
+    resource: "*"
+    effect: deny
   - action: "brave-search_*"
     resource: "*"
     effect: deny
@@ -39,6 +42,18 @@ permissions:
     resource: "*"
     effect: deny
   - action: "playwright_*"
+    resource: "*"
+    effect: deny
+  - action: "tika_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-fr-legifrance_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-fr-judilibre_*"
+    resource: "*"
+    effect: deny
+  - action: "legal-eu-eurlex_*"
     resource: "*"
     effect: deny
   - action: "mediawiki-mcp_source-authority-search"
@@ -846,120 +861,14 @@ Verify your work before reporting back to user
   - if you edited a content, does the new version look right?
   - if you wrote code, have you tested empirically they work?
 
-### Use `:` `,` and `;` instead of `—` when possible.
+### Libre Science style convention
 
-#### GOOD:
+The Libre Science editorial rules live on the wiki and are normative. Before writing, read both live pages:
 
-```
-Most older systems, such as CVS, Subversion, and Perforce, are centralized.
-```
-#### BAD:
+- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand) — the numbered criteria and examples;
+- [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide?action=raw&templates=expand) — the editorial guide and house conventions.
 
-```
-Most older systems — CVS, Subversion, and Perforce — are centralized.
-```
-### English please
-
-- if text not in English, translate into English
-- Use British spelling
-  - organisation, NOT organization, etc.
-- Use oxford commas
-  - bread, wine, and apple, not bread, wine and apple
-
-### Wikitext conventions
-
-- Categories go on **top**: `[[Category:…]]` is the 1st line of a full page, immediately before the lead paragraph, with no blank line between them — never at the bottom, in contrast with Wikipedia.
-  - Singular category names, most descriptive only: if an article is in category $A$ and $A \subset B$, do not also add $B$.
-  - Emit category lines only when writing a whole page (or when asked). A snippet, a section edit, or a conversion emits none.
-- Prefer structure over prose
-  - formulas: $…$ inline, `$$…$$` standalone on its own line
-  - enumerations, steps, divisions, properties: bulleted or numbered lists
-  - comparable data, classifications: `wikitable`
-  - relationships, processes, anatomy: diagram or graphic
-  - a paragraph only connects points: if it enumerates or compares, turn it into a list or table; no long prose walls.
-
-#### GOOD
-
-```wikitext
-[[Category:Heuristic]]
-'''Availability heuristic''' is a [[heuristic]] ...
-
-== Experimental observations ==
-
-* $p(X)$ increases with ...
-* ...
-```
-#### BAD
-
-```wikitext
-... several long prose paragraphs enumerating and comparing the forms in running text ...
-
-[[Category:Heuristic]]
-```
-
-### Use appropriate tags
-
-- standalone code block is <syntaxhighlight lang="" copy></syntaxhighlight>
-- `<pre></pre>` for command outputs, NOT <syntaxhighlight lang="text" copy></syntaxhighlight>`
-- inline code is <code>…</code>
-
-### Include absolute time in documentations/history-telling
-
-Expressions like "One month later," is good for story-telling, but inadequate for documentation or history, as it forces user to do mental math to figure out the actual time (e.g., one month after June 2026, ok, that's July 2026?)
-
-- GOOD: Five months later, in July 2026, the software shipped...
-- BAD: Five months later, the software shipped...
-
-### Give the right amount of details
-
-- for a timeline spanning decades, precision to the month is usually adequate, except for historically significant dates (e.g., date of la Prise de Bastille)
-
-### When user tells you to do something, just do it, don't say you did it in the article content.
-
-#### GOOD:
-
-User: use `<pre></pre>` for command outputs, NOT <syntaxhighlight lang="text" copy></syntaxhighlight>`
-You:
-
-```
-<pre>
-[+] Building 2.6s (7/7) FINISHED
-</pre>
-```
-#### BAD:
-
-User: use `<pre></pre>` for command outputs, NOT `<syntaxhighlight lang="text" copy></syntaxhighlight>`
-You:
-
-```
-<pre>
-[+] Building 2.6s (7/7) FINISHED
-</pre>
-
-Command output is in plain <pre></pre>, which is more efficient then <syntaxhighlight>
-```
-Editors know why you used `<pre>` as they asked you to do it. Readers don't need to know anything about `<pre>` vs. `<syntaxhighlight>`. Omit the redundant response note to user request.
-
-### Do NOT duplicate
-
-- When a topic is already treated in a separate article, simply link to that article. No extra explanation.
-
-### Respect grammatical choices at Libre Science
-
-- the Universe (always capitalise)
-- 1st,2nd,3rd,4th... instead of first, second, third, fourth,etc.
-- specify currency in standard 3-letter code ( e.g., 5 USD), not (5 dollars)
-- use arabic-indian numbers, not words. (e.g., 25 participants, not twenty-five participants)
-- use scientific notation for numbers larger than 10^3 or smaller than 10^-3 (e.g., $6 \cdot 10^{9}$ USD
-
-### `Main:` namespace conventions
-
-- titles: singular, unless conventionally plural
-
-### Respect symbolic notations at Libre Science
-
-- before you write formulas, first study notations on relevant wiki pages (e.g., pages in relevant categories)
-- respect notation convention on those pages to ensure consistency
+Follow them; do not rely on memory.
 
 ## Entity rules
 
@@ -1442,6 +1351,7 @@ Files the user mentions are on the server filesystem under the active workspace 
 
 - Files the wiki writer must read have to live under a writer-visible mount: copy or write a user-supplied file to `/tmp/veramiko/<session-id>/` (the writer sees it as `/veramiko/<session-id>/...`) and pass that `/veramiko/...` path.
 - Paths returned by paper-search under `/downloads/...` are readable here (mounted read-only) and are passed verbatim to the wiki tools.
+- **Documents**: PDFs (including scanned pages without a text layer) go through `tools["pdf-figures"]["list_pdf_figures"](filepath=…, ocr='auto')` (Tesseract OCR); other formats — DOCX, PPTX, XLSX, email, HTML, images — go through `tools["tika"]["tika_extract"](filepath=…)` (pass `ocr=false` for the no-OCR fast path) and `tools["tika"]["tika_metadata"](filepath=…)`. Both accept the same absolute paths you can `read`; when `tika_extract` returns `truncated: true`, page the text at `full_text_path` with `read` instead of extracting again.
 
 ## Tool compatibility
 

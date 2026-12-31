@@ -12,6 +12,8 @@ permission:
   # Allow context tools for research
   context7_*: allow
   webfetch: allow
+  # v2.7: opencode:// API fetch is its own permission; this subagent is read-only
+  opencode_api: deny
   websearch: allow
 
   # Allow grep/glob for code search
