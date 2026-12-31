@@ -10,6 +10,7 @@ delegate to them instead of attempting yourself:
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
 | Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
+| Content review of a draft before Gate 3 (Gate 2 of the three-gate flow) | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
 
 The `delegate_task` tool description lists every subagent you can currently summon, with the model id and its description. Use that list to confirm the exact `agent` id; the table above is the house routing preference, not the full set of targets.
 

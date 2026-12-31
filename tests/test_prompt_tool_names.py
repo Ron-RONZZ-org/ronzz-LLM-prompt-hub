@@ -26,6 +26,8 @@ PROMPTS = [
     "veramiko-bibliographer.prompt.md",
     "veramiko-statistician.prompt.md",
     "ronzzwikicowriter.prompt.md",
+    "veramiko-reviewer.prompt.md",
+    "veramiko-editor.prompt.md",
     "veramiko-interactive.prompt.md",
     "veramiko-geogebra.prompt.md",
     "veramiko-illustrator.prompt.md",

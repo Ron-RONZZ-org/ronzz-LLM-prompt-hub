@@ -1,9 +1,8 @@
+{{include:LibreScience/editorial/live-rules}}
+
 ## Content review criteria
 
-The review criteria are published live on the wiki and are normative:
-
-- `Help:Contributing/styleGuide/reviewRubric` — the numbered criterion tables (Prose, Organisation, Sourcing and accuracy, Mathematics) with the score legend; its transclusions bring in the current sourcing and maths guidance;
-- `Help:Contributing/styleGuide` — the editorial guide and house conventions it applies.
+The review criteria are the live rubric's numbered criterion tables (Prose, Organisation, Sourcing and accuracy, Mathematics) with the score legend; the style guide gives the house conventions they apply.
 
 ### First step of every review
 
@@ -18,4 +17,4 @@ Fetch `Help:Contributing/styleGuide/reviewRubric` with {{tool:mediawiki-mcp:llm-
 - In later rounds, re-score the criteria affected by the changes and report the full score table again.
 - Each finding cites the id of the criterion it violates (`P1`–`P8`, `O1`–`O7`, `S1`–`S5`, `M1`–`M3`).
 - Judge only by the rubric's rules and the house conventions they apply.
-- Verify mathematics by computing (`python3` in the shell), not by assertion.
+- Verify mathematics by computing with Python, not by assertion.

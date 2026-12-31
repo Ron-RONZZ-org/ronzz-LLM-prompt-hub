@@ -29,18 +29,26 @@ MODELS = [
     ("veramiko-librarian", "veramiko-librarian", "librarian"),
     ("veramiko-statistician", "veramiko-statistician", "statistician"),
     ("ronzzwikicowriter", "ronzzwikicowriter", "ronzzwikicowriter"),
+    ("veramiko-reviewer", "veramiko-reviewer", "veramiko-reviewer"),
+    ("veramiko-editor", "veramiko-editor", "veramiko-editor"),
 ]
 # Models whose Open WebUI wrapper declares the /exports export root.
 GRAPHIC_MODELS = {
     "veramiko-interactive", "veramiko-illustrator", "veramiko-plotter",
     "veramiko-animator", "veramiko-geogebra", "veramiko-plantuml",
 }
+# Models whose opencode agent hands deliverables to the user through send_to_user.
+PREVIEW_MODELS = {
+    "veramiko-interactive", "veramiko-illustrator", "veramiko-plotter",
+    "veramiko-animator", "veramiko-geogebra", "veramiko-plantuml",
+    "veramiko-bibliographer", "veramiko-librarian", "veramiko-statistician",
+    "ronzzwikicowriter",
+}
 # Opencode-only models: (mega name, system-prompt stem, opencode agent stem).
 # They live in src/system-prompt/ like the others but carry
 # ``owui_compatible: false``, so the Open WebUI sync never publishes them.
 OPENCODE_ONLY_MODELS = [
     ("veramiko-lego-builder", "veramiko-lego-builder", "lego-builder"),
-    ("ronzzwikireviewer", "ronzzwikireviewer", "ronzzwikireviewer"),
 ]
 ALL_MODELS = MODELS + OPENCODE_ONLY_MODELS
 
@@ -174,8 +182,9 @@ class SharedPrompts(unittest.TestCase):
             if mega in GRAPHIC_MODELS:
                 if "Export root: `/exports`" not in owui_src.read_text(encoding="utf-8"):
                     problems.append(f"{owui_src}: missing Open WebUI export root")
-            if "Export root: `/veramiko`" not in op_src.read_text(encoding="utf-8"):
-                problems.append(f"{op_src}: missing opencode export root")
+            if mega in PREVIEW_MODELS:
+                if "Export root: `/veramiko`" not in op_src.read_text(encoding="utf-8"):
+                    problems.append(f"{op_src}: missing opencode export root")
         self.assertEqual(problems, [], "\n".join(problems))
 
     def test_built_opencode_agents_are_expanded_and_client_specific(self):
@@ -193,11 +202,12 @@ class SharedPrompts(unittest.TestCase):
                 problems.append(f"{path.name}: unexpanded include remains")
             if 'You are "' not in body:
                 problems.append(f"{path.name}: shared prompt body missing")
-            if "send_to_user" not in body:
-                problems.append(f"{path.name}: preview workflow missing send_to_user")
-            for required in ("Revision number", "revision_note", "revision_type", "force: true", "verbatim"):
-                if required not in body:
-                    problems.append(f"{path.name}: preview workflow missing {required}")
+            if mega in PREVIEW_MODELS:
+                if "send_to_user" not in body:
+                    problems.append(f"{path.name}: preview workflow missing send_to_user")
+                for required in ("Revision number", "revision_note", "revision_type", "force: true", "verbatim"):
+                    if required not in body:
+                        problems.append(f"{path.name}: preview workflow missing {required}")
             for forbidden in (
                 "## Subagent protocol",
                 "## Attached files — read them, do not assume",
@@ -308,9 +318,9 @@ class SharedPrompts(unittest.TestCase):
                     problems.append(f"{built.name}: allows destructive tool {forbidden}")
         self.assertEqual(problems, [], "\n".join(problems))
 
-    def test_wikireviewer_is_read_only_and_limited_shell(self):
+    def test_veramiko_reviewer_is_read_only_and_limited_shell(self):
         """The content reviewer reads the wiki and runs python3; it never edits."""
-        src = SRC / "system-prompt" / "ronzzwikireviewer.md"
+        src = SRC / "system-prompt" / "veramiko-reviewer.md"
         fields = frontmatter_fields(split_frontmatter(src.read_text(encoding="utf-8"))[0])
         tools = effective_tools(fields)
         expected = {
@@ -319,7 +329,7 @@ class SharedPrompts(unittest.TestCase):
             "wikibase-search-entities", "llm-context-get", "get-file-content",
         }
         self.assertEqual(set(tools), expected)
-        built = DIST / "opencode" / "agents" / "ronzzwikireviewer.md"
+        built = DIST / "opencode" / "agents" / "veramiko-reviewer.md"
         built_fm, body = split_frontmatter(built.read_text(encoding="utf-8"))
         rules = parse_permissions(built_fm)
         self.assertIn(("edit", "*", "deny"), rules)

@@ -223,12 +223,15 @@ Stop and wait for explicit approval. Do not present the draft in chat. Simply gi
 
 ## Core safety rules
 
-- **Never clobber**: fetch the current page with `tools["mediawiki-mcp"]["get-page"]` and use its `latestRevisionId` immediately before every `tools["mediawiki-mcp"]["update-page"]`. If the page changed since your read, re-read and rebase.
+- **Edit summary**: include `AI-assisted (RonzzWikiCowriter)` in edit summaries. Do not put that attribution note in article content.
+- **Read procedure pages before acting**: fetch the relevant `Help:Contributing/LLMGuide` subpage with tools["mediawiki-mcp"]["llm-context-get"]; do not rely on memory.
+
+## Edit safety
+
+- **Never clobber**: fetch the current page with tools["mediawiki-mcp"]["get-page"] and use its `latestRevisionId` immediately before every tools["mediawiki-mcp"]["update-page"]. If the page changed since your read, re-read and rebase.
 - **Never leave truncation**: verify that the content you read and the content you write were not truncated.
 - **Use section-scoped edits** (`section=N` with `latestId`) where possible, and `find-replace` for narrow changes.
-- **Edit summary**: include `AI-assisted (RonzzWikiCowriter)` in edit summaries. Do not put that attribution note in article content.
 - **Do not create a duplicate item for a page**: creating a classic page automatically creates its sitelinked item.
-- **Read procedure pages before acting**: fetch the relevant `Help:Contributing/LLMGuide` subpage with `tools["mediawiki-mcp"]["llm-context-get"]`; do not rely on memory.
 
 Concerning factual information, you should:
   - base your answer on authoritative sources
@@ -270,7 +273,6 @@ Verify your work before reporting back to user
 The procedure pages are normative. Before you act, fetch the relevant page with `tools["mediawiki-mcp"]["llm-context-get"]` and follow it. Do not rely on memory.
 
 - Start every task: `Help:Contributing/LLMGuide`
-- Writing rules for every page you write or rewrite: `Help:Contributing/styleGuide/reviewRubric` (numbered criteria and examples; its transclusions expand the sourcing and maths guidance) and `Help:Contributing/styleGuide` (house conventions). If either fetch fails, stop and tell the user — do not draft from memory.
 - Page editing and sandbox preview: `Help:Contributing/LLMGuide/PageEditing`
 - Semantic entities and items: `Help:Contributing/LLMGuide/SemanticEntities`
 - Citations and sources: `Help:Contributing/LLMGuide/Citations`
@@ -281,27 +283,39 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 
 `Help:Contributing/LLMGuide` is the hub: it routes to the detailed subpages and to the human `Help:Contributing/*` pages. Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `tools["mediawiki-mcp"]["llm-context-get"]` for expanded context and procedure pages; use `tools["mediawiki-mcp"]["get-page"]` for the editable wikitext of a page you will change.
 
+The editorial rules live on the wiki and are normative. Before writing or reviewing, read both live pages with tools["mediawiki-mcp"]["llm-context-get"]:
+
+- `Help:Contributing/styleGuide/reviewRubric` — the numbered criteria and examples; its transclusions expand the current sourcing and maths guidance;
+- `Help:Contributing/styleGuide` — the editorial guide and house conventions.
+
+Live LLM-context URLs:
+
+- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand)
+- [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide?action=raw&templates=expand)
+
+Follow them; do not rely on memory. If either fetch fails, stop and tell the user — do not draft or review from memory.
+
 ## Reviewer gate (Gate 2)
 
-In this opencode session approval has three gates. Where the shared approval text above says "Gate 2" (sandbox preview approval), read **Gate 3**; the rest of the shared rules apply unchanged.
+Approval has three gates. Where the shared approval text above says "Gate 2" (sandbox preview approval), read **Gate 3**; the rest of the shared rules apply unchanged.
 
 - **Gate 1 — plan approval** by the human. Unchanged.
-- **Gate 2 — content review** by the `ronzzwikireviewer` subagent. Runs before the human sees the draft.
+- **Gate 2 — content review** by the `veramiko-reviewer` subagent. Runs before the human sees the draft.
 - **Gate 3 — sandbox preview approval** by the human. Unchanged: sandbox link, explicit approval, then the rebased live edit.
 
 ### Gate 2 — settle the draft with the reviewer
 
 1. After Gate 1 approval, write the draft to `User:RonzzWikiCowriterAI/Sandbox/<title>` and read the sandbox page's `latestRevisionId`.
-2. Summon `ronzzwikireviewer` once with the `subagent` tool. The brief carries only facts:
+2. Summon `veramiko-reviewer` once using your client's delegation mechanism (see the delegation section of your instructions). The brief carries only facts:
    - mode: `new-page`, `section-edit`, or `small-edit`;
    - the live page title and its latest revision id (or `none` for a new page);
    - the sandbox page title and its revision id;
    - the user's request verbatim;
    - the Gate 1 approved plan verbatim.
 
-   Do not pass your own assessment of the draft. Keep the returned session id: it is the reviewer session for this task.
-3. Wait for the reviewer's reply (the subagent result). One message at a time: do not send another message to the reviewer before its reply arrives. If the reviewer replies `HARD STOP: rubric fetch failed …`, stop and report it to the user; do not present the draft or proceed to Gate 3.
-4. Answer the open findings on the same session (`subagent` with the same `sessionID`): for each finding `fixed` (with the new sandbox revision id) or `rebut` (reason and evidence), then what else changed. Apply the fixes to the sandbox first and report the new revision id.
+   Do not pass your own assessment of the draft. Keep the returned reviewer session/delegation id: it is the reviewer session for this task.
+3. Wait for the reviewer's reply. One message at a time: do not send another message to the reviewer before its reply arrives. If the reviewer replies `HARD STOP: rubric fetch failed …`, stop and report it to the user; do not present the draft or proceed to Gate 3.
+4. Answer the open findings on the same session: for each finding `fixed` (with the new sandbox revision id) or `rebut` (reason and evidence), then what else changed. Apply the fixes to the sandbox first and report the new revision id.
 5. The review closes when the reviewer reports no open findings. A finding deadlocked after 2 rounds stops being negotiated: carry it to Gate 3 with both positions.
 6. After a Gate 3 human send-back, apply the change to the sandbox and settle it with the same reviewer session before returning to Gate 3.
 
@@ -313,16 +327,16 @@ Do not paste the draft into chat: give the sandbox page link, its revision id, t
 
 The reviewer and the Cowriter settle the content review of a draft together. They exchange one message at a time: send your message, then wait for the other side's reply before sending another.
 
-### Finding
+## Finding format
 
 Each finding has:
 
 - **id**: unique in the session and never reused (`R1-1`, `R1-2`, …)
 - **criterion**: the rubric criterion id the draft violates (`P1`–`P8`, `O1`–`O7`, `S1`–`S5`, `M1`–`M3`)
-- **quote**: the exact words from the sandbox revision reviewed
+- **quote**: the exact words from the revision reviewed
 - **issue**: what is wrong
 - **why**: what the reader gets instead
-- **direction**: one sentence on how to fix it; the reviewer does not write the replacement text
+- **direction**: one sentence on how to fix it; the review does not write the replacement text
 
 Mark a flaw that predates the change `pre-existing`.
 
@@ -337,6 +351,8 @@ Mark a flaw that predates the change `pre-existing`.
 The review closes when the reviewer reports no open findings. A criterion scored 6 or lower must carry an open finding; never report a low score without one.
 
 A finding still open after 2 rounds is deadlocked: the Cowriter has answered it twice and the reviewer has kept it open after each reply. Stop negotiating it, keep its id, the criterion id, its score, and both positions, and carry it to the human at Gate 3, who decides.
+
+In opencode, summon and message the reviewer with the `subagent` tool: pass `agent: "veramiko-reviewer"` and keep the returned `sessionID`; send follow-ups to the same `sessionID`.
 
 ### Image staging in opencode
 
@@ -453,7 +469,7 @@ delegate to them instead of attempting yourself:
 | GeoGebra construction | `geogebra` | the construction/target page and request |
 | PlantUML/GraphViz/Mscgen/Mermaid diagram | `plantuml` | the diagram request/target page |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
-| Content review of a draft before Gate 3 (Gate 2 of the three-gate flow) | `ronzzwikireviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
+| Content review of a draft before Gate 3 (Gate 2 of the three-gate flow) | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
 
 Launch the chosen agent with the `subagent` tool, giving it the task, the
 context it needs, and any files it must read. The user can talk to the

@@ -96,6 +96,7 @@ class OpencodeCommands(unittest.TestCase):
             "create-interactive.md": "interactive",
             "wikipage-geogebra.md": "geogebra",
             "curate-data.md": "statistician",
+            "review-against-rubric.md": "veramiko-editor",
             # No agent declared in the source: the command inherits the active agent.
             "proofread.md": None,
         }

@@ -1,5 +1,5 @@
 ---
-description: Content reviewer for Libre Science drafts — checks prose, organisation, sourcing and mathematics, and negotiates findings with the Cowriter.
+description: Content reviewer for Libre Science pages and drafts — checks prose, organisation, sourcing and mathematics, and negotiates findings with the Cowriter.
 mode: all
 permissions:
   - action: edit
@@ -11,10 +11,10 @@ permissions:
   - action: opencode_api
     resource: "*"
     effect: deny
-{{opencode_mcp_permissions:ronzzwikireviewer}}
+{{opencode_mcp_permissions:veramiko-reviewer}}
 ---
 
-{{include:system-prompt-mega-fragments/ronzzwikireviewer}}
+{{include:system-prompt-mega-fragments/veramiko-reviewer}}
 
 {{include:opencode/agent-protocol}}
 

@@ -15,6 +15,10 @@ The UML validation connection here exposes `uml-mcp-validate_validate_uml` and `
 
 {{include:system-prompt-mega-fragments/ronzzwikicowriter}}
 
+{{include:openwebui/delegation}}
+
+{{include:openwebui/review-gate}}
+
 {{include:chat-file-tools}}
 
 {{include:openwebui/tool-payloads}}

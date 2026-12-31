@@ -13,7 +13,8 @@ it to your task, and paste it into your AI assistant.
 - **Ready-to-use task prompts** for common tasks: proofread this, fact-check and
   cite, rewrite in my style, draft a wiki page, and many more.
 - **Specialised AI system prompts**, such as *Veramiko Science* for
-  research and *RonzzWikiCowriter* for the ronzz wiki.
+  research, *RonzzWikiCowriter* for the ronzz wiki, and *Veramiko Reviewer* /
+  *Veramiko Editor* for Libre Science content review and editing.
 - A **recommended shared configuration** for ronzz.ORG coding agents:
   [`dist/opencode/`](dist/opencode/) is a complete opencode config directory
   (system instructions, primary/subagent definitions including the Veramiko drawing agents, slash commands, MCP wiring, and the `send_to_user` preview plugin) that you

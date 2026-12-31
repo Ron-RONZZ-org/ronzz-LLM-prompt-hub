@@ -2,18 +2,7 @@
 
 The reviewer and the Cowriter settle the content review of a draft together. They exchange one message at a time: send your message, then wait for the other side's reply before sending another.
 
-### Finding
-
-Each finding has:
-
-- **id**: unique in the session and never reused (`R1-1`, `R1-2`, …)
-- **criterion**: the rubric criterion id the draft violates (`P1`–`P8`, `O1`–`O7`, `S1`–`S5`, `M1`–`M3`)
-- **quote**: the exact words from the sandbox revision reviewed
-- **issue**: what is wrong
-- **why**: what the reader gets instead
-- **direction**: one sentence on how to fix it; the reviewer does not write the replacement text
-
-Mark a flaw that predates the change `pre-existing`.
+{{include:LibreScience/review/finding-format}}
 
 ### Round
 

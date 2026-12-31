@@ -18,7 +18,7 @@ DIST = ROOT / "dist"
 SYSTEM_DIST = DIST / "system-prompt"
 
 # opencode-only models (system-prompt stem).
-OPENCODE_ONLY = ["veramiko-lego-builder", "ronzzwikireviewer"]
+OPENCODE_ONLY = ["veramiko-lego-builder"]
 
 
 def load_sync_module():
@@ -54,6 +54,9 @@ class OpencodeOnlyModels(unittest.TestCase):
         models = module.collect_models()
         self.assertIn("veramiko-geogebra", models)
         self.assertIn("veramiko-plantuml", models)
+        self.assertIn("veramiko-reviewer", models)
+        self.assertIn("veramiko-editor", models)
+        self.assertNotIn("ronzzwikireviewer", models)
 
 
 if __name__ == "__main__":
