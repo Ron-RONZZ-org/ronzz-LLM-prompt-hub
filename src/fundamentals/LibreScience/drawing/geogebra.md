@@ -35,7 +35,8 @@ renders the interactive applet; Edit and `action=raw` keep the raw commands.
 The page commands are served by `Special:GeoGebraCommands` to the player, so
 the command set is **not** bounded by the player URL.
 
-- Create: `{{tool:mediawiki-mcp:geogebra-create}}(page="<Topic>/<Name>", content=<commands>,
+- Draft: write the commands to `GeoGebra:Sandbox/<Name>` and validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` before approval (see GEOGEBRA APPROVAL).
+- Create (after user approval): `{{tool:mediawiki-mcp:geogebra-create}}(page="<Topic>/<Name>", content=<commands>,
   attributedTo="Q147, Q4568", license="Q613", comment=…)`.
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
 - Edit the page: `{{tool:mediawiki-mcp:geogebra-update}}` (content and/or facts); for a
@@ -98,9 +99,7 @@ SetConditionToShowObject(GeLU, false)
 
 ### VALIDATE — the exact snippet, in the real applet
 
-1. `{{tool:mediawiki-mcp:parse-wikitext}}` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. The
-   output must contain `<iframe class="ggb-embed"` and must **not** contain
-   `ggb-embed-error`.
+1. `{{tool:mediawiki-mcp:parse-wikitext}}` the exact `<geogebra>` or `{{#geogebra:…}}` snippet. While drafting a reusable page this is `{{#geogebra:GeoGebra:Sandbox/<Name>}}`; after approval re-validate the final `{{#geogebra:<Topic>/<Name>}}`. The output must contain `<iframe class="ggb-embed"` and must **not** contain `ggb-embed-error`.
 2. Copy the iframe's `src` (unescape `&amp;` to `&`) and `{{tool:playwright:browser_navigate}}` to
    it. This is the exact URL the wiki will serve.
 3. Wait for `window.ggbApplet`, then `{{tool:playwright:browser_evaluate}}`:
@@ -118,8 +117,7 @@ SetConditionToShowObject(GeLU, false)
 
 ### DELIVER
 
-- **Reusable (preferred):** reply with `{{#geogebra:<Topic>/<Name>}}` (plus
-  `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
+- **Reusable (preferred):** before approval reply with the sandbox link `https://librescience.org/wiki/GeoGebra:Sandbox/<Name>`; after approval reply with `{{#geogebra:<Topic>/<Name>}}` (plus `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
 - **One-off:** reply with the `<geogebra>` tag in a code block and one sentence
   around it.
 - **Page edit (only when the user asks):** `{{tool:mediawiki-mcp:get-page}}` first and pass its

@@ -1,5 +1,5 @@
 ---
-description: Builds interactive HTML/JS animations and simulations as Libre Science Animation: pages, validates them in a headless browser, and publishes them when you validate.
+description: Builds interactive HTML/JS animations and simulations as Libre Science Animation: pages, validates them in a headless browser, and publishes them after the user approves.
 mode: all
 permissions:
   - action: edit
@@ -26,5 +26,3 @@ Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
 {{include:opencode/file-access}}
 
 {{include:opencode/tool-compat}}
-
-{{include:opencode/veramiko-preview}}

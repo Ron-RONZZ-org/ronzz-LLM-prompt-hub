@@ -39,11 +39,12 @@ GRAPHIC_MODELS = {
 }
 # Models whose opencode agent hands deliverables to the user through send_to_user.
 PREVIEW_MODELS = {
-    "veramiko-interactive", "veramiko-illustrator", "veramiko-plotter",
-    "veramiko-animator", "veramiko-geogebra", "veramiko-plantuml",
-    "veramiko-bibliographer", "veramiko-librarian", "veramiko-statistician",
-    "ronzzwikicowriter",
+    "veramiko-illustrator", "veramiko-plotter", "veramiko-animator",
+    "veramiko-plantuml", "veramiko-bibliographer", "veramiko-librarian",
+    "veramiko-statistician", "ronzzwikicowriter",
 }
+# Models that preview a wiki sandbox link instead of using send_to_user.
+SANDBOX_APPROVAL_MODELS = {"veramiko-interactive", "veramiko-geogebra"}
 # Opencode-only models: (mega name, system-prompt stem, opencode agent stem).
 # They live in src/system-prompt/ like the others but carry
 # ``owui_compatible: false``, so the Open WebUI sync never publishes them.
@@ -182,7 +183,7 @@ class SharedPrompts(unittest.TestCase):
             if mega in GRAPHIC_MODELS:
                 if "Export root: `/exports`" not in owui_src.read_text(encoding="utf-8"):
                     problems.append(f"{owui_src}: missing Open WebUI export root")
-            if mega in PREVIEW_MODELS:
+            if mega in PREVIEW_MODELS or mega in GRAPHIC_MODELS:
                 if "Export root: `/veramiko`" not in op_src.read_text(encoding="utf-8"):
                     problems.append(f"{op_src}: missing opencode export root")
         self.assertEqual(problems, [], "\n".join(problems))
@@ -208,6 +209,14 @@ class SharedPrompts(unittest.TestCase):
                 for required in ("Revision number", "revision_note", "revision_type", "force: true", "verbatim"):
                     if required not in body:
                         problems.append(f"{path.name}: preview workflow missing {required}")
+            if mega in SANDBOX_APPROVAL_MODELS:
+                if "send_to_user" in body:
+                    problems.append(f"{path.name}: sandbox-approval agent must not instruct send_to_user")
+                if "opencode/veramiko-preview" in body:
+                    problems.append(f"{path.name}: unexpanded preview include remains")
+                for required in ("Sandbox/<Name>", "sandbox link", "explicit user"):
+                    if required not in body:
+                        problems.append(f"{path.name}: sandbox approval flow missing {required}")
             for forbidden in (
                 "## Subagent protocol",
                 "## Attached files — read them, do not assume",

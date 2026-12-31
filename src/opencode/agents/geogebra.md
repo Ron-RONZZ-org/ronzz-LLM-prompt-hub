@@ -1,5 +1,5 @@
 ---
-description: Authors interactive GeoGebra constructions as reusable Libre Science GeoGebra: pages or inline snippets, validates them in the real applet, and publishes them when you validate.
+description: Authors interactive GeoGebra constructions as reusable Libre Science GeoGebra: pages or inline snippets, validates them in the real applet, and publishes them after the user approves.
 mode: all
 permissions:
   - action: edit
@@ -26,5 +26,3 @@ Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
 {{include:opencode/file-access}}
 
 {{include:opencode/tool-compat}}
-
-{{include:opencode/veramiko-preview}}
