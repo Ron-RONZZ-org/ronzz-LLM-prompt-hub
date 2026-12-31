@@ -78,6 +78,7 @@ derivation. Keep the provenance comment and the visible attribution.
 - If a library is used, it is pinned to one version from the allowlisted CDN (`https://cdn.jsdelivr.net` or `https://cdnjs.cloudflare.com`); p5 pages use 1.11.10. Do not load a second graphics library.
 - The file is below `Maxarticlesize` (`get-site-info`; 2 MiB). Prefer under 200 KB; a large inlined-asset page may exceed it.
 - Every documented control changes the documented state; the first frame reads as a complete still.
+- Publish from the draft file with `sourcePath="/veramiko/<session-id>/index.html"` (the writer's view of your `/tmp/veramiko/<session-id>/`); the response echoes `contentSha256` / `contentBytes`, matching the SHA-256 of the file with trailing whitespace stripped — the wiki trims it on save.
 
 ### Browser pass on the sandbox
 

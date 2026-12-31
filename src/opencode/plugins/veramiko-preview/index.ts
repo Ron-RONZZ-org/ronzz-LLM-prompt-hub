@@ -17,6 +17,7 @@ import { createServer } from "node:http"
 import type { Server } from "node:http"
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 import {
+	chmodSync,
 	copyFileSync,
 	existsSync,
 	mkdirSync,
@@ -132,6 +133,22 @@ function safeSegment(value: string): string {
 
 function isWithin(root: string, candidate: string): boolean {
 	return candidate === root || candidate.startsWith(root + sep)
+}
+
+
+/**
+ * Creates the per-session preview directory and makes it world-writable: the
+ * playwright-mcp container runs as uid 1000 while the shell runs as uid 1001,
+ * so a 0755 session directory created by the shell refuses its screenshots
+ * (`EACCES` on `/veramiko/<session>/shot.png`).
+ */
+function ensureSharedPreviewDir(dir: string): void {
+	try {
+		mkdirSync(dir, { recursive: true })
+		chmodSync(dir, 0o777)
+	} catch (error) {
+		log("warn", `veramiko-preview could not make ${dir} world-writable: ${String(error)}`)
+	}
 }
 
 function expandUser(input: string): string {
@@ -678,8 +695,8 @@ export default Plugin.define({
 					const st = statSync(target)
 					// Copy/session-scope incoming files or files outside this session dir.
 					const sessionDir = join(PREVIEW_ROOT, session)
+					ensureSharedPreviewDir(sessionDir)
 					if (!isWithin(sessionDir, target)) {
-						mkdirSync(sessionDir, { recursive: true })
 						const dest = join(sessionDir, basename(target))
 						if (st.isDirectory()) copyTree(target, dest)
 						else copyFileSync(target, dest)

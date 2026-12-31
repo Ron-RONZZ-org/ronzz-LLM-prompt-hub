@@ -710,6 +710,7 @@ An interactive animation is a **complete HTML document** on a wiki page in the `
 ### Size and the frame
 
 - The wiki accepts up to 4000 px per axis; prefer 720×520 for a compact interactive or 1280×720 for a full figure.
+- **The frame overlays a 25 px credit bar** at the bottom (`#wb-animation-credit`, fixed position, `author(s) (year) — licence`). Reserve it: leave `padding-bottom: 26px` on the page and size any stage against `100vh − 26px`, not `100vh`, so nothing sits behind the bar.
 - The iframe carries `sandbox="allow-scripts allow-popups"`. It has **no `allow-same-origin`**: no cookies, no parent DOM, no credential-bearing requests, no form submission, no top navigation. `allow-popups` exists only for the wiki-injected authorship line's new-tab link; your own code must not open popups.
 - `Special:AnimationFrame` sends the production CSP. Treat it as the contract, not a suggestion:
 
@@ -731,6 +732,7 @@ The draft lives on `Animation:Sandbox/<Name>` (see INTERACTIVE APPROVAL). These 
 
 - Check first: `tools["mediawiki-mcp"]["get-page"](title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `tools["mediawiki-mcp"]["update-page"]`; do not overwrite blind.
 - Create: `tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `tools["mediawiki-mcp"]["create-page"]` only when you deliberately do not want the item.
+- **Prefer `sourcePath` for a local draft.** The wiki writer sees your draft directory as `/veramiko/<session-id>/` (your `/tmp/veramiko/<session-id>/`), so pass `sourcePath="/veramiko/<session-id>/index.html"` in place of `content`/`source` on `animation-create`, `animation-update`, `create-page` and `update-page` (only one of the two, never both): the server reads the file itself instead of the body travelling through the tool call, and the response echoes `contentSha256` and `contentBytes` of the text written. `get-page`'s wikitext payload reports the same two fields for the page, so you can verify the save in one call. A saved page is stored with its trailing whitespace trimmed — compare the SHA-256 of the stripped file, not of the raw one.
 - Large document: `tools["mediawiki-mcp"]["create-page"]` the first chunk, then `tools["mediawiki-mcp"]["update-page"](operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `tools["mediawiki-mcp"]["get-page"](full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
 - Targeted edit: `tools["mediawiki-mcp"]["get-page"]` → `tools["mediawiki-mcp"]["update-page"](operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
 - Whole-page revision: `tools["mediawiki-mcp"]["update-page"](operation="replace", source=<html>, latestId=<latestRevisionId>)`.
