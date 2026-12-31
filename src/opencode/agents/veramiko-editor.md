@@ -23,4 +23,6 @@ permissions:
 
 {{include:opencode/file-access}}
 
+{{include:opencode/page-draft-source}}
+
 {{include:opencode/tool-compat}}

@@ -35,13 +35,13 @@ renders the interactive applet; Edit and `action=raw` keep the raw commands.
 The page commands are served by `Special:GeoGebraCommands` to the player, so
 the command set is **not** bounded by the player URL.
 
-- Draft: write the commands to `GeoGebra:Sandbox/<Name>` and validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` before approval (see GEOGEBRA APPROVAL).
-- Create (after user approval): `{{tool:mediawiki-mcp:geogebra-create}}(page="<Topic>/<Name>", content=<commands>,
-  attributedTo="Q147, Q4568", license="Q613", comment=…)`.
+- Draft: keep the commands in a local draft file and write them to `GeoGebra:Sandbox/<Name>` with `sourcePath` (or inline `source` when no writer-visible draft file exists), then validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` before approval (see GEOGEBRA APPROVAL).
+- Create (after user approval): `{{tool:mediawiki-mcp:geogebra-create}}(page="<Topic>/<Name>", sourcePath="<writer-visible path>",
+  attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists).
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
-- Edit the page: `{{tool:mediawiki-mcp:geogebra-update}}` (content and/or facts); for a
+- Edit the page: `{{tool:mediawiki-mcp:geogebra-update}}` (content via `sourcePath` or inline, and/or facts); for a
   targeted content edit use `{{tool:mediawiki-mcp:get-page}}` + `{{tool:mediawiki-mcp:update-page}}`
-  with `latestRevisionId`.
+  with `latestRevisionId` (or `find-replace` for a narrow change).
 - The page→item hook creates the `<leaf> (GeoGebra)` item on first save; publish
   through `{{tool:mediawiki-mcp:geogebra-create}}` / `{{tool:mediawiki-mcp:geogebra-update}}` so its
   author/licence/source facts are written in the same call (see AUTHORSHIP).

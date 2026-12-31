@@ -20,7 +20,7 @@ Do not call `{{tool:mediawiki-mcp:create-page}}`, `{{tool:mediawiki-mcp:update-p
 
 ### Gate 2 — settle the draft with the reviewer
 
-1. After Gate 1 approval, write the draft to `User:RonzzWikiCowriterAI/Sandbox/<title>` and read the sandbox page's `latestRevisionId`.
+1. After Gate 1 approval, keep the draft wikitext in your local draft file when your client has a writer-visible draft file, write it to `User:RonzzWikiCowriterAI/Sandbox/<title>` with `sourcePath` (otherwise inline `source`/`content`), and read the sandbox page's `latestRevisionId`.
 2. Summon `veramiko-reviewer` once using your client's delegation mechanism (see the delegation section of your instructions). The brief carries only facts:
    - mode: `new-page`, `section-edit`, or `small-edit`;
    - the live page title and its latest revision id (or `none` for a new page);

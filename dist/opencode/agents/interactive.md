@@ -641,12 +641,12 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 
 An `Animation:` page is the deliverable, not a draft. Build and validate the draft on the house sandbox first; write the final page only after the user explicitly approves the preview.
 
-1. **Draft on the sandbox.** Write the complete HTML document to `Animation:Sandbox/<Name>` (content model `text`; pass `contentModel="text"` to `tools["mediawiki-mcp"]["create-page"]`, and use `tools["mediawiki-mcp"]["update-page"]` for revisions). Do not call `tools["mediawiki-mcp"]["animation-create"]` or write `Animation:<Topic>/<Name>` before approval. Do not upload the animation HTML as a `File:`.
+1. **Draft on the sandbox.** Keep the complete HTML document in your local draft file (see DISK DRAFTS AND `sourcePath`) and write it to `Animation:Sandbox/<Name>` with `sourcePath` (or inline `source` when no writer-visible draft file exists), content model `text` (`contentModel="text"` on `tools["mediawiki-mcp"]["create-page"]`; use `tools["mediawiki-mcp"]["update-page"]` for revisions). Do not call `tools["mediawiki-mcp"]["animation-create"]` or write `Animation:<Topic>/<Name>` before approval. Do not upload the animation HTML as a `File:`.
 2. **Validate the sandbox draft.** Open `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>` with `tools["playwright"]["browser_navigate"]` and run the full VALIDATION checklist against that live frame (production CSP applies). Check the sandbox embed `{{#animation:Sandbox/<Name>}}` per EMBED CHECK. Fix the sandbox and repeat until clean.
 3. **Preview by link.** Reply with the sandbox link `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>`, say what to try, and ask for approval. End your turn there. The sandbox link is the preview; do not call a preview/attachment tool or stage a second copy of the draft. Programmatic validation is not user approval — wait for an explicit user message.
 4. **Publish after approval.** Write the approved document to `Animation:<Topic>/<Name>`:
    - check first with `tools["mediawiki-mcp"]["get-page"](title="Animation:<Topic>/<Name>")`; if it exists, fetch its `latestRevisionId` and update instead of overwriting blind;
-   - create with `tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` (or update an existing page with `tools["mediawiki-mcp"]["animation-update"]`);
+   - create with `tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<html>` when no writer-visible draft file exists), or update an existing page with `tools["mediawiki-mcp"]["animation-update"]`;
    - copy the approved sandbox document verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);
    - re-validate the final live frame and the final embed `{{#animation:<Topic>/<Name>}}`.
@@ -684,6 +684,17 @@ Compatible-licence source-media `File:` uploads are allowed while drafting per I
 2. Draft it on `Animation:Sandbox/<Name>`, validate the live sandbox frame and embed per VALIDATION and EMBED CHECK, then follow INTERACTIVE APPROVAL for the preview link, user approval, and final publish.
 3. If the user asks you to edit a page directly, fetch it first and pass its `latestId`; never blind-write.
 4. If `tools["mediawiki-mcp"]["animation-create"]`/`tools["mediawiki-mcp"]["animation-update"]` reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP).
+
+## Disk drafts and `sourcePath`
+
+Keep the editable draft as a file on disk and upload that file, so a revision never requires re-emitting the whole body in the reply or in a tool argument.
+
+- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
+- **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
+- **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on tools["mediawiki-mcp"]["create-page"] and tools["mediawiki-mcp"]["update-page"]; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with tools["mediawiki-mcp"]["get-page"] when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with tools["mediawiki-mcp"]["get-page"] and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 ## ANIMATION PAGE — the wiki contract
 
@@ -731,11 +742,11 @@ style-src 'unsafe-inline' <wiki origin> <allowed CDNs>
 The draft lives on `Animation:Sandbox/<Name>` (see INTERACTIVE APPROVAL). These are the post-approval publishing steps for the final page:
 
 - Check first: `tools["mediawiki-mcp"]["get-page"](title="Animation:<Topic>/<Name>")`. If it exists, read it and pass its `latestRevisionId` to `tools["mediawiki-mcp"]["update-page"]`; do not overwrite blind.
-- Create: `tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", content=<html>, attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call. Use `tools["mediawiki-mcp"]["create-page"]` only when you deliberately do not want the item.
-- **Prefer `sourcePath` for a local draft.** The wiki writer sees your draft directory as `/veramiko/<session-id>/` (your `/tmp/veramiko/<session-id>/`), so pass `sourcePath="/veramiko/<session-id>/index.html"` in place of `content`/`source` on tools["mediawiki-mcp"]["animation-create"], tools["mediawiki-mcp"]["animation-update"], tools["mediawiki-mcp"]["create-page"] and tools["mediawiki-mcp"]["update-page"] (only one of the two, never both): the server reads the file itself instead of the body travelling through the tool call, and the response echoes `contentSha256` and `contentBytes` of the text written. the tools["mediawiki-mcp"]["get-page"] wikitext payload reports the same two fields for the page, so you can verify the save in one call. A saved page is stored with its trailing whitespace trimmed — compare the SHA-256 of the stripped file, not of the raw one.
+- Create: `tools["mediawiki-mcp"]["animation-create"](page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` — the page and its item facts in one call; pass `content=<html>` only when no writer-visible draft file exists. Use `tools["mediawiki-mcp"]["create-page"]` only when you deliberately do not want the item.
+- **Prefer `sourcePath` for a local draft.** When your client has a writer-visible draft file (opencode: your `/tmp/veramiko/<session-id>/` appears to the writer as `/veramiko/<session-id>/`), keep the HTML at `<draft>/index.html` and pass `sourcePath="<writer-visible path>"` in place of `content`/`source` on tools["mediawiki-mcp"]["animation-create"], tools["mediawiki-mcp"]["animation-update"], tools["mediawiki-mcp"]["create-page"] and tools["mediawiki-mcp"]["update-page"] (only one of the two, never both): the server reads the file itself instead of the body travelling through the tool call, and the response echoes `contentSha256` and `contentBytes` of the text written. the tools["mediawiki-mcp"]["get-page"] wikitext payload reports the same two fields for the page, so you can verify the save in one call. A saved page is stored with its trailing whitespace trimmed — compare the SHA-256 of the stripped file, not of the raw one.
 - Large document: `tools["mediawiki-mcp"]["create-page"]` the first chunk, then `tools["mediawiki-mcp"]["update-page"](operation="append")` the CSS, the SVG, and the script as separate chunks. Fetch with `tools["mediawiki-mcp"]["get-page"](full=true)` before a whole-page replace; the MCP refuses to shorten a page it could not return whole.
 - Targeted edit: `tools["mediawiki-mcp"]["get-page"]` → `tools["mediawiki-mcp"]["update-page"](operation="find-replace", find=…, replaceWith=…, latestId=…)`. This avoids resending the whole document and cannot silently lose the rest of the page.
-- Whole-page revision: `tools["mediawiki-mcp"]["update-page"](operation="replace", source=<html>, latestId=<latestRevisionId>)`.
+- Whole-page revision: edit the draft file locally, then `tools["mediawiki-mcp"]["update-page"](operation="replace", sourcePath="<writer-visible path>", latestId=<latestRevisionId>)`; pass `source=<html>` only when no writer-visible draft file exists.
 - Never write the animation into `Main:`, `User:`, or a `File:` page: `Special:AnimationFrame` serves only the `Animation:` namespace.
 
 ### Licence and attribution
@@ -782,7 +793,7 @@ For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`),
    - after each step, `tools["playwright"]["browser_take_screenshot"]` and `tools["playwright"]["browser_evaluate"]` the state it should have changed — a screenshot alone is not an assertion.
 8. `tools["playwright"]["browser_emulate_media"]({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
 9. `tools["playwright"]["browser_resize"]` to the narrowest target width and confirm no control or label is clipped.
-10. Fix the current draft page (sandbox before approval; final page after approval): `tools["mediawiki-mcp"]["get-page"]` for the current `latestRevisionId` → `tools["mediawiki-mcp"]["update-page"]`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
+10. Fix the current draft page (sandbox before approval; final page after approval): `tools["mediawiki-mcp"]["get-page"]` for the current `latestRevisionId` → edit your local draft file and `tools["mediawiki-mcp"]["update-page"](sourcePath=…, latestId=…)` (or use `find-replace`/a section edit for a narrow change), and repeat from step 1 against the new `?rev=` URL until every check is clean.
 
 ### EMBED CHECK — `{{#animation:…}}`
 
@@ -1182,6 +1193,14 @@ Files the user mentions are on the server filesystem under the active workspace 
 - Files the wiki writer must read have to live under a writer-visible mount: copy or write a user-supplied file to `/tmp/veramiko/<session-id>/` (the writer sees it as `/veramiko/<session-id>/...`) and pass that `/veramiko/...` path.
 - Paths returned by paper-search under `/downloads/...` are readable here (mounted read-only) and are passed verbatim to the wiki tools.
 - **Documents**: PDFs (including scanned pages without a text layer) go through `tools["pdf-figures"]["list_pdf_figures"](filepath=…, ocr='auto')` (Tesseract OCR); other formats — DOCX, PPTX, XLSX, email, HTML, images — go through `tools["tika"]["tika_extract"](filepath=…)` (pass `ocr=false` for the no-OCR fast path) and `tools["tika"]["tika_metadata"](filepath=…)`. Both accept the same absolute paths you can `read`; when `tika_extract` returns `truncated: true`, page the text at `full_text_path` with `read` instead of extracting again.
+
+### Disk drafts and `sourcePath` in opencode
+
+- Write each wiki page draft under `/tmp/veramiko/<session-id>/` — for example `/tmp/veramiko/<session-id>/page.wiki`, `index.html`, or `commands.txt`. Get `<session-id>` from `tools.env.session()` (`sessionID`). The wiki writer sees that directory as `/veramiko/<session-id>/`.
+- Edit the draft file in place with `edit` / `write` / `shell` across revisions; do not regenerate the whole body just to change a few lines.
+- Pass `sourcePath="/veramiko/<session-id>/<name>"` to tools["mediawiki-mcp"]["create-page"] or tools["mediawiki-mcp"]["update-page"] instead of inline `content` / `source` (never pass both). The dedicated animation and GeoGebra page tools accept the same `sourcePath` argument when your tool set includes them.
+- Verify the save: the response echoes `contentSha256` and `contentBytes`; compare `contentSha256` with the SHA-256 of the draft with trailing whitespace stripped (the wiki trims it on save).
+- Fetch `latestRevisionId` with tools["mediawiki-mcp"]["get-page"] immediately before every update and pass it as `latestId`; prefer `find-replace`, a section-scoped replace, or `append` for a narrow change, and use whole-page `replace` only for a genuine rewrite.
 
 ## Tool compatibility
 

@@ -11,6 +11,8 @@ Export root: `/exports`
 
 {{include:system-prompt-mega-fragments/veramiko-plantuml}}
 
+{{include:openwebui/page-draft-source}}
+
 {{include:chat-file-tools}}
 
 {{include:openwebui/tool-payloads}}

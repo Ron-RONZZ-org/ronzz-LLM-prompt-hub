@@ -25,4 +25,6 @@ Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
 
 {{include:opencode/file-access}}
 
+{{include:opencode/page-draft-source}}
+
 {{include:opencode/tool-compat}}

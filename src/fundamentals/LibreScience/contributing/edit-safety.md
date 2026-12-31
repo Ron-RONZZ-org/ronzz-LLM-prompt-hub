@@ -4,3 +4,5 @@
 - **Never leave truncation**: verify that the content you read and the content you write were not truncated.
 - **Use section-scoped edits** (`section=N` with `latestId`) where possible, and `find-replace` for narrow changes.
 - **Do not create a duplicate item for a page**: creating a classic page automatically creates its sitelinked item.
+
+{{include:LibreScience/contributing/page-draft-source}}

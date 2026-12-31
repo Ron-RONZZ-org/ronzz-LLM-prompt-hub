@@ -327,6 +327,33 @@ class SharedPrompts(unittest.TestCase):
                     problems.append(f"{built.name}: allows destructive tool {forbidden}")
         self.assertEqual(problems, [], "\n".join(problems))
 
+    def test_page_writing_prompts_steer_disk_drafts_and_sourcepath(self):
+        """Every prompt that can write a wiki page carries the sourcePath rule."""
+        problems: list[str] = []
+        page_tools = {"create-page", "update-page"}
+
+        for path in sorted((DIST / "system-prompt").glob("*.prompt.md")):
+            fm, body = split_frontmatter(path.read_text(encoding="utf-8"))
+            fields = frontmatter_fields(fm)
+            if not page_tools.intersection(inline_list(fields.get("tool_filter"))):
+                continue
+            for required in ("sourcePath", "contentSha256", "contentBytes", "find-replace"):
+                if required not in body:
+                    problems.append(f"{path.name}: missing {required} guidance")
+            if 'sourcePath="/veramiko/' in body:
+                problems.append(f"{path.name}: hardcodes a /veramiko sourcePath for Open WebUI")
+
+        for path in sorted((DIST / "opencode" / "agents").glob("*.md")):
+            fm, body = split_frontmatter(path.read_text(encoding="utf-8"))
+            actions = {a for a, _r, e in parse_permissions(fm) if e == "allow"}
+            if not {f"mediawiki-mcp_{t}" for t in page_tools} & actions:
+                continue
+            for required in ("sourcePath", "contentSha256", "/veramiko/<session-id>/"):
+                if required not in body:
+                    problems.append(f"{path.name}: missing {required} guidance")
+
+        self.assertEqual(problems, [], "\n".join(problems))
+
     def test_veramiko_reviewer_is_read_only_and_limited_shell(self):
         """The content reviewer reads the wiki and runs python3; it never edits."""
         src = SRC / "system-prompt" / "veramiko-reviewer.md"

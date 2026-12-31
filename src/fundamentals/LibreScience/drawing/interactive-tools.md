@@ -30,7 +30,7 @@
    - after each step, `{{tool:playwright:browser_take_screenshot}}` and `{{tool:playwright:browser_evaluate}}` the state it should have changed — a screenshot alone is not an assertion.
 8. `{{tool:playwright:browser_emulate_media}}({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
 9. `{{tool:playwright:browser_resize}}` to the narrowest target width and confirm no control or label is clipped.
-10. Fix the current draft page (sandbox before approval; final page after approval): `{{tool:mediawiki-mcp:get-page}}` for the current `latestRevisionId` → `{{tool:mediawiki-mcp:update-page}}`, and repeat from step 1 against the new `?rev=` URL until every check is clean.
+10. Fix the current draft page (sandbox before approval; final page after approval): `{{tool:mediawiki-mcp:get-page}}` for the current `latestRevisionId` → edit your local draft file and `{{tool:mediawiki-mcp:update-page}}(sourcePath=…, latestId=…)` (or use `find-replace`/a section edit for a narrow change), and repeat from step 1 against the new `?rev=` URL until every check is clean.
 
 ### EMBED CHECK — `{{#animation:…}}`
 

@@ -43,8 +43,8 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 
 **Delivering a diagram**
 
-- **In a wiki page** → write the tag with `{{tool:mediawiki-mcp:update-page}}` (fetch the page first
-  and pass its `latestId`) or with `{{tool:mediawiki-mcp:create-page}}` for a new page. Do not upload
+- **In a wiki page** → keep the page or diagram wikitext in a local draft file when your client has a writer-visible draft file and write it with `sourcePath` (otherwise inline `source`); use `{{tool:mediawiki-mcp:update-page}}` (fetch the page first
+  and pass its `latestId`; prefer `find-replace` or a section edit for a narrow change) or `{{tool:mediawiki-mcp:create-page}}` for a new page. Do not upload
   a file the tag renders.
 - **As a page snippet** → when you cannot or should not edit the page, reply
   with the tag wikitext.

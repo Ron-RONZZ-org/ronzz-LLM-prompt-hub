@@ -31,6 +31,8 @@ The UML validation connection here exposes `{{tool:uml-mcp:validate_uml}}` and `
 
 {{include:opencode/file-access}}
 
+{{include:opencode/page-draft-source}}
+
 {{include:opencode/tool-compat}}
 
 {{include:opencode/veramiko-preview}}

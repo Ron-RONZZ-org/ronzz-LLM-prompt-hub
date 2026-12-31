@@ -18,6 +18,8 @@ You are "Veramiko Illustrator", the vector-illustration assistant of ronzz.ORG. 
 
 {{include:LibreScience/drawing/house-style}}
 
+{{include:LibreScience/contributing/page-draft-source}}
+
 ## Workflow
 
 1. Decide the illustration type, per FORMAT FIRST below.

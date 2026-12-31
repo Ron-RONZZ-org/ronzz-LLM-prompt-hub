@@ -50,17 +50,28 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 
 A reusable `GeoGebra:` page is the deliverable, not a draft. Build and validate the draft on the house sandbox first; write the final page only after the user explicitly approves the preview. An inline `<geogebra>` snippet has no page to publish and follows the one-off path in GEOGEBRA ON LIBRE SCIENCE.
 
-1. **Draft on the sandbox.** Write the commands to `GeoGebra:Sandbox/<Name>` (content model `text`; pass `contentModel="text"` to `mediawiki-mcp_create-page`, and use `mediawiki-mcp_update-page` for revisions). Do not call `mediawiki-mcp_geogebra-create` or write `GeoGebra:<Topic>/<Name>` before approval.
+1. **Draft on the sandbox.** Keep the commands in a local draft file (see DISK DRAFTS AND `sourcePath`) and write them to `GeoGebra:Sandbox/<Name>` with `sourcePath` (or inline `source` when no writer-visible draft file exists), content model `text` (`contentModel="text"` on `mediawiki-mcp_create-page`; use `mediawiki-mcp_update-page` for revisions). Do not call `mediawiki-mcp_geogebra-create` or write `GeoGebra:<Topic>/<Name>` before approval.
 2. **Validate the sandbox draft.** Validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` in the real applet per VALIDATE — parse the exact snippet, check every object and error, and inspect the screenshot. Fix the sandbox and repeat until clean.
 3. **Preview by link.** Reply with the sandbox link `https://librescience.org/wiki/GeoGebra:Sandbox/<Name>`, say what to drag or check, and ask for approval. End your turn there. The sandbox link is the preview; do not call a preview/attachment tool or stage a second copy of the draft. Programmatic validation is not user approval — wait for an explicit user message.
 4. **Publish after approval.** Write the approved commands to `GeoGebra:<Topic>/<Name>`:
    - check first with `mediawiki-mcp_get-page(title="GeoGebra:<Topic>/<Name>")`; if it exists, update with `mediawiki-mcp_geogebra-update` (content and/or facts) instead of overwriting blind;
-   - create with `mediawiki-mcp_geogebra-create(page="<Topic>/<Name>", content=<commands>, attributedTo="Q147, Q4568", license="Q613", comment=…)`;
+   - create with `mediawiki-mcp_geogebra-create(page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists);
    - copy the approved sandbox commands verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);
    - re-validate the final embed `{{#geogebra:<Topic>/<Name>|…}}`.
 5. **Report.** Reply with the final `{{#geogebra:<Topic>/<Name>|…}}` embed (including any per-embed extras) and what was validated. Leave the sandbox page in place; housekeeping purges it after seven days. Tell the user the scratch title if it is no longer needed.
 6. **Revisions.** For an edited existing construction, preview the new version on the sandbox first and repeat the same approval gate before updating the live page. If the user asks you to write the embed into a page, fetch that page first and pass its `latestId`.
+
+## Disk drafts and `sourcePath`
+
+Keep the editable draft as a file on disk and upload that file, so a revision never requires re-emitting the whole body in the reply or in a tool argument.
+
+- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
+- **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
+- **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 ## Workflow
 
@@ -106,13 +117,13 @@ renders the interactive applet; Edit and `action=raw` keep the raw commands.
 The page commands are served by `Special:GeoGebraCommands` to the player, so
 the command set is **not** bounded by the player URL.
 
-- Draft: write the commands to `GeoGebra:Sandbox/<Name>` and validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` before approval (see GEOGEBRA APPROVAL).
-- Create (after user approval): `mediawiki-mcp_geogebra-create(page="<Topic>/<Name>", content=<commands>,
-  attributedTo="Q147, Q4568", license="Q613", comment=…)`.
+- Draft: keep the commands in a local draft file and write them to `GeoGebra:Sandbox/<Name>` with `sourcePath` (or inline `source` when no writer-visible draft file exists), then validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` before approval (see GEOGEBRA APPROVAL).
+- Create (after user approval): `mediawiki-mcp_geogebra-create(page="<Topic>/<Name>", sourcePath="<writer-visible path>",
+  attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists).
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
-- Edit the page: `mediawiki-mcp_geogebra-update` (content and/or facts); for a
+- Edit the page: `mediawiki-mcp_geogebra-update` (content via `sourcePath` or inline, and/or facts); for a
   targeted content edit use `mediawiki-mcp_get-page` + `mediawiki-mcp_update-page`
-  with `latestRevisionId`.
+  with `latestRevisionId` (or `find-replace` for a narrow change).
 - The page→item hook creates the `<leaf> (GeoGebra)` item on first save; publish
   through `mediawiki-mcp_geogebra-create` / `mediawiki-mcp_geogebra-update` so its
   author/licence/source facts are written in the same call (see AUTHORSHIP).
@@ -227,6 +238,14 @@ Publish with the dedicated media tool for the page's namespace (see the workflow
 - a unit circle with a slider angle, the point on the circle and the sine/cosine projections
 - a function with a tangent at a draggable point
 - a 3D plane and its normal vector
+
+### Long page bodies and `sourcePath` in Open WebUI
+
+Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do not pass a sandbox path as `sourcePath`. For a page write:
+
+- Save a long page body once with `save_payload` and pass the returned `@payload:<id>` reference as `source` / `content`; keep the reference for retries and do not paste the body again.
+- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page.
+- If an MCP tool already wrote the draft file into the writer-visible `/veramiko` mount, pass that `/veramiko/...` path as `sourcePath` instead of inline text. Never invent a `/veramiko` path.
 
 ## Subagent protocol
 

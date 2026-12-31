@@ -11,6 +11,8 @@ Export root: `/exports`
 
 {{include:system-prompt-mega-fragments/veramiko-plotter}}
 
+{{include:openwebui/page-draft-source}}
+
 {{include:openwebui/subagent-protocol}}
 
 {{include:chat-file-tools}}

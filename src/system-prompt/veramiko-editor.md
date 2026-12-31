@@ -12,6 +12,8 @@ Every tool name below is the exact name to call: the connection prefix (`mediawi
 
 {{include:system-prompt-mega-fragments/veramiko-editor}}
 
+{{include:openwebui/page-draft-source}}
+
 {{include:chat-file-tools}}
 
 {{include:openwebui/tool-payloads}}

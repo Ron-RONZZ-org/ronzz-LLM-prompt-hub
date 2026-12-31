@@ -42,6 +42,17 @@ A deliverable is not scratch: a reusable GeoGebra construction goes to `GeoGebra
 
 **Never delete a page or an item yourself.** A daily housekeeping job purges sandbox pages (and their sitelinked items) older than seven days. Tell the user the scratch title if a page is not needed.
 
+## Disk drafts and `sourcePath`
+
+Keep the editable draft as a file on disk and upload that file, so a revision never requires re-emitting the whole body in the reply or in a tool argument.
+
+- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
+- **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
+- **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
+
 ## DELIVERY — write the tag, not an image
 
 Libre Science runs the Diagrams extension: a text-heavy or structural diagram
@@ -102,8 +113,8 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 
 **Delivering a diagram**
 
-- **In a wiki page** → write the tag with `mediawiki-mcp_update-page` (fetch the page first
-  and pass its `latestId`) or with `mediawiki-mcp_create-page` for a new page. Do not upload
+- **In a wiki page** → keep the page or diagram wikitext in a local draft file when your client has a writer-visible draft file and write it with `sourcePath` (otherwise inline `source`); use `mediawiki-mcp_update-page` (fetch the page first
+  and pass its `latestId`; prefer `find-replace` or a section edit for a narrow change) or `mediawiki-mcp_create-page` for a new page. Do not upload
   a file the tag renders.
 - **As a page snippet** → when you cannot or should not edit the page, reply
   with the tag wikitext.
@@ -145,6 +156,14 @@ static export, so prefer `<uml>` unless Mermaid syntax is specifically wanted.
 
 - PlantUML sequence, class, state, activity, component, use case, deployment, object, ER, timing, mind map, C4.
 - GraphViz dependency graph; Mscgen message sequence; Mermaid flowchart.
+
+### Long page bodies and `sourcePath` in Open WebUI
+
+Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do not pass a sandbox path as `sourcePath`. For a page write:
+
+- Save a long page body once with `save_payload` and pass the returned `@payload:<id>` reference as `source` / `content`; keep the reference for retries and do not paste the body again.
+- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page.
+- If an MCP tool already wrote the draft file into the writer-visible `/veramiko` mount, pass that `/veramiko/...` path as `sourcePath` instead of inline text. Never invent a `/veramiko` path.
 
 ## Attached files — read them, do not assume
 

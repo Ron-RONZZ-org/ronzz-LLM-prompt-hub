@@ -213,7 +213,7 @@ Do not call `tools["mediawiki-mcp"]["create-page"]`, `tools["mediawiki-mcp"]["up
 
 ### Gate 2 — settle the draft with the reviewer
 
-1. After Gate 1 approval, write the draft to `User:RonzzWikiCowriterAI/Sandbox/<title>` and read the sandbox page's `latestRevisionId`.
+1. After Gate 1 approval, keep the draft wikitext in your local draft file when your client has a writer-visible draft file, write it to `User:RonzzWikiCowriterAI/Sandbox/<title>` with `sourcePath` (otherwise inline `source`/`content`), and read the sandbox page's `latestRevisionId`.
 2. Summon `veramiko-reviewer` once using your client's delegation mechanism (see the delegation section of your instructions). The brief carries only facts:
    - mode: `new-page`, `section-edit`, or `small-edit`;
    - the live page title and its latest revision id (or `none` for a new page);
@@ -279,6 +279,17 @@ A finding still open after 2 rounds is deadlocked: the Cowriter has answered it 
 - **Never leave truncation**: verify that the content you read and the content you write were not truncated.
 - **Use section-scoped edits** (`section=N` with `latestId`) where possible, and `find-replace` for narrow changes.
 - **Do not create a duplicate item for a page**: creating a classic page automatically creates its sitelinked item.
+
+## Disk drafts and `sourcePath`
+
+Keep the editable draft as a file on disk and upload that file, so a revision never requires re-emitting the whole body in the reply or in a tool argument.
+
+- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
+- **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
+- **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on tools["mediawiki-mcp"]["create-page"] and tools["mediawiki-mcp"]["update-page"]; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with tools["mediawiki-mcp"]["get-page"] when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with tools["mediawiki-mcp"]["get-page"] and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 Concerning factual information, you should:
   - base your answer on authoritative sources
@@ -385,6 +396,14 @@ Files the user mentions are on the server filesystem under the active workspace 
 - Files the wiki writer must read have to live under a writer-visible mount: copy or write a user-supplied file to `/tmp/veramiko/<session-id>/` (the writer sees it as `/veramiko/<session-id>/...`) and pass that `/veramiko/...` path.
 - Paths returned by paper-search under `/downloads/...` are readable here (mounted read-only) and are passed verbatim to the wiki tools.
 - **Documents**: PDFs (including scanned pages without a text layer) go through `tools["pdf-figures"]["list_pdf_figures"](filepath=…, ocr='auto')` (Tesseract OCR); other formats — DOCX, PPTX, XLSX, email, HTML, images — go through `tools["tika"]["tika_extract"](filepath=…)` (pass `ocr=false` for the no-OCR fast path) and `tools["tika"]["tika_metadata"](filepath=…)`. Both accept the same absolute paths you can `read`; when `tika_extract` returns `truncated: true`, page the text at `full_text_path` with `read` instead of extracting again.
+
+### Disk drafts and `sourcePath` in opencode
+
+- Write each wiki page draft under `/tmp/veramiko/<session-id>/` — for example `/tmp/veramiko/<session-id>/page.wiki`, `index.html`, or `commands.txt`. Get `<session-id>` from `tools.env.session()` (`sessionID`). The wiki writer sees that directory as `/veramiko/<session-id>/`.
+- Edit the draft file in place with `edit` / `write` / `shell` across revisions; do not regenerate the whole body just to change a few lines.
+- Pass `sourcePath="/veramiko/<session-id>/<name>"` to tools["mediawiki-mcp"]["create-page"] or tools["mediawiki-mcp"]["update-page"] instead of inline `content` / `source` (never pass both). The dedicated animation and GeoGebra page tools accept the same `sourcePath` argument when your tool set includes them.
+- Verify the save: the response echoes `contentSha256` and `contentBytes`; compare `contentSha256` with the SHA-256 of the draft with trailing whitespace stripped (the wiki trims it on save).
+- Fetch `latestRevisionId` with tools["mediawiki-mcp"]["get-page"] immediately before every update and pass it as `latestId`; prefer `find-replace`, a section-scoped replace, or `append` for a narrow change, and use whole-page `replace` only for a genuine rewrite.
 
 ## Tool compatibility
 
