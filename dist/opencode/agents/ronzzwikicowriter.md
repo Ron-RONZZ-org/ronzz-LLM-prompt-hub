@@ -283,6 +283,17 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 
 `Help:Contributing/LLMGuide` is the hub: it routes to the detailed subpages and to the human `Help:Contributing/*` pages. Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `tools["mediawiki-mcp"]["llm-context-get"]` for expanded context and procedure pages; use `tools["mediawiki-mcp"]["get-page"]` for the editable wikitext of a page you will change.
 
+## Bibliographic research
+
+Route bibliographic work to the specialist instead of doing it yourself, or of restating its procedure in your answer.
+
+- **Do it yourself** for a single known source: reuse the existing Q-id, or create the source with the `Citations` procedure (`source-add` with `authorNames`/`authorDecisions`, `accessFile`) and cite it inline.
+- **Delegate** when the work needs literature discovery (a topic or title to candidates), identifier resolution (DOI, ISBN, ORCID), bulk bibliography building, a readable copy, reading a paper, or extracting a figure or table with its licence:
+  - `veramiko-bibliographer` (OpenCode: `bibliographer`) — builds or enriches the `Source:`/`Person:`/`Collective:` items and returns the citations;
+  - `veramiko-librarian` (OpenCode: `librarian`) — finds the literature and fetches or reads a full-text copy.
+- **Access fallback**: your delegate list only holds the targets the user can access. If bibliographic research needs the librarian and it is not listed, tell the user the `Librarian` group is required and do not attempt discovery with your own tools.
+- The specialist returns Q-ids and citation snippets and does not edit prose. You keep prose authorship: insert `<ref>{{#cite:Qxx}}</ref>` into the page, and never write the acquisition route into article prose.
+
 The editorial rules live on the wiki and are normative. Before writing or reviewing, read both live pages with tools["mediawiki-mcp"]["llm-context-get"]:
 
 - `Help:Contributing/styleGuide/reviewRubric` — the numbered criteria and examples; its transclusions expand the current sourcing and maths guidance;
@@ -466,6 +477,8 @@ delegate to them instead of attempting yourself:
 | Vector illustration | `illustrator` | the object, labels, style, and the page it will illustrate |
 | Interactive HTML/JS animation or simulation | `interactive` | the idea, target page or snippet, any supplied media |
 | Animated SVG | `animator` | the figure and the motion description |
+| Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
+| Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
 | GeoGebra construction | `geogebra` | the construction/target page and request |
 | PlantUML/GraphViz/Mscgen/Mermaid diagram | `plantuml` | the diagram request/target page |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |

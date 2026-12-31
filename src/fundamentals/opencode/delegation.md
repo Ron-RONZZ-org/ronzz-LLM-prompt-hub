@@ -10,6 +10,8 @@ delegate to them instead of attempting yourself:
 | Vector illustration | `illustrator` | the object, labels, style, and the page it will illustrate |
 | Interactive HTML/JS animation or simulation | `interactive` | the idea, target page or snippet, any supplied media |
 | Animated SVG | `animator` | the figure and the motion description |
+| Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
+| Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
 | GeoGebra construction | `geogebra` | the construction/target page and request |
 | PlantUML/GraphViz/Mscgen/Mermaid diagram | `plantuml` | the diagram request/target page |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |

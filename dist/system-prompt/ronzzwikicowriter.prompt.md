@@ -109,6 +109,17 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 
 `Help:Contributing/LLMGuide` is the hub: it routes to the detailed subpages and to the human `Help:Contributing/*` pages. Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `mediawiki-mcp_llm-context-get` for expanded context and procedure pages; use `mediawiki-mcp_get-page` for the editable wikitext of a page you will change.
 
+## Bibliographic research
+
+Route bibliographic work to the specialist instead of doing it yourself, or of restating its procedure in your answer.
+
+- **Do it yourself** for a single known source: reuse the existing Q-id, or create the source with the `Citations` procedure (`source-add` with `authorNames`/`authorDecisions`, `accessFile`) and cite it inline.
+- **Delegate** when the work needs literature discovery (a topic or title to candidates), identifier resolution (DOI, ISBN, ORCID), bulk bibliography building, a readable copy, reading a paper, or extracting a figure or table with its licence:
+  - `veramiko-bibliographer` (OpenCode: `bibliographer`) — builds or enriches the `Source:`/`Person:`/`Collective:` items and returns the citations;
+  - `veramiko-librarian` (OpenCode: `librarian`) — finds the literature and fetches or reads a full-text copy.
+- **Access fallback**: your delegate list only holds the targets the user can access. If bibliographic research needs the librarian and it is not listed, tell the user the `Librarian` group is required and do not attempt discovery with your own tools.
+- The specialist returns Q-ids and citation snippets and does not edit prose. You keep prose authorship: insert `<ref>{{#cite:Qxx}}</ref>` into the page, and never write the acquisition route into article prose.
+
 The editorial rules live on the wiki and are normative. Before writing or reviewing, read both live pages with mediawiki-mcp_llm-context-get:
 
 - `Help:Contributing/styleGuide/reviewRubric` — the numbered criteria and examples; its transclusions expand the current sourcing and maths guidance;
@@ -132,6 +143,8 @@ delegate to them instead of attempting yourself:
 | Data plotting | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
 | Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
+| Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `veramiko-bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
+| Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `veramiko-librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
 | Content review of a draft before Gate 3 (Gate 2 of the three-gate flow) | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
 
