@@ -48,7 +48,7 @@ BARE_TOOL_NAMES = frozenset(
     content-get-embed dataset-upsert
     dataset-status dataset-query
     citation-get-citation
-    get-page get-pages search-page search-page-by-prefix parse-wikitext
+    get-page-content export-page-to-file get-pages search-page search-page-by-prefix parse-wikitext
     get-file-info get-file-content get-file-text get-file get-file-data
     upload-file update-file upload-file-from-url update-file-from-url
     create-page update-page delete-page move-page protect-page undelete-page

@@ -21,12 +21,12 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 - Media and uploads: `Help:Contributing/LLMGuide/Media`
 - Diagrams: `Help:Contributing/LLMGuide/Diagrams`
 
-Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `{{tool:mediawiki-mcp:llm-context-get}}` for expanded context and procedure pages; use `{{tool:mediawiki-mcp:get-page}}` for the editable wikitext of a page you will change.
+Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `{{tool:mediawiki-mcp:llm-context-get}}` for expanded context and procedure pages; use `{{tool:mediawiki-mcp:get-page-content}}` for the editable wikitext of a page you will change.
 
 ## What need not be checked
 
-- **Link targets need no existence check.** Write `[[term]]` whether or not the page exists: a red link is normal on this wiki and invites the page's creation (see `Help:Contributing/links`). Do not call `{{tool:mediawiki-mcp:get-page}}` to probe candidate targets.
-- **In-page math is rendered client-side.** `$…$` and `$$…$$` stay as literal LaTeX in the wikitext and in the API HTML from `{{tool:mediawiki-mcp:get-page}}` (content=html) and `{{tool:mediawiki-mcp:parse-wikitext}}`; KaTeX renders them in the browser. A literal `$…$` in a parse result is expected, not an error, and needs no comparison against another page.
+- **Link targets need no existence check.** Write `[[term]]` whether or not the page exists: a red link is normal on this wiki and invites the page's creation (see `Help:Contributing/links`). Do not call `{{tool:mediawiki-mcp:get-page-content}}` to probe candidate targets.
+- **In-page math is rendered client-side.** `$…$` and `$$…$$` stay as literal LaTeX in the wikitext and in the API HTML from `{{tool:mediawiki-mcp:get-page-content}}` (content=html) and `{{tool:mediawiki-mcp:parse-wikitext}}`; KaTeX renders them in the browser. A literal `$…$` in a parse result is expected, not an error, and needs no comparison against another page.
 
 ## Research first — the librarian, then prose
 
@@ -45,7 +45,7 @@ references afterwards.
    revision id, the source table (Q-id, action) and the claims it could not
    support — not the synthesis body.
 3. **Write the prose from the research page.** Read it with
-   `{{tool:mediawiki-mcp:get-page}}`: the lead, structure, ordering, transitions
+   `{{tool:mediawiki-mcp:get-page-content}}`: the lead, structure, ordering, transitions
    and wording are yours.
    - Keep every `<ref>{{#cite:Qxx}}</ref>` attached to the claim it supports.
    - Never add a claim the synthesis does not support, never drop a reference,

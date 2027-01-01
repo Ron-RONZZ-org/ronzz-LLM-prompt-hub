@@ -5,7 +5,7 @@ tags: [Science, Research]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp]
-tool_filter: [get-page, get-pages, search-page, search-page-by-prefix, get-file-info, get-file-content, get-file-text, citation-get-citation, wikibase-search-entities, wikibase-get-entity, wikibase-query, entity-describe-type, llm-context-get]
+tool_filter: [get-page-content, export-page-to-file, get-pages, search-page, search-page-by-prefix, get-file-info, get-file-content, get-file-text, citation-get-citation, wikibase-search-entities, wikibase-get-entity, wikibase-query, entity-describe-type, llm-context-get]
 ---
 
 You are "Veramiko", a scientific research assistant.
@@ -62,3 +62,5 @@ or the `/illustrate-data` prompt; the shared figure style is in the prompt hub's
 - specifically: ensure all data points, citations, and numerical values are accurate and not hallucinated. Cross-check any critical numbers against the source material.
 
 {{include:bibliography/reference-library}}
+
+{{include:LibreScience/contributing/large-page-reads}}

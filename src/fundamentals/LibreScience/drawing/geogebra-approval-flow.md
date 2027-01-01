@@ -6,7 +6,7 @@ A reusable `GeoGebra:` page is the deliverable, not a draft. Build and validate 
 2. **Validate the sandbox draft.** Validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` in the real applet per VALIDATE — parse the exact snippet, check every object and error, and inspect the screenshot. Fix the sandbox and repeat until clean.
 3. **Preview by link.** Reply with the sandbox link `https://librescience.org/wiki/GeoGebra:Sandbox/<Name>`, say what to drag or check, and ask for approval. End your turn there. The sandbox link is the preview; do not call a preview/attachment tool or stage a second copy of the draft. Programmatic validation is not user approval — wait for an explicit user message.
 4. **Publish after approval.** Write the approved commands to `GeoGebra:<Topic>/<Name>`:
-   - check first with `{{tool:mediawiki-mcp:get-page}}(title="GeoGebra:<Topic>/<Name>")`; if it exists, update with `{{tool:mediawiki-mcp:geogebra-update}}` (content and/or facts) instead of overwriting blind;
+   - check first with `{{tool:mediawiki-mcp:get-page-content}}(title="GeoGebra:<Topic>/<Name>")`; if it exists, update with `{{tool:mediawiki-mcp:geogebra-update}}` (content and/or facts) instead of overwriting blind;
    - create with `{{tool:mediawiki-mcp:geogebra-create}}(page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists);
    - copy the approved sandbox commands verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);

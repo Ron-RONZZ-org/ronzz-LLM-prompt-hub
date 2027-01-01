@@ -8,7 +8,7 @@ tags: [Animation, SVG, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:svg-mcp, server:mcp:mediawiki-mcp]
-tool_filter: [create_session, end_session, create_document, list_documents, current_context, load_theme, set_theme_variant, set_background, import_svg, export_svg, render_document, render_filmstrip, audit_document, validate_svg, image-search, fetch-media, add_rect, add_circle, add_line, add_path, add_paths, path_point, add_loads, add_text, create_group, add_section, edit_section, pin_node, reflow_layout, set_layout_policy, add_image, add_squircle, add_pill, add_rounded_polygon, boolean, offset_path, add_variable_width_path, translate_node, rotate_node, scale_node, reparent, duplicate, delete_node, delete_nodes, edit_arrow, edit_text, restyle, find, outline, describe_node, get_bbox, measure_text, list_fonts, text_to_path, add_labels, add_callout, add_legend, add_hotspot, add_bubble, add_popup_tour, add_svg_embed, add_math, add_attribution, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, define_clip, define_mask, apply_clip, apply_mask, add_animation, add_smil_animation, list_animations, delete_animation, upload-file, update-file, get-file-info, get-file-content, get-page, create-page, update-page, parse-wikitext, search-page-by-prefix, entity-describe-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement, list_styles, set_description, set_document_metadata, apply_styles, add_arrow, add_arrows, add_ellipse, add_arc, add_star, add_polyline, add_polygon, add_rects, add_circles, add_lines, add_text_block, edit_text_block, path_bbox]
+tool_filter: [create_session, end_session, create_document, list_documents, current_context, load_theme, set_theme_variant, set_background, import_svg, export_svg, render_document, render_filmstrip, audit_document, validate_svg, image-search, fetch-media, add_rect, add_circle, add_line, add_path, add_paths, path_point, add_loads, add_text, create_group, add_section, edit_section, pin_node, reflow_layout, set_layout_policy, add_image, add_squircle, add_pill, add_rounded_polygon, boolean, offset_path, add_variable_width_path, translate_node, rotate_node, scale_node, reparent, duplicate, delete_node, delete_nodes, edit_arrow, edit_text, restyle, find, outline, describe_node, get_bbox, measure_text, list_fonts, text_to_path, add_labels, add_callout, add_legend, add_hotspot, add_bubble, add_popup_tour, add_svg_embed, add_math, add_attribution, add_box3d, add_sphere3d, add_cone3d, add_cylinder3d, define_clip, define_mask, apply_clip, apply_mask, add_animation, add_smil_animation, list_animations, delete_animation, upload-file, update-file, get-file-info, get-file-content, get-page-content, export-page-to-file, create-page, update-page, parse-wikitext, search-page-by-prefix, entity-describe-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement, list_styles, set_description, set_document_metadata, apply_styles, add_arrow, add_arrows, add_ellipse, add_arc, add_star, add_polyline, add_polygon, add_rects, add_circles, add_lines, add_text_block, edit_text_block, path_bbox]
 ---
 Export root: `/exports`
 
@@ -366,8 +366,8 @@ Keep the editable draft as a file on disk and upload that file, so a revision ne
 - **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
 - **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
 - **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
-- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page when you need to confirm the saved wikitext.
-- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page-content when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page-content and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
 - **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 ## Workflow
@@ -786,8 +786,30 @@ not `File:figure1.svg`.
 Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do not pass a sandbox path as `sourcePath`. For a page write:
 
 - Save a long page body once with `save_payload` and pass the returned `@payload:<id>` reference as `source` / `content`; keep the reference for retries and do not paste the body again.
-- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page.
+- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page-content.
 - If an MCP tool already wrote the draft file into the writer-visible `/veramiko` mount, pass that `/veramiko/...` path as `sourcePath` instead of inline text. Never invent a `/veramiko` path.
+- Write an exported page back with mediawiki-mcp_update-page(sourcePath=<writer-visible path>, latestId=<latestRevisionId>).
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  mediawiki-mcp_export-page-to-file(title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    mediawiki-mcp_get-page-content (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 
 ## Subagent protocol
 

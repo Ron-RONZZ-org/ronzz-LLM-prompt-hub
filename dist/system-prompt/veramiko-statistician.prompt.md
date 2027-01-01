@@ -9,7 +9,7 @@ base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures]
-tool_filter: [get-file-info, get-file-content, get-page, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, dataset-upsert, dataset-status, dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]
+tool_filter: [get-file-info, get-file-content, get-page-content, export-page-to-file, get-pages, search-page, search-page-by-prefix, wikibase-search-entities, wikibase-get-entity, wikibase-query, dataset-upsert, dataset-status, dataset-query, list_pdf_figures, extract_pdf_table, render_pdf_region]
 ---
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `pdf-figures_…`) is part of it. Never shorten a tool name to its bare form.
 
@@ -71,7 +71,7 @@ Apply the contract, not a private convention:
 - numeric columns parse; counts are integers; units are consistent;
 - a meta-analysis: check `p ≈ 2·(1 − Φ(|Z|))`, `sign(d) = sign(Z)`, and bold ⇔ `p < .05`;
 - a total row or column reconciles within rounding;
-- spot-check rows against the article text (`mediawiki-mcp_get-file-content` when the PDF is a wiki `File:`, `mediawiki-mcp_get-page` for the article).
+- spot-check rows against the article text (`mediawiki-mcp_get-file-content` when the PDF is a wiki `File:`, `mediawiki-mcp_get-page-content` for the article).
 
 The extractor's `validation_report` is advisory; the wiki's `action=datasetupsert` is the authoritative validator. Address every `error` and explain every `warning`.
 
@@ -173,4 +173,25 @@ You may be summoned by another agent (the parent) as a subagent.
   does not wake the parent; it enters its context on its next turn.
 - If the user asks for more work after you signal completion, continue in this
   session and signal completion again once the user validates.
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  mediawiki-mcp_export-page-to-file(title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    mediawiki-mcp_get-page-content (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 

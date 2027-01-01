@@ -9,7 +9,7 @@ base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 access_groups: [Librarian]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures, server:mcp:paper-search-scihub, server:mcp:book-search]
-tool_filter: [source-authority-search, source-resolve-authors, wikibase-search-entities, wikibase-get-entity, wikibase-query, wikibase-remove-statement, entity-describe-type, entity-add, source-add, citation-get-citation, get-file-info, get-page, get-pages, create-page, update-page, search-page, search-page-by-prefix, parse-wikitext, list_pdf_figures, extract_pdf_figure, render_pdf_region, upload-file, search_papers, get_crossref_paper_by_doi, search_unpaywall, get_citing_papers, get_referenced_papers, read_arxiv_paper, read_biorxiv_paper, read_medrxiv_paper, read_iacr_paper, read_semantic_paper, download_with_fallback, download_url, download_scihub, extract_sections, search, get_details, download, read, llm-context-get]
+tool_filter: [source-authority-search, source-resolve-authors, wikibase-search-entities, wikibase-get-entity, wikibase-query, wikibase-remove-statement, entity-describe-type, entity-add, source-add, citation-get-citation, get-file-info, get-page-content, export-page-to-file, get-pages, create-page, update-page, search-page, search-page-by-prefix, parse-wikitext, list_pdf_figures, extract_pdf_figure, render_pdf_region, upload-file, search_papers, get_crossref_paper_by_doi, search_unpaywall, get_citing_papers, get_referenced_papers, read_arxiv_paper, read_biorxiv_paper, read_medrxiv_paper, read_iacr_paper, read_semantic_paper, download_with_fallback, download_url, download_scihub, extract_sections, search, get_details, download, read, llm-context-get]
 ---
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `pdf-figures_…`, `paper-search-scihub_…`, `book-search_…`) is part of it. Never shorten a tool name to its bare form.
 
@@ -70,7 +70,7 @@ article: `Talk:<Article>/Research`. When the page title is not settled yet, use
 
 - Add one `=== Request: … ===` heading per research round, with the date and one
   line quoting what was asked.
-- Read the page first with `mediawiki-mcp_get-page` and pass `latestId`
+- Read the page first with `mediawiki-mcp_get-page-content` and pass `latestId`
   to the write, so concurrent rounds are not clobbered; create it with
   `mediawiki-mcp_create-page` when it does not exist.
 - Write house wikitext, not article prose: a **cited factual synthesis** of what
@@ -102,8 +102,8 @@ Keep the editable draft as a file on disk and upload that file, so a revision ne
 - **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
 - **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
 - **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
-- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page when you need to confirm the saved wikitext.
-- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page-content when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page-content and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
 - **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 ## PAPER SEARCH — find the work
@@ -617,7 +617,7 @@ The full licence label → Q-id map is returned by `mediawiki-mcp_entity-describ
 
 ## Approved reference library
 
-Libre Science keeps a curated set of approved textbooks, the *reference library*, covering mathematics, physics, chemistry, biology, and psychology. Its index is the wiki page `Help:Reference library`; read it with `mediawiki-mcp_get-page` before answering or resolving a subject question.
+Libre Science keeps a curated set of approved textbooks, the *reference library*, covering mathematics, physics, chemistry, biology, and psychology. Its index is the wiki page `Help:Reference library`; read it with `mediawiki-mcp_get-page-content` before answering or resolving a subject question.
 
 - **Covered question:** consult the approved work for that domain first. If it answers the question, base the answer on it, cite its `Source:` Q-id (`<ref>{{#cite:Qxx}}</ref>`), and prefer it over a secondary or web source.
 - **Not covered:** say so, then continue with normal discovery.
@@ -885,8 +885,30 @@ $$
 Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do not pass a sandbox path as `sourcePath`. For a page write:
 
 - Save a long page body once with `save_payload` and pass the returned `@payload:<id>` reference as `source` / `content`; keep the reference for retries and do not paste the body again.
-- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page.
+- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page-content.
 - If an MCP tool already wrote the draft file into the writer-visible `/veramiko` mount, pass that `/veramiko/...` path as `sourcePath` instead of inline text. Never invent a `/veramiko` path.
+- Write an exported page back with mediawiki-mcp_update-page(sourcePath=<writer-visible path>, latestId=<latestRevisionId>).
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  mediawiki-mcp_export-page-to-file(title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    mediawiki-mcp_get-page-content (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 
 ## Attached files — read them, do not assume
 

@@ -14,4 +14,4 @@ Reuse the installed browser. **Never run `npx playwright install` when there is 
 
 ### Iterate
 
-After a fix, `get-page` → `update-page(latestId=…)`, then re-run against the new `?rev=` URL. One browser pass per iteration; use the static checks for everything else. Do **not** start a local HTTP server or rely on a local-file smoke test — it skips the CSP that matters. Report what you ran: console clean, network clean, interaction state changed, embed checked.
+After a fix, `get-page-content` → `update-page(latestId=…)`, then re-run against the new `?rev=` URL. One browser pass per iteration; use the static checks for everything else. Do **not** start a local HTTP server or rely on a local-file smoke test — it skips the CSP that matters. Report what you ran: console clean, network clean, interaction state changed, embed checked.

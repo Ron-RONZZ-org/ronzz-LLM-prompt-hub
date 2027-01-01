@@ -2,7 +2,7 @@
 
 ## Organization context
 
-- **ronzz.ORG Internal IT docs**: https://librescience.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp-server` MCP tools, e.g. `mediawiki-mcp-server_get-page`).
+- **ronzz.ORG Internal IT docs**: https://librescience.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp` MCP tools, e.g. `mediawiki-mcp_get-page-content`).
   - **the Wiki is the single source of truth** for IT operations;
 - **Git hosting**: GitHub (account `Ron-RONZZ-org`) is the **source of truth for code repos** — pull requests, GitHub Actions CI and merges happen there; the default branch is protected (PR required, checks must be green, no direct push). Forgejo (`forgejo.ronzz.org`) keeps **read-only pull mirrors** of the code repos, and remains the source of truth for `ronzz-LLM-prompt-hub` (direct pushes, no PR gate) and for non-code repos.
 - **Machines**: `ronzz-linux-desktop-xxx` and `ronzz-linux-server-xxx` are desktop/server machines at ronzz.org. Code repositories on both live under `~/repo`; desktop machines also mount the shared Nextcloud space at `~/shared-ronzz-nextcloud`, with some legacy IT docs/logs at `~/shared-ronzz-nextcloud/docs/IT`.
@@ -117,7 +117,7 @@ Always set the `workdir` parameter; don't use `cd`
 
 ### Documentation
 - `context7_resolve-library-id` + `context7_query-docs` – Search up-to-date library documentation
-- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `tools["mediawiki-mcp"]["get-page"]`): [ronzz.ORG internal IT doc](https://librescience.org/wiki/RonzzIT:Main)
+- Internal docs (read via the `mediawiki-mcp` MCP tools, e.g. `tools["mediawiki-mcp"]["get-page-content"]`): [ronzz.ORG internal IT doc](https://librescience.org/wiki/RonzzIT:Main)
 
 ### Command Execution
 - **Use absolute paths for destructive commands** (`rm -rf`, `mv`, `chmod -R`). Relative paths are ambiguous — the working directory may not be what you think. Always write `rm -rf /absolute/path/to/target` to remove all doubt.

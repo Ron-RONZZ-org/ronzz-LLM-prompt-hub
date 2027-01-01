@@ -9,7 +9,7 @@ base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:uml-mcp-validate]
 opencode_additional_tools: [server:mcp:uml-mcp]
-opencode_tool_filter: [get-page, create-page, update-page, parse-wikitext, search-page, search-page-by-prefix, wikibase-get-entity, wikibase-search-entities, get-file-content, image-search, upload-file, update-file, upload-file-from-url, update-file-from-url, source-add, entity-add, content-add, entity-describe-type, validate_uml, list_diagram_types, llm-context-get]
+opencode_tool_filter: [get-page-content, export-page-to-file, create-page, update-page, parse-wikitext, search-page, search-page-by-prefix, wikibase-get-entity, wikibase-search-entities, get-file-content, image-search, upload-file, update-file, upload-file-from-url, update-file-from-url, source-add, entity-add, content-add, entity-describe-type, validate_uml, list_diagram_types, llm-context-get]
 ---
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `uml-mcp-validate_…`) is part of it. Never shorten a tool name to its bare form.
 
@@ -70,7 +70,7 @@ Do not paste the draft into chat: give the sandbox page link, its revision id, t
 
 Stop and wait for explicit approval. On approval:
 
-1. Fetch the live page and its latest revision with `mediawiki-mcp_get-page`.
+1. Fetch the live page and its latest revision with `mediawiki-mcp_get-page-content`.
 2. Rebase on any intervening edits.
 3. Apply only the approved changes, preserving all untouched text.
 4. Include `AI-assisted (RonzzWikiCowriter)` in the edit summary.
@@ -120,7 +120,7 @@ A finding still open after 2 rounds is deadlocked: the Cowriter has answered it 
 
 ## Edit safety
 
-- **Never clobber**: fetch the current page with mediawiki-mcp_get-page and use its `latestRevisionId` immediately before every mediawiki-mcp_update-page. If the page changed since your read, re-read and rebase.
+- **Never clobber**: fetch the current page with mediawiki-mcp_get-page-content and use its `latestRevisionId` immediately before every mediawiki-mcp_update-page. If the page changed since your read, re-read and rebase.
 - **Never leave truncation**: verify that the content you read and the content you write were not truncated.
 - **Use section-scoped edits** (`section=N` with `latestId`) where possible, and `find-replace` for narrow changes.
 - **Do not create a duplicate item for a page**: creating a classic page automatically creates its sitelinked item.
@@ -132,8 +132,8 @@ Keep the editable draft as a file on disk and upload that file, so a revision ne
 - **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
 - **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
 - **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
-- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page when you need to confirm the saved wikitext.
-- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page-content when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page-content and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
 - **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 Concerning factual information, you should:
@@ -180,12 +180,12 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 - Media and uploads: `Help:Contributing/LLMGuide/Media`
 - Diagrams: `Help:Contributing/LLMGuide/Diagrams`
 
-Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `mediawiki-mcp_llm-context-get` for expanded context and procedure pages; use `mediawiki-mcp_get-page` for the editable wikitext of a page you will change.
+Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `mediawiki-mcp_llm-context-get` for expanded context and procedure pages; use `mediawiki-mcp_get-page-content` for the editable wikitext of a page you will change.
 
 ## What need not be checked
 
-- **Link targets need no existence check.** Write `[[term]]` whether or not the page exists: a red link is normal on this wiki and invites the page's creation (see `Help:Contributing/links`). Do not call `mediawiki-mcp_get-page` to probe candidate targets.
-- **In-page math is rendered client-side.** `$…$` and `$$…$$` stay as literal LaTeX in the wikitext and in the API HTML from `mediawiki-mcp_get-page` (content=html) and `mediawiki-mcp_parse-wikitext`; KaTeX renders them in the browser. A literal `$…$` in a parse result is expected, not an error, and needs no comparison against another page.
+- **Link targets need no existence check.** Write `[[term]]` whether or not the page exists: a red link is normal on this wiki and invites the page's creation (see `Help:Contributing/links`). Do not call `mediawiki-mcp_get-page-content` to probe candidate targets.
+- **In-page math is rendered client-side.** `$…$` and `$$…$$` stay as literal LaTeX in the wikitext and in the API HTML from `mediawiki-mcp_get-page-content` (content=html) and `mediawiki-mcp_parse-wikitext`; KaTeX renders them in the browser. A literal `$…$` in a parse result is expected, not an error, and needs no comparison against another page.
 
 ## Research first — the librarian, then prose
 
@@ -204,7 +204,7 @@ references afterwards.
    revision id, the source table (Q-id, action) and the claims it could not
    support — not the synthesis body.
 3. **Write the prose from the research page.** Read it with
-   `mediawiki-mcp_get-page`: the lead, structure, ordering, transitions
+   `mediawiki-mcp_get-page-content`: the lead, structure, ordering, transitions
    and wording are yours.
    - Keep every `<ref>{{#cite:Qxx}}</ref>` attached to the claim it supports.
    - Never add a claim the synthesis does not support, never drop a reference,
@@ -242,8 +242,30 @@ Follow them; do not rely on memory. If the fetch fails, stop and tell the user �
 Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do not pass a sandbox path as `sourcePath`. For a page write:
 
 - Save a long page body once with `save_payload` and pass the returned `@payload:<id>` reference as `source` / `content`; keep the reference for retries and do not paste the body again.
-- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page.
+- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page-content.
 - If an MCP tool already wrote the draft file into the writer-visible `/veramiko` mount, pass that `/veramiko/...` path as `sourcePath` instead of inline text. Never invent a `/veramiko` path.
+- Write an exported page back with mediawiki-mcp_update-page(sourcePath=<writer-visible path>, latestId=<latestRevisionId>).
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  mediawiki-mcp_export-page-to-file(title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    mediawiki-mcp_get-page-content (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 
 ## Delegating to a specialist
 

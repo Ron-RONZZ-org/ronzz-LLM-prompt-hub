@@ -19,3 +19,5 @@ permissions:
 {{include:opencode/agent-protocol}}
 
 {{include:opencode/tool-compat}}
+
+{{include:LibreScience/contributing/large-page-reads}}

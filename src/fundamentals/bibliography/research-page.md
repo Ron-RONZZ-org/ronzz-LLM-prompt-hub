@@ -7,7 +7,7 @@ article: `Talk:<Article>/Research`. When the page title is not settled yet, use
 
 - Add one `=== Request: … ===` heading per research round, with the date and one
   line quoting what was asked.
-- Read the page first with `{{tool:mediawiki-mcp:get-page}}` and pass `latestId`
+- Read the page first with `{{tool:mediawiki-mcp:get-page-content}}` and pass `latestId`
   to the write, so concurrent rounds are not clobbered; create it with
   `{{tool:mediawiki-mcp:create-page}}` when it does not exist.
 - Write house wikitext, not article prose: a **cited factual synthesis** of what

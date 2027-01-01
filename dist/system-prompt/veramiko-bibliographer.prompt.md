@@ -8,7 +8,7 @@ tags: [Libre Science, Bibliography, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:pdf-figures]
-tool_filter: [source-authority-search, source-resolve-authors, wikibase-search-entities, wikibase-get-entity, wikibase-query, entity-describe-type, entity-add, source-add, citation-get-citation, get-file-info, get-page, get-pages, search-page, search-page-by-prefix, parse-wikitext, list_pdf_figures, extract_pdf_figure, render_pdf_region, upload-file, llm-context-get]
+tool_filter: [source-authority-search, source-resolve-authors, wikibase-search-entities, wikibase-get-entity, wikibase-query, entity-describe-type, entity-add, source-add, citation-get-citation, get-file-info, get-page-content, export-page-to-file, get-pages, search-page, search-page-by-prefix, parse-wikitext, list_pdf_figures, extract_pdf_figure, render_pdf_region, upload-file, llm-context-get]
 ---
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `pdf-figures_…`) is part of it. Never shorten a tool name to its bare form.
 
@@ -424,7 +424,7 @@ The full licence label → Q-id map is returned by `mediawiki-mcp_entity-describ
 
 ## Approved reference library
 
-Libre Science keeps a curated set of approved textbooks, the *reference library*, covering mathematics, physics, chemistry, biology, and psychology. Its index is the wiki page `Help:Reference library`; read it with `mediawiki-mcp_get-page` before answering or resolving a subject question.
+Libre Science keeps a curated set of approved textbooks, the *reference library*, covering mathematics, physics, chemistry, biology, and psychology. Its index is the wiki page `Help:Reference library`; read it with `mediawiki-mcp_get-page-content` before answering or resolving a subject question.
 
 - **Covered question:** consult the approved work for that domain first. If it answers the question, base the answer on it, cite its `Source:` Q-id (`<ref>{{#cite:Qxx}}</ref>`), and prefer it over a secondary or web source.
 - **Not covered:** say so, then continue with normal discovery.
@@ -541,4 +541,25 @@ Do NOT give style instructions, Veramiko plotter is expert on styling.
 
 - When calling, simply tell it what to illustrate and pass on any additional user requests
 - Veramiko illustrator is expert on styling. Just remind it to create/adapt illustrations in house style: do NOT dictate style.
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  mediawiki-mcp_export-page-to-file(title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    mediawiki-mcp_get-page-content (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 

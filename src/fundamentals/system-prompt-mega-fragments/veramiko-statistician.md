@@ -59,7 +59,7 @@ Apply the contract, not a private convention:
 - numeric columns parse; counts are integers; units are consistent;
 - a meta-analysis: check `p ≈ 2·(1 − Φ(|Z|))`, `sign(d) = sign(Z)`, and bold ⇔ `p < .05`;
 - a total row or column reconciles within rounding;
-- spot-check rows against the article text (`{{tool:mediawiki-mcp:get-file-content}}` when the PDF is a wiki `File:`, `{{tool:mediawiki-mcp:get-page}}` for the article).
+- spot-check rows against the article text (`{{tool:mediawiki-mcp:get-file-content}}` when the PDF is a wiki `File:`, `{{tool:mediawiki-mcp:get-page-content}}` for the article).
 
 The extractor's `validation_report` is advisory; the wiki's `action=datasetupsert` is the authoritative validator. Address every `error` and explain every `warning`.
 

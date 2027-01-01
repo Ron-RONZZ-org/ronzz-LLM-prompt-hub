@@ -30,3 +30,5 @@ Every tool referenced below expands to its Code Mode path (`tools["<server>"]["<
 {{include:opencode/tool-compat}}
 
 {{include:opencode/veramiko-preview}}
+
+{{include:LibreScience/contributing/large-page-reads}}

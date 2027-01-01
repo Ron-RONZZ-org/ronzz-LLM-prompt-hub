@@ -12,7 +12,7 @@
 
 The live frame carries the production CSP, so it is the authoritative check; a local file has no CSP and can pass while the live frame fails. Do the browser pass on the sandbox draft, not the final page.
 
-- `get-page` first; create with content model `text`; if it exists, edit your local draft file and `update-page(sourcePath=…, latestId=…)` instead of overwriting blind.
+- `get-page-content` first; create with content model `text`; if it exists, edit your local draft file and `update-page(sourcePath=…, latestId=…)` instead of overwriting blind.
 - Large page: keep the complete draft in one local file and upload it with `sourcePath`; create the head then `update-page(operation="append")` in chunks only when no writer-visible draft file is available. Never put a large body inline in a tool call.
 - Use `Animation:Sandbox/<Name>` for the draft, the browser pass, and the user-approval preview. Publish to the final `Animation:<Topic>/<Name>` only after explicit user approval; noindex is not a substitute for approval.
 - `Animation:Lib/<name>.js` is the shared-library page; reference it by absolute wiki URL, not a relative path.

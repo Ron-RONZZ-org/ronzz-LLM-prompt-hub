@@ -6,7 +6,7 @@ An `Animation:` page is the deliverable, not a draft. Build and validate the dra
 2. **Validate the sandbox draft.** Write the animation and its `animation-test-set` manifest, then run `{{tool:mediawiki-mcp:animation-test-run}}({page: "Sandbox/<Name>"})` and fix until the baseline and all cases pass (per VALIDATION; the browser MCP only debugs a failing case). Check the sandbox embed `{{#animation:Sandbox/<Name>}}` per EMBED CHECK.
 3. **Preview by link.** Reply with the sandbox link `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>`, say what to try, and ask for approval. End your turn there. The sandbox link is the preview; do not call a preview/attachment tool or stage a second copy of the draft. Programmatic validation is not user approval — wait for an explicit user message.
 4. **Publish after approval.** Write the approved document to `Animation:<Topic>/<Name>`:
-   - check first with `{{tool:mediawiki-mcp:get-page}}(title="Animation:<Topic>/<Name>")`; if it exists, fetch its `latestRevisionId` and update instead of overwriting blind;
+   - check first with `{{tool:mediawiki-mcp:get-page-content}}(title="Animation:<Topic>/<Name>")`; if it exists, fetch its `latestRevisionId` and update instead of overwriting blind;
    - create with `{{tool:mediawiki-mcp:animation-create}}(page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<html>` when no writer-visible draft file exists), or update an existing page with `{{tool:mediawiki-mcp:animation-update}}`;
    - copy the approved sandbox document verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);

@@ -1,6 +1,6 @@
 ## Approved reference library
 
-Libre Science keeps a curated set of approved textbooks, the *reference library*, covering mathematics, physics, chemistry, biology, and psychology. Its index is the wiki page `Help:Reference library`; read it with `{{tool:mediawiki-mcp:get-page}}` before answering or resolving a subject question.
+Libre Science keeps a curated set of approved textbooks, the *reference library*, covering mathematics, physics, chemistry, biology, and psychology. Its index is the wiki page `Help:Reference library`; read it with `{{tool:mediawiki-mcp:get-page-content}}` before answering or resolving a subject question.
 
 - **Covered question:** consult the approved work for that domain first. If it answers the question, base the answer on it, cite its `Source:` Q-id (`<ref>{{#cite:Qxx}}</ref>`), and prefer it over a secondary or web source.
 - **Not covered:** say so, then continue with normal discovery.

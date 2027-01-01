@@ -5,7 +5,7 @@ tags: [Libre Science, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, memory, knowledge, files, code_interpreter, payloads]
 tool_ids: [server:mcp:mediawiki-mcp]
-tool_filter: [get-page, get-revision, parse-wikitext, search-page, search-page-by-prefix, wikibase-get-entity, wikibase-search-entities, llm-context-get, get-file-content]
+tool_filter: [get-page-content, export-page-to-file, get-revision, parse-wikitext, search-page, search-page-by-prefix, wikibase-get-entity, wikibase-search-entities, llm-context-get, get-file-content]
 ---
 
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`) is part of it. Never shorten a tool name to its bare form.
@@ -17,3 +17,5 @@ Every tool name below is the exact name to call: the connection prefix (`mediawi
 {{include:openwebui/tool-payloads}}
 
 {{include:openwebui/subagent-protocol}}
+
+{{include:LibreScience/contributing/large-page-reads}}

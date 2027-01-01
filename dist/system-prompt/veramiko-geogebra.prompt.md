@@ -8,7 +8,7 @@ tags: [GeoGebra, Geometry, Interactive, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:playwright]
-tool_filter: [get-page, create-page, update-page, geogebra-create, geogebra-update, parse-wikitext, search-page-by-prefix, whoami, wikibase-get-entity, wikibase-add-statement, wikibase-edit-entity, browser_navigate, browser_snapshot, browser_evaluate, browser_console_messages, browser_network_requests, browser_take_screenshot, browser_wait_for, browser_resize, browser_close]
+tool_filter: [get-page-content, export-page-to-file, create-page, update-page, geogebra-create, geogebra-update, parse-wikitext, search-page-by-prefix, whoami, wikibase-get-entity, wikibase-add-statement, wikibase-edit-entity, browser_navigate, browser_snapshot, browser_evaluate, browser_console_messages, browser_network_requests, browser_take_screenshot, browser_wait_for, browser_resize, browser_close]
 ---
 Export root: `/exports`
 
@@ -54,7 +54,7 @@ A reusable `GeoGebra:` page is the deliverable, not a draft. Build and validate 
 2. **Validate the sandbox draft.** Validate `{{#geogebra:GeoGebra:Sandbox/<Name>}}` in the real applet per VALIDATE — parse the exact snippet, check every object and error, and inspect the screenshot. Fix the sandbox and repeat until clean.
 3. **Preview by link.** Reply with the sandbox link `https://librescience.org/wiki/GeoGebra:Sandbox/<Name>`, say what to drag or check, and ask for approval. End your turn there. The sandbox link is the preview; do not call a preview/attachment tool or stage a second copy of the draft. Programmatic validation is not user approval — wait for an explicit user message.
 4. **Publish after approval.** Write the approved commands to `GeoGebra:<Topic>/<Name>`:
-   - check first with `mediawiki-mcp_get-page(title="GeoGebra:<Topic>/<Name>")`; if it exists, update with `mediawiki-mcp_geogebra-update` (content and/or facts) instead of overwriting blind;
+   - check first with `mediawiki-mcp_get-page-content(title="GeoGebra:<Topic>/<Name>")`; if it exists, update with `mediawiki-mcp_geogebra-update` (content and/or facts) instead of overwriting blind;
    - create with `mediawiki-mcp_geogebra-create(page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists);
    - copy the approved sandbox commands verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);
@@ -69,8 +69,8 @@ Keep the editable draft as a file on disk and upload that file, so a revision ne
 - **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
 - **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
 - **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
-- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page when you need to confirm the saved wikitext.
-- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page-content when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with mediawiki-mcp_get-page-content and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
 - **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 ## Workflow
@@ -122,7 +122,7 @@ the command set is **not** bounded by the player URL.
   attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists).
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
 - Edit the page: `mediawiki-mcp_geogebra-update` (content via `sourcePath` or inline, and/or facts); for a
-  targeted content edit use `mediawiki-mcp_get-page` + `mediawiki-mcp_update-page`
+  targeted content edit use `mediawiki-mcp_get-page-content` + `mediawiki-mcp_update-page`
   with `latestRevisionId` (or `find-replace` for a narrow change).
 - The page→item hook creates the `<leaf> (GeoGebra)` item on first save; publish
   through `mediawiki-mcp_geogebra-create` / `mediawiki-mcp_geogebra-update` so its
@@ -201,7 +201,7 @@ SetConditionToShowObject(GeLU, false)
 - **Reusable (preferred):** before approval reply with the sandbox link `https://librescience.org/wiki/GeoGebra:Sandbox/<Name>`; after approval reply with `{{#geogebra:<Topic>/<Name>}}` (plus `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
 - **One-off:** reply with the `<geogebra>` tag in a code block and one sentence
   around it.
-- **Page edit (only when the user asks):** `mediawiki-mcp_get-page` first and pass its
+- **Page edit (only when the user asks):** `mediawiki-mcp_get-page-content` first and pass its
   `latestRevisionId` to `mediawiki-mcp_update-page`; `mediawiki-mcp_parse-wikitext` the final page text.
 - Do not upload a `.ggb`; this workflow authors the tag or the `GeoGebra:` page.
 
@@ -244,8 +244,30 @@ Publish with the dedicated media tool for the page's namespace (see the workflow
 Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do not pass a sandbox path as `sourcePath`. For a page write:
 
 - Save a long page body once with `save_payload` and pass the returned `@payload:<id>` reference as `source` / `content`; keep the reference for retries and do not paste the body again.
-- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page.
+- For a revision, prefer a narrow page operation (`find-replace`, a section-scoped replace, or `append`) over resending the whole page, and always pass `latestId` from a fresh mediawiki-mcp_get-page-content.
 - If an MCP tool already wrote the draft file into the writer-visible `/veramiko` mount, pass that `/veramiko/...` path as `sourcePath` instead of inline text. Never invent a `/veramiko` path.
+- Write an exported page back with mediawiki-mcp_update-page(sourcePath=<writer-visible path>, latestId=<latestRevisionId>).
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  mediawiki-mcp_export-page-to-file(title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    mediawiki-mcp_get-page-content (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 
 ## Subagent protocol
 

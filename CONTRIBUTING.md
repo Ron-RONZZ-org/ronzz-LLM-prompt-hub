@@ -55,8 +55,8 @@ All fundamental style directives (e.g. "do not guess") live as `md` snippets in
 
 ### Tool references and `{{tool:…}}`
 
-Never write a raw MCP tool name in prompt prose (neither `mediawiki-mcp_get-page`
-nor `tools["mediawiki-mcp"]["get-page"]`). Use a client-neutral placeholder:
+Never write a raw MCP tool name in prompt prose (neither `mediawiki-mcp_get-page-content`
+nor `tools["mediawiki-mcp"]["get-page-content"]`). Use a client-neutral placeholder:
 
 ```markdown
 {{tool:<server>:<raw-tool-name>}}
@@ -64,7 +64,7 @@ nor `tools["mediawiki-mcp"]["get-page"]`). Use a client-neutral placeholder:
 
 `<server>` is the MCP server key from `src/fundamentals/opencode/config/mcp.jsonc`
 (e.g. `mediawiki-mcp`, `svg-mcp`, `paper-search-scihub`); `<raw-tool-name>` is
-the MCP tool's raw name (e.g. `add_rect`, `get-page`). The build expands the
+the MCP tool's raw name (e.g. `add_rect`, `get-page-content`). The build expands the
 placeholder per target:
 
 | Target | Expansion |
@@ -122,7 +122,7 @@ name: Veramiko Lego Builder
 owui_compatible: false
 tool_ids: [server:mcp:brickcad, server:mcp:mediawiki-mcp]
 tool_filter: [parts_search, part_info, …]
-opencode_tool_filter: ["brickcad:*", "mediawiki-mcp:get-page", …]
+opencode_tool_filter: ["brickcad:*", "mediawiki-mcp:get-page-content", …]
 ---
 ```
 

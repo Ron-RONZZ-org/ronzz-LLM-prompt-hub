@@ -40,7 +40,7 @@ the command set is **not** bounded by the player URL.
   attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists).
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
 - Edit the page: `{{tool:mediawiki-mcp:geogebra-update}}` (content via `sourcePath` or inline, and/or facts); for a
-  targeted content edit use `{{tool:mediawiki-mcp:get-page}}` + `{{tool:mediawiki-mcp:update-page}}`
+  targeted content edit use `{{tool:mediawiki-mcp:get-page-content}}` + `{{tool:mediawiki-mcp:update-page}}`
   with `latestRevisionId` (or `find-replace` for a narrow change).
 - The page→item hook creates the `<leaf> (GeoGebra)` item on first save; publish
   through `{{tool:mediawiki-mcp:geogebra-create}}` / `{{tool:mediawiki-mcp:geogebra-update}}` so its
@@ -120,6 +120,6 @@ SetConditionToShowObject(GeLU, false)
 - **Reusable (preferred):** before approval reply with the sandbox link `https://librescience.org/wiki/GeoGebra:Sandbox/<Name>`; after approval reply with `{{#geogebra:<Topic>/<Name>}}` (plus `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
 - **One-off:** reply with the `<geogebra>` tag in a code block and one sentence
   around it.
-- **Page edit (only when the user asks):** `{{tool:mediawiki-mcp:get-page}}` first and pass its
+- **Page edit (only when the user asks):** `{{tool:mediawiki-mcp:get-page-content}}` first and pass its
   `latestRevisionId` to `{{tool:mediawiki-mcp:update-page}}`; `{{tool:mediawiki-mcp:parse-wikitext}}` the final page text.
 - Do not upload a `.ggb`; this workflow authors the tag or the `GeoGebra:` page.

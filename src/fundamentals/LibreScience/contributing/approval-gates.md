@@ -51,7 +51,7 @@ Do not paste the draft into chat: give the sandbox page link, its revision id, t
 
 Stop and wait for explicit approval. On approval:
 
-1. Fetch the live page and its latest revision with `{{tool:mediawiki-mcp:get-page}}`.
+1. Fetch the live page and its latest revision with `{{tool:mediawiki-mcp:get-page-content}}`.
 2. Rebase on any intervening edits.
 3. Apply only the approved changes, preserving all untouched text.
 4. Include `AI-assisted (RonzzWikiCowriter)` in the edit summary.

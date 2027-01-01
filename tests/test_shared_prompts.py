@@ -337,7 +337,8 @@ class SharedPrompts(unittest.TestCase):
             fields = frontmatter_fields(fm)
             if not page_tools.intersection(inline_list(fields.get("tool_filter"))):
                 continue
-            for required in ("sourcePath", "contentSha256", "contentBytes", "find-replace"):
+            for required in ("sourcePath", "contentSha256", "contentBytes", "find-replace",
+                             "export-page-to-file", "OUTLINE.wiki"):
                 if required not in body:
                     problems.append(f"{path.name}: missing {required} guidance")
             if 'sourcePath="/veramiko/' in body:
@@ -348,7 +349,8 @@ class SharedPrompts(unittest.TestCase):
             actions = {a for a, _r, e in parse_permissions(fm) if e == "allow"}
             if not {f"mediawiki-mcp_{t}" for t in page_tools} & actions:
                 continue
-            for required in ("sourcePath", "contentSha256", "/veramiko/<session-id>/"):
+            for required in ("sourcePath", "contentSha256", "/veramiko/<session-id>/",
+                             "export-page-to-file", "OUTLINE.wiki"):
                 if required not in body:
                     problems.append(f"{path.name}: missing {required} guidance")
 
@@ -360,7 +362,7 @@ class SharedPrompts(unittest.TestCase):
         fields = frontmatter_fields(split_frontmatter(src.read_text(encoding="utf-8"))[0])
         tools = effective_tools(fields)
         expected = {
-            "get-page", "get-revision", "parse-wikitext", "search-page",
+            "get-page-content", "export-page-to-file", "get-revision", "parse-wikitext", "search-page",
             "search-page-by-prefix", "wikibase-get-entity",
             "wikibase-search-entities", "llm-context-get", "get-file-content",
         }

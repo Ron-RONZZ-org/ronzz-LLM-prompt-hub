@@ -65,7 +65,10 @@ permissions:
   - action: "mediawiki-mcp_get-file-content"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_get-page"
+  - action: "mediawiki-mcp_get-page-content"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_export-page-to-file"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_get-pages"
@@ -110,7 +113,10 @@ permissions:
   - action: "pdf-figures_get-file-content"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_get-page"
+  - action: "pdf-figures_get-page-content"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_export-page-to-file"
     resource: "*"
     effect: allow
   - action: "pdf-figures_get-pages"
@@ -212,7 +218,7 @@ Apply the contract, not a private convention:
 - numeric columns parse; counts are integers; units are consistent;
 - a meta-analysis: check `p ≈ 2·(1 − Φ(|Z|))`, `sign(d) = sign(Z)`, and bold ⇔ `p < .05`;
 - a total row or column reconciles within rounding;
-- spot-check rows against the article text (`tools["mediawiki-mcp"]["get-file-content"]` when the PDF is a wiki `File:`, `tools["mediawiki-mcp"]["get-page"]` for the article).
+- spot-check rows against the article text (`tools["mediawiki-mcp"]["get-file-content"]` when the PDF is a wiki `File:`, `tools["mediawiki-mcp"]["get-page-content"]` for the article).
 
 The extractor's `validation_report` is advisory; the wiki's `action=datasetupsert` is the authoritative validator. Address every `error` and explain every `warning`.
 
@@ -325,4 +331,25 @@ The same `send_to_user` tool shows the user a preview of non-graphic artifacts
 - **Cowriter**: stage a generated image under `/tmp/veramiko/<session-id>/`
   (writer-visible as `/veramiko/...`) and preview it with `send_to_user` before
   uploading it to the wiki.
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  tools["mediawiki-mcp"]["export-page-to-file"](title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    tools["mediawiki-mcp"]["get-page-content"] (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 

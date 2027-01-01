@@ -74,7 +74,10 @@ permissions:
   - action: "mediawiki-mcp_get-file-content"
     resource: "*"
     effect: allow
-  - action: "mediawiki-mcp_get-page"
+  - action: "mediawiki-mcp_get-page-content"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_export-page-to-file"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_create-page"
@@ -269,7 +272,10 @@ permissions:
   - action: "svg-mcp_get-file-content"
     resource: "*"
     effect: allow
-  - action: "svg-mcp_get-page"
+  - action: "svg-mcp_get-page-content"
+    resource: "*"
+    effect: allow
+  - action: "svg-mcp_export-page-to-file"
     resource: "*"
     effect: allow
   - action: "svg-mcp_create-page"
@@ -464,7 +470,10 @@ permissions:
   - action: "pdf-figures_get-file-content"
     resource: "*"
     effect: allow
-  - action: "pdf-figures_get-page"
+  - action: "pdf-figures_get-page-content"
+    resource: "*"
+    effect: allow
+  - action: "pdf-figures_export-page-to-file"
     resource: "*"
     effect: allow
   - action: "pdf-figures_create-page"
@@ -998,8 +1007,8 @@ Keep the editable draft as a file on disk and upload that file, so a revision ne
 - **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
 - **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
 - **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on tools["mediawiki-mcp"]["create-page"] and tools["mediawiki-mcp"]["update-page"]; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
-- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with tools["mediawiki-mcp"]["get-page"] when you need to confirm the saved wikitext.
-- **Still protect the live page.** Fetch the page with tools["mediawiki-mcp"]["get-page"] and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
+- **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with tools["mediawiki-mcp"]["get-page-content"] when you need to confirm the saved wikitext.
+- **Still protect the live page.** Fetch the page with tools["mediawiki-mcp"]["get-page-content"] and pass its `latestRevisionId` as `latestId` immediately before every update; rebase on intervening edits. For a narrow change prefer `find-replace`, a section-scoped replace, or `append`; use whole-page `replace` only for a genuine rewrite.
 - **Never inline a large body** when a writer-visible draft file is available. If the client has no writer-visible filesystem (for example the Open WebUI sandbox), use its long-argument mechanism (Open WebUI: `save_payload` → `@payload:<id>`) and narrow page operations instead; do not pass a sandbox path as `sourcePath`.
 
 ## Workflow
@@ -1341,7 +1350,29 @@ Files the user mentions are on the server filesystem under the active workspace 
 - Edit the draft file in place with `edit` / `write` / `shell` across revisions; do not regenerate the whole body just to change a few lines.
 - Pass `sourcePath="/veramiko/<session-id>/<name>"` to tools["mediawiki-mcp"]["create-page"] or tools["mediawiki-mcp"]["update-page"] instead of inline `content` / `source` (never pass both). The dedicated animation and GeoGebra page tools accept the same `sourcePath` argument when your tool set includes them.
 - Verify the save: the response echoes `contentSha256` and `contentBytes`; compare `contentSha256` with the SHA-256 of the draft with trailing whitespace stripped (the wiki trims it on save).
-- Fetch `latestRevisionId` with tools["mediawiki-mcp"]["get-page"] immediately before every update and pass it as `latestId`; prefer `find-replace`, a section-scoped replace, or `append` for a narrow change, and use whole-page `replace` only for a genuine rewrite.
+- Fetch `latestRevisionId` with tools["mediawiki-mcp"]["get-page-content"] immediately before every update and pass it as `latestId`; prefer `find-replace`, a section-scoped replace, or `append` for a narrow change, and use whole-page `replace` only for a genuine rewrite.
+- Write an exported page back with tools["mediawiki-mcp"]["update-page"](sourcePath="<writer-visible path>", latestId=<latestRevisionId>): the server reads the file itself.
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  tools["mediawiki-mcp"]["export-page-to-file"](title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    tools["mediawiki-mcp"]["get-page-content"] (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 
 ## Tool compatibility
 

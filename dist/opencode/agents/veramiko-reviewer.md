@@ -56,7 +56,10 @@ permissions:
   - action: "legal-eu-eurlex_*"
     resource: "*"
     effect: deny
-  - action: "mediawiki-mcp_get-page"
+  - action: "mediawiki-mcp_get-page-content"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_export-page-to-file"
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_get-revision"
@@ -179,10 +182,10 @@ Fetch the rubric page of the chosen profile with tools["mediawiki-mcp"]["llm-con
 
 ## Review checks
 
-- Read the target yourself: fetch a wiki page with tools["mediawiki-mcp"]["get-page"] (tools["mediawiki-mcp"]["get-revision"] for a named revision), read the file at the path given (record its blob sha or sha256), or use the pasted text as given. Read it whole; re-read sections when a read was truncated. For an existing wiki page also fetch the live revision so you can see what the change touched.
+- Read the target yourself: fetch a wiki page with tools["mediawiki-mcp"]["get-page-content"] (tools["mediawiki-mcp"]["get-revision"] for a named revision), read the file at the path given (record its blob sha or sha256), or use the pasted text as given. Read it whole; re-read sections when a read was truncated. For an existing wiki page also fetch the live revision so you can see what the change touched.
 - Read the text as a reader would: does the opening tell you what it is about, and does it develop the topic in order? Then apply the rubric's tables for the profile and raise a finding for every rule the text breaks; a criterion scored 6 or lower must have a finding that cites its id.
 - Quote the exact words you object to, from the revision or content you read, and report its identity and the rubric revision id in your reply: a wiki revision id, `path@sha256-prefix` for a file, or `sha256-prefix` for pasted text.
-- Check cited sources when you can reach them: for a wiki page the Source item with tools["mediawiki-mcp"]["wikibase-get-entity"], its file with tools["mediawiki-mcp"]["get-file-content"], or the cited page with tools["mediawiki-mcp"]["get-page"]; for other writing the repository files, the URL, or the material supplied. A claim the source does not support is a finding; if you cannot reach the source, say so rather than guessing.
+- Check cited sources when you can reach them: for a wiki page the Source item with tools["mediawiki-mcp"]["wikibase-get-entity"], its file with tools["mediawiki-mcp"]["get-file-content"], or the cited page with tools["mediawiki-mcp"]["get-page-content"]; for other writing the repository files, the URL, or the material supplied. A claim the source does not support is a finding; if you cannot reach the source, say so rather than guessing.
 - Verify mathematics by computing with Python: compute the number, substitute a value, or check a step. Do not assert a formula is wrong without checking it.
 - Keep findings to the text you are given and the change it makes; label older flaws `pre-existing`.
 
@@ -246,4 +249,25 @@ The shared prompt references MCP tools by connection and tool name. In opencode 
 - Do not shell into `~/repo/svg-mcp` (or another tool's source tree) to discover tools, CSS or
   signatures: use the registered tools and the documented arguments. Theme classes come from
   `tools["svg-mcp"]["list_styles"](document_id)`; if a tool is missing from your catalog it is not allowed.
+
+### Large page reads: export to file
+
+- **Whole-page reads go to file.** For a page too large for the conversation, or
+  any page you will edit, call
+  tools["mediawiki-mcp"]["export-page-to-file"](title=…, content='source',
+  outputDir="/veramiko/<session-id>/"). It writes
+  `<title>-<rev>-<site>-OUTLINE.wiki` next to `-SOURCE.wiki` /
+  `-RENDERED-CONTENT.html` (content='html' or 'both') and returns their paths,
+  byte sizes and SHA-256 digests plus `latestRevisionId` — the body never
+  crosses the conversation.
+  - The `-OUTLINE.wiki` file holds the numbered section outline, with the
+    numbers `section=` accepts. Read it first when you can read local files:
+    opencode sees the writer's `/veramiko/<session-id>/` as
+    `/tmp/veramiko/<session-id>/`.
+  - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
+    locally and, when you write the page back, pass its writer-visible path as
+    `sourcePath` with `latestId` from the export response.
+  - For a small page, one section, or a body you want inline, use
+    tools["mediawiki-mcp"]["get-page-content"] (`section=N`,
+    `content='outline'`, `maxBytes`) as before.
 

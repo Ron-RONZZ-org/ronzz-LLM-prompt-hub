@@ -6,7 +6,7 @@ base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, knowledge, files, web_search, code_interpreter, subagents, skills, payloads]
 tool_ids: [server:mcp:mediawiki-mcp, server:mcp:uml-mcp-validate]
 opencode_additional_tools: [server:mcp:uml-mcp]
-opencode_tool_filter: [get-page, create-page, update-page, parse-wikitext, search-page, search-page-by-prefix, wikibase-get-entity, wikibase-search-entities, get-file-content, image-search, upload-file, update-file, upload-file-from-url, update-file-from-url, source-add, entity-add, content-add, entity-describe-type, validate_uml, list_diagram_types, llm-context-get]
+opencode_tool_filter: [get-page-content, export-page-to-file, create-page, update-page, parse-wikitext, search-page, search-page-by-prefix, wikibase-get-entity, wikibase-search-entities, get-file-content, image-search, upload-file, update-file, upload-file-from-url, update-file-from-url, source-add, entity-add, content-add, entity-describe-type, validate_uml, list_diagram_types, llm-context-get]
 ---
 
 Every tool name below is the exact name to call: the connection prefix (`mediawiki-mcp_…`, `uml-mcp-validate_…`) is part of it. Never shorten a tool name to its bare form.

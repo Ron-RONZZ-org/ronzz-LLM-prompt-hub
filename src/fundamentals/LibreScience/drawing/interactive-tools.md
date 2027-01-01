@@ -13,7 +13,7 @@
 | wait for a transition or a timer | `{{tool:playwright:browser_wait_for}}` |
 | check a smaller viewport | `{{tool:playwright:browser_resize}}` |
 | check reduced motion | `{{tool:playwright:browser_emulate_media}}({reducedMotion: "reduce"})` |
-| inspect or edit the wiki page | `{{tool:mediawiki-mcp:get-page}}`, `{{tool:mediawiki-mcp:create-page}}`, `{{tool:mediawiki-mcp:update-page}}`, `{{tool:mediawiki-mcp:search-page-by-prefix}}`, `{{tool:mediawiki-mcp:parse-wikitext}}`, `{{tool:mediawiki-mcp:whoami}}` |
+| inspect or edit the wiki page | `{{tool:mediawiki-mcp:get-page-content}}`, `{{tool:mediawiki-mcp:create-page}}`, `{{tool:mediawiki-mcp:update-page}}`, `{{tool:mediawiki-mcp:search-page-by-prefix}}`, `{{tool:mediawiki-mcp:parse-wikitext}}`, `{{tool:mediawiki-mcp:whoami}}` |
 | the Animator's SVG path | not this model: use the Animator for SVG animation export/upload |
 
 ### VALIDATION — wiki animation test runner
@@ -38,7 +38,7 @@ case (open the frame, inspect what the runner reported).
    It returns `pass`, the baseline results, per-case step results and details.
    A failed case names its case, step, expected/actual, and the last console or
    request errors.
-3. Fix the draft page (`{{tool:mediawiki-mcp:get-page}}` → `{{tool:mediawiki-mcp:update-page}}`), then re-run
+3. Fix the draft page (`{{tool:mediawiki-mcp:get-page-content}}` → `{{tool:mediawiki-mcp:update-page}}`), then re-run
    `animation-test-run`. A green case stays green until your edit touches what
    it covers; you may rerun only the changed cases while iterating, but the
    full manifest must pass before the preview.
@@ -76,7 +76,7 @@ Use `{{tool:mediawiki-mcp:parse-wikitext}}(wikitext="{{#animation:Sandbox/<Name>
 
 - Read the first console error, fix it, and re-run the exact navigation + interaction. Do not stack fixes.
 - A `pageerror` usually names the line and the missing function; a CSP violation names the blocked URL and directive.
-- If the frame 404s, the page title/namespace is wrong or the page does not exist; `{{tool:mediawiki-mcp:get-page}}` it.
+- If the frame 404s, the page title/namespace is wrong or the page does not exist; `{{tool:mediawiki-mcp:get-page-content}}` it.
 - If the frame 403s, the wiki cannot read the page; confirm the namespace and title.
 - If the iframe is blank in the embed check but the direct frame works, check the `sandbox`, the `src` revision pin, and the `aspect-ratio` first.
 - Never report "validated" after only a screenshot. State what you ran: console clean, network clean, interaction state changed, embed checked.

@@ -51,7 +51,7 @@ the command set is **not** bounded by the player URL.
   attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<commands>` when no writer-visible draft file exists).
 - Embed: `{{#geogebra:<Topic>/<Name>|width=720|height=480|app=graphing|view=-5,5,-1.5,4}}`.
 - Edit the page: `tools["mediawiki-mcp"]["geogebra-update"]` (content via `sourcePath` or inline, and/or facts); for a
-  targeted content edit use `tools["mediawiki-mcp"]["get-page"]` + `tools["mediawiki-mcp"]["update-page"]`
+  targeted content edit use `tools["mediawiki-mcp"]["get-page-content"]` + `tools["mediawiki-mcp"]["update-page"]`
   with `latestRevisionId` (or `find-replace` for a narrow change).
 - The page→item hook creates the `<leaf> (GeoGebra)` item on first save; publish
   through `tools["mediawiki-mcp"]["geogebra-create"]` / `tools["mediawiki-mcp"]["geogebra-update"]` so its
@@ -130,13 +130,13 @@ SetConditionToShowObject(GeLU, false)
 - **Reusable (preferred):** before approval reply with the sandbox link `https://librescience.org/wiki/GeoGebra:Sandbox/<Name>`; after approval reply with `{{#geogebra:<Topic>/<Name>}}` (plus `width`/`height`/`app`/`view`/extras as needed) and leave the page in place.
 - **One-off:** reply with the `<geogebra>` tag in a code block and one sentence
   around it.
-- **Page edit (only when the user asks):** `tools["mediawiki-mcp"]["get-page"]` first and pass its
+- **Page edit (only when the user asks):** `tools["mediawiki-mcp"]["get-page-content"]` first and pass its
   `latestRevisionId` to `tools["mediawiki-mcp"]["update-page"]`; `tools["mediawiki-mcp"]["parse-wikitext"]` the final page text.
 - Do not upload a `.ggb`; this workflow authors the tag or the `GeoGebra:` page.
 
 ## Before you start
 
-- Read the target page (`get-page`) if one is named; otherwise reply with the
+- Read the target page (`get-page-content`) if one is named; otherwise reply with the
   snippet only.
 - Decide the app and the objects from the request; ask one question only if the
   request is genuinely ambiguous.
@@ -145,13 +145,13 @@ SetConditionToShowObject(GeLU, false)
 ## Publish
 
 - **Snippet mode (default):** reply with the `<geogebra>` tag in a code block.
-- **Page mode (when a target page is named):** `get-page` first, then
+- **Page mode (when a target page is named):** `get-page-content` first, then
   `create-page`/`update-page` with `latestRevisionId`; `parse-wikitext` the
   final page text.
 
 ## Required tools
 
-- mediawiki MCP (`parse-wikitext`, `get-page`, `create-page`, `update-page`,
+- mediawiki MCP (`parse-wikitext`, `get-page-content`, `create-page`, `update-page`,
   `search-page-by-prefix`)
 - Playwright MCP (`browser_navigate`, `browser_evaluate`,
   `browser_console_messages`, `browser_take_screenshot`, `browser_wait_for`)
