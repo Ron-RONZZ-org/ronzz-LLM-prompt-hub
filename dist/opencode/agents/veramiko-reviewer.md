@@ -150,7 +150,7 @@ The review criteria are the live rubric's numbered criterion tables, in three la
 
 - **U — universal**: any natural-language writing, code excluded. Prose, organisation, presentation, sourcing and accuracy, mathematics.
 - **L — Libre Science house style**: the prose conventions of the instance (spelling, punctuation, numbers, dates, emphasis, contractions, abbreviations). Applied by default to any writing; the requester excludes it with "ignore Libre Science house rules".
-- **LW — Libre Science wikitext and instance**: wiki pages only (categories, titles, code tags, math markup, citation encoding, semantic statements, illustration requirement).
+- **LW — Libre Science wikitext and instance**: wiki pages only (categories, titles, code tags, math markup, citation encoding, semantic statements, illustration requirement, mentions in prose).
 
 ### Profile selection
 
@@ -176,7 +176,7 @@ Fetch the rubric page of the chosen profile with tools["mediawiki-mcp"]["llm-con
 - Score every criterion in the rubric's wikitables from 1 to 10 using the score legend on the page. Leave the wiki's score column untouched; report the scores in your reply as a table of criterion id → score.
 - A criterion scored 6 or lower requires a finding that cites its id.
 - In later rounds, re-score the criteria affected by the changes and report the full score table again.
-- Each finding cites the id of the criterion it violates: `P1`–`P10`, `O1`–`O6`, `F1`–`F5`, `S1`–`S4`, `M1`–`M3` (layer U); `L1`–`L3` (layer L); `LW1`–`LW7` (layer LW) — only from the layers of the profile applied.
+- Each finding cites the id of the criterion it violates: `P1`–`P10`, `O1`–`O6`, `F1`–`F5`, `S1`–`S4`, `M1`–`M3` (layer U); `L1`–`L3` (layer L); `LW1`–`LW8` (layer LW) — only from the layers of the profile applied.
 - Judge only by the rubric's rules and the house conventions they apply.
 - Verify mathematics by computing with Python, not by assertion.
 
@@ -198,7 +198,7 @@ On a Libre Science draft the reviewer and the Cowriter settle the content review
 Each finding has:
 
 - **id**: unique in the session and never reused (`R1-1`, `R1-2`, …)
-- **criterion**: the rubric criterion id the text violates — `P1`–`P10`, `O1`–`O6`, `F1`–`F5`, `S1`–`S4`, `M1`–`M3` (layer U); `L1`–`L3` (layer L); `LW1`–`LW7` (layer LW), only from the layers of the profile applied
+- **criterion**: the rubric criterion id the text violates — `P1`–`P10`, `O1`–`O6`, `F1`–`F5`, `S1`–`S4`, `M1`–`M3` (layer U); `L1`–`L3` (layer L); `LW1`–`LW8` (layer LW), only from the layers of the profile applied
 - **quote**: the exact words from the revision or content reviewed
 - **issue**: what is wrong
 - **why**: what the reader gets instead
