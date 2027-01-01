@@ -44,6 +44,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import re
 import sys
@@ -62,15 +63,18 @@ CONFIG_SRC = SRC / "opencode"
 # dist/opencode/ is a LIVE config directory once symlinked as ~/.config/opencode:
 # users install node_modules there and keep API keys in .secrets/. Those are
 # runtime state, not build output — the orphan pruner must never delete or
-# report them. Extend this set when a new runtime artifact appears.
+# report them. Extend this set when a new runtime artifact appears; entries are
+# top-level names, or shell glob patterns matched against the top-level name.
 CONFIG_RUNTIME_ENTRIES = {
     "node_modules", ".secrets", "package-lock.json", "bun.lock", ".DS_Store",
     # opencode writes its own .gitignore into the config directory on startup
     ".gitignore",
     # v2 terminal client settings (attention/notifications, keybinds) live per machine
     "cli.json",
-    # v2 managed-service state (password) written into the config dir at runtime
+    # v2 managed-service state (password) written into the config dir at runtime;
+    # some builds suffix the name with a release/variant tag (e.g. service-*.json)
     "service.json",
+    "service-*.json",
     # v2 notifier per-machine turn state written into the config dir at runtime
     "opencode-notifier-state.json",
     # per-machine selector symlink pointing at opencode-client.jsonc or
@@ -802,7 +806,10 @@ def collect_opencode_command_outputs() -> dict[Path, str]:
 
 def is_config_runtime_path(rel: Path) -> bool:
     """True when `rel` (relative to dist/opencode/) is runtime state, not output."""
-    return bool(rel.parts) and rel.parts[0] in CONFIG_RUNTIME_ENTRIES
+    if not rel.parts:
+        return False
+    top = rel.parts[0]
+    return any(fnmatch.fnmatchcase(top, entry) for entry in CONFIG_RUNTIME_ENTRIES)
 
 
 def config_orphan_candidates(out_dir: Path) -> set[Path]:
@@ -945,6 +952,8 @@ def self_test() -> int:
            "opencode's own .gitignore recognised as runtime state")
     expect(is_config_runtime_path(Path("opencode.jsonc")),
            "per-machine opencode.jsonc selector symlink recognised as runtime state")
+    expect(is_config_runtime_path(Path("service-fix-stale-jobs-restart-v2.7.json")),
+           "versioned service state matched by the service-*.json pattern")
     expect(not is_config_runtime_path(Path("agents/copilot.md")),
            "built output not mistaken for runtime state")
 

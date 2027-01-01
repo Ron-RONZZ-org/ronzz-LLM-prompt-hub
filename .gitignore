@@ -9,6 +9,7 @@ bun.lock
 # opencode v2 per-machine runtime state in the live config dir
 dist/opencode/cli.json
 dist/opencode/service.json
+dist/opencode/service-*.json
 dist/opencode/opencode-notifier-state.json
 # per-machine selector symlink -> opencode-client.jsonc (workstation) or opencode-server.jsonc (server)
 dist/opencode/opencode.jsonc
