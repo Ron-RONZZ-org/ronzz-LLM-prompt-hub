@@ -452,10 +452,11 @@ def opencode_mcp_permissions(model: str) -> str:
       appended to the opencode server list;
     - ``opencode_tool_filter``: replaces ``tool_filter`` for opencode.
 
-    Open WebUI ``tool_ids`` naming a server that is not configured in
-    ``opencode.jsonc`` are dropped (with a one-line notice) so a client-only
-    connection (e.g. ``uml-mcp-validate``) does not leak into the opencode
-    permission list. Opencode denies every known MCP server wildcard and then
+    Open WebUI ``tool_ids`` naming a server that is not configured in the
+    shared opencode MCP config (fundamentals/opencode/config/mcp.jsonc) are
+    dropped (with a one-line notice) so a client-only connection
+    (e.g. ``uml-mcp-validate``) does not leak into the opencode permission
+    list. Opencode denies every known MCP server wildcard and then
     allows only the filtered tool names on the model's own servers; the last
     matching rule wins.
     """
@@ -692,8 +693,8 @@ def _yaml_scalar(value: str) -> str:
     return value
 
 
-# Hidden maintenance agents configured in opencode.jsonc (`agents.title`,
-# `agents.compaction`) are not valid command targets.
+# Hidden maintenance agents configured in the shared opencode config
+# (`agents.title`, `agents.compaction`) are not valid command targets.
 HIDDEN_OPENCODE_AGENTS = {"title", "compaction"}
 
 

@@ -12,7 +12,7 @@
  *   - Subsequent requests include MCP-Session-Id header
  *   - Responses are SSE events (text/event-stream)
  *
- * Usage in opencode.jsonc:
+ * Usage in the shared opencode config (fundamentals/opencode/config/mcp.jsonc):
  *   {
  *     "type": "local",
  *     "command": ["node", "{env:HOME}/.config/opencode/context7-mcp-proxy.mjs"],
