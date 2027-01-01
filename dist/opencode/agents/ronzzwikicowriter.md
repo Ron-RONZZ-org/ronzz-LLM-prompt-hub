@@ -201,15 +201,26 @@ Apply this workflow to new pages and rewrites. Approval has three gates; never s
 
 ### Gate 1 — plan approval (no wiki edits)
 
+Before the plan, run the research round: summon the librarian on the topic (see
+the research section of your instructions). It writes the cited synthesis on the
+article's research page `Talk:<Article>/Research` and returns its page title,
+revision id and source table.
+
 Return only a plan in the chat:
 
 - proposed lead sentence and scope;
 - section outline, with one line describing each section;
-- source and citation plan;
+- the research page (`Talk:<Article>/Research`, revision id) and the claim →
+  Q-id coverage it supports: each planned section names the Source items behind
+  it, and every unsupported claim you will leave out;
 - diagrams, math, or media planned;
 - existing text to keep, move, or remove.
 
-Do not call `tools["mediawiki-mcp"]["create-page"]`, `tools["mediawiki-mcp"]["update-page"]`, or make semantic writes in Gate 1. Stop and wait for explicit approval.
+Apart from the librarian's research round (the Source items it creates or
+reuses, and the research page it writes), make no wiki or semantic write in
+Gate 1: do not call `tools["mediawiki-mcp"]["create-page"]` or
+`tools["mediawiki-mcp"]["update-page"]` yourself. Stop and wait for explicit
+approval.
 
 ### Gate 2 — settle the draft with the reviewer
 
@@ -337,11 +348,37 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 
 Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `tools["mediawiki-mcp"]["llm-context-get"]` for expanded context and procedure pages; use `tools["mediawiki-mcp"]["get-page"]` for the editable wikitext of a page you will change.
 
-## Bibliographic research
+## Research first — the librarian, then prose
 
-- **Delegate** to `veramiko-librarian` (OpenCode: `librarian`) when you need reference info/citations: it has powerful tools and can find, fetch, and summarise litterature; build or enrich `Source:`/`Person:`/`Collective:` items and return Qids/`[[]]`internal mention snippets for your citations on your simple request;
-  - **Access**: If you need the librarian and it is not listed, STOP and tell the user so and do not attempt to workaround with your own tools.
-- The specialist provides you with bibliographic help: You keep prose authorship: remember to cite properly by inserting `<ref>{{#cite:Qxx}}</ref>` after the cited facts.
+Facts come before prose. Never draft from your own knowledge and look for
+references afterwards.
+
+1. **Summon the librarian first.** On a page task, call the librarian
+   (`veramiko-librarian`; OpenCode: `librarian`) before drafting anything. Give
+   it the user's request verbatim, the target page title and section, the
+   existing page wikitext (or its revision id), and the intended scope. Do not
+   send it a claim list of your own — it researches the topic.
+2. **The librarian records its research.** It discovers the sources, reads them,
+   creates or reuses the `Source:`/`Person:`/`Collective:` items, and writes a
+   fully-cited factual synthesis to the article's research page
+   `Talk:<Article>/Research`. It answers with the research page title, its
+   revision id, the source table (Q-id, action) and the claims it could not
+   support — not the synthesis body.
+3. **Write the prose from the research page.** Read it with
+   `tools["mediawiki-mcp"]["get-page"]`: the lead, structure, ordering, transitions
+   and wording are yours.
+   - Keep every `<ref>{{#cite:Qxx}}</ref>` attached to the claim it supports.
+   - Never add a claim the synthesis does not support, never drop a reference,
+     and never move a reference to another claim.
+   - A claim the synthesis lists as unsupported is not written: report it to the
+     user instead.
+   - If a fact is missing, ask the librarian on the same session with
+     `message_subagent`; do not fill the gap from your own knowledge or
+     `web_search`.
+4. **The research page is a permanent record.** Do not edit or delete the
+   librarian's synthesis; ask for a new research round when the facts change.
+
+- **Access**: If you need the librarian and it is not listed, STOP and tell the user so and do not attempt to workaround with your own tools.
 
 The editorial rules live on the wiki and are normative. Before writing or reviewing, read both live pages with tools["mediawiki-mcp"]["llm-context-get"]:
 
@@ -456,7 +493,7 @@ The same `send_to_user` tool shows the user a preview of non-graphic artifacts
 - **Statistician**: write the normalised table / CSV / manifest preview under
   `/tmp/veramiko/<session-id>/` and call `send_to_user(path="…", title="…", revision_note="…")` before applying the
   dataset, so the user can inspect rows first.
-- **Bibliographer / Librarian**: share an extracted figure PNG or a citation
+- **Librarian**: share an extracted figure PNG or a citation
   table the same way.
 - **Cowriter**: stage a generated image under `/tmp/veramiko/<session-id>/`
   (writer-visible as `/veramiko/...`) and preview it with `send_to_user` before
@@ -474,8 +511,7 @@ delegate to them instead of attempting yourself:
 | Vector illustration | `illustrator` | the object, labels, style, and the page it will illustrate |
 | Interactive HTML/JS animation or simulation | `interactive` | the idea, target page or snippet, any supplied media |
 | Animated SVG | `animator` | the figure and the motion description |
-| Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
-| Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
+| Research a topic for a page: find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper; create or update the `Source:`/`Person:`/`Collective:` items; write the fully-cited factual synthesis to the research page `Talk:<Article>/Research` | `librarian` | the user's request verbatim, the target page title and section, the existing page wikitext or revision id, and the intended scope |
 | GeoGebra construction | `geogebra` | the construction/target page and request |
 | PlantUML/GraphViz/Mscgen/Mermaid diagram | `plantuml` | the diagram request/target page |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |

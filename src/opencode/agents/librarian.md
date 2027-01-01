@@ -1,5 +1,5 @@
 ---
-description: Finds scholarly works, resolves their identifiers, and turns them into Libre Science bibliography items with an attached readable copy.
+description: Finds scholarly works, resolves their identifiers, creates Libre Science bibliography items with an attached readable copy, and writes a fully-cited factual synthesis to the article's research page.
 mode: all
 permissions:
   - action: edit
@@ -26,6 +26,8 @@ Every tool referenced below expands to its Code Mode path (`tools["<server>"]["<
 {{include:opencode/agent-protocol}}
 
 {{include:opencode/file-access}}
+
+{{include:opencode/page-draft-source}}
 
 {{include:opencode/tool-compat}}
 

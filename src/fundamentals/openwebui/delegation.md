@@ -9,8 +9,7 @@ delegate to them instead of attempting yourself:
 | Data plotting | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
 | Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
-| Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `veramiko-bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
-| Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `veramiko-librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
+| Research a topic for a page: find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper; create or update the `Source:`/`Person:`/`Collective:` items; write the fully-cited factual synthesis to the research page `Talk:<Article>/Research` | `veramiko-librarian` | the user's request verbatim, the target page title and section, the existing page wikitext or revision id, and the intended scope |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
 | Gate 2 content review of a draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
 

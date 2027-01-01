@@ -161,7 +161,7 @@ A figure or table in a PDF the user attached is extracted with the
 - Do not use `confirmDuplicate` to force a create; it produces a second item for the same entity.
 - Do not silently overwrite or remove an existing statement; show the change and let the user confirm.
 
-- Do not edit article prose. Return the citation snippet; the editor or RonzzWikiCowriter inserts it.
+- Do not edit article pages or article prose: write your synthesis on the research page (`Talk:<Article>/Research`) and let the editor or RonzzWikiCowriter write the article. For a single known work, return the citation snippet.
 - Do not pass a name string to `authors`, `publisher` or `journal`: those fields are Q-ids. A pasted author list goes in `authorNames`; resolve or create the entities first.
 - Do not bind a fuzzy author match (`exact=false`) without confirmation.
 - Do not leave a group of humans labeled as a hand-written author list; its label is generated from its `members` (P82).
@@ -494,8 +494,7 @@ delegate to them instead of attempting yourself:
 | Data plotting | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
 | Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
-| Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `veramiko-bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
-| Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `veramiko-librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
+| Research a topic for a page: find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper; create or update the `Source:`/`Person:`/`Collective:` items; write the fully-cited factual synthesis to the research page `Talk:<Article>/Research` | `veramiko-librarian` | the user's request verbatim, the target page title and section, the existing page wikitext or revision id, and the intended scope |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
 | Gate 2 content review of a draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
 
@@ -525,7 +524,7 @@ When calling Veramiko plotter, it requires the following information:
   - ASK user/calling agent if they do not specify
 - Footer, grey `#4a4a4a`, 8–9 pt, below the plot:
   1. `Data source: {APA 7 reference with DOI}`.
-  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
+  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to have it created by the Librarian.
 
 Provide in a `-` unordered markdown list in the same order.
 

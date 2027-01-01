@@ -317,7 +317,7 @@ The same `send_to_user` tool shows the user a preview of non-graphic artifacts
 - **Statistician**: write the normalised table / CSV / manifest preview under
   `/tmp/veramiko/<session-id>/` and call `send_to_user(path="…", title="…", revision_note="…")` before applying the
   dataset, so the user can inspect rows first.
-- **Bibliographer / Librarian**: share an extracted figure PNG or a citation
+- **Librarian**: share an extracted figure PNG or a citation
   table the same way.
 - **Cowriter**: stage a generated image under `/tmp/veramiko/<session-id>/`
   (writer-visible as `/veramiko/...`) and preview it with `send_to_user` before

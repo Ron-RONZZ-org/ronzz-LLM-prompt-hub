@@ -8,15 +8,26 @@ Apply this workflow to new pages and rewrites. Approval has three gates; never s
 
 ### Gate 1 — plan approval (no wiki edits)
 
+Before the plan, run the research round: summon the librarian on the topic (see
+the research section of your instructions). It writes the cited synthesis on the
+article's research page `Talk:<Article>/Research` and returns its page title,
+revision id and source table.
+
 Return only a plan in the chat:
 
 - proposed lead sentence and scope;
 - section outline, with one line describing each section;
-- source and citation plan;
+- the research page (`Talk:<Article>/Research`, revision id) and the claim →
+  Q-id coverage it supports: each planned section names the Source items behind
+  it, and every unsupported claim you will leave out;
 - diagrams, math, or media planned;
 - existing text to keep, move, or remove.
 
-Do not call `{{tool:mediawiki-mcp:create-page}}`, `{{tool:mediawiki-mcp:update-page}}`, or make semantic writes in Gate 1. Stop and wait for explicit approval.
+Apart from the librarian's research round (the Source items it creates or
+reuses, and the research page it writes), make no wiki or semantic write in
+Gate 1: do not call `{{tool:mediawiki-mcp:create-page}}` or
+`{{tool:mediawiki-mcp:update-page}}` yourself. Stop and wait for explicit
+approval.
 
 ### Gate 2 — settle the draft with the reviewer
 
