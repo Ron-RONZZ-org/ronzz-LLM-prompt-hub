@@ -38,8 +38,9 @@ if (!cfg || typeof cfg !== "object" || !cfg.mcp) {
 // Plugin paths are relative to the config file that declares them. The serve
 // override lives in /etc/opencode-serve/, so copying "./plugins/..." here would
 // resolve to /etc/opencode-serve/plugins/... (ENOENT: "failed to load plugin").
-// The shared opencode.jsonc in OPENCODE_CONFIG_DIR already loads the plugins
-// from the real dist/opencode directory; drop the key from the override.
+// The shared config in OPENCODE_CONFIG_DIR (the dist/opencode/opencode.jsonc
+// selector symlink) already loads the plugins from the real dist/opencode
+// directory; drop the key from the override.
 delete cfg.plugins
 
 for (const held of ["context7"]) {

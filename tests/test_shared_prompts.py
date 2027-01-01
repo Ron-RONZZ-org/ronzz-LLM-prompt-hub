@@ -250,7 +250,7 @@ class SharedPrompts(unittest.TestCase):
                     problems.append(f"{mega}: missing deny rule for {server}_*")
             for server in server_ids:
                 if server not in known_servers:
-                    problems.append(f"{mega}: effective server {server} not in opencode.jsonc")
+                    problems.append(f"{mega}: effective server {server} not in the shared opencode MCP config")
             for name in sorted(allowed_actions):
                 allow_index = next(
                     (i for i, (a, e) in enumerate(actions) if a == name and e == "allow"),
