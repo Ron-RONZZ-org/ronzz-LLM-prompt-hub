@@ -10,6 +10,8 @@ bun.lock
 dist/opencode/cli.json
 dist/opencode/service.json
 dist/opencode/opencode-notifier-state.json
+# per-machine selector symlink -> opencode-client.jsonc (workstation) or opencode-server.jsonc (server)
+dist/opencode/opencode.jsonc
 
 # Python bytecode
 __pycache__/

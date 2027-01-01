@@ -1,0 +1,16 @@
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
+  // Partial JSONC object member list — included by opencode-client.jsonc and
+  // opencode-server.jsonc via an include_jsonc directive.
+  "plugins": [
+    "./plugins/mcp-daemon",
+    "./plugins/veramiko-preview",
+    // opencode-defer: defer host commands until the agent is idle (tools.defer.*, /defer).
+    // The broker (deferred-run) runs on the server host over ssh with sudo.
+    {
+      "package": "{env:HOME}/repo/opencode-defer",
+      "options": {
+        "host": "ronzz-linux-server-2",
+        "sudo": true
+      }
+    }
+  ]

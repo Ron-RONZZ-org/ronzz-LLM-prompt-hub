@@ -1,0 +1,21 @@
+    // Shared opencode config fragment (src/fundamentals/opencode/config).
+    "external_directory": {
+      "*": "ask",
+      "/proc/**": "allow", // Read-only runtime introspection (/proc is a kernel interface, not a data dir)
+      "/tmp/**": "allow",
+      "**/.ssh/**": "allow",
+      "~": "allow", // container home (mounted from host /opt/opencode/home)
+      "~/*": "allow",
+      "~/**": "allow",
+      "~/.local/**": "allow",
+      "~/.opencode/**": "allow",
+      "~/.config/**": "allow",
+      "~/kodo/**": "allow",
+      "~/repo/**": "allow",
+      "~/shared-ronzz-nextcloud/**": "allow",
+      "~/ron-ronzz-nextcloud/0ron-stuff/**": "allow"
+    },
+    "edit": {
+      "/proc/**": "deny",
+      "*": "allow"
+    }

@@ -1,0 +1,36 @@
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
+  "provider": {
+    "openrouter": {
+      "models": {
+        // Pin DeepSeek V4 Flash to DigitalOcean's endpoint.
+        // allow_fallbacks: false = hard pin; if DigitalOcean is down the request errors.
+        // Set to true to fall back to other providers when DigitalOcean is unavailable.
+        "deepseek/deepseek-v4-flash": {
+          "options": {
+            "provider": {
+              "order": ["DigitalOcean"],
+              "allow_fallbacks": false
+            }
+          }
+        },
+        // Same hard pin for the other deepseek-v4-flash IDs users can select:
+        // the dated checkpoint and the OpenRouter "~" auto-routing alias.
+        "deepseek/deepseek-v4-flash-0731": {
+          "options": {
+            "provider": {
+              "order": ["DigitalOcean"],
+              "allow_fallbacks": false
+            }
+          }
+        },
+        "~deepseek/deepseek-v4-flash-latest": {
+          "options": {
+            "provider": {
+              "order": ["DigitalOcean"],
+              "allow_fallbacks": false
+            }
+          }
+        }
+      }
+    }
+  }

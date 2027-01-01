@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // ronzz.ORG org-wide opencode config — CLIENT variant (generated from src/opencode/).
+  //
+  // Git permissions here are STRICT: destructive git commands ask for
+  // approval to avoid accidental overwrites in multi-agent or shared
+  // workstation environments (several humans / LLM agents working on the same
+  // repository copy). If the agent runs in a dedicated container where it
+  // cannot touch your workstation-local checkout, opencode-server.jsonc may
+  // be more suitable (less unnecessary permission approvals).
+  //
+  // Personal secrets never live here or in any repo: opencode's auth.json and
+  // ~/.local/share/opencode/.secrets/ hold the keys. {env:HOME} interpolates
+  // at load time, so this file stays machine-independent.
+  //
+  // Shared sections live in src/fundamentals/opencode/config/*.jsonc and are
+  // composed by build-prompts.py via include_jsonc directives; only the git
+  // permission fragment differs between the client and server variants.
+{{include_jsonc:opencode/config/plugins}},
+{{include_jsonc:opencode/config/mcp}},
+{{include_jsonc:opencode/config/provider}},
+{{include_jsonc:opencode/config/experimental}},
+
+  "permission": {
+    // Worktrees use opencode v2 core tools (opencode_worktree_*);
+    // worktree removal is gated by the built-in `edit` permission.
+    "bash": {
+{{include_jsonc:opencode/config/permission-git-strict}},
+{{include_jsonc:opencode/config/permission-bash-common}}
+    },
+{{include_jsonc:opencode/config/permission-other}}
+  },
+
+{{include_jsonc:opencode/config/defaults}}
+}

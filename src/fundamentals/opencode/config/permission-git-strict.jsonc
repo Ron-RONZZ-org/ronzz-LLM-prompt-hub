@@ -1,0 +1,20 @@
+      // Git operations (opencode-client.jsonc — STRICT).
+      // Every destructive local git command asks for approval so concurrent
+      // humans/agents on the same repository copy cannot silently overwrite
+      // each other's work. Force pushes are gated in permission-bash-common.
+      "git reset --hard*": "ask",         // destroys all uncommitted local work
+      "git clean -f*": "ask",              // deletes untracked files/folders
+      "git checkout -- *": "ask",          // discards working tree changes
+      // Branch switching — ask (use "git worktree add" instead; multiple agents run concurrently)
+      "git checkout -B*": "ask",          // force creates AND switches
+      // Destructive stash operations — ask (modifies working tree shared by all agents)
+      "git stash drop*": "ask",
+      "git stash clear*": "ask",
+      "git stash pop*": "ask",
+      "git stash apply*": "ask",
+      "git rm -r*": "ask",                 // removes files from both disk and git
+      "git filter-branch*": "ask",         // repo-wide history rewrite (nuclear)
+      "git branch -D*": "ask",             // force-deletes branches
+      // Worktree operations (safe — isolated dirs, no branch-switching on main)
+      // creates an isolated worktree — safe
+      "git worktree add*": "allow"

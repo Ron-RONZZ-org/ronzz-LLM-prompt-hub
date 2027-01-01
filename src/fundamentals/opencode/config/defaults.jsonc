@@ -1,0 +1,13 @@
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
+  "default_agent": "copilot",
+  // Default model for all agents — DeepSeek direct API (key in auth.json).
+  // v2 model catalog ID: deepseek/deepseek-flash (v1 used deepseek-v4-flash).
+  "model": "deepseek/deepseek-flash",
+  // Hidden maintenance agents use opencode's free DeepSeek V4.1 Flash 1214
+  // (model ID `opencode/deepseek-v4.1-flash-free`; there is no
+  // `-1214-free` model ID in the catalog). "title" is the v2 replacement for
+  // the deprecated v1 "small_model".
+  "agents": {
+    "title": { "model": "opencode/deepseek-v4.1-flash-free" },
+    "compaction": { "model": "opencode/deepseek-v4.1-flash-free" }
+  }

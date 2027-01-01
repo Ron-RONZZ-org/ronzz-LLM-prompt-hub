@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // ronzz.ORG org-wide opencode config — SERVER variant (generated from src/opencode/).
+  //
+  // Git permissions are intentionally LOOSE (local git operations are allowed
+  // without prompts) to minimise unnecessary permission prompts to the user:
+  // the agent works on server-side repository copies in a dedicated container
+  // and physically cannot scrap work on your workstation.
+  //
+  // RISK: there is a risk of the agent overwriting your own work if you both
+  // work on the same repository copy (e.g. through the SSHFS mount
+  // /mnt/opencode or shared remotes). Workstations with multiple human / LLM
+  // agents should use opencode-client.jsonc (strict git permissions).
+  // Force pushes / history pushes to shared remotes still ask in both
+  // variants.
+  //
+  // Personal secrets never live here or in any repo: opencode's auth.json and
+  // ~/.local/share/opencode/.secrets/ hold the keys. {env:HOME} interpolates
+  // at load time, so this file stays machine-independent.
+  //
+  // Shared sections live in src/fundamentals/opencode/config/*.jsonc and are
+  // composed by build-prompts.py via include_jsonc directives; only the git
+  // permission fragment differs between the client and server variants.
+{{include_jsonc:opencode/config/plugins}},
+{{include_jsonc:opencode/config/mcp}},
+{{include_jsonc:opencode/config/provider}},
+{{include_jsonc:opencode/config/experimental}},
+
+  "permission": {
+    // Worktrees use opencode v2 core tools (opencode_worktree_*);
+    // worktree removal is gated by the built-in `edit` permission.
+    "bash": {
+{{include_jsonc:opencode/config/permission-git-loose}},
+{{include_jsonc:opencode/config/permission-bash-common}}
+    },
+{{include_jsonc:opencode/config/permission-other}}
+  },
+
+{{include_jsonc:opencode/config/defaults}}
+}
