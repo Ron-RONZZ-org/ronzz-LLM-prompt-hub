@@ -26,6 +26,9 @@ permissions:
   - action: "brickcad_*"
     resource: "*"
     effect: deny
+  - action: "librescience-simulate-mcp_*"
+    resource: "*"
+    effect: deny
   - action: "svg-mcp_*"
     resource: "*"
     effect: deny
@@ -56,6 +59,78 @@ permissions:
   - action: "legal-eu-eurlex_*"
     resource: "*"
     effect: deny
+  - action: "playwright_create_document"
+    resource: "*"
+    effect: allow
+  - action: "playwright_get_document"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_button"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_slider"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_toggle"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_select"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_segmented"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_stepper"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_tabs"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_drag_surface"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_readout"
+    resource: "*"
+    effect: allow
+  - action: "playwright_add_math"
+    resource: "*"
+    effect: allow
+  - action: "playwright_scene_rect"
+    resource: "*"
+    effect: allow
+  - action: "playwright_scene_circle"
+    resource: "*"
+    effect: allow
+  - action: "playwright_scene_line"
+    resource: "*"
+    effect: allow
+  - action: "playwright_scene_path"
+    resource: "*"
+    effect: allow
+  - action: "playwright_scene_text"
+    resource: "*"
+    effect: allow
+  - action: "playwright_scene_math"
+    resource: "*"
+    effect: allow
+  - action: "playwright_set_model"
+    resource: "*"
+    effect: allow
+  - action: "playwright_audit"
+    resource: "*"
+    effect: allow
+  - action: "playwright_export_document"
+    resource: "*"
+    effect: allow
+  - action: "playwright_render_document"
+    resource: "*"
+    effect: allow
+  - action: "playwright_suggest_tests"
+    resource: "*"
+    effect: allow
+  - action: "playwright_contract_info"
+    resource: "*"
+    effect: allow
   - action: "playwright_browser_navigate"
     resource: "*"
     effect: allow
@@ -185,6 +260,78 @@ permissions:
   - action: "playwright_wikibase-edit-entity"
     resource: "*"
     effect: allow
+  - action: "mediawiki-mcp_create_document"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_get_document"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_button"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_slider"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_toggle"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_select"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_segmented"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_stepper"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_tabs"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_drag_surface"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_readout"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_add_math"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_scene_rect"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_scene_circle"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_scene_line"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_scene_path"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_scene_text"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_scene_math"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_set_model"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_audit"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_export_document"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_render_document"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_suggest_tests"
+    resource: "*"
+    effect: allow
+  - action: "mediawiki-mcp_contract_info"
+    resource: "*"
+    effect: allow
   - action: "mediawiki-mcp_browser_navigate"
     resource: "*"
     effect: allow
@@ -312,6 +459,207 @@ permissions:
     resource: "*"
     effect: allow
   - action: "mediawiki-mcp_wikibase-edit-entity"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_create_document"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_get_document"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_button"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_slider"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_toggle"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_select"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_segmented"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_stepper"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_tabs"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_drag_surface"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_readout"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_add_math"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_scene_rect"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_scene_circle"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_scene_line"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_scene_path"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_scene_text"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_scene_math"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_set_model"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_audit"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_export_document"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_render_document"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_suggest_tests"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_contract_info"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_navigate"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_navigate_back"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_snapshot"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_find"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_click"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_type"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_press_key"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_hover"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_drag"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_mouse_down"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_mouse_move_xy"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_mouse_up"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_take_screenshot"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_console_messages"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_network_requests"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_evaluate"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_wait_for"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_resize"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_emulate_media"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_select_option"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_fill_form"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_browser_close"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_get-page"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_create-page"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_update-page"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_animation-create"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_animation-update"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_animation-test-get"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_animation-test-set"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_animation-test-remove"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_animation-test-run"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_search-page-by-prefix"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_parse-wikitext"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_whoami"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_image-search"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_upload-file-from-url"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_update-file-from-url"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_get-file-info"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_entity-describe-type"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_wikibase-search-entities"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_wikibase-get-entity"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_wikibase-add-statement"
+    resource: "*"
+    effect: allow
+  - action: "librescience-simulate-mcp_wikibase-edit-entity"
     resource: "*"
     effect: allow
 ---

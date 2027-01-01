@@ -26,6 +26,9 @@ permissions:
   - action: "brickcad_*"
     resource: "*"
     effect: deny
+  - action: "librescience-simulate-mcp_*"
+    resource: "*"
+    effect: deny
   - action: "svg-mcp_*"
     resource: "*"
     effect: deny

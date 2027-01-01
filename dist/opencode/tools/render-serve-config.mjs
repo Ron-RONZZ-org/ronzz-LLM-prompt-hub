@@ -52,6 +52,10 @@ const sharedMcp = {
     url: process.env.MEDIAWIKI_MCP_URL || "http://mediawiki-mcp-writer:8080/mcp",
     timeout: 30000,
   },
+  "librescience-simulate-mcp": {
+    url: process.env.LSSIM_MCP_URL || "http://librescience-simulate-mcp:8000/mcp",
+    timeout: 60000,
+  },
   "svg-mcp": {
     url: process.env.SVG_MCP_URL || "http://svg-mcp:8000/mcp",
     timeout: 30000,

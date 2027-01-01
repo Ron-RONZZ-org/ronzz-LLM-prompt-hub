@@ -89,6 +89,16 @@
     // network — /opt/mcp project since 2026-12-30).
     // All MCP servers use Code Mode (the default): tool schemas stay out of
     // the context and shared prompts reference tools via {{tool:...}}.
+    // Libre Science Simulate authoring MCP (librescience-simulate-mcp
+    // container, /opt/mcp project): <lss-*> runtime documents, svgMathGeometry
+    // math paths, audit/render/export/suggest_tests.
+    "librescience-simulate-mcp": {
+      "type": "remote",
+      "url": "http://librescience-simulate-mcp:8000/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    },
     "svg-mcp": {
       "type": "remote",
       "url": "http://svg-mcp:8000/mcp",
