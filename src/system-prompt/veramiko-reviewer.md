@@ -1,6 +1,6 @@
 ---
 name: Veramiko Reviewer
-description: Content reviewer for Libre Science pages and drafts — checks prose, organisation, sourcing and mathematics, and negotiates findings with the Cowriter.
+description: Writing reviewer for any natural-language writing — Libre Science pages and drafts, documentation, LLM prompts, reports — checks language, organisation, presentation, sourcing and mathematics against the live layered rubric, and negotiates findings with the Cowriter. Code is out of scope.
 tags: [Libre Science, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, memory, knowledge, files, code_interpreter, payloads]

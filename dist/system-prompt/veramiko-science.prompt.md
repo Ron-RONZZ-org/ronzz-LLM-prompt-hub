@@ -42,7 +42,8 @@ delegate to them instead of attempting yourself:
 | Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
 | Research a topic for a page: find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper; create or update the `Source:`/`Person:`/`Collective:` items; write the fully-cited factual synthesis to the research page `Talk:<Article>/Research` | `veramiko-librarian` | the user's request verbatim, the target page title and section, the existing page wikitext or revision id, and the intended scope |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
-| Gate 2 content review of a draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
+| Gate 2 content review of a Libre Science draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
+| Review of any other natural-language writing (not code) | `veramiko-reviewer` | the target (file path, pasted text, or wiki title), what to review, the profile if not the default `writing`, material to check claims against |
 
 The `delegate_task` tool description lists every subagent you can currently summon, with the model id and its description. Use that list to confirm the exact `agent` id; the table above is the house routing preference, not the full set of targets.
 

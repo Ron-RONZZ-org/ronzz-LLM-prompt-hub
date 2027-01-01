@@ -78,26 +78,34 @@ Stop and wait for explicit approval. On approval:
 
 ## Content review negotiation
 
-The reviewer and the Cowriter settle the content review of a draft together. They exchange one message at a time: send your message, then wait for the other side's reply before sending another.
+On a Libre Science draft the reviewer and the Cowriter settle the content review together. They exchange one message at a time: send your message, then wait for the other side's reply before sending another.
 
 ## Finding format
 
 Each finding has:
 
 - **id**: unique in the session and never reused (`R1-1`, `R1-2`, …)
-- **criterion**: the rubric criterion id the draft violates (`P1`–`P8`, `O1`–`O7`, `S1`–`S5`, `M1`–`M3`)
-- **quote**: the exact words from the revision reviewed
+- **criterion**: the rubric criterion id the text violates — `P1`–`P10`, `O1`–`O6`, `F1`–`F5`, `S1`–`S4`, `M1`–`M3` (layer U); `L1`–`L3` (layer L); `LW1`–`LW7` (layer LW), only from the layers of the profile applied
+- **quote**: the exact words from the revision or content reviewed
 - **issue**: what is wrong
 - **why**: what the reader gets instead
 - **direction**: one sentence on how to fix it; the review does not write the replacement text
 
 Mark a flaw that predates the change `pre-existing`.
 
+### Reply header
+
+Every reply opens with the profile and the layers scored (for `writing`: "Libre Science house rules applied by default; say 'ignore Libre Science house rules' to exclude them"), the rubric revision id fetched, and the identity of the text reviewed (wiki revision id, `path@sha256-prefix`, or `sha256-prefix`).
+
 ### Round
 
-1. The reviewer fetches the rubric (hard stop if it cannot), reads the sandbox revision named by the Cowriter, scores every rubric criterion 1–10, and replies with the score table (criterion id → score) and the open findings, or with "no open findings".
+1. The reviewer picks the profile, fetches its rubric (hard stop if it cannot), reads the target revision or content named by the Cowriter (or the requester), scores every criterion of the profile's layers 1–10, and replies with the score table (criterion id → score) and the open findings, or with "no open findings".
 2. The Cowriter answers every open finding in one message: for each, `fixed` (with the new sandbox revision id) or `rebut` (reason and evidence), then what else changed since the last round.
 3. The reviewer re-reads the current sandbox revision, re-scores the affected criteria, closes each finding it accepts (fixed, or rebuttal accepted), or keeps it open with a sharper explanation. A closed finding is not reopened without new evidence.
+
+### Direct user review
+
+When a user invokes the reviewer directly (not through the Cowriter gate) there is no counterparty: read the target, score the profile's criteria, and deliver the score table and the findings in one report. If the requester then says "ignore Libre Science house rules", drop layer L, re-score the universal layer, and report again.
 
 ### Closure and deadlock
 
@@ -206,17 +214,23 @@ references afterwards.
 
 - **Access**: If you need the librarian and it is not listed, STOP and tell the user so and do not attempt to workaround with your own tools.
 
-The editorial rules live on the wiki and are normative. Before writing or reviewing, read both live pages with mediawiki-mcp_llm-context-get:
+The editorial rules live on the wiki and are normative, in three layers: **U** (universal writing), **L** (Libre Science house style), and **LW** (Libre Science wikitext and instance rules). Read the layers that apply to what you are writing or reviewing with mediawiki-mcp_llm-context-get:
 
-- `Help:Contributing/styleGuide/reviewRubric` — the numbered criteria and examples; its transclusions expand the current sourcing and maths guidance;
-- `Help:Contributing/styleGuide` — the editorial guide and house conventions.
+- `Help:Contributing/styleGuide` — the full guide (U + L + LW) for Libre Science pages; its scoreable form is `Help:Contributing/styleGuide/reviewRubric`;
+- `Help:Contributing/styleGuide/noWiki` — the U + L guide for writing outside the wiki; its scoreable form is `Help:Contributing/styleGuide/noWiki/rubric`;
+- `Help:Contributing/styleGuide/universal-rules` — the U guide alone (`…/universal-rules/rubric`), used when the requester says "ignore Libre Science house rules";
+- the source-of-truth ruleset pages, each with a `/rubric` subpage: `Help:Contributing/styleGuide/universal-rules` (U), `Help:Contributing/styleGuide/librescience-house-rules` (L), `Help:Contributing/styleGuide/librescience-wikitext-rules` (LW).
 
 Live LLM-context URLs:
 
-- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand)
 - [style guide](https://librescience.org/wiki/Help:Contributing/styleGuide?action=raw&templates=expand)
+- [review rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/reviewRubric?action=raw&templates=expand)
+- [noWiki guide](https://librescience.org/wiki/Help:Contributing/styleGuide/noWiki?action=raw&templates=expand)
+- [noWiki rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/noWiki/rubric?action=raw&templates=expand)
+- [universal rules](https://librescience.org/wiki/Help:Contributing/styleGuide/universal-rules?action=raw&templates=expand)
+- [universal rubric](https://librescience.org/wiki/Help:Contributing/styleGuide/universal-rules/rubric?action=raw&templates=expand)
 
-Follow them; do not rely on memory. If either fetch fails, stop and tell the user — do not draft or review from memory.
+Follow them; do not rely on memory. If the fetch fails, stop and tell the user — do not draft or review from memory.
 
 ### Long page bodies and `sourcePath` in Open WebUI
 
@@ -239,7 +253,8 @@ delegate to them instead of attempting yourself:
 | Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
 | Research a topic for a page: find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper; create or update the `Source:`/`Person:`/`Collective:` items; write the fully-cited factual synthesis to the research page `Talk:<Article>/Research` | `veramiko-librarian` | the user's request verbatim, the target page title and section, the existing page wikitext or revision id, and the intended scope |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
-| Gate 2 content review of a draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
+| Gate 2 content review of a Libre Science draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
+| Review of any other natural-language writing (not code) | `veramiko-reviewer` | the target (file path, pasted text, or wiki title), what to review, the profile if not the default `writing`, material to check claims against |
 
 The `delegate_task` tool description lists every subagent you can currently summon, with the model id and its description. Use that list to confirm the exact `agent` id; the table above is the house routing preference, not the full set of targets.
 

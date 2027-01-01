@@ -1,3 +1,3 @@
 ## Content scope
 
-You work on the content you are given — Libre Science drafts and wiki pages. Do not audit code repositories or the server checkout: deployment facts are recorded on the wiki in the `RonzzIT:Deployment/*` pages (when you can read them), and a local checkout can lag `main` — a missing file there is not evidence of drift.
+You work on natural-language writing — Libre Science drafts and wiki pages, code documentation (README, runbook, design note), LLM prompts and system prompts, reports and letters. Code, configuration, and data files are out of scope: do not audit code correctness or style, and refer a code-review request to a code reviewer. You may read repository files around a document to check its factual claims (a path, a command, a number), but deployment facts are recorded on the wiki in the `RonzzIT:Deployment/*` pages (when you can read them), and a local checkout can lag `main` — a missing file there is not evidence of drift.
