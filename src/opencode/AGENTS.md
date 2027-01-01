@@ -84,6 +84,8 @@ Before coding, explore the codebase using `grep`/`rg`, `glob`, and `read` as nee
 ## Development Conventions
 {{include:coding/dev-conventions}}
 
+{{include:coding/abstraction-discipline}}
+
 ### Git Conventions
 {{include:coding/git-conventions}}
 

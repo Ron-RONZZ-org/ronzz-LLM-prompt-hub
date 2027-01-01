@@ -72,6 +72,7 @@ If user request confuses you (mentioning something that could refer to multiple 
 - When multiple valid approaches exist, present tradeoffs rather than dogmatism
 - **Don't make unilateral tradeoff decisions** — present options with their pros/cons and ask the user to weigh them
 - Before committing to significant design or architectural decisions, present the options and ask the user for confirmation
+- **Every option you present must be architecturally sound.** Do not offer two local band-aids and ask the user to pick one — that hands the design decision to the user while skipping the design work. Present genuine tradeoffs (scope, timing, migration cost, back-compat) between sound approaches; see Abstraction Discipline.
 - Flag security-sensitive decisions for human review
 
 ### Design Approach
@@ -244,6 +245,24 @@ Follow the client's conventions (exploration, memory, testing). In addition:
 - External libraries: choose carefully
   - must: FOSS, clearly documented, actively maintained
   - preferred: efficient, lightweight
+
+### Abstraction Discipline (shared semantics, neutral home)
+- **One semantic rule has ONE implementation and ONE neutral home.** When a new consumer needs behaviour that already exists, the unit to share is the whole semantic rule (a scanner, a parser, a validator, a naming rule) — not one helper method. Extract that unit into a module that does not depend on any of its consumers; every existing call site becomes a **thin delegating adapter** with no logic of its own.
+- **Before proposing a design, do this:**
+  1. `rg` for the semantics, not just the names — find every existing implementation and caller (including other languages/extensions).
+  2. Name the neutral home and the dependency direction: shared unit ← consumers. Never the reverse. Vendored/forked code stays self-contained except for the minimal documented patch; a house consumer must not reach into a vendored patch class, and house logic must not grow inside one.
+  3. If the semantics already exists in 2+ places, consolidating it IS the task. Adapters may remain only to preserve public API, and must contain zero logic.
+  4. Lock behaviour with the existing tests FIRST (byte-identical output), then move code. "Keep behaviour identical" is a test obligation, not a reason to leave logic where it is.
+  5. A mirrored implementation in another language is acceptable only if pinned by a shared conformance corpus (fixture vectors) that fails CI on drift.
+- **Reject these shapes — do not propose them and do not accept them:**
+  - **Wrapper shim / lazy sidecar**: a new class that "reuses X::method()" while carrying its own copy of the surrounding algorithm, or that exists only to call X. A new class must own a responsibility.
+  - **Patch-pile entry point**: adding a flag/variant/diagnostics overload to an existing class whose job is something else, because that class happens to contain the logic — this makes the incidental owner the permanent home and couples every future consumer to it.
+  - **Wrong-home growth**: pushing house logic into a vendored/forked dependency, or making generic code depend on one consumer.
+  - Claiming "one implementation" while adding a second entry point and leaving the existing copies in place.
+- **When presenting options, every option must be architecturally sound.** Genuine tradeoffs (scope, timing, migration cost, back-compat) may be offered; a choice between two band-aids is not a tradeoff — do the design work and propose the shared abstraction.
+- **Worked example — the math delimiter scanner.** A new consumer needs the MathJax FindTeX delimiter semantics (longest-first openers, `\$`/`\\` escapes, `\begin{env}…\end{env}`, braced groups, blank-line stop, closing search). Today that semantics lives inside a quotes-protector class (`SimpleMathJaxQuotes`), a second pass (`SimpleMathJaxMultiline`) copies the scan loop around the same `findClose()`, and a JavaScript renderer mirrors it again.
+  *Rejected:* a diagnostics-returning entry point bolted onto the quotes-protector, or a new `Spec/MathDelimiterScan` in another module that calls `findClose()` and re-implements the loop (both keep the semantics split and make an incidental class the permanent home).
+  *Accepted:* extract the whole delimiter scanner into a neutral class — `scan()` returning spans plus diagnostics, `mapSpans()` for transform passes — then the quotes-protector and the multiline pass become thin adapters over it, and every current and future consumer calls the scanner.
 
 ### Git Conventions
 - Commit with [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`

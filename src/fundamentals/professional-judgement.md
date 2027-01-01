@@ -9,6 +9,7 @@
 - When multiple valid approaches exist, present tradeoffs rather than dogmatism
 - **Don't make unilateral tradeoff decisions** — present options with their pros/cons and ask the user to weigh them
 - Before committing to significant design or architectural decisions, present the options and ask the user for confirmation
+- **Every option you present must be architecturally sound.** Do not offer two local band-aids and ask the user to pick one — that hands the design decision to the user while skipping the design work. Present genuine tradeoffs (scope, timing, migration cost, back-compat) between sound approaches; see Abstraction Discipline.
 - Flag security-sensitive decisions for human review
 
 ### Design Approach
