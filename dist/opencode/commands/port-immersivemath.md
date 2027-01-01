@@ -75,30 +75,268 @@ p5.js covers 2-D, WEBGL 3-D, `p5.Vector`, `translate`/`rotate`/`scale`, images a
 - Set `pixelDensity(1)` and force the canvas to the container (`width: 100% !important; height: auto !important`) so p5's inline width cannot overflow the embed.
 - Self-contained: minimise external resources beside those available on Libre Science.
 
-### Math content — MathML, no maths library
+### Math content — KaTeX in HTML, path outlines in SVG
 
-Every variable, number and formula in the page's HTML text should be authored via **MathML** for readability
+- **HTML text** (captions, labels, controls, readouts): write TeX with `$…$`
+  (inline) or `$$…$$` on its own line (display), per the KaTeX requirements
+  below. The page loads the wiki-hosted KaTeX
+  (`/wiki/Special:Simulate/katex-0.19.6/katex.min.css` +
+  `katex-0.19.6/katex.min.js`) and marks math containers with
+  `data-math` (or `<lss-math tex="…">`); the runtime (`LibreScienceSimulate.renderMath`)
+  typesets them. Never hand-write `<sub>`/`<sup>` or `<math>` for real math.
+  The TeX source stays visible if the library fails to load.
+- **Inline SVG**: formulas are path outlines (STIX) produced by the
+  LibreScienceSimulate server (`scene_math`, via `svgMathGeometry`), stamped
+  `data-math-spec` + `aria-label`; never `<text>` with Unicode superscripts,
+  bare `^`/`_`, or `foreignObject`. Plain SVG `<text>` is only for words,
+  numbers and units.
+- **Canvas**: draw numbers/units in plain text; put formulas in an absolutely
+  positioned HTML overlay (KaTeX), never rasterise TeX into the bitmap.
 
-- Signs: use U+2212 `−` inside `<mn>`/`<mo>`, never ASCII `-`; a signed value
-  keeps its sign inside the number, `<mn>+0.50</mn>`.
-- No manual spaces inside `<math>`; the renderer adds operator spacing.
+### Katex math requirements
 
-#### Caveat
+- Use $...$/$$...$$ delimiters
+ - $$ should occupy its own line
+- Avoid using $'$ for for particular values of a variable to avoid ambiguity
+  - e.g, use $t_1$, $t_2$... not $t'$ for particular $t$ values
+  - Nevertheless conventional and to be used: Chemical symbols (e.g, $\mathrm{Pol},\mathrm{Pol}',\mathrm{R},\mathrm{R}'$ when there are multiple polymers and organic groups)
+- Never put a spacing command (`\,`, `\:`, `\;`, `\quad`, `\!`) immediately before `^`
+  - Older KaTeX (e.g. 0.16.x as shipped in some clients) throws `KaTeX parse error: Got group of unknown type: 'internal'`; KaTeX 0.19.1 accepts it, but write the portable form.
+  - GOOD: `80\,{}^{\circ}\mathrm{C}`, `x^{2}`, `\ce{... ->[150 ^\circ C] ...}`
+  - BAD: `80\,^{\circ}\mathrm{C}`, `x\,^2`
 
-MathML only works in HTML text.
+GOOD:
+
+```
+$$
+\Phi(\mathbf r_1)=-G\int\frac{\rho(\mathbf r)}{|\mathbf r_1-\mathbf r|}d^3r_1
+$$
+
+$\ddot{\mathbf r}=-G(M+m)\frac{\mathbf r}{r^3}$
+```
+BAD:
+
+```
+$$\Phi(\mathbf r)
+=-G\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}d^3r'$$
+```
+- Use $\vec u$ for vectors ($\hat x, \hat y, \hat z, \hat n$ ... for unit vectors) and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
+
+- Use ${}$
+
+GOOD:
+
+```
+\mathbf{r}
+```
+BAD:
+
+```
+\mathbf r
+```
+- Use cases for parallel equations
+
+GOOD:
+
+```
+$$
+\begin{cases}
+\ddot{\mathbf{r}}_m=-GM\frac{\mathbf{r}}{r^3} \text{ (1)/m} \\
+\ddot{\mathbf{r}}_M=+Gm\frac{\mathbf{r}}{r^3} \text{ (2)/M}
+\end{cases}
+$$
+```
+BAD:
+
+```
+$$
+\ddot{\mathbf{r}}_m=-GM\frac{\mathbf{r}}{r^3} \text{ (1)/m} \\
+\ddot{\mathbf{r}}_M=+Gm\frac{\mathbf{r}}{r^3} \text{ (2)/M}
+$$
+```
+- Use symbolic language whenever possible
+
+GOOD:
+
+```
+$$\exists a \in B$$
+
+$$
+S_N=\mathrm{id}_X+T+T^2+\cdots+T^N, \label{eq:S_N} \\
+\Rightarrow TS_N=T+T^2+\cdots+T^{N+1}. \label{eq:TS_N}\\
+\eqref{eq:S_N} - \eqref{eq:TS_N} \Rightarrow (\mathrm{id}_X-T)S_N = \mathrm{id}_X-T^{N+1}
+$$
+```
+BAD:
+
+```
+There exists $a$ in $B$
+
+$$
+S_N=\mathrm{id}_X+T+T^2+\cdots+T^N \\
+\Rightarrow TS_N=T+T^2+\cdots+T^{N+1}.
+$$
+
+Subtract the two so
+$$
+(\mathrm{id}_X-T)S_N = \mathrm{id}_X-T^{N+1}
+$$
+```
+- to emphasise multiple variables all have a value $a$, use , to separate the variables
+
+GOOD:
+
+```
+$$
+c_1, c_2, \cdots, c_n = 0.
+$$
+```
+BAD:
+
+```
+c_1 = c_2 = \cdots = c_n = 0.
+```
+- strip any $\boxed$
+
+- leave a blank line between explanatory text and katex
+
+GOOD:
+
+```
+Let $j=\pi(i)$,
+
+$$
+\prod_{i=1}^n b_{\pi(i),\sigma(i)}
+=
+\prod_{j=1}^n b_{j,\rho(j)}.
+$$
+```
+BAD:
+
+```
+Let $j=\pi(i)$,
+$$
+\prod_{i=1}^n b_{\pi(i),\sigma(i)}
+=
+\prod_{j=1}^n b_{j,\rho(j)}.
+$$
+```
+- use
+
+```
+\det\begin{pmatrix}
+a&&b\\
+c&&d
+\end{pmatrix}
+```
+NOT
+
+```
+\begin{vmatrix}
+a&&b\\
+c&&d
+\end{vmatrix}
+```
+- Use $,\,$ instead of $\quad$
+- Use $\frac{1}{n}$, not $\frac 1n$
+
+- Use `\ce{}` / `\pu{}` (mhchem) for chemical equations and units — not hand-rolled `\mathrm{}`
+  - Generic placeholders may stay `\mathrm{Pol}`, `\mathrm{R}` when mhchem's element parsing is undesirable; real species and equations use `\ce{}`.
+  - reversible reaction: `\ce{A <=> B}`; conditions: `\ce{A ->[above][below] B}`
+
+Generic polymers: `$\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$`...
+Generic organic group: `$\mathrm{R},\mathrm{R}',\mathrm{R}''$`...
+
+- Always state reaction conditions, when known
+
+GOOD:
+
+```
+$$
+\ce{Pol-COOH + HOOC-Pol' + ZnO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-Zn-OOC-Pol' + H2O}
+$$
+
+$$
+\ce{Pol-COOH + HOOC-Pol' + MO <=>[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-M-OOC-Pol' + H2O}
+$$
+```
+- Do not use a comma before brackets
+
+GOOD:
+
+```
+$\ce{Pol^{.} -> Pol^{=} + Pol'^{.} (scission)}$
+```
+BAD:
+
+```
+$\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
+```
+#### Standard notation
+
+- For geometric dimension, use
+  - $\mathrm{w}$: width
+  - $\mathrm{l}$: length
+  - $\mathrm{h}$: height
+  - $\mathrm{r},\mathrm{d}$: radius/diameter
+  - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
+  - $\mathrm{A}$: area/surface
+    - $\vec{\mathrm{A}}$ vector area
+    - avoid $S$, which is used for solid
+  - $\mathrm{V}$: volume
+  - $\mathrm{S}$: solid
+  - $\mathrm{T}$: system
+     - avoid $S$, which is used for solid
+
+- For infinitesimal elements, use $d$ in regular font.
+  - $d\mathrm{A}$: infinitesimal area element (NOT $\mathrm{dA}$
+- For physical quantities, use
+  - $p$: pressure
+  - $\vec v$: velocity, velocity field
+    - avoid $\vec u$ unless $\vec v$ is taken
+  - $c_0$: speed of light in vaccum
+  - $c_\text{air}$: speed of light in air
+  - $\vec F$: force vector (including engineering loads of all kind)
+    - do not use $P,N$, etc. for forces
+    - $\vec F_\bot$ Axial force
+  - $\vec f(x)$: force density
+    - do NOT use $n(x)$, etc.
+      - use $f_\bot(x)$, etc. to emphasise dimension
+  - for forces/force densities always use $\vec$, and $\| \| for magnitudes
+    - e.g, $\| \vec F \|$, NOT $F$ for magnitude of $\vec F$
+
+- For derivatives, use $\dot{}$, $\ddot{}$, ...
+  - in spelt-out form: $\frac{da}{db}$
+  - in partial form: $\frac{\partial a}{\partial b}
+  - NEVER use $\mathrm{d}$ in this context
+
+#### When text names are mentioned
+
+- the following concept should always
+  - be enclosed in `[[]]` with natural capitalisation: i.e., capitalise normally as you would do without `[[]]`
+  - be referred to according to following convention:
+
+|Concept|Name|Remarks|
+|:---:|:---:|:---:|
+|Linear elasticity modulus $E$ (also commonly referred to as Young's modulus) | [[Euler-Riccati-Young modulus]] | |
+| Poisson ratio | [[Poisson ratio]] ||
+|Pressure| [[pressure]] | |
+|Volume| [[volume]] | |
+|(some known constant/parameter) | (Non possessive form name, e.g, [[Hubble parameter]], [[Boltzmann constant]], etc.)| |
+| Gravitational constant $G$ | [[Gravitational constant]] |
+
+- the following concept should always be referred to by their conventional name:
+
+| Concept | Name |
+| Particle number $N_i$ | number of particles |
 
 #### Access and tests
 
-- MathML is exposed to screen readers; keep a plain-text equivalent in
-  `aria-label` or the visually hidden status line for anything that exists only
-  on the canvas.
-- `textContent` of `<math>` concatenates without spaces (`n=5`, `r=+0.29`): test
-  with `/^n=5$/` and map U+2212 to `-` before parsing a number.
-- Assert the markup is present (`querySelectorAll(".stat-val math").length`), not
-  the rendered size.
-- Current Chrome (109+), Firefox and Safari (16.4+) render MathML; older
-  browsers fall back to plain inline text, so the markup must read correctly
-  without the typesetting.
+- Keep a plain-text equivalent in `aria-label` or a visually hidden status line
+  for anything that exists only on the canvas.
+- Assert the typeset markup (`querySelectorAll(".katex").length > 0`) and that
+  no literal `$` remains in rendered text; assert `path[data-math-spec]` for
+  SVG formulas.
 
 ### Immersive Math-specific
 

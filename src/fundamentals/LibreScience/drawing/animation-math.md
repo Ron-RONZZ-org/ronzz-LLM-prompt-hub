@@ -1,24 +1,27 @@
-### Math content — MathML, no maths library
+### Math content — KaTeX in HTML, path outlines in SVG
 
-Every variable, number and formula in the page's HTML text should be authored via **MathML** for readability
+- **HTML text** (captions, labels, controls, readouts): write TeX with `$…$`
+  (inline) or `$$…$$` on its own line (display), per the KaTeX requirements
+  below. The page loads the wiki-hosted KaTeX
+  (`/wiki/Special:Simulate/katex-0.19.6/katex.min.css` +
+  `katex-0.19.6/katex.min.js`) and marks math containers with
+  `data-math` (or `<lss-math tex="…">`); the runtime (`LibreScienceSimulate.renderMath`)
+  typesets them. Never hand-write `<sub>`/`<sup>` or `<math>` for real math.
+  The TeX source stays visible if the library fails to load.
+- **Inline SVG**: formulas are path outlines (STIX) produced by the
+  LibreScienceSimulate server (`scene_math`, via `svgMathGeometry`), stamped
+  `data-math-spec` + `aria-label`; never `<text>` with Unicode superscripts,
+  bare `^`/`_`, or `foreignObject`. Plain SVG `<text>` is only for words,
+  numbers and units.
+- **Canvas**: draw numbers/units in plain text; put formulas in an absolutely
+  positioned HTML overlay (KaTeX), never rasterise TeX into the bitmap.
 
-- Signs: use U+2212 `−` inside `<mn>`/`<mo>`, never ASCII `-`; a signed value
-  keeps its sign inside the number, `<mn>+0.50</mn>`.
-- No manual spaces inside `<math>`; the renderer adds operator spacing.
-
-#### Caveat
-
-MathML only works in HTML text.
+{{include:writing/katex-math-requirements}}
 
 #### Access and tests
 
-- MathML is exposed to screen readers; keep a plain-text equivalent in
-  `aria-label` or the visually hidden status line for anything that exists only
-  on the canvas.
-- `textContent` of `<math>` concatenates without spaces (`n=5`, `r=+0.29`): test
-  with `/^n=5$/` and map U+2212 to `-` before parsing a number.
-- Assert the markup is present (`querySelectorAll(".stat-val math").length`), not
-  the rendered size.
-- Current Chrome (109+), Firefox and Safari (16.4+) render MathML; older
-  browsers fall back to plain inline text, so the markup must read correctly
-  without the typesetting.
+- Keep a plain-text equivalent in `aria-label` or a visually hidden status line
+  for anything that exists only on the canvas.
+- Assert the typeset markup (`querySelectorAll(".katex").length > 0`) and that
+  no literal `$` remains in rendered text; assert `path[data-math-spec]` for
+  SVG formulas.

@@ -16,21 +16,44 @@
 | inspect or edit the wiki page | `{{tool:mediawiki-mcp:get-page}}`, `{{tool:mediawiki-mcp:create-page}}`, `{{tool:mediawiki-mcp:update-page}}`, `{{tool:mediawiki-mcp:search-page-by-prefix}}`, `{{tool:mediawiki-mcp:parse-wikitext}}`, `{{tool:mediawiki-mcp:whoami}}` |
 | the Animator's SVG path | not this model: use the Animator for SVG animation export/upload |
 
-### VALIDATION — direct frame
+### VALIDATION — wiki animation test runner
 
-1. `{{tool:playwright:browser_navigate}}` to the live frame: `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>` while drafting, and `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>` after publishing. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
-2. `{{tool:playwright:browser_console_messages}}({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
-3. `{{tool:playwright:browser_network_requests}}({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
-4. `{{tool:playwright:browser_take_screenshot}}` at t=0. The first frame must read as a still.
-5. `{{tool:playwright:browser_evaluate}}` for the metadata: `document.title`, the description meta, the viewport meta, and the initial state values.
-6. Assert the runtime actually rendered: a non-zero `<canvas>` or `<svg>`; `window.p5` when p5 is loaded; every image decoded (`naturalWidth > 0`; for a canvas/p5 image draw it once and read a pixel). A clean console with a blank figure is a failure.
-7. Exercise the interaction:
-   - click the controls and press their keys (`{{tool:playwright:browser_click}}`, `{{tool:playwright:browser_press_key}}`);
-   - drag the draggable surface with the mouse tools; move sliders and press step buttons;
-   - after each step, `{{tool:playwright:browser_take_screenshot}}` and `{{tool:playwright:browser_evaluate}}` the state it should have changed — a screenshot alone is not an assertion.
-8. `{{tool:playwright:browser_emulate_media}}({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
-9. `{{tool:playwright:browser_resize}}` to the narrowest target width and confirm no control or label is clipped.
-10. Fix the current draft page (sandbox before approval; final page after approval): `{{tool:mediawiki-mcp:get-page}}` for the current `latestRevisionId` → edit your local draft file and `{{tool:mediawiki-mcp:update-page}}(sourcePath=…, latestId=…)` (or use `find-replace`/a section edit for a narrow change), and repeat from step 1 against the new `?rev=` URL until every check is clean.
+Validation is **server-side** through the wiki test runner; do **not** drive the
+browser tool for every iteration. Use the browser MCP only to debug a failing
+case (open the frame, inspect what the runner reported).
+
+1. Write the animation, then write its test manifest **once** with
+   `{{tool:mediawiki-mcp:animation-test-set}}`: a small, name-keyed list of
+   animation-specific cases (each `{ "name": "…", "steps": [ … ] }`). Steps use
+   `click`, `press`, `evaluate` (optional `equals` / `matches` / `notEquals`),
+   `waitForMs`, `drag`, `resize`, `emulateMedia`, `reload`, `screenshot`.
+   The **baseline checks are implicit** in the runner — never write them:
+   HTTP load, `pageerror`, console errors, blocked/failed requests, metadata
+   (`<title>`, description, `animation-viewport`), runtime rendered, images
+   decoded, first-frame screenshot, reduced-motion reload, narrow viewport.
+   Add one case per control/readout the figure exposes (a slider changes its
+   state value; play/pause toggles; drag rotates; tabs switch).
+2. Run with `{{tool:mediawiki-mcp:animation-test-run}}({page: "Sandbox/<Name>"})`
+   (or `animation-create`/`animation-update` with `runTests=true`).
+   It returns `pass`, the baseline results, per-case step results and details.
+   A failed case names its case, step, expected/actual, and the last console or
+   request errors.
+3. Fix the draft page (`get-page` → `update-page`), then re-run
+   `animation-test-run`. A green case stays green until your edit touches what
+   it covers; you may rerun only the changed cases while iterating, but the
+   full manifest must pass before the preview.
+4. For a failing case, open
+   `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>?rev=<id>`
+   with the browser tools (`browser_navigate`, `browser_evaluate`,
+   `browser_console_messages`, `browser_take_screenshot`) to inspect; then fix
+   and re-run the runner. Never report "validated" after only a screenshot.
+5. Edit the manifest surgically by **case name** with
+   `animation-test-set` (`replace`, `append`, `insert` before/after a case
+   name, `replace-case`, `set-viewport`), and remove cases with
+   `animation-test-remove` (`names` or `all`). Read it with
+   `animation-test-get`. Names are the durable key; there are no line numbers.
+6. All tests must pass against the latest revision you announce. State the
+   runner summary (pass/fail, case count) in the report.
 
 ### EMBED CHECK — `{{#animation:…}}`
 

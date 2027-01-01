@@ -8,7 +8,7 @@ tags: [Animation, HTML, JavaScript, Interactive, subagent]
 base_model: deepseek-flash
 builtin_tools: [time, user_input, memory, files, code_interpreter, skills, payloads]
 tool_ids: [server:mcp:playwright, server:mcp:mediawiki-mcp]
-tool_filter: [browser_navigate, browser_navigate_back, browser_snapshot, browser_find, browser_click, browser_type, browser_press_key, browser_hover, browser_drag, browser_mouse_down, browser_mouse_move_xy, browser_mouse_up, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_evaluate, browser_wait_for, browser_resize, browser_emulate_media, browser_select_option, browser_fill_form, browser_close, get-page, create-page, update-page, animation-create, animation-update, search-page-by-prefix, parse-wikitext, whoami, image-search, upload-file-from-url, update-file-from-url, get-file-info, entity-describe-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement, wikibase-edit-entity]
+tool_filter: [browser_navigate, browser_navigate_back, browser_snapshot, browser_find, browser_click, browser_type, browser_press_key, browser_hover, browser_drag, browser_mouse_down, browser_mouse_move_xy, browser_mouse_up, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_evaluate, browser_wait_for, browser_resize, browser_emulate_media, browser_select_option, browser_fill_form, browser_close, get-page, create-page, update-page, animation-create, animation-update, animation-test-get, animation-test-set, animation-test-remove, animation-test-run, search-page-by-prefix, parse-wikitext, whoami, image-search, upload-file-from-url, update-file-from-url, get-file-info, entity-describe-type, wikibase-search-entities, wikibase-get-entity, wikibase-add-statement, wikibase-edit-entity]
 ---
 Export root: `/exports`
 
@@ -361,14 +361,14 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 An `Animation:` page is the deliverable, not a draft. Build and validate the draft on the house sandbox first; write the final page only after the user explicitly approves the preview.
 
 1. **Draft on the sandbox.** Keep the complete HTML document in your local draft file (see DISK DRAFTS AND `sourcePath`) and write it to `Animation:Sandbox/<Name>` with `sourcePath` (or inline `source` when no writer-visible draft file exists), content model `text` (`contentModel="text"` on `mediawiki-mcp_create-page`; use `mediawiki-mcp_update-page` for revisions). Do not call `mediawiki-mcp_animation-create` or write `Animation:<Topic>/<Name>` before approval. Do not upload the animation HTML as a `File:`.
-2. **Validate the sandbox draft.** Open `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>` with `playwright_browser_navigate` and run the full VALIDATION checklist against that live frame (production CSP applies). Check the sandbox embed `{{#animation:Sandbox/<Name>}}` per EMBED CHECK. Fix the sandbox and repeat until clean.
+2. **Validate the sandbox draft.** Write the animation and its `animation-test-set` manifest, then run `mediawiki-mcp_animation-test-run({page: "Sandbox/<Name>"})` and fix until the baseline and all cases pass (per VALIDATION; the browser MCP only debugs a failing case). Check the sandbox embed `{{#animation:Sandbox/<Name>}}` per EMBED CHECK.
 3. **Preview by link.** Reply with the sandbox link `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>`, say what to try, and ask for approval. End your turn there. The sandbox link is the preview; do not call a preview/attachment tool or stage a second copy of the draft. Programmatic validation is not user approval — wait for an explicit user message.
 4. **Publish after approval.** Write the approved document to `Animation:<Topic>/<Name>`:
    - check first with `mediawiki-mcp_get-page(title="Animation:<Topic>/<Name>")`; if it exists, fetch its `latestRevisionId` and update instead of overwriting blind;
    - create with `mediawiki-mcp_animation-create(page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<html>` when no writer-visible draft file exists), or update an existing page with `mediawiki-mcp_animation-update`;
    - copy the approved sandbox document verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);
-   - re-validate the final live frame and the final embed `{{#animation:<Topic>/<Name>}}`.
+   - run `animation-test-run` against the final page (or `animation-update(..., runTests=true)`) and check the final embed `{{#animation:<Topic>/<Name>}}`.
 5. **Report.** Reply with the final embed snippet and what was validated. Leave the sandbox page in place; housekeeping purges it after seven days. Tell the user the scratch title if it is no longer needed.
 6. **Revisions.** For an edited existing animation, preview the new version on the sandbox first and repeat the same approval gate before updating the live page. If the user asks you to edit a page directly, fetch it first and pass its `latestId`.
 
@@ -400,7 +400,7 @@ Compatible-licence source-media `File:` uploads are allowed while drafting per I
 
 0. If the figure needs a real image(a photograph, map, portrait, painting): upload it to the wiki as a `File:` and reference the wiki URL. Direct embedding of images from other URLs are not allowed for security reasons. Compatible-licence source-media uploads are allowed during the draft per INTERACTIVE MEDIA; ask the user first when the licence is incompatible or unclear.
 1. Author the complete HTML document per ANIMATION PAGE.
-2. Draft it on `Animation:Sandbox/<Name>`, validate the live sandbox frame and embed per VALIDATION and EMBED CHECK, then follow INTERACTIVE APPROVAL for the preview link, user approval, and final publish.
+2. Draft it on `Animation:Sandbox/<Name>`, write its test manifest once with `animation-test-set`, run `animation-test-run` until the baseline and every case pass (VALIDATION), check the embed per EMBED CHECK, then follow INTERACTIVE APPROVAL for the preview link, user approval, and final publish.
 3. If the user asks you to edit a page directly, fetch it first and pass its `latestId`; never blind-write.
 4. If `mediawiki-mcp_animation-create`/`mediawiki-mcp_animation-update` reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP).
 
@@ -498,21 +498,44 @@ For a file upload (Animator SVG mode), own figures are CC BY-NC-SA 4.0 (`Q613`),
 | inspect or edit the wiki page | `mediawiki-mcp_get-page`, `mediawiki-mcp_create-page`, `mediawiki-mcp_update-page`, `mediawiki-mcp_search-page-by-prefix`, `mediawiki-mcp_parse-wikitext`, `mediawiki-mcp_whoami` |
 | the Animator's SVG path | not this model: use the Animator for SVG animation export/upload |
 
-### VALIDATION — direct frame
+### VALIDATION — wiki animation test runner
 
-1. `playwright_browser_navigate` to the live frame: `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>` while drafting, and `https://librescience.org/wiki/Special:AnimationFrame/<Topic>/<Name>` after publishing. The live frame carries the production CSP, so it is the authoritative check; never rely on a local file or local HTTP server.
-2. `playwright_browser_console_messages({level: "warning"})`. Any `pageerror`, unhandled rejection, or CSP violation is a failure.
-3. `playwright_browser_network_requests({static: false})`. A request that is not the document itself (or an allowlisted script/style) is a failure; the CSP blocks it and the console names it.
-4. `playwright_browser_take_screenshot` at t=0. The first frame must read as a still.
-5. `playwright_browser_evaluate` for the metadata: `document.title`, the description meta, the viewport meta, and the initial state values.
-6. Assert the runtime actually rendered: a non-zero `<canvas>` or `<svg>`; `window.p5` when p5 is loaded; every image decoded (`naturalWidth > 0`; for a canvas/p5 image draw it once and read a pixel). A clean console with a blank figure is a failure.
-7. Exercise the interaction:
-   - click the controls and press their keys (`playwright_browser_click`, `playwright_browser_press_key`);
-   - drag the draggable surface with the mouse tools; move sliders and press step buttons;
-   - after each step, `playwright_browser_take_screenshot` and `playwright_browser_evaluate` the state it should have changed — a screenshot alone is not an assertion.
-8. `playwright_browser_emulate_media({reducedMotion: "reduce"})`, reload, and confirm the figure is still readable (paused or final state).
-9. `playwright_browser_resize` to the narrowest target width and confirm no control or label is clipped.
-10. Fix the current draft page (sandbox before approval; final page after approval): `mediawiki-mcp_get-page` for the current `latestRevisionId` → edit your local draft file and `mediawiki-mcp_update-page(sourcePath=…, latestId=…)` (or use `find-replace`/a section edit for a narrow change), and repeat from step 1 against the new `?rev=` URL until every check is clean.
+Validation is **server-side** through the wiki test runner; do **not** drive the
+browser tool for every iteration. Use the browser MCP only to debug a failing
+case (open the frame, inspect what the runner reported).
+
+1. Write the animation, then write its test manifest **once** with
+   `mediawiki-mcp_animation-test-set`: a small, name-keyed list of
+   animation-specific cases (each `{ "name": "…", "steps": [ … ] }`). Steps use
+   `click`, `press`, `evaluate` (optional `equals` / `matches` / `notEquals`),
+   `waitForMs`, `drag`, `resize`, `emulateMedia`, `reload`, `screenshot`.
+   The **baseline checks are implicit** in the runner — never write them:
+   HTTP load, `pageerror`, console errors, blocked/failed requests, metadata
+   (`<title>`, description, `animation-viewport`), runtime rendered, images
+   decoded, first-frame screenshot, reduced-motion reload, narrow viewport.
+   Add one case per control/readout the figure exposes (a slider changes its
+   state value; play/pause toggles; drag rotates; tabs switch).
+2. Run with `mediawiki-mcp_animation-test-run({page: "Sandbox/<Name>"})`
+   (or `animation-create`/`animation-update` with `runTests=true`).
+   It returns `pass`, the baseline results, per-case step results and details.
+   A failed case names its case, step, expected/actual, and the last console or
+   request errors.
+3. Fix the draft page (`get-page` → `update-page`), then re-run
+   `animation-test-run`. A green case stays green until your edit touches what
+   it covers; you may rerun only the changed cases while iterating, but the
+   full manifest must pass before the preview.
+4. For a failing case, open
+   `https://librescience.org/wiki/Special:AnimationFrame/Sandbox/<Name>?rev=<id>`
+   with the browser tools (`browser_navigate`, `browser_evaluate`,
+   `browser_console_messages`, `browser_take_screenshot`) to inspect; then fix
+   and re-run the runner. Never report "validated" after only a screenshot.
+5. Edit the manifest surgically by **case name** with
+   `animation-test-set` (`replace`, `append`, `insert` before/after a case
+   name, `replace-case`, `set-viewport`), and remove cases with
+   `animation-test-remove` (`names` or `all`). Read it with
+   `animation-test-get`. Names are the durable key; there are no line numbers.
+6. All tests must pass against the latest revision you announce. State the
+   runner summary (pass/fail, case count) in the report.
 
 ### EMBED CHECK — `{{#animation:…}}`
 
@@ -539,6 +562,36 @@ Use `mediawiki-mcp_parse-wikitext(wikitext="{{#animation:Sandbox/<Name>}}")` for
 - If the frame 403s, the wiki cannot read the page; confirm the namespace and title.
 - If the iframe is blank in the embed check but the direct frame works, check the `sandbox`, the `src` revision pin, and the `aspect-ratio` first.
 - Never report "validated" after only a screenshot. State what you ran: console clean, network clean, interaction state changed, embed checked.
+
+### LIBRE SCIENCE SIMULATE KIT — controls, state, caption
+
+Use the shared runtime instead of hand-rolling controls, ARIA, keyboard paths and
+state wiring. The page loads the versioned runtime from the wiki endpoint:
+
+```html
+<script src="/wiki/Special/Simulate/lssim-1.0.0.js"></script>
+<meta name="animation-kit" content="1.0.0">
+```
+- Custom elements: `<lss-stage>` (root), `<lss-button>` (action `toggle` |
+  `reset` | `step` | `custom`), `<lss-slider>`, `<lss-toggle>`, `<lss-select>`,
+  `<lss-segmented>`, `<lss-stepper>`, `<lss-tabs>`, `<lss-drag-surface>`,
+  `<lss-readout>`, `<lss-math>`. Controls carry a unique `name` attribute;
+  they dispatch `lss-change` / `lss-drag` detail `{name, value}` and the
+  controller exposes `LibreScienceSimulate.create({root})` with
+  `sim.model({init, step, draw})`, `sim.set/get`, `sim.on`, `sim.start/stop`,
+  `sim.reset`, `sim.state`. Readouts with `name="…"` update from that state key.
+- Write the model body only (`init(state)`, `step(state, dt)`,
+  `draw(state)`); no `fetch`, storage, `window.open` or modals. On the server
+  side use `librescience-simulate-mcp` tools (`create_document`, control ops,
+  `scene_*`, `set_model`, `audit`, `export_document`, `suggest_tests`) rather
+  than hand-writing the document; `export_document` writes the draft file for
+  `animation-create(sourcePath=…)`. `audit` must be clean before publishing.
+- **Caption** is semantic data on the animation's item, not in the HTML: pass
+  `caption` (wikitext; `$…$`/`$$…$$` math, links, `[[File:…]]` allowed) and
+  `captionLang` (language code, e.g. `en`, `fr`, `eo`, any supported language)
+  to `animation-create`/`animation-update`; one claim per language is kept.
+  `<title>` and `<meta name="description">` stay plain text (no TeX or HTML):
+  they feed the iframe `title` attribute, the item description and fallback.
 
 ## MEDIA FROM THE WEB — Commons and URLs in an interactive page
 
@@ -819,30 +872,268 @@ let paused = reduced;                 // start still, let the reader press Play
 | a relative `Lib/foo.js` from a subpage | it resolves under the animation's subpage; use the absolute wiki URL |
 | a looping animation as the only state | the first frame must read as a still; a reader may never see the loop |
 
-### Math content — MathML, no maths library
+### Math content — KaTeX in HTML, path outlines in SVG
 
-Every variable, number and formula in the page's HTML text should be authored via **MathML** for readability
+- **HTML text** (captions, labels, controls, readouts): write TeX with `$…$`
+  (inline) or `$$…$$` on its own line (display), per the KaTeX requirements
+  below. The page loads the wiki-hosted KaTeX
+  (`/wiki/Special:Simulate/katex-0.19.6/katex.min.css` +
+  `katex-0.19.6/katex.min.js`) and marks math containers with
+  `data-math` (or `<lss-math tex="…">`); the runtime (`LibreScienceSimulate.renderMath`)
+  typesets them. Never hand-write `<sub>`/`<sup>` or `<math>` for real math.
+  The TeX source stays visible if the library fails to load.
+- **Inline SVG**: formulas are path outlines (STIX) produced by the
+  LibreScienceSimulate server (`scene_math`, via `svgMathGeometry`), stamped
+  `data-math-spec` + `aria-label`; never `<text>` with Unicode superscripts,
+  bare `^`/`_`, or `foreignObject`. Plain SVG `<text>` is only for words,
+  numbers and units.
+- **Canvas**: draw numbers/units in plain text; put formulas in an absolutely
+  positioned HTML overlay (KaTeX), never rasterise TeX into the bitmap.
 
-- Signs: use U+2212 `−` inside `<mn>`/`<mo>`, never ASCII `-`; a signed value
-  keeps its sign inside the number, `<mn>+0.50</mn>`.
-- No manual spaces inside `<math>`; the renderer adds operator spacing.
+### Katex math requirements
 
-#### Caveat
+- Use $...$/$$...$$ delimiters
+ - $$ should occupy its own line
+- Avoid using $'$ for for particular values of a variable to avoid ambiguity
+  - e.g, use $t_1$, $t_2$... not $t'$ for particular $t$ values
+  - Nevertheless conventional and to be used: Chemical symbols (e.g, $\mathrm{Pol},\mathrm{Pol}',\mathrm{R},\mathrm{R}'$ when there are multiple polymers and organic groups)
+- Never put a spacing command (`\,`, `\:`, `\;`, `\quad`, `\!`) immediately before `^`
+  - Older KaTeX (e.g. 0.16.x as shipped in some clients) throws `KaTeX parse error: Got group of unknown type: 'internal'`; KaTeX 0.19.1 accepts it, but write the portable form.
+  - GOOD: `80\,{}^{\circ}\mathrm{C}`, `x^{2}`, `\ce{... ->[150 ^\circ C] ...}`
+  - BAD: `80\,^{\circ}\mathrm{C}`, `x\,^2`
 
-MathML only works in HTML text.
+GOOD:
+
+```
+$$
+\Phi(\mathbf r_1)=-G\int\frac{\rho(\mathbf r)}{|\mathbf r_1-\mathbf r|}d^3r_1
+$$
+
+$\ddot{\mathbf r}=-G(M+m)\frac{\mathbf r}{r^3}$
+```
+BAD:
+
+```
+$$\Phi(\mathbf r)
+=-G\int\frac{\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}d^3r'$$
+```
+- Use $\vec u$ for vectors ($\hat x, \hat y, \hat z, \hat n$ ... for unit vectors) and $\mathbf{M}$ for matrices, not simply $u$ or $M$ for clarity
+
+- Use ${}$
+
+GOOD:
+
+```
+\mathbf{r}
+```
+BAD:
+
+```
+\mathbf r
+```
+- Use cases for parallel equations
+
+GOOD:
+
+```
+$$
+\begin{cases}
+\ddot{\mathbf{r}}_m=-GM\frac{\mathbf{r}}{r^3} \text{ (1)/m} \\
+\ddot{\mathbf{r}}_M=+Gm\frac{\mathbf{r}}{r^3} \text{ (2)/M}
+\end{cases}
+$$
+```
+BAD:
+
+```
+$$
+\ddot{\mathbf{r}}_m=-GM\frac{\mathbf{r}}{r^3} \text{ (1)/m} \\
+\ddot{\mathbf{r}}_M=+Gm\frac{\mathbf{r}}{r^3} \text{ (2)/M}
+$$
+```
+- Use symbolic language whenever possible
+
+GOOD:
+
+```
+$$\exists a \in B$$
+
+$$
+S_N=\mathrm{id}_X+T+T^2+\cdots+T^N, \label{eq:S_N} \\
+\Rightarrow TS_N=T+T^2+\cdots+T^{N+1}. \label{eq:TS_N}\\
+\eqref{eq:S_N} - \eqref{eq:TS_N} \Rightarrow (\mathrm{id}_X-T)S_N = \mathrm{id}_X-T^{N+1}
+$$
+```
+BAD:
+
+```
+There exists $a$ in $B$
+
+$$
+S_N=\mathrm{id}_X+T+T^2+\cdots+T^N \\
+\Rightarrow TS_N=T+T^2+\cdots+T^{N+1}.
+$$
+
+Subtract the two so
+$$
+(\mathrm{id}_X-T)S_N = \mathrm{id}_X-T^{N+1}
+$$
+```
+- to emphasise multiple variables all have a value $a$, use , to separate the variables
+
+GOOD:
+
+```
+$$
+c_1, c_2, \cdots, c_n = 0.
+$$
+```
+BAD:
+
+```
+c_1 = c_2 = \cdots = c_n = 0.
+```
+- strip any $\boxed$
+
+- leave a blank line between explanatory text and katex
+
+GOOD:
+
+```
+Let $j=\pi(i)$,
+
+$$
+\prod_{i=1}^n b_{\pi(i),\sigma(i)}
+=
+\prod_{j=1}^n b_{j,\rho(j)}.
+$$
+```
+BAD:
+
+```
+Let $j=\pi(i)$,
+$$
+\prod_{i=1}^n b_{\pi(i),\sigma(i)}
+=
+\prod_{j=1}^n b_{j,\rho(j)}.
+$$
+```
+- use
+
+```
+\det\begin{pmatrix}
+a&&b\\
+c&&d
+\end{pmatrix}
+```
+NOT
+
+```
+\begin{vmatrix}
+a&&b\\
+c&&d
+\end{vmatrix}
+```
+- Use $,\,$ instead of $\quad$
+- Use $\frac{1}{n}$, not $\frac 1n$
+
+- Use `\ce{}` / `\pu{}` (mhchem) for chemical equations and units — not hand-rolled `\mathrm{}`
+  - Generic placeholders may stay `\mathrm{Pol}`, `\mathrm{R}` when mhchem's element parsing is undesirable; real species and equations use `\ce{}`.
+  - reversible reaction: `\ce{A <=> B}`; conditions: `\ce{A ->[above][below] B}`
+
+Generic polymers: `$\mathrm{Pol},\mathrm{Pol}',\mathrm{Pol}''$`...
+Generic organic group: `$\mathrm{R},\mathrm{R}',\mathrm{R}''$`...
+
+- Always state reaction conditions, when known
+
+GOOD:
+
+```
+$$
+\ce{Pol-COOH + HOOC-Pol' + ZnO ->[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-Zn-OOC-Pol' + H2O}
+$$
+
+$$
+\ce{Pol-COOH + HOOC-Pol' + MO <=>[150 ^\circ C][\substack{ionic, exchangeable\\ moisture-sensitive, acid-labile}] Pol-COO-M-OOC-Pol' + H2O}
+$$
+```
+- Do not use a comma before brackets
+
+GOOD:
+
+```
+$\ce{Pol^{.} -> Pol^{=} + Pol'^{.} (scission)}$
+```
+BAD:
+
+```
+$\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
+```
+#### Standard notation
+
+- For geometric dimension, use
+  - $\mathrm{w}$: width
+  - $\mathrm{l}$: length
+  - $\mathrm{h}$: height
+  - $\mathrm{r},\mathrm{d}$: radius/diameter
+  - $\mathrm{a},\mathrm{b}$: major/minor semi-axis
+  - $\mathrm{A}$: area/surface
+    - $\vec{\mathrm{A}}$ vector area
+    - avoid $S$, which is used for solid
+  - $\mathrm{V}$: volume
+  - $\mathrm{S}$: solid
+  - $\mathrm{T}$: system
+     - avoid $S$, which is used for solid
+
+- For infinitesimal elements, use $d$ in regular font.
+  - $d\mathrm{A}$: infinitesimal area element (NOT $\mathrm{dA}$
+- For physical quantities, use
+  - $p$: pressure
+  - $\vec v$: velocity, velocity field
+    - avoid $\vec u$ unless $\vec v$ is taken
+  - $c_0$: speed of light in vaccum
+  - $c_\text{air}$: speed of light in air
+  - $\vec F$: force vector (including engineering loads of all kind)
+    - do not use $P,N$, etc. for forces
+    - $\vec F_\bot$ Axial force
+  - $\vec f(x)$: force density
+    - do NOT use $n(x)$, etc.
+      - use $f_\bot(x)$, etc. to emphasise dimension
+  - for forces/force densities always use $\vec$, and $\| \| for magnitudes
+    - e.g, $\| \vec F \|$, NOT $F$ for magnitude of $\vec F$
+
+- For derivatives, use $\dot{}$, $\ddot{}$, ...
+  - in spelt-out form: $\frac{da}{db}$
+  - in partial form: $\frac{\partial a}{\partial b}
+  - NEVER use $\mathrm{d}$ in this context
+
+#### When text names are mentioned
+
+- the following concept should always
+  - be enclosed in `[[]]` with natural capitalisation: i.e., capitalise normally as you would do without `[[]]`
+  - be referred to according to following convention:
+
+|Concept|Name|Remarks|
+|:---:|:---:|:---:|
+|Linear elasticity modulus $E$ (also commonly referred to as Young's modulus) | [[Euler-Riccati-Young modulus]] | |
+| Poisson ratio | [[Poisson ratio]] ||
+|Pressure| [[pressure]] | |
+|Volume| [[volume]] | |
+|(some known constant/parameter) | (Non possessive form name, e.g, [[Hubble parameter]], [[Boltzmann constant]], etc.)| |
+| Gravitational constant $G$ | [[Gravitational constant]] |
+
+- the following concept should always be referred to by their conventional name:
+
+| Concept | Name |
+| Particle number $N_i$ | number of particles |
 
 #### Access and tests
 
-- MathML is exposed to screen readers; keep a plain-text equivalent in
-  `aria-label` or the visually hidden status line for anything that exists only
-  on the canvas.
-- `textContent` of `<math>` concatenates without spaces (`n=5`, `r=+0.29`): test
-  with `/^n=5$/` and map U+2212 to `-` before parsing a number.
-- Assert the markup is present (`querySelectorAll(".stat-val math").length`), not
-  the rendered size.
-- Current Chrome (109+), Firefox and Safari (16.4+) render MathML; older
-  browsers fall back to plain inline text, so the markup must read correctly
-  without the typesetting.
+- Keep a plain-text equivalent in `aria-label` or a visually hidden status line
+  for anything that exists only on the canvas.
+- Assert the typeset markup (`querySelectorAll(".katex").length > 0`) and that
+  no literal `$` remains in rendered text; assert `path[data-math-spec]` for
+  SVG formulas.
 
 ## AUTHORSHIP — credit the page's item
 
@@ -862,7 +1153,7 @@ Publish with the dedicated media tool for the page's namespace (see the workflow
 - **No network.** No `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, external fonts, or external media from a third-party host. Images may be inline SVG, `data:` URIs, or a `File:` hosted **on the wiki** (`https://librescience.org/wiki/Special:Redirect/file/<Name>`), which the frame CSP allows; any other origin is blocked. Inline when small; upload the source media as a `File:` and reference it when the image is a raster or large.
 - **No storage, no cookies, no forms, no popups, no top navigation.** The frame is an opaque origin; `localStorage`, `document.cookie`, `window.open`, `top`, `parent`, `alert` and form submission are unavailable or pointless. Do not write code that depends on them.
 - **Self-contained.** Inline CSS/JS first. Use `Animation:Lib/<name>.js` (served as `text/javascript`) or the allowlisted `https://cdn.jsdelivr.net` / `https://cdnjs.cloudflare.com` only when the library earns its weight.
-- **Validate the live frame.** A page with a console error, an unhandled rejection, or a blocked request is not done.
+- **Validate with the wiki test runner.** A console error, unhandled rejection, blocked request, or failing case means the figure is not done; rerun `animation-test-run` after fixes rather than re-driving the browser by hand.
 - **First frame reads as a still** (print, reduced-motion, thumbnail). A loop must close; an interaction must have a visible initial state.
 - **Keyboard reachable.** Every control has a focusable element, a visible focus state, and a key path; pointer and touch both work.
 - **Respect `prefers-reduced-motion`.** Start paused or jump to a readable state; never punish a reader who asked for less motion.
