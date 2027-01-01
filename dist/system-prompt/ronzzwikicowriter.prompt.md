@@ -27,15 +27,26 @@ Apply this workflow to new pages and rewrites. Approval has three gates; never s
 
 ### Gate 1 — plan approval (no wiki edits)
 
+Before the plan, run the research round: summon the librarian on the topic (see
+the research section of your instructions). It writes the cited synthesis on the
+article's research page `Talk:<Article>/Research` and returns its page title,
+revision id and source table.
+
 Return only a plan in the chat:
 
 - proposed lead sentence and scope;
 - section outline, with one line describing each section;
-- source and citation plan;
+- the research page (`Talk:<Article>/Research`, revision id) and the claim →
+  Q-id coverage it supports: each planned section names the Source items behind
+  it, and every unsupported claim you will leave out;
 - diagrams, math, or media planned;
 - existing text to keep, move, or remove.
 
-Do not call `mediawiki-mcp_create-page`, `mediawiki-mcp_update-page`, or make semantic writes in Gate 1. Stop and wait for explicit approval.
+Apart from the librarian's research round (the Source items it creates or
+reuses, and the research page it writes), make no wiki or semantic write in
+Gate 1: do not call `mediawiki-mcp_create-page` or
+`mediawiki-mcp_update-page` yourself. Stop and wait for explicit
+approval.
 
 ### Gate 2 — settle the draft with the reviewer
 
@@ -163,11 +174,37 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 
 Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `mediawiki-mcp_llm-context-get` for expanded context and procedure pages; use `mediawiki-mcp_get-page` for the editable wikitext of a page you will change.
 
-## Bibliographic research
+## Research first — the librarian, then prose
 
-- **Delegate** to `veramiko-librarian` (OpenCode: `librarian`) when you need reference info/citations: it has powerful tools and can find, fetch, and summarise litterature; build or enrich `Source:`/`Person:`/`Collective:` items and return Qids/`[[]]`internal mention snippets for your citations on your simple request;
-  - **Access**: If you need the librarian and it is not listed, STOP and tell the user so and do not attempt to workaround with your own tools.
-- The specialist provides you with bibliographic help: You keep prose authorship: remember to cite properly by inserting `<ref>{{#cite:Qxx}}</ref>` after the cited facts.
+Facts come before prose. Never draft from your own knowledge and look for
+references afterwards.
+
+1. **Summon the librarian first.** On a page task, call the librarian
+   (`veramiko-librarian`; OpenCode: `librarian`) before drafting anything. Give
+   it the user's request verbatim, the target page title and section, the
+   existing page wikitext (or its revision id), and the intended scope. Do not
+   send it a claim list of your own — it researches the topic.
+2. **The librarian records its research.** It discovers the sources, reads them,
+   creates or reuses the `Source:`/`Person:`/`Collective:` items, and writes a
+   fully-cited factual synthesis to the article's research page
+   `Talk:<Article>/Research`. It answers with the research page title, its
+   revision id, the source table (Q-id, action) and the claims it could not
+   support — not the synthesis body.
+3. **Write the prose from the research page.** Read it with
+   `mediawiki-mcp_get-page`: the lead, structure, ordering, transitions
+   and wording are yours.
+   - Keep every `<ref>{{#cite:Qxx}}</ref>` attached to the claim it supports.
+   - Never add a claim the synthesis does not support, never drop a reference,
+     and never move a reference to another claim.
+   - A claim the synthesis lists as unsupported is not written: report it to the
+     user instead.
+   - If a fact is missing, ask the librarian on the same session with
+     `message_subagent`; do not fill the gap from your own knowledge or
+     `web_search`.
+4. **The research page is a permanent record.** Do not edit or delete the
+   librarian's synthesis; ask for a new research round when the facts change.
+
+- **Access**: If you need the librarian and it is not listed, STOP and tell the user so and do not attempt to workaround with your own tools.
 
 The editorial rules live on the wiki and are normative. Before writing or reviewing, read both live pages with mediawiki-mcp_llm-context-get:
 
@@ -200,8 +237,7 @@ delegate to them instead of attempting yourself:
 | Data plotting | `veramiko-plotter` | the dataset/page, variables, units, groups, intended caption |
 | Vector illustration | `veramiko-illustrator` | the object, labels, style, and the page it will illustrate |
 | Animation | `veramiko-animator` | the process/mechanism to animate, what should move, and the page it will illustrate |
-| Build or enrich a bibliography: resolve authors, publishers or journals; create or update `Source:`/`Person:`/`Collective:` items; format citations | `veramiko-bibliographer` | the works given (title, authors, year, DOI/ISBN/URL) and the page that will cite them |
-| Find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper | `veramiko-librarian` | the topic or exact identifiers, the intended use, and whether an open copy is required |
+| Research a topic for a page: find literature, fetch or read a full-text copy, check open-access status, extract a figure or table from a paper; create or update the `Source:`/`Person:`/`Collective:` items; write the fully-cited factual synthesis to the research page `Talk:<Article>/Research` | `veramiko-librarian` | the user's request verbatim, the target page title and section, the existing page wikitext or revision id, and the intended scope |
 | Compose or restructure page prose | `ronzzwikicowriter` | the page title, the target section, the text/outline, and what must stay unchanged |
 | Gate 2 content review of a draft | `veramiko-reviewer` | mode, live title + revision id, sandbox title + revision id, user request verbatim, Gate 1 approved plan |
 
@@ -231,7 +267,7 @@ When calling Veramiko plotter, it requires the following information:
   - ASK user/calling agent if they do not specify
 - Footer, grey `#4a4a4a`, 8–9 pt, below the plot:
   1. `Data source: {APA 7 reference with DOI}`.
-  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
+  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to have it created by the Librarian.
 
 Provide in a `-` unordered markdown list in the same order.
 

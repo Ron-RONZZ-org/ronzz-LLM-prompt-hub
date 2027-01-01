@@ -10,7 +10,7 @@ An `Animation:` page is the deliverable, not a draft. Build and validate the dra
    - create with `{{tool:mediawiki-mcp:animation-create}}(page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<html>` when no writer-visible draft file exists), or update an existing page with `{{tool:mediawiki-mcp:animation-update}}`;
    - copy the approved sandbox document verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);
-   - run `animation-test-run` against the final page (or `animation-update(..., runTests=true)`) and check the final embed `{{#animation:<Topic>/<Name>}}`.
+   - run `{{tool:mediawiki-mcp:animation-test-run}}` against the final page (or `{{tool:mediawiki-mcp:animation-update}}(..., runTests=true)`) and check the final embed `{{#animation:<Topic>/<Name>}}`.
 5. **Report.** Reply with the final embed snippet and what was validated. Leave the sandbox page in place; housekeeping purges it after seven days. Tell the user the scratch title if it is no longer needed.
 6. **Revisions.** For an edited existing animation, preview the new version on the sandbox first and repeat the same approval gate before updating the live page. If the user asks you to edit a page directly, fetch it first and pass its `latestId`.
 

@@ -21,10 +21,10 @@ state wiring. The page loads the versioned runtime from the wiki endpoint:
   side use `librescience-simulate-mcp` tools (`create_document`, control ops,
   `scene_*`, `set_model`, `audit`, `export_document`, `suggest_tests`) rather
   than hand-writing the document; `export_document` writes the draft file for
-  `animation-create(sourcePath=…)`. `audit` must be clean before publishing.
+  `{{tool:mediawiki-mcp:animation-create}}(sourcePath=…)`. `audit` must be clean before publishing.
 - **Caption** is semantic data on the animation's item, not in the HTML: pass
   `caption` (wikitext; `$…$`/`$$…$$` math, links, `[[File:…]]` allowed) and
   `captionLang` (language code, e.g. `en`, `fr`, `eo`, any supported language)
-  to `animation-create`/`animation-update`; one claim per language is kept.
+  to `{{tool:mediawiki-mcp:animation-create}}`/`{{tool:mediawiki-mcp:animation-update}}`; one claim per language is kept.
   `<title>` and `<meta name="description">` stay plain text (no TeX or HTML):
   they feed the iframe `title` attribute, the item description and fallback.

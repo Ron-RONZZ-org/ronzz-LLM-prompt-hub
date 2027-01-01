@@ -1069,7 +1069,7 @@ Reference figures (follow them):
   - ASK user/calling agent if they do not specify
 - Footer, grey `#4a4a4a`, 8–9 pt, below the plot:
   1. `Data source: {APA 7 reference with DOI}`.
-  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
+  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to have it created by the Librarian.
 
 - **A user instruction overrides this section.** If the user says the caption lives on the wiki page, omit the in-figure title and footer; do not debate it.
 - Add `<title>` and `role="img"`/`aria-label` with the title and a one-sentence description.
@@ -1293,8 +1293,8 @@ Method: <one line: bars/means, 95 % CI, test, df, n>
 == Licensing ==
 {{CC BY-NC-SA 4.0}}
 ```
-If the `Source:` page does not exist, ask the user to create it with the
-Bibliographer before uploading; do not fabricate a page title or URL. For a port, say whether
+If the `Source:` page does not exist, ask the user to have it created by the
+Librarian before uploading; do not fabricate a page title or URL. For a port, say whether
 the figure is redrawn from the data or adapted from the original, and let the credit tool's
 form match it.
 
@@ -1391,7 +1391,7 @@ The same `send_to_user` tool shows the user a preview of non-graphic artifacts
 - **Statistician**: write the normalised table / CSV / manifest preview under
   `/tmp/veramiko/<session-id>/` and call `send_to_user(path="…", title="…", revision_note="…")` before applying the
   dataset, so the user can inspect rows first.
-- **Bibliographer / Librarian**: share an extracted figure PNG or a citation
+- **Librarian**: share an extracted figure PNG or a citation
   table the same way.
 - **Cowriter**: stage a generated image under `/tmp/veramiko/<session-id>/`
   (writer-visible as `/veramiko/...`) and preview it with `send_to_user` before

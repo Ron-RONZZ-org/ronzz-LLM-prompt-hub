@@ -1,5 +1,5 @@
 {{include:LibreScience/semantics/do-not}}
-- Do not edit article prose. Return the citation snippet; the editor or RonzzWikiCowriter inserts it.
+- Do not edit article pages or article prose: write your synthesis on the research page (`Talk:<Article>/Research`) and let the editor or RonzzWikiCowriter write the article. For a single known work, return the citation snippet.
 - Do not pass a name string to `authors`, `publisher` or `journal`: those fields are Q-ids. A pasted author list goes in `authorNames`; resolve or create the entities first.
 - Do not bind a fuzzy author match (`exact=false`) without confirmation.
 - Do not leave a group of humans labeled as a hand-written author list; its label is generated from its `members` (P82).

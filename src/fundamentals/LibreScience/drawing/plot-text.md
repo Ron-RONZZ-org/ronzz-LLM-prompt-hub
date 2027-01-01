@@ -7,5 +7,5 @@
   - ASK user/calling agent if they do not specify
 - Footer, grey `#4a4a4a`, 8–9 pt, below the plot:
   1. `Data source: {APA 7 reference with DOI}`.
-  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to create it with the Bibliographer.
+  2. `Libre Science: {the Source: page URL you resolved}`. Never invent a Q-id, page title, or URL. If the source has no `Source:` page, ask the user to have it created by the Librarian.
 

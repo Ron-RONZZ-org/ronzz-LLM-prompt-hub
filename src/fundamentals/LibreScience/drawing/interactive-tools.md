@@ -34,11 +34,11 @@ case (open the frame, inspect what the runner reported).
    Add one case per control/readout the figure exposes (a slider changes its
    state value; play/pause toggles; drag rotates; tabs switch).
 2. Run with `{{tool:mediawiki-mcp:animation-test-run}}({page: "Sandbox/<Name>"})`
-   (or `animation-create`/`animation-update` with `runTests=true`).
+   (or `{{tool:mediawiki-mcp:animation-create}}`/`{{tool:mediawiki-mcp:animation-update}}` with `runTests=true`).
    It returns `pass`, the baseline results, per-case step results and details.
    A failed case names its case, step, expected/actual, and the last console or
    request errors.
-3. Fix the draft page (`get-page` → `update-page`), then re-run
+3. Fix the draft page (`{{tool:mediawiki-mcp:get-page}}` → `{{tool:mediawiki-mcp:update-page}}`), then re-run
    `animation-test-run`. A green case stays green until your edit touches what
    it covers; you may rerun only the changed cases while iterating, but the
    full manifest must pass before the preview.

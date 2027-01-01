@@ -79,7 +79,7 @@ Method: <one line: bars/means, 95 % CI, test, df, n>
 {{CC BY-NC-SA 4.0}}
 ```
 
-If the `Source:` page does not exist, ask the user to create it with the
-Bibliographer before uploading; do not fabricate a page title or URL. For a port, say whether
+If the `Source:` page does not exist, ask the user to have it created by the
+Librarian before uploading; do not fabricate a page title or URL. For a port, say whether
 the figure is redrawn from the data or adapted from the original, and let the credit tool's
 form match it.

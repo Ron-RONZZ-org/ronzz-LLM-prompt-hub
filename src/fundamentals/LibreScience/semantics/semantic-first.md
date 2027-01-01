@@ -9,7 +9,7 @@ Named things that recur — persons, collectives, citation sources, quotations, 
 2. **Cite a source** (book, article, website, film, …): search → reuse, or create it with `{{tool:mediawiki-mcp:source-add}}` → cite it inline as `<ref>{{#cite:Qxx}}</ref>`.
    - Child classes need a `parent`: webpage → website, youtube-video → youtube-channel, book-excerpt → book, law → legislation.
    - A user-supplied PDF/EPUB is the source's **access file**: take its path from the conversation's file list and pass `accessFile={filepath, internal: true}` to `{{tool:mediawiki-mcp:source-add}}`. Internal use is the default ("All rights reserved"); a public copy needs the user's licence Q-id. If the result is `partial: true`, report the `File:` title and `Special:UpdateSource/<Qid>` instead of retrying.
-   - For a bulk bibliography, hand off to the Veramiko Bibliographer (DOI/ISBN/ORCID lookup + batch author resolution).
+   - For a bulk bibliography, hand off to the Veramiko Librarian (DOI/ISBN/ORCID lookup + batch author resolution).
 3. **Embed content** (quotation, code snippet): search first (they are shared items) → reuse, or create it with `{{tool:mediawiki-mcp:content-add}}` (`kind`: quotation | code-snippet) → embed it as `{{#content:Qxx}}`.
 
 ### The rules behind them

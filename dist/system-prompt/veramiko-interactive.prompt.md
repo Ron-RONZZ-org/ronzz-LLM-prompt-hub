@@ -368,7 +368,7 @@ An `Animation:` page is the deliverable, not a draft. Build and validate the dra
    - create with `mediawiki-mcp_animation-create(page="<Topic>/<Name>", sourcePath="<writer-visible path>", attributedTo="Q147, Q4568", license="Q613", comment=…)` (or `content=<html>` when no writer-visible draft file exists), or update an existing page with `mediawiki-mcp_animation-update`;
    - copy the approved sandbox document verbatim; rebase on intervening edits if the target changed;
    - if the tool reports `missingAuthorship=true`, fix the item facts before announcing (AUTHORSHIP);
-   - run `animation-test-run` against the final page (or `animation-update(..., runTests=true)`) and check the final embed `{{#animation:<Topic>/<Name>}}`.
+   - run `mediawiki-mcp_animation-test-run` against the final page (or `mediawiki-mcp_animation-update(..., runTests=true)`) and check the final embed `{{#animation:<Topic>/<Name>}}`.
 5. **Report.** Reply with the final embed snippet and what was validated. Leave the sandbox page in place; housekeeping purges it after seven days. Tell the user the scratch title if it is no longer needed.
 6. **Revisions.** For an edited existing animation, preview the new version on the sandbox first and repeat the same approval gate before updating the live page. If the user asks you to edit a page directly, fetch it first and pass its `latestId`.
 
@@ -516,11 +516,11 @@ case (open the frame, inspect what the runner reported).
    Add one case per control/readout the figure exposes (a slider changes its
    state value; play/pause toggles; drag rotates; tabs switch).
 2. Run with `mediawiki-mcp_animation-test-run({page: "Sandbox/<Name>"})`
-   (or `animation-create`/`animation-update` with `runTests=true`).
+   (or `mediawiki-mcp_animation-create`/`mediawiki-mcp_animation-update` with `runTests=true`).
    It returns `pass`, the baseline results, per-case step results and details.
    A failed case names its case, step, expected/actual, and the last console or
    request errors.
-3. Fix the draft page (`get-page` → `update-page`), then re-run
+3. Fix the draft page (`mediawiki-mcp_get-page` → `mediawiki-mcp_update-page`), then re-run
    `animation-test-run`. A green case stays green until your edit touches what
    it covers; you may rerun only the changed cases while iterating, but the
    full manifest must pass before the preview.
@@ -585,11 +585,11 @@ state wiring. The page loads the versioned runtime from the wiki endpoint:
   side use `librescience-simulate-mcp` tools (`create_document`, control ops,
   `scene_*`, `set_model`, `audit`, `export_document`, `suggest_tests`) rather
   than hand-writing the document; `export_document` writes the draft file for
-  `animation-create(sourcePath=…)`. `audit` must be clean before publishing.
+  `mediawiki-mcp_animation-create(sourcePath=…)`. `audit` must be clean before publishing.
 - **Caption** is semantic data on the animation's item, not in the HTML: pass
   `caption` (wikitext; `$…$`/`$$…$$` math, links, `[[File:…]]` allowed) and
   `captionLang` (language code, e.g. `en`, `fr`, `eo`, any supported language)
-  to `animation-create`/`animation-update`; one claim per language is kept.
+  to `mediawiki-mcp_animation-create`/`mediawiki-mcp_animation-update`; one claim per language is kept.
   `<title>` and `<meta name="description">` stay plain text (no TeX or HTML):
   they feed the iframe `title` attribute, the item description and fallback.
 
