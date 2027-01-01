@@ -1,0 +1,7 @@
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
+  "experimental": {
+    // Global timeout for MCP requests (ms). Mitigates transient listTools()
+    // failures in opencode serve+attach mode that permanently remove MCP
+    // clients from state.clients with no retry.
+    "mcp_timeout": 30000
+  }

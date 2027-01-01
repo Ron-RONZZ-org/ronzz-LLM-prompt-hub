@@ -11,16 +11,16 @@ Just want to *use* the prompts? See **[USERGUIDE.md](USERGUIDE.md)** instead.
 | `src/fundamentals/` | Shared behaviour fragments + org policy (`org-context.md`, `credential-policy.md`, `forge-posture.md`, …). Define each rule here, once. Not standalone prompts. |
 | `src/fundamentals/coding/` | Software-development snippets (git, worktree, forge ops, testing, …) — reusable by any LLM code client, not just opencode. |
 | `src/fundamentals/system-prompt-mega-fragments/` | Shared body of the Veramiko / Cowriter / Reviewer / Editor model prompts. Both `src/system-prompt/veramiko-*.md` (Open WebUI) and `src/opencode/agents/<model>.md` include the same mega fragment; each wrapper adds only its frontmatter, connection-prefix statement, export root (`/exports` vs `/veramiko`), and client-only includes. |
-| `src/fundamentals/opencode/` | Opencode-only behaviour fragments: agent protocol, file access, tool-name compatibility, and the Veramiko preview workflow (`send_to_user`, `/tmp/veramiko`). |
+| `src/fundamentals/opencode/` | Opencode-only behaviour fragments: agent protocol, file access, tool-name compatibility, and the Veramiko preview workflow (`send_to_user`, `/tmp/veramiko`). `config/` holds the shared JSONC fragments (`plugins`, `mcp`, `provider`, `experimental`, `defaults`, permission rules) that compose `opencode-client.jsonc` and `opencode-server.jsonc` via `{{include_jsonc:...}}`. |
 | `src/<scenario>-prompts/` | Scenario prompts (`Help-Contributing.md`, system prompts, …). The files people actually work with. |
 | `src/system-prompt/` | **System prompts** for Open WebUI custom Models. Each file's YAML frontmatter declares the model (`name`, `description`, `tags`, `base_model`, `builtin_tools`, `tool_ids`, optionally `access_groups`, plus the opencode-only `opencode_additional_tools` / `opencode_tool_filter` overrides); the body is the system prompt. |
-| `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagents, including the Veramiko / Cowriter wrappers), `commands/` (hand-written commands; prompt sources also generate commands at build time), `opencode.jsonc`, plugins (including `veramiko-preview` for `send_to_user` and the shared preview server), proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism) into `dist/opencode/`. |
+| `src/opencode/` | **Sources for the opencode agent config**: `AGENTS.md`, `agents/` (primary + subagents, including the Veramiko / Cowriter wrappers), `commands/` (hand-written commands; prompt sources also generate commands at build time), `opencode-client.jsonc` and `opencode-server.jsonc`, plugins (including `veramiko-preview` for `send_to_user` and the shared preview server), proxy, `docs/`, and the `AGENTS-gh-cli.md` reference. Built (with the same `{{include:}}` mechanism plus `{{include_jsonc:...}}` for the JSONC configs) into `dist/opencode/`. |
 | `src/fundamentals/templates/` | Reusable AGENTS.md templates included by the `AGENTSmd-init`, `docs`, and `init` commands. |
 
 Opencode Veramiko agent permissions are generated at build time from the matching Open WebUI system prompt (`src/system-prompt/veramiko-<model>.md`): a `{{opencode_mcp_permissions:veramiko-<model>}}` line in the agent frontmatter expands to deny `<server>_*` wildcards plus allow rules for the model's `tool_ids` + `tool_filter`. Change `tool_filter` in the system prompt, rebuild, and never hand-edit the generated permission list.
 
 For a model whose Open WebUI and opencode tool surfaces differ, add the optional flat frontmatter keys (ignored by `sync-owui.py`):
-- `opencode_additional_tools: [server:mcp:uml-mcp]` — extra opencode MCP servers appended to the `tool_ids` that resolve against `opencode.jsonc`. An Open WebUI `tool_ids` entry whose server is not configured in `opencode.jsonc` is dropped for opencode (the build prints a one-line notice); an entry in `opencode_additional_tools` that is not configured fails the build.
+- `opencode_additional_tools: [server:mcp:uml-mcp]` — extra opencode MCP servers appended to the `tool_ids` that resolve against the shared MCP config (`src/fundamentals/opencode/config/mcp.jsonc`). An Open WebUI `tool_ids` entry whose server is not configured there is dropped for opencode (the build prints a one-line notice); an entry in `opencode_additional_tools` that is not configured fails the build.
 - `opencode_tool_filter: [...]` — replaces `tool_filter` for the generated opencode permissions.
 The build fails if neither `tool_filter` nor `opencode_tool_filter` is present. The prompt's connection-prefix statement lives in each wrapper (Open WebUI vs opencode prefixes can differ), not in the shared mega fragment.
 | `dist/` | **Generated** flat prompts (`*.prompt.md`) **and** the generated opencode config tree (`opencode/`). Never hand-edit — rebuilt with `build-prompts.py`. |
@@ -62,7 +62,7 @@ nor `tools["mediawiki-mcp"]["get-page"]`). Use a client-neutral placeholder:
 {{tool:<server>:<raw-tool-name>}}
 ```
 
-`<server>` is the MCP server key from `src/opencode/opencode.jsonc`
+`<server>` is the MCP server key from `src/fundamentals/opencode/config/mcp.jsonc`
 (e.g. `mediawiki-mcp`, `svg-mcp`, `paper-search-scihub`); `<raw-tool-name>` is
 the MCP tool's raw name (e.g. `add_rect`, `get-page`). The build expands the
 placeholder per target:
@@ -270,6 +270,32 @@ The opencode config tree (`dist/opencode/`) is generated too, but carries **no**
 generated header (agent files must start with their frontmatter, and `AGENTS.md`
 feeds the model's system prompt). The files keep their exact names so they can be
 symlinked directly.
+
+### Opencode config variants (client vs server)
+
+The opencode config is split into two generated variants that share every
+section (`src/fundamentals/opencode/config/*.jsonc`, composed with
+`{{include_jsonc:opencode/config/<name>}}`):
+
+- `opencode-client.jsonc` — **strict** git permissions: destructive git
+  commands ask for approval, so concurrent humans/agents on the same repository
+  copy cannot overwrite each other's work. Use on workstations.
+- `opencode-server.jsonc` — **intentionally loose** git permissions: local git
+  operations are allowed without prompts because the agent works on
+  server-side clones in a dedicated container. Force pushes to shared remotes
+  still ask in both variants. Risk: an agent can overwrite your own work if you
+  both edit the same repository copy.
+
+opencode's config discovery only reads `opencode.json` / `opencode.jsonc` from
+the config directory, so each machine selects its variant with a gitignored
+symlink inside the live config dir (created once per clone):
+
+```bash
+# workstation
+ln -sfn opencode-client.jsonc ~/repo/ronzz-LLM-prompt-hub/dist/opencode/opencode.jsonc
+# server container
+ln -sfn opencode-server.jsonc /opt/opencode/home/rongzhou/repo/ronzz-LLM-prompt-hub/dist/opencode/opencode.jsonc
+```
 
 ## Publishing
 

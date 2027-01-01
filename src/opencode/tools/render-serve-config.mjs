@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * render-serve-config.mjs — derive the server (opencode serve) config from the
- * shared opencode.jsonc not by hand-editing a duplicate.
+ * render-serve-config.mjs — derive the server (opencode serve) override from
+ * src/opencode/opencode-server.jsonc not by hand-editing a duplicate.
  *
- * Server delta (everything else identical to the desktop config):
+ * Server delta (everything else identical to the server config variant):
  *   - mediawiki-mcp: remote HTTP MCP → the neutral `mediawiki-mcp-writer`
  *     container in the "mcp" compose project (/opt/mcp, network "mcp";
  *     moved out of the Open WebUI project on 2026-12-30).
@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url"
 import { parse } from "jsonc-parser"
 
 const here = dirname(fileURLToPath(import.meta.url))
-const source = resolve(here, "..", "opencode.jsonc")
+const source = resolve(here, "..", "opencode-server.jsonc")
 
 const cfg = parse(readFileSync(source, "utf-8"))
 if (!cfg || typeof cfg !== "object" || !cfg.mcp) {

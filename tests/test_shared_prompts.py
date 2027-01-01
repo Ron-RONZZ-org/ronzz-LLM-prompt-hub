@@ -101,7 +101,7 @@ def parse_permissions(frontmatter: str) -> list[tuple[str, str, str]]:
 
 
 def mcp_servers_from_config() -> list[str]:
-    text = (SRC / "opencode" / "opencode.jsonc").read_text(encoding="utf-8")
+    text = (SRC / "fundamentals" / "opencode" / "config" / "mcp.jsonc").read_text(encoding="utf-8")
     names: list[str] = []
     in_mcp = False
     for line in text.splitlines():

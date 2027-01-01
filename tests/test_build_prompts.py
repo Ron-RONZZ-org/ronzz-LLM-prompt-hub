@@ -103,5 +103,45 @@ class OpencodeCommandAgentTest(unittest.TestCase):
         self.assertIn("does-not-exist", str(ctx.exception))
 
 
+class ExpandJsoncTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp = Path(self._tmp.name)
+        self._old_root = bp.ROOT
+        self._old_fundamentals = bp.FUNDAMENTALS
+        bp.ROOT = tmp
+        bp.FUNDAMENTALS = tmp / "fundamentals"
+        (bp.FUNDAMENTALS / "opencode" / "config").mkdir(parents=True)
+        self.rel = Path("src/opencode/opencode-client.jsonc")
+
+    def tearDown(self) -> None:
+        bp.ROOT = self._old_root
+        bp.FUNDAMENTALS = self._old_fundamentals
+        self._tmp.cleanup()
+
+    def _expand(self, text: str) -> str:
+        return bp.expand_jsonc(text, self.rel, (self.rel.resolve(),))
+
+    def test_includes_fragment_verbatim(self):
+        (bp.FUNDAMENTALS / "opencode" / "config" / "x.jsonc").write_text(
+            '  // keep this comment\n  "a": "b"', encoding="utf-8")
+        self.assertEqual(self._expand('{\n{{include_jsonc:opencode/config/x}}\n}\n'),
+                         '{\n  // keep this comment\n  "a": "b"\n}\n')
+
+    def test_missing_fragment_fails(self):
+        with self.assertRaises(bp.BuildError):
+            self._expand("{{include_jsonc:opencode/config/nope}}\n")
+
+    def test_include_cycle_fails(self):
+        (bp.FUNDAMENTALS / "opencode" / "config" / "self.jsonc").write_text(
+            "{{include_jsonc:opencode/config/self}}", encoding="utf-8")
+        with self.assertRaises(bp.BuildError):
+            self._expand("{{include_jsonc:opencode/config/self}}\n")
+
+    def test_malformed_directive_fails(self):
+        with self.assertRaises(bp.BuildError):
+            self._expand("{{ include_jsonc:opencode/config/x }}\n")
+
+
 if __name__ == "__main__":
     unittest.main()

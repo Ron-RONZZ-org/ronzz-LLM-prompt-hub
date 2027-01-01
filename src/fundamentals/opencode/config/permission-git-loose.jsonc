@@ -1,0 +1,18 @@
+      // Git operations (opencode-server.jsonc — INTENTIONALLY LOOSE).
+      // The agent works on server-side repository clones in a dedicated
+      // container, so local git commands cannot destroy work on a workstation.
+      // They are allowed without prompts to minimise unnecessary approvals.
+      // Force pushes / history pushes to shared remotes stay gated in
+      // permission-bash-common.
+      "git reset --hard*": "allow",        // destroys uncommitted local work in the container clone only
+      "git clean -f*": "allow",            // deletes untracked files in the container clone
+      "git checkout -- *": "allow",        // discards working tree changes in the container clone
+      "git checkout -B*": "allow",         // force creates AND switches branches
+      "git stash drop*": "allow",
+      "git stash clear*": "allow",
+      "git stash pop*": "allow",
+      "git stash apply*": "allow",
+      "git rm -r*": "allow",
+      "git filter-branch*": "allow",       // local history rewrite; a push is still blocked by the force-push gate
+      "git branch -D*": "allow",
+      "git worktree add*": "allow"

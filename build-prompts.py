@@ -16,10 +16,11 @@ The build expands those directives and writes a flat, self-contained prompt
 into `dist/`, mirroring `src/` with a `.prompt.md` suffix.
 
 `src/opencode/` is a second tree: it is built into `dist/opencode/` with exact
-filenames (AGENTS.md, agents/*.md, opencode.jsonc, plugins/…) so the output can
-be symlinked as `~/.config/opencode`. Markdown there is include-expanded (no
-generated header — agent files must start with frontmatter); other files are
-copied verbatim.
+filenames (AGENTS.md, agents/*.md, opencode-client.jsonc, opencode-server.jsonc,
+plugins/…) so the output can be symlinked as `~/.config/opencode`. Markdown there
+is include-expanded (no generated header — agent files must start with
+frontmatter); `.jsonc` config files expand `{{include_jsonc:...}}` fragments
+from `src/fundamentals/opencode/config/`; other files are copied verbatim.
 
 HTML comments (<!-- … -->) in any source file are for contributors only: they
 are stripped pre-expansion from every tree and never reach dist/ (fenced
@@ -72,12 +73,18 @@ CONFIG_RUNTIME_ENTRIES = {
     "service.json",
     # v2 notifier per-machine turn state written into the config dir at runtime
     "opencode-notifier-state.json",
+    # per-machine selector symlink pointing at opencode-client.jsonc or
+    # opencode-server.jsonc (the only filenames opencode's config discovery
+    # reads from the config dir)
+    "opencode.jsonc",
 }
 
 # {{include:path/without/extension}} — expanded
 INCLUDE_DIRECTIVE_RE = re.compile(r"\{\{include:([^{}]*)\}\}")
 # {{opencode_mcp_permissions:veramiko-animator}} — generated opencode permission list
 OPENCODE_PERMISSIONS_RE = re.compile(r"\{\{opencode_mcp_permissions:([A-Za-z0-9_.-]+)\}\}")
+# {{include_jsonc:opencode/config/mcp}} — compose a JSONC config from partial fragments
+INCLUDE_JSONC_DIRECTIVE_RE = re.compile(r"\{\{include_jsonc:([^{}]*)\}\}")
 # {{tool:<server>:<raw-tool>}} — MCP tool reference expanded per target client
 TOOL_REF_RE = re.compile(r"\{\{tool:([A-Za-z0-9_.-]+):([A-Za-z0-9_.-]+)\}\}")
 # {{!include:path/without/extension}} — literal text (escape hatch, rendered as-is)
@@ -411,8 +418,12 @@ def _frontmatter_flat_list(frontmatter: str, key: str) -> list[str]:
 
 
 def collect_mcp_server_names() -> list[str]:
-    """MCP server keys from src/opencode/opencode.jsonc (simple indentation scan)."""
-    path = CONFIG_SRC / "opencode.jsonc"
+    """MCP server keys from the shared config fragment (simple indentation scan).
+
+    The MCP section lives in src/fundamentals/opencode/config/mcp.jsonc and is
+    included by both opencode-client.jsonc and opencode-server.jsonc.
+    """
+    path = FUNDAMENTALS / "opencode" / "config" / "mcp.jsonc"
     if not path.is_file():
         return []
     names: list[str] = []
@@ -468,7 +479,7 @@ def opencode_mcp_permissions(model: str) -> str:
         server = tool_id[len("server:mcp:"):]
         if server not in known_servers:
             print(f"opencode MCP permissions: dropping Open WebUI tool_id {tool_id!r} "
-                  f"for {model} (not configured in opencode.jsonc)")
+                  f"for {model} (not configured in the shared opencode MCP config)")
             continue
         if server not in server_ids:
             server_ids.append(server)
@@ -477,8 +488,8 @@ def opencode_mcp_permissions(model: str) -> str:
         if server not in known_servers:
             raise BuildError(
                 f"{fmt_path(prompt)}: opencode_additional_tools names server "
-                f"{server!r} which is not configured in opencode.jsonc "
-                f"(known: {', '.join(known_servers)})"
+                f"{server!r} which is not configured in the shared opencode MCP "
+                f"config (known: {', '.join(known_servers)})"
             )
         if server not in server_ids:
             server_ids.append(server)
@@ -520,6 +531,53 @@ def opencode_mcp_permissions(model: str) -> str:
     return "\n".join(lines)
 
 
+def expand_jsonc(text: str, rel: Path, stack: tuple[Path, ...]) -> str:
+    """Expand ``{{include_jsonc:path}}`` directives in a JSONC config file.
+
+    Targets are partial JSONC fragments under ``src/fundamentals/`` with the
+    ``.jsonc`` extension. The substitution is byte-preserving: no markdown
+    normalization, no HTML-comment stripping, no blank-line collapsing (JSONC
+    layout and ``//`` comments are part of the output). Fragments are joined
+    exactly as written, so the fragments and their include sites own the
+    surrounding braces, commas and indentation.
+    """
+    probe = INCLUDE_JSONC_DIRECTIVE_RE.sub("", text)
+    dangling = re.search(r"\{\{\s*!?\s*include_jsonc\s*:", probe)
+    if dangling:
+        raise BuildError(
+            f"{rel}: malformed include_jsonc directive near "
+            f"{probe[max(0, dangling.start() - 20):dangling.end() + 20]!r}; "
+            f"syntax is {{{{include_jsonc:opencode/config/<name>}}}}"
+        )
+
+    def include_one(match: re.Match[str], lineno: int) -> str:
+        path = normalize_include_path(match.group(1).strip(), rel, lineno)
+        target = (FUNDAMENTALS / f"{path}.jsonc").resolve()
+        if not target.is_relative_to(FUNDAMENTALS):
+            raise BuildError(
+                f"{rel}:{lineno}: include_jsonc target escaped fundamentals/ "
+                f"({fmt_path(target)})"
+            )
+        if not target.is_file():
+            chain = " -> ".join(fmt_path(p) for p in stack)
+            raise BuildError(
+                f"{rel}:{lineno}: include_jsonc not found: {path!r} "
+                f"(expected at {fmt_path(target)}) [chain: {chain}]"
+            )
+        if target in stack:
+            cycle = " -> ".join(fmt_path(p) for p in (*stack, target))
+            raise BuildError(f"{rel}:{lineno}: include_jsonc cycle: {cycle}")
+        body = target.read_text(encoding="utf-8").rstrip("\n")
+        return expand_jsonc(body, target.relative_to(ROOT), (*stack, target))
+
+    out: list[str] = []
+    for lineno, line in enumerate(text.splitlines(keepends=True), start=1):
+        out.append(INCLUDE_JSONC_DIRECTIVE_RE.sub(
+            lambda match: include_one(match, lineno), line,
+        ))
+    return "".join(out)
+
+
 def build_config_file(source: Path) -> str:
     """Expand a config-tree source file (src/opencode/*).
 
@@ -528,7 +586,9 @@ def build_config_file(source: Path) -> str:
     HTML comments are stripped pre-expansion, like every other tree — opencode
     injects AGENTS.md verbatim into the LLM context, so only instructions may
     reach it.
-    Non-markdown files (opencode.jsonc, plugins, patches) are copied verbatim.
+    JSONC config files expand ``{{include_jsonc:...}}`` directives from
+    src/fundamentals/ (byte-preserving, comments kept); other non-markdown
+    files (plugins, patches) are copied verbatim.
     """
     if source.suffix == ".md":
         text = normalize_markdown(source.read_text(encoding="utf-8"),
@@ -545,6 +605,9 @@ def build_config_file(source: Path) -> str:
             lambda match: opencode_mcp_permissions(match.group(1)), rendered
         )
         return render_tool_refs(rendered, "opencode")
+    if source.suffix == ".jsonc":
+        return expand_jsonc(source.read_text(encoding="utf-8"),
+                            source.relative_to(ROOT), (source.resolve(),))
     return source.read_text(encoding="utf-8")
 
 
@@ -879,6 +942,8 @@ def self_test() -> int:
            "lockfile recognised as runtime state")
     expect(is_config_runtime_path(Path(".gitignore")),
            "opencode's own .gitignore recognised as runtime state")
+    expect(is_config_runtime_path(Path("opencode.jsonc")),
+           "per-machine opencode.jsonc selector symlink recognised as runtime state")
     expect(not is_config_runtime_path(Path("agents/copilot.md")),
            "built output not mistaken for runtime state")
 

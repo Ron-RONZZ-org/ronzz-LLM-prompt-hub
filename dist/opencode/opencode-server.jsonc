@@ -1,9 +1,29 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // ronzz.ORG org-wide opencode config (generated from src/opencode/).
+  // ronzz.ORG org-wide opencode config — SERVER variant (generated from src/opencode/).
+  //
+  // Git permissions are intentionally LOOSE (local git operations are allowed
+  // without prompts) to minimise unnecessary permission prompts to the user:
+  // the agent works on server-side repository copies in a dedicated container
+  // and physically cannot scrap work on your workstation.
+  //
+  // RISK: there is a risk of the agent overwriting your own work if you both
+  // work on the same repository copy (e.g. through the SSHFS mount
+  // /mnt/opencode or shared remotes). Workstations with multiple human / LLM
+  // agents should use opencode-client.jsonc (strict git permissions).
+  // Force pushes / history pushes to shared remotes still ask in both
+  // variants.
+  //
   // Personal secrets never live here or in any repo: opencode's auth.json and
   // ~/.local/share/opencode/.secrets/ hold the keys. {env:HOME} interpolates
   // at load time, so this file stays machine-independent.
+  //
+  // Shared sections live in src/fundamentals/opencode/config/*.jsonc and are
+  // composed by build-prompts.py via include_jsonc directives; only the git
+  // permission fragment differs between the client and server variants.
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
+  // Partial JSONC object member list — included by opencode-client.jsonc and
+  // opencode-server.jsonc via an include_jsonc directive.
   "plugins": [
     "./plugins/mcp-daemon",
     "./plugins/veramiko-preview",
@@ -17,6 +37,10 @@
       }
     }
   ],
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
+  // Every MCP server known to opencode; servers only reachable on the server
+  // stay disabled here and are enabled by the serve override
+  // (src/opencode/tools/render-serve-config.mjs).
   "mcp": {
     "brave-search": {
       // Shared HTTP daemon started by the mcp-daemon plugin on port 8124.
@@ -154,6 +178,7 @@
       "timeout": 60000
     }
   },
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
   "provider": {
     "openrouter": {
       "models": {
@@ -189,7 +214,7 @@
       }
     }
   },
-
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
   "experimental": {
     // Global timeout for MCP requests (ms). Mitigates transient listTools()
     // failures in opencode serve+attach mode that permanently remove MCP
@@ -201,24 +226,31 @@
     // Worktrees use opencode v2 core tools (opencode_worktree_*);
     // worktree removal is gated by the built-in `edit` permission.
     "bash": {
-      // Destructive commands — agent must ask for approval:
-      "git reset --hard*": "ask",         // destroys all uncommitted local work
+      // Git operations (opencode-server.jsonc — INTENTIONALLY LOOSE).
+      // The agent works on server-side repository clones in a dedicated
+      // container, so local git commands cannot destroy work on a workstation.
+      // They are allowed without prompts to minimise unnecessary approvals.
+      // Force pushes / history pushes to shared remotes stay gated in
+      // permission-bash-common.
+      "git reset --hard*": "allow",        // destroys uncommitted local work in the container clone only
+      "git clean -f*": "allow",            // deletes untracked files in the container clone
+      "git checkout -- *": "allow",        // discards working tree changes in the container clone
+      "git checkout -B*": "allow",         // force creates AND switches branches
+      "git stash drop*": "allow",
+      "git stash clear*": "allow",
+      "git stash pop*": "allow",
+      "git stash apply*": "allow",
+      "git rm -r*": "allow",
+      "git filter-branch*": "allow",       // local history rewrite; a push is still blocked by the force-push gate
+      "git branch -D*": "allow",
+      "git worktree add*": "allow",
+      // Shared bash permission rules (both opencode-client.jsonc and
+      // opencode-server.jsonc). Rules are last-match-wins.
+      // Force operations that rewrite a shared remote ALWAYS ask — even on the
+      // server, because the remote is shared by every clone.
       "git push --force*": "ask",          // overwrites remote history
       "git push -f*": "ask",               // same, short form
-      "git clean -f*": "ask",              // deletes untracked files/folders
-      "git checkout -- *": "ask",          // discards working tree changes
-      // Branch switching — ask (use "git worktree add" instead; multiple agents run concurrently)
-      "git checkout -B*": "ask",          // force creates AND switches
-      // Destructive stash operations — ask (modifies working tree shared by all agents)
-      "git stash drop*": "ask",
-      "git stash clear*": "ask",
-      "git stash pop*": "ask",
-      "git stash apply*": "ask",
-      // Worktree operations (safe — isolated dirs, no branch-switching on main)
-      "git worktree add*": "allow",        // creates isolated worktree — safe
-      "git rm -r*": "ask",                 // removes files from both disk and git
-      "git filter-branch*": "ask",         // repo-wide history rewrite (nuclear)
-      "git branch -D*": "ask",             // force-deletes branches
+      // Non-git destructive commands — agent must ask for approval:
       "docker system prune -af*": "ask",   // nukes all containers, images, networks
       "docker system prune --all*": "ask", // same, long flag form
       "docker rm -f *": "ask",             // force-removes containers
@@ -240,6 +272,7 @@
       "rm * ~/.local/share/opencode/worktree/**": "allow",
       "rm * ~/.opencode/browser-profile/**": "allow"
     },
+    // Shared opencode config fragment (src/fundamentals/opencode/config).
     "external_directory": {
       "*": "ask",
       "/proc/**": "allow", // Read-only runtime introspection (/proc is a kernel interface, not a data dir)
@@ -262,6 +295,7 @@
     }
   },
 
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
   "default_agent": "copilot",
   // Default model for all agents — DeepSeek direct API (key in auth.json).
   // v2 model catalog ID: deepseek/deepseek-flash (v1 used deepseek-v4-flash).

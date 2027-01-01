@@ -1,0 +1,141 @@
+  // Shared opencode config fragment (src/fundamentals/opencode/config).
+  // Every MCP server known to opencode; servers only reachable on the server
+  // stay disabled here and are enabled by the serve override
+  // (src/opencode/tools/render-serve-config.mjs).
+  "mcp": {
+    "brave-search": {
+      // Shared HTTP daemon started by the mcp-daemon plugin on port 8124.
+      // No per-session instances — all sessions share one connection.
+      "type": "remote",
+      "url": "http://127.0.0.1:8124/mcp",
+      "enabled": true
+    },
+    "context7": {
+      // Local proxy reads the API key from a file (never the config).
+      // Key file: ~/.local/share/opencode/.secrets/context7-api-key — outside
+      // every repository, so a git checkout can never carry it.
+      "type": "local",
+      "command": ["node", "{env:HOME}/.config/opencode/context7-mcp-proxy.mjs"],
+      "environment": {
+        "CONTEXT7_API_KEY_FILE": "{env:HOME}/.local/share/opencode/.secrets/context7-api-key"
+      },
+      "enabled": true,
+      "timeout": 30000
+    },
+    "mediawiki-mcp": {
+      // Wikibase (librescience.org) read/write access. Desktop uses the
+      // local clone; the server override points at the shared
+      // mediawiki-mcp-writer container. The name matches the Open WebUI
+      // connection id so the tool namespace matches the shared prompts.
+      // Fork of ProfessionalWiki/MediaWiki-MCP-Server with the
+      // EmbeddableContent + WikibaseCitation extension packs:
+      // https://github.com/Ron-RONZZ-org/mediawiki-mcp-server
+      // Clone at ~/repo/mediawiki-mcp-server; `npm run build` after pulls.
+      "type": "local",
+      "command": ["node", "{env:HOME}/repo/mediawiki-mcp-server/dist/index.js"],
+      "environment": {
+        "CONFIG": "{env:HOME}/.config/mediawiki-mcp/ronzz-wikibase.json"
+      },
+      "enabled": true,
+      "timeout": 30000
+    },
+    // brickcad: LDraw LEGO CAD (connector-accurate placement, collisions,
+    // stability, mechanisms, instructions, parts list, BrickLink wanted list).
+    // The server speaks MCP over stdio; it runs on ronzz-linux-server-2 and the
+    // wrapper sets BRICKCAD_* and works in the model project directory.
+    // https://github.com/yuezhouhu/brickcad — see RonzzIT:Runbook/BrickCAD.
+    "brickcad": {
+      "type": "local",
+      "command": ["ssh", "-T", "-o", "BatchMode=yes", "ronzz-linux-server-2", "/opt/opencode/sw/bin/brickcad-mcp.sh"],
+      "enabled": true,
+      "timeout": 120000
+    },
+    // Server-only Veramiko drawing/tool MCPs (enabled by the serve config
+    // override, which points at the shared MCP containers on the neutral "mcp"
+    // network — /opt/mcp project since 2026-12-30).
+    // All MCP servers use Code Mode (the default): tool schemas stay out of
+    // the context and shared prompts reference tools via {{tool:...}}.
+    "svg-mcp": {
+      "type": "remote",
+      "url": "http://svg-mcp:8000/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 30000
+    },
+    "pdf-figures": {
+      "type": "remote",
+      "url": "http://pdf-figures:8000/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 30000
+    },
+    // Paper search / Sci-Hub MCP for the Veramiko Librarian (shared OWUI
+    // paper-search container; enabled by the serve config override).
+    "paper-search-scihub": {
+      "type": "remote",
+      "url": "http://paper-search:8000/mcp",
+      "oauth": false,
+      "enabled": false,
+      // 300 s like book-search: download_with_fallback runs an OA chain
+      // (repositories, Unpaywall, Sci-Hub mirrors) that can take minutes;
+      // 60 s cancelled the call server-side mid-chain
+      // (PAPER_SEARCH_MCP_DOWNLOAD_DEADLINE_SECONDS bounds it server-side).
+      "timeout": 300000
+    },
+    // Book search / download MCP for the Veramiko Librarian (book-search
+    // container on openwebui_books-net; enabled by the serve config override).
+    "book-search": {
+      "type": "remote",
+      "url": "http://book-search:8080/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 300000
+    },
+    "uml-mcp": {
+      "type": "remote",
+      "url": "http://uml-mcp:8000/mcp/",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 30000
+    },
+    "playwright": {
+      "type": "remote",
+      "url": "http://playwright-mcp:8931/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    },
+    // Tika MCP (tika-mcp, /opt/mcp project): text + metadata for non-PDF
+    // formats (docx, pptx, xlsx, email, HTML, images). OCR of scanned PDFs in
+    // the agent workspace is pdf-figures; see opencode/file-access.
+    "tika": {
+      "type": "remote",
+      "url": "http://tika-mcp:8000/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 300000
+    },
+    // Legal MCPs for the Veramiko Jurist agents (legal-net). Same containers
+    // Open WebUI calls; enabled by the serve config override.
+    "legal-fr-legifrance": {
+      "type": "remote",
+      "url": "http://legal-fr-legifrance:6503/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    },
+    "legal-fr-judilibre": {
+      "type": "remote",
+      "url": "http://legal-fr-judilibre:6501/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    },
+    "legal-eu-eurlex": {
+      "type": "remote",
+      "url": "http://legal-eu-eurlex:3010/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 60000
+    }
+  }

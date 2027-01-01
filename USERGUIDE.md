@@ -26,13 +26,19 @@ If you use [Veramiko](https://librescience.org/wiki/RonzzInt:Veramiko/101), prom
 ## Opencode (recommended desktop coding client)
 
 `dist/opencode/` **is** a complete opencode config directory (`AGENTS.md`,
-`agents/`, `commands/`, `opencode.jsonc`, `plugins/`). Link your global config to it — every
-`git pull` of this repo updates your agent config:
+`agents/`, `commands/`, `opencode-client.jsonc`, `opencode-server.jsonc`,
+`plugins/`). Link your global config to it — every `git pull` of this repo
+updates your agent config:
 
 ```bash
 # one-time setup — everyone at ronzz.ORG is on Linux
 git clone https://forgejo.ronzz.org/ronzz-org/ronzz-LLM-prompt-hub.git ~/repo/ronzz-LLM-prompt-hub
 ln -s ~/repo/ronzz-LLM-prompt-hub/dist/opencode ~/.config/opencode
+
+# select this machine's config variant (gitignored symlink; re-run once per clone):
+#   workstation -> opencode-client.jsonc (strict git permissions)
+#   dedicated server container -> opencode-server.jsonc (loose git permissions)
+ln -sfn opencode-client.jsonc ~/repo/ronzz-LLM-prompt-hub/dist/opencode/opencode.jsonc
 
 # plugin dependencies (opencode-notify, @opencode-ai/plugin) + the notify patch
 cd ~/repo/ronzz-LLM-prompt-hub/dist/opencode && npm install

@@ -1,0 +1,27 @@
+      // Shared bash permission rules (both opencode-client.jsonc and
+      // opencode-server.jsonc). Rules are last-match-wins.
+      // Force operations that rewrite a shared remote ALWAYS ask — even on the
+      // server, because the remote is shared by every clone.
+      "git push --force*": "ask",          // overwrites remote history
+      "git push -f*": "ask",               // same, short form
+      // Non-git destructive commands — agent must ask for approval:
+      "docker system prune -af*": "ask",   // nukes all containers, images, networks
+      "docker system prune --all*": "ask", // same, long flag form
+      "docker rm -f *": "ask",             // force-removes containers
+      "docker rmi -f *": "ask",            // force-removes images
+      "docker volume rm -f *": "ask",      // destroys all volumes with data
+      "find . -delete*": "ask",            // bulk deletion via find
+      "find . -exec rm*": "ask",           // same, alternative syntax
+      "sudo *": "ask",                     // any sudo command (escalation)
+      "chmod -R 0*": "ask",                // locks all files in a directory
+      "chown -R*": "ask",                  // bulk ownership change
+      "truncate -s 0*": "ask",             // truncates files to zero bytes
+      "dd if=/dev/zero of=*": "ask",       // zeroes out files or disks
+      "rm -*f*": "ask",                    // classic filesystem nuke (covers -rf, -fr, -f)
+      "pkill*": "ask",                     // kills processes by name/pattern — inherently imprecise
+      "killall*": "ask",                   // same, different tool
+      "kill -9*": "ask",                   // SIGKILL by PID — can't be caught, data-loss risk
+      // Allow rm on tmp dirs without prompting (last-match-wins after the broad rm rules above)
+      "rm * /tmp/**": "allow",
+      "rm * ~/.local/share/opencode/worktree/**": "allow",
+      "rm * ~/.opencode/browser-profile/**": "allow"
