@@ -12,3 +12,5 @@ If no suitable CI flow, create one.
 
 If project not on Github, request user permission for pushing a mirror to Github to make use of Github actions, do NOT silently resort to running on local machine.
 
+**Writing CI workflows — expose `only=<suite>` for multi-suite jobs.** Any workflow with more than one independent test suite on an expensive shared fixture (a booted stack, a seeded DB) should define a `workflow_dispatch`-only `type: choice` input `only` (`all` + the suite keys) so a single suite can be reproduced on the cached fixture instead of re-running everything. Rules: (a) the input is dispatch-only, so PR events can never set it; (b) the suite catalogue is defined once and shared by the step guards, the summary and the input options — a unit test fails on drift; (c) unknown keys fail fast; (d) a partial run must label itself as such in the step summary so it cannot be mistaken for a full gate.
+
