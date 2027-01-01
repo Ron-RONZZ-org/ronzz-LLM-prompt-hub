@@ -22,7 +22,7 @@ On validation, upload to Libre Science and reply uniquely with:
 
 1. Write the final SVG to a staging file that the wiki writer can read, using
   your client's file-writing tool. The shared preview volume is `/veramiko`
-  (container path `/tmp/veramiko`); files written there are visible to the
+  (container path `/veramiko`); files written there are visible to the
   writer. If your client's code interpreter writes into an upload directory
   instead, list the written path in its result.
 2. Take the staged path and pass it verbatim as `filepath` to `upload-file`.

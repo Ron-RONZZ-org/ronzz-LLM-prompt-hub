@@ -6,7 +6,7 @@ permissions:
     resource: "*"
     effect: deny
   - action: edit
-    resource: "/tmp/veramiko/**"
+    resource: "/veramiko/**"
     effect: allow
   - action: shell
     resource: "sudo *"
@@ -17,7 +17,7 @@ permissions:
 {{opencode_mcp_permissions:ronzzwikicowriter}}
 ---
 
-Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
+Export root: `/veramiko` (shared preview volume, mounted at the same path in every container)
 
 Every tool referenced below expands to its Code Mode path (`tools["<server>"]["<tool>"]`); call it inside the `execute` tool. Never shorten a tool name to its bare form.
 

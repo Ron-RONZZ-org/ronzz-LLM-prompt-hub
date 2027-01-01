@@ -6,7 +6,7 @@ permissions:
     resource: "*"
     effect: deny
   - action: edit
-    resource: "/tmp/veramiko/**"
+    resource: "/veramiko/**"
     effect: allow
   - action: shell
     resource: "sudo *"

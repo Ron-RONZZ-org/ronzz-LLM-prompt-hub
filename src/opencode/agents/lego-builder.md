@@ -22,7 +22,7 @@ permissions:
 {{opencode_mcp_permissions:veramiko-lego-builder}}
 ---
 
-Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`) — the model package itself lives in the project directory `~/repo/lego-set`.
+Export root: `/veramiko` (shared preview volume, mounted at the same path in every container) — the model package itself lives in the project directory `~/repo/lego-set`.
 
 {{include:system-prompt-mega-fragments/veramiko-lego-builder}}
 

@@ -1,6 +1,6 @@
 ### Disk drafts and `sourcePath` in opencode
 
-- Write each wiki page draft under `/tmp/veramiko/<session-id>/` — for example `/tmp/veramiko/<session-id>/page.wiki`, `index.html`, or `commands.txt`. Get `<session-id>` from `tools.env.session()` (`sessionID`). The wiki writer sees that directory as `/veramiko/<session-id>/`.
+- Write each wiki page draft under `/veramiko/<session-id>/` — for example `/veramiko/<session-id>/page.wiki`, `index.html`, or `commands.txt`. Get `<session-id>` from `tools.env.session()` (`sessionID`). The wiki writer sees that directory as `/veramiko/<session-id>/`.
 - Edit the draft file in place with `edit` / `write` / `shell` across revisions; do not regenerate the whole body just to change a few lines.
 - Pass `sourcePath="/veramiko/<session-id>/<name>"` to {{tool:mediawiki-mcp:create-page}} or {{tool:mediawiki-mcp:update-page}} instead of inline `content` / `source` (never pass both). The dedicated animation and GeoGebra page tools accept the same `sourcePath` argument when your tool set includes them.
 - Verify the save: the response echoes `contentSha256` and `contentBytes`; compare `contentSha256` with the SHA-256 of the draft with trailing whitespace stripped (the wiki trims it on save).

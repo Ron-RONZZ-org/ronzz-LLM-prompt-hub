@@ -6,7 +6,7 @@ permissions:
     resource: "*"
     effect: deny
   - action: edit
-    resource: "/tmp/veramiko/**"
+    resource: "/veramiko/**"
     effect: allow
   - action: shell
     resource: "sudo *"
@@ -17,7 +17,7 @@ permissions:
 {{opencode_mcp_permissions:veramiko-animator}}
 ---
 
-Export root: `/veramiko` (shared preview volume; container path `/tmp/veramiko`)
+Export root: `/veramiko` (shared preview volume, mounted at the same path in every container)
 
 {{include:system-prompt-mega-fragments/veramiko-animator}}
 

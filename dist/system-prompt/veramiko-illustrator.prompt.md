@@ -360,7 +360,7 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 
 Keep the editable draft as a file on disk and upload that file, so a revision never requires re-emitting the whole body in the reply or in a tool argument.
 
-- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
+- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
 - **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
 - **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
 - **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page-content when you need to confirm the saved wikitext.
@@ -870,7 +870,7 @@ Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do n
   - The `-OUTLINE.wiki` file holds the numbered section outline, with the
     numbers `section=` accepts. Read it first when you can read local files:
     opencode sees the writer's `/veramiko/<session-id>/` as
-    `/tmp/veramiko/<session-id>/`.
+    `/veramiko/<session-id>/`.
   - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
     locally and, when you write the page back, pass its writer-visible path as
     `sourcePath` with `latestId` from the export response.

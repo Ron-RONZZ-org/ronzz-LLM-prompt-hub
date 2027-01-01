@@ -2,8 +2,8 @@
  * veramiko-preview — opencode v2 plugin providing `send_to_user` and the
  * shared read-only preview HTTP server for Veramiko draft artifacts.
  *
- * One singleton HTTP server serves `/tmp/veramiko` (mounted as `/veramiko`
- * in the svg-mcp, pdf-figures, mediawiki-mcp-writer and playwright-mcp
+ * One singleton HTTP server serves `/veramiko` (the same path in the
+ * opencode, svg-mcp, pdf-figures, mediawiki-mcp-writer and playwright-mcp
  * containers). `send_to_user` validates/copies a draft into the session
  * directory and returns a signed public URL (https://tmp.ronzz.org) valid for
  * 24 hours, plus an internal URL for Playwright.
@@ -43,7 +43,7 @@ import {
 	type PreviewRow,
 } from "./revisions.ts"
 
-const PREVIEW_ROOT = "/tmp/veramiko"
+const PREVIEW_ROOT = process.env.VERAMIKO_PREVIEW_ROOT || "/veramiko"
 const DATA_DIR = join(homedir(), ".local", "share", "opencode")
 const SECRET_FILE = join(DATA_DIR, "veramiko-preview-secret")
 const STATE_DIR = join(DATA_DIR, "veramiko-preview-state")
@@ -600,7 +600,7 @@ export default Plugin.define({
 				name: "send_to_user",
 				description:
 					"Show the user a preview of a finished draft artifact (rendered image, HTML page, document, table, or a " +
-					"small zip of a preview package) after programmatic validation. The plugin persists it under /tmp/veramiko, " +
+					"small zip of a preview package) after programmatic validation. The plugin persists it under /veramiko, " +
 					"serves it on a temporary signed preview link (https://tmp.ronzz.org/..., valid 24 h) and returns the " +
 					"Title | URL | Revision number | Revision note markdown table (latest revision per title). End your final " +
 					"reply with that table verbatim and do not re-describe it elsewhere. Give each deliverable a short stable " +
@@ -614,8 +614,8 @@ export default Plugin.define({
 							type: "string",
 							description:
 								"Preview artifact to show, or a small directory: a directory with an index.html at its root is served " +
-								"as a site, any other directory is zipped automatically (under /tmp/veramiko or /veramiko; other " +
-								"paths are copied under /tmp/veramiko/incoming/)",
+								"as a site, any other directory is zipped automatically (under /veramiko; other " +
+								"paths are copied under /veramiko/incoming/)",
 						},
 						title: {
 							type: "string",
@@ -728,7 +728,7 @@ export default Plugin.define({
 						url: publicUrl,
 						revision: revision.revision,
 						revisionNote,
-						path: `/tmp/veramiko/${rel}`,
+						path: `/veramiko/${rel}`,
 						time: new Date().toISOString(),
 					}
 					state.titles[key] = {

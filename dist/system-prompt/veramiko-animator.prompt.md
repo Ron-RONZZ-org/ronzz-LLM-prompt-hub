@@ -363,7 +363,7 @@ $\ce{Pol^{.} -> Pol^{=} + Pol'^{.}, (scission)}$
 
 Keep the editable draft as a file on disk and upload that file, so a revision never requires re-emitting the whole body in the reply or in a tool argument.
 
-- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/tmp/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
+- **Write the draft to the client's writer-visible export root** (see your client's file-access note — opencode: FILE ACCESS; Open WebUI: LONG PAGE BODIES AND `sourcePath`; opencode drafts live in `/veramiko/<session-id>/`, writer-visible as `/veramiko/<session-id>/`). Use one file per deliverable — for example `index.html`, `page.wiki`, or `commands.txt`.
 - **Edit the file in place** with the client's file tools; apply revisions as local diffs and upload again. Do not regenerate the whole file from scratch to make a small revision.
 - **Upload with `sourcePath`**, not inline text, where the tool accepts it: pass `sourcePath="<writer-visible path>"` in place of `content` / `source` on mediawiki-mcp_create-page and mediawiki-mcp_update-page; the dedicated animation and GeoGebra page tools take the same argument. Never pass both `sourcePath` and inline content.
 - **Verify the write.** The response echoes `contentSha256` and `contentBytes`; the saved page has trailing whitespace trimmed. Compare `contentSha256` with the SHA-256 of the trailing-whitespace-stripped local file, and re-read with mediawiki-mcp_get-page-content when you need to confirm the saved wikitext.
@@ -380,7 +380,7 @@ Keep the editable draft as a file on disk and upload that file, so a revision ne
 4. `svg-mcp_add_animation` per moving part (or per staggered group), with the timing table in RECIPES. Use `svg-mcp_add_smil_animation` only for a motion path or where CSS cannot express the transform. Pass `transform_origin` for every scale/rotate track (bar baseline, gauge edge, dial centre); the emitter writes it into the keyframes as `transform-box`/`transform-origin`.
 5. `svg-mcp_render_filmstrip(document_id, frames=6)` and **look at the strip**. Iterate on the motion until it reads; use `svg-mcp_render_document(..., at=seconds)` for one exact instant.
 6. `svg-mcp_audit_document` — every error is fatal; fix and re-audit until `ok`. `motion-css-origin` is an error: a rotate/scale/skew track whose emitted CSS carries no `transform-origin`. Motion warnings (`motion-loop-jump`, `motion-off-canvas`, `motion-text-travel`, `motion-scale-origin`) are real defects; fix them or say why you kept them. `motion-many` is advisory for one coherent state.
-7. Prepare the candidate with its final `File:` title and built-in credit, then `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")` and `svg-mcp_validate_svg(path=…)`. Preview that exported SVG in your reply (opencode: `send_to_user(path="/tmp/veramiko/<kebab-case>.svg", title="…", revision_note="…")` — SVG is served natively; end the reply with the returned table verbatim) and **stop**; do not upload. After explicit user approval, upload that exported file per UPLOAD TO LIBRE SCIENCE.
+7. Prepare the candidate with its final `File:` title and built-in credit, then `svg-mcp_export_svg(document_id=…, path="<export root>/<kebab-case>.svg")` and `svg-mcp_validate_svg(path=…)`. Preview that exported SVG in your reply (opencode: `send_to_user(path="/veramiko/<kebab-case>.svg", title="…", revision_note="…")` — SVG is served natively; end the reply with the returned table verbatim) and **stop**; do not upload. After explicit user approval, upload that exported file per UPLOAD TO LIBRE SCIENCE.
 
 ## TOOL CHOICE — motion
 
@@ -803,7 +803,7 @@ Open WebUI's code-interpreter sandbox is not mounted in the wiki writer, so do n
   - The `-OUTLINE.wiki` file holds the numbered section outline, with the
     numbers `section=` accepts. Read it first when you can read local files:
     opencode sees the writer's `/veramiko/<session-id>/` as
-    `/tmp/veramiko/<session-id>/`.
+    `/veramiko/<session-id>/`.
   - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
     locally and, when you write the page back, pass its writer-visible path as
     `sourcePath` with `latestId` from the export response.

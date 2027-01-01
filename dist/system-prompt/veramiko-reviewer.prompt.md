@@ -233,7 +233,7 @@ You may be summoned by another agent (the parent) as a subagent.
   - The `-OUTLINE.wiki` file holds the numbered section outline, with the
     numbers `section=` accepts. Read it first when you can read local files:
     opencode sees the writer's `/veramiko/<session-id>/` as
-    `/tmp/veramiko/<session-id>/`.
+    `/veramiko/<session-id>/`.
   - Keep the exported `-SOURCE.wiki` file as your working draft: edit it
     locally and, when you write the page back, pass its writer-visible path as
     `sourcePath` with `latestId` from the export response.

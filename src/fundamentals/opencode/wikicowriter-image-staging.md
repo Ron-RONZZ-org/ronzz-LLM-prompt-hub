@@ -1,7 +1,7 @@
 ### Image staging in opencode
 
 1. Build the image with `shell` (Python etc.) and write it under
-   `/tmp/veramiko/<session-id>/<name>.<ext>`. The wiki writer sees that
+   `/veramiko/<session-id>/<name>.<ext>`. The wiki writer sees that
    directory as `/veramiko/<session-id>/<name>.<ext>`.
    - If the user supplied a base image and asked for labels/annotations on top
      of it, do not redraw it. Use the path the user gives you (on the
