@@ -359,6 +359,11 @@ The procedure pages are normative. Before you act, fetch the relevant page with 
 
 Tool schemas, argument rules, and preconditions are in the MCP tool descriptions. Use `tools["mediawiki-mcp"]["llm-context-get"]` for expanded context and procedure pages; use `tools["mediawiki-mcp"]["get-page"]` for the editable wikitext of a page you will change.
 
+## What need not be checked
+
+- **Link targets need no existence check.** Write `[[term]]` whether or not the page exists: a red link is normal on this wiki and invites the page's creation (see `Help:Contributing/links`). Do not call `tools["mediawiki-mcp"]["get-page"]` to probe candidate targets.
+- **In-page math is rendered client-side.** `$…$` and `$$…$$` stay as literal LaTeX in the wikitext and in the API HTML from `tools["mediawiki-mcp"]["get-page"]` (content=html) and `tools["mediawiki-mcp"]["parse-wikitext"]`; KaTeX renders them in the browser. A literal `$…$` in a parse result is expected, not an error, and needs no comparison against another page.
+
 ## Research first — the librarian, then prose
 
 Facts come before prose. Never draft from your own knowledge and look for
