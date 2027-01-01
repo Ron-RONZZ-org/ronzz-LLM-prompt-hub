@@ -356,6 +356,36 @@ class SharedPrompts(unittest.TestCase):
 
         self.assertEqual(problems, [], "\n".join(problems))
 
+    def test_preview_carries_file_copies_not_bibliographic_metadata(self):
+        """send_to_user carries files the user cannot read on the wiki; metadata stays reply text."""
+        problems: list[str] = []
+        role_expectations = {
+            "librarian": "Never send bibliographic metadata",
+            "bibliographer": "Never send bibliographic metadata",
+            "statistician": "inspect rows first",
+            "ronzzwikicowriter": "preview it with `send_to_user` before uploading",
+        }
+        for agent, expected in role_expectations.items():
+            path = DIST / "opencode" / "agents" / f"{agent}.md"
+            if not path.is_file():
+                problems.append(f"missing built agent: {path}")
+                continue
+            _, body = split_frontmatter(path.read_text(encoding="utf-8"))
+            if expected not in body:
+                problems.append(f"{path.name}: missing role preview rule {expected!r}")
+        for rel in (
+            "bibliography/workflow.md",
+            "bibliography/do-not.md",
+            "system-prompt-mega-fragments/veramiko-librarian.md",
+        ):
+            path = SRC / "fundamentals" / rel
+            if "preview file" not in path.read_text(encoding="utf-8"):
+                problems.append(f"{rel}: missing no-preview-metadata rule")
+        generic = (SRC / "fundamentals" / "opencode" / "veramiko-preview.md").read_text(encoding="utf-8")
+        if "a citation table the same way" in generic or "Fetched papers" in generic:
+            problems.append("opencode/veramiko-preview.md: still carries the shared role bullet list")
+        self.assertEqual(problems, [], "\n".join(problems))
+
     def test_veramiko_reviewer_is_read_only_and_limited_shell(self):
         """The content reviewer reads the wiki and runs python3; it never edits."""
         src = SRC / "system-prompt" / "veramiko-reviewer.md"

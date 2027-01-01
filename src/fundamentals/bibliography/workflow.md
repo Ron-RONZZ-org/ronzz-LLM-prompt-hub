@@ -19,4 +19,4 @@
 
 Verify each created or updated item with `{{tool:mediawiki-mcp:wikibase-get-entity}}`: the class and the key statements (authors, publisher/journal, year, identifiers). Then format the citation with `{{tool:mediawiki-mcp:citation-get-citation}}`.
 
-Report the table and the citation snippets. List anything unresolved (a missing author, an unknown publisher) explicitly rather than silently dropping it.
+Report the Q-id/source table and the citation snippets **in your reply text** — the `Source:` page is the record. Never wrap bibliographic metadata (the table, identifiers, a citation snippet) in a preview file or a `send_to_user` call: opencode `send_to_user` is only for a fetched PDF/EPUB copy or an extracted figure. List anything unresolved (a missing author, an unknown publisher) explicitly rather than silently dropping it.

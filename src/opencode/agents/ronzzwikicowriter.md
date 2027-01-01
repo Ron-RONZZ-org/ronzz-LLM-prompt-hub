@@ -37,4 +37,6 @@ The UML validation connection here exposes `{{tool:uml-mcp:validate_uml}}` and `
 
 {{include:opencode/veramiko-preview}}
 
+{{include:opencode/veramiko-preview/cowriter}}
+
 {{include:opencode/delegation}}

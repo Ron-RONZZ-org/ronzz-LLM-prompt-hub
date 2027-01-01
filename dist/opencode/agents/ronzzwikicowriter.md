@@ -512,7 +512,7 @@ The shared prompt references MCP tools by connection and tool name. In opencode 
 
 Write every draft deliverable and validation screenshot under `/tmp/veramiko/<session-id>/`. The shared directory `/opt/opencode/tmp/veramiko` is also mounted as `/veramiko` in the svg-mcp, pdf-figures, mediawiki-mcp-writer, and playwright-mcp containers, and in your container as `/tmp/veramiko`.
 
-Every artifact you hand to the user must go through `send_to_user` before your final reply — even when the task has no Libre Science / wiki publish step. The plugin records the revision and returns a markdown table (`Title | URL | Revision number | Revision note`, latest revision per title). **End your final reply with that table verbatim** — do not alter the URLs or revision numbers, do not add a second table, and do not re-describe the URL/table details elsewhere in the reply.
+`send_to_user` hands the user **file bytes** they cannot otherwise read on the wiki. Every deliverable file you produce must go through `send_to_user` before your final reply — even when the task has no Libre Science / wiki publish step. A text summary of what you already wrote to a wiki page (a `Source:` item's metadata, a Q-id table, a citation snippet) is not a deliverable file: report it in your reply text. The plugin records the revision and returns a markdown table (`Title | URL | Revision number | Revision note`, latest revision per title). **End your final reply with that table verbatim** — do not alter the URLs or revision numbers, do not add a second table, and do not re-describe the URL/table details elsewhere in the reply.
 
 1. Create the draft and render it:
    - Illustrator / Plotter: `tools["svg-mcp"]["render_document"](..., path="/veramiko/<session-id>/preview.png")`; inspect the returned render image (the MCP result carries the PNG; if it does not reach you, `read` the PNG at `/tmp/veramiko/<session-id>/preview.png`). Animator: render the filmstrip to inspect the motion and export the candidate SVG (`<export root>/<kebab-case>.svg`, which is `/tmp/veramiko/<kebab-case>.svg` in the container) and pass that SVG to `send_to_user` — SVG is served natively, so no PNG conversion is needed.
@@ -532,22 +532,9 @@ Every artifact you hand to the user must go through `send_to_user` before your f
 5. **Wait for the user to validate the preview.** Do not upload to Libre Science before explicit user approval, unless the user explicitly asks you to publish immediately.
 6. After approval, upload/publish using the mediawiki and svg-mcp tools in the shared prompt. Report the `File:` result and what was validated.
 
-## Showing fetched sources and intermediate work
+## What the Cowriter sends with `send_to_user`
 
-The same `send_to_user` tool shows the user a preview of non-graphic artifacts
-(an external path is copied under the preview root and served on the signed 24 h URL):
-
-- **Fetched papers**: a paper-search download under `/downloads/...` is
-  readable here; call `send_to_user(path="/downloads/<file>", title="…", revision_note="…")` to
-  let the user open the copy you fetched.
-- **Statistician**: write the normalised table / CSV / manifest preview under
-  `/tmp/veramiko/<session-id>/` and call `send_to_user(path="…", title="…", revision_note="…")` before applying the
-  dataset, so the user can inspect rows first.
-- **Librarian**: share an extracted figure PNG or a citation
-  table the same way.
-- **Cowriter**: stage a generated image under `/tmp/veramiko/<session-id>/`
-  (writer-visible as `/veramiko/...`) and preview it with `send_to_user` before
-  uploading it to the wiki.
+Stage a generated image under `/tmp/veramiko/<session-id>/` (writer-visible as `/veramiko/...`) and preview it with `send_to_user` before uploading it to the wiki.
 
 ## Delegating to a specialist
 

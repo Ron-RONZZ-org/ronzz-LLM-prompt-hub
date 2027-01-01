@@ -32,3 +32,5 @@ Every tool referenced below expands to its Code Mode path (`tools["<server>"]["<
 {{include:opencode/tool-compat}}
 
 {{include:opencode/veramiko-preview}}
+
+{{include:opencode/veramiko-preview/librarian}}
