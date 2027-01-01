@@ -71,6 +71,9 @@ permissions:
   - action: "mediawiki-mcp_get-pages"
     resource: "*"
     effect: allow
+  - action: "mediawiki-mcp_locate-html-comments"
+    resource: "*"
+    effect: allow
   - action: "mediawiki-mcp_parse-wikitext"
     resource: "*"
     effect: allow
