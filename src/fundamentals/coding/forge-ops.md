@@ -18,4 +18,4 @@ TEMPLATE:
        -H "Authorization: token <PAT>" -H "Content-Type: application/json" -d @/tmp/issue.json
   ```
 - **Issue relationships (blocked-by, sub-issues)**: use the web UI, or the REST API endpoint `POST /api/v1/repos/{owner}/{repo}/issues/{index}/dependencies` with `{"depends_on": [<issue-index>]}` in the body (confirm the exact shape in the Forgejo API docs).
-- **Forgejo has no CI runner** — CI runs on GitHub Actions (the code repos' source of truth, or the GitHub mirror for `ronzz-LLM-prompt-hub`); use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).
+- **Forgejo has no CI runner** — CI runs on GitHub Actions (the code repos' source of truth); use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).

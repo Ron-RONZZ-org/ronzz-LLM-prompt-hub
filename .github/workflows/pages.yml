@@ -1,8 +1,7 @@
 name: Deploy prompt store
 
 # Builds the static prompt store from dist/ and publishes it to GitHub Pages.
-# This runs on the GitHub push mirror; the source of truth is
-# forgejo.ronzz.org/ronzz-org/ronzz-LLM-prompt-hub.
+# PR builds are informational; the deploy runs on push to main.
 on:
   push:
     branches: [main]

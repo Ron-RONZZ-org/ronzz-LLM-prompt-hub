@@ -4,7 +4,7 @@
 
 - **ronzz.ORG Internal IT docs**: https://librescience.org/wiki/RonzzIT:Main (gated to the `it` user group; read via the `mediawiki-mcp` MCP tools, e.g. `mediawiki-mcp_get-page-content`).
   - **the Wiki is the single source of truth** for IT operations;
-- **Git hosting**: GitHub (account `Ron-RONZZ-org`) is the **source of truth for code repos** — pull requests, GitHub Actions CI and merges happen there; the default branch is protected (PR required, checks must be green, no direct push). Forgejo (`forgejo.ronzz.org`) keeps **read-only pull mirrors** of the code repos, and remains the source of truth for `ronzz-LLM-prompt-hub` (direct pushes, no PR gate) and for non-code repos.
+- **Git hosting**: GitHub (account `Ron-RONZZ-org`) is the **source of truth for code repos** — pull requests, GitHub Actions CI and merges happen there; the default branch is protected (PR required, checks must be green, no direct push). Forgejo (`forgejo.ronzz.org`) keeps **read-only pull mirrors** of the code repos, and remains the source of truth for non-code / Forgejo-only repos.
 - **Machines**: `ronzz-linux-desktop-xxx` and `ronzz-linux-server-xxx` are desktop/server machines at ronzz.org. Code repositories on both live under `~/repo`; desktop machines also mount the shared Nextcloud space at `~/shared-ronzz-nextcloud`, with some legacy IT docs/logs at `~/shared-ronzz-nextcloud/docs/IT`.
 - **Code agents**: opencode is the officially-recommended desktop coding client at ronzz.ORG. Open WebUI (llm.ronzz.org) is the hosted chat UI for non-coding use.
 
@@ -304,9 +304,8 @@ There are often **multiple AI coding agents running concurrently** on a machine 
 **GitHub** (account `Ron-RONZZ-org`) is the source of truth for code repos; **Forgejo** (forgejo.ronzz.org) keeps read-only pull mirrors of them.
 
 - **GitHub**: source of truth for code repos — pull requests, GitHub Actions CI and merges happen here (`gh` CLI). The default branch is protected: PR required, required checks must be green, no direct push.
-- **Forgejo**: read-only **pull mirrors** of the code repos (auto-synced from GitHub every 10 min). Never push to a Forgejo repo that mirrors GitHub. Forgejo remains the source of truth for `ronzz-LLM-prompt-hub` (direct pushes, no PR gate; its CI/deploy flows are tied to pushes) and for non-code / Forgejo-only repos (`ronzz-dotfiles`, `ulysse-fetch`, `custom-lego-sets`).
+- **Forgejo**: read-only **pull mirrors** of the code repos (auto-synced from GitHub every 10 min). Never push to a Forgejo repo that mirrors GitHub. Forgejo remains the source of truth for non-code / Forgejo-only repos (`ronzz-dotfiles`, `ulysse-fetch`, `custom-lego-sets`).
 - CI runs on GitHub Actions only (Forgejo has no runner): open a PR on GitHub, wait for the required check to be green, then merge (`gh pr merge`).
-- `ronzz-LLM-prompt-hub` is the exception: commit and push directly to its Forgejo `main`; its push mirror syncs to GitHub where the deploy workflows run.
  Common Forgejo operations with `tea` (Gitea's official CLI, works with Forgejo instances). Login once with `tea login add`; tea reads the repo in `$PWD` from its git remote:
 
 ```bash
@@ -360,7 +359,7 @@ With this, ...
        -H "Authorization: token <PAT>" -H "Content-Type: application/json" -d @/tmp/issue.json
   ```
 - **Issue relationships (blocked-by, sub-issues)**: use the web UI, or the REST API endpoint `POST /api/v1/repos/{owner}/{repo}/issues/{index}/dependencies` with `{"depends_on": [<issue-index>]}` in the body (confirm the exact shape in the Forgejo API docs).
-- **Forgejo has no CI runner** — CI runs on GitHub Actions (the code repos' source of truth, or the GitHub mirror for `ronzz-LLM-prompt-hub`); use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).
+- **Forgejo has no CI runner** — CI runs on GitHub Actions (the code repos' source of truth); use `gh` against `github.com` for those workflows (`gh workflow list`, `gh workflow run ci.yml -f scope=…`).
 
 - **Multiple PRs per repository are allowed.**
 - **Large, self-contained issue/feature → its own dedicated PR**
@@ -373,7 +372,7 @@ With this, ...
 
 #### GitHub (`gh`)
 
-`gh` is the primary forge for ronzz.ORG **code repos** (source of truth): PRs, CI and merges happen on GitHub. `tea` cannot talk to GitHub and `gh` cannot talk to Forgejo, so the two never substitute for each other. Forgejo holds read-only pull mirrors of the code repos; the exception is `ronzz-LLM-prompt-hub` (Forgejo source of truth, direct push).
+`gh` is the primary forge for ronzz.ORG **code repos** (source of truth): PRs, CI and merges happen on GitHub. `tea` cannot talk to GitHub and `gh` cannot talk to Forgejo, so the two never substitute for each other. Forgejo holds read-only pull mirrors of the code repos.
 
 **Mandatory rules:**
 
@@ -412,7 +411,7 @@ mutation {
   }) { clientMutationId }
 }'
 ```
-**Triggering CI workflows** (the GitHub mirror is where CI runs):
+**Triggering CI workflows**:
 
 ```bash
 gh workflow list

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// The prompt store is built inside the GitHub push mirror and deployed to
-// GitHub Pages under the ronzz.org custom domain:
+// The prompt store is built from the GitHub repo and deployed to GitHub Pages
+// under the ronzz.org custom domain:
 //   https://prompts.ronzz.org/
 //
 // `base` is '/' because the site is served from the domain root. For the

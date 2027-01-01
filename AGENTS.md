@@ -21,6 +21,6 @@ This repo is the shared prompt hub for ronzz.ORG. It holds two kinds of content:
 - **Pre-commit hook** — `lefthook.yml` rebuilds (`--prune`) and stages `dist/` with every commit. Hooks run through the machine's global dispatcher (`~/.git-hooks`, from the `ronzz-dotfiles` repo), which calls `lefthook run --no-auto-install`; do **not** run `lefthook install` on such a machine. On a machine without the dispatcher, install it once per clone (see `CONTRIBUTING.md`).
 - **NEVER edit generated site output** — `_site/`, `site/src/data/`, `site/public/search-index.json` are build artifacts; the source is `dist/` + the root markdown docs + `site/src/`.
 - Follow the conventions in `CONTRIBUTING.md` (contributor conventions section).
-- **Do NOT push to the Github mirror**: push to Forgejo and a background worker will sync changes over to Github
+- **GitHub is the source of truth**: open a PR against `main` and merge on green CI (Forgejo is a read-only pull mirror — never push there)
 
 See `https://librescience.org/wiki/RonzzIT:Main` for ronzz.ORG IT docs.

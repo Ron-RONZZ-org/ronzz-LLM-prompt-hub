@@ -32,7 +32,7 @@ updates your agent config:
 
 ```bash
 # one-time setup — everyone at ronzz.ORG is on Linux
-git clone https://forgejo.ronzz.org/ronzz-org/ronzz-LLM-prompt-hub.git ~/repo/ronzz-LLM-prompt-hub
+git clone https://github.com/Ron-RONZZ-org/ronzz-LLM-prompt-hub.git ~/repo/ronzz-LLM-prompt-hub
 ln -s ~/repo/ronzz-LLM-prompt-hub/dist/opencode ~/.config/opencode
 
 # select this machine's config variant (gitignored symlink; re-run once per clone):
@@ -96,4 +96,4 @@ Raise an issue on the repo. If you are part of the Ronzz.ORG community, you can 
 
 ## Contributing
 
-- Want to add or improve a prompt? See **[CONTRIBUTING.md](https://forgejo.ronzz.org/ronzz-org/ronzz-LLM-prompt-hub/src/branch/main/CONTRIBUTING.md)**.
+- Want to add or improve a prompt? See **[CONTRIBUTING.md](https://github.com/Ron-RONZZ-org/ronzz-LLM-prompt-hub/blob/main/CONTRIBUTING.md)**.

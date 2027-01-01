@@ -1,0 +1,32 @@
+name: ci
+
+# Pull-request gate only (main is protected; no post-merge test rerun).
+# No docs-only skip: prompt sources are .md and dist/ must stay in sync with
+# them, so every PR runs the build check.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: dist/ matches src/
+        run: python3 build-prompts.py --check
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'

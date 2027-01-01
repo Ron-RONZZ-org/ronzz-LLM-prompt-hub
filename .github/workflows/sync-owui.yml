@@ -1,9 +1,8 @@
 name: Sync prompts to Open WebUI
 
-# The repo's source of truth is forgejo.ronzz.org; this GitHub repository is a
-# push mirror. Pushing to main here (i.e. after the mirror syncs) reconciles
-# Open WebUI with dist/: system prompts -> custom Models, everything else ->
-# slash-command Prompts.
+# Merging to main on GitHub reconciles Open WebUI with dist/: system prompts ->
+# custom Models, everything else -> slash-command Prompts. Tests run once on the
+# PR (ci.yml); this post-merge workflow only rebuilds and publishes.
 
 on:
   push:
@@ -37,9 +36,6 @@ jobs:
 
       - name: Rebuild dist/ (in case it was not built before committing)
         run: python3 build-prompts.py
-
-      - name: Test the API helper
-        run: python3 -m unittest discover -s tests -p 'test_*.py'
 
       - name: Sync to Open WebUI
         env:

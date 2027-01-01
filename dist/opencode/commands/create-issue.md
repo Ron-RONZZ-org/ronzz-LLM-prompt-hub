@@ -5,25 +5,23 @@ agent: copilot
 ## Forge detection (Forgejo or GitHub)
 
 Ronzz.ORG code repos live on **GitHub** (PRs, CI, merges); Forgejo carries
-read-only pull mirrors of them - except `ronzz-LLM-prompt-hub` (Forgejo source
-of truth, direct pushes). Third-party repos stay on GitHub. Determine the
+read-only pull mirrors of them. Third-party repos stay on GitHub. Determine the
 target before running any remote tooling:
 
 1. Run `git remote -v`.
 2. **GitHub** (`gh`) — if a ronzz-owned remote points to
-   `github.com/Ron-RONZZ-org/<repo>` **and** the Forgejo repo is a mirror
-   (all code repos except `ronzz-LLM-prompt-hub`): push branches, open PRs and
-   merge on GitHub. Default branch is protected (PR + green required checks).
-3. **Forgejo** (`tea`) — the exception `ronzz-LLM-prompt-hub` (commit+push
-   directly to `main`) and Forgejo-only repos such as `ronzz-dotfiles`,
+   `github.com/Ron-RONZZ-org/<repo>` and the Forgejo repo is a mirror (all code
+   repos): push branches, open PRs and merge on GitHub. Default branch is
+   protected (PR + green required checks).
+3. **Forgejo** (`tea`) — Forgejo-only repos such as `ronzz-dotfiles`,
    `ulysse-fetch`, `custom-lego-sets`: push branches, open PRs and manage
    issues there. Never push to a Forgejo repo that is a pull mirror of GitHub.
 4. If the request clearly targets the other forge (e.g. external contribution,
    issue on a Forgejo mirror), confirm with the user first.
 5. With `tea` in a checkout that has several remotes, pass `-R forgejo` (or
-   `-r ronzz-org/<repo>`) when needed so tea does not pick the GitHub mirror.
-6. CI still runs on the GitHub mirror (GitHub Actions): keep `gh workflow run`
-   for CI regardless of which forge hosts the issue/PR.
+   `-r ronzz-org/<repo>`) when needed so tea targets the Forgejo remote.
+6. CI runs on GitHub Actions (always on GitHub): use `gh workflow run` for CI
+   regardless of which forge hosts the issue/PR.
 
 | Action | Forgejo (`tea`) | GitHub (`gh`) |
 |---|---|---|

@@ -333,10 +333,13 @@ manages what it published, so a hand-made item is never updated or removed.
 Authentication → Enable API Keys*, then copy the key from *Account → API Keys*.
 It is a secret: never commit it (see `src/fundamentals/credential-policy.md`).
 
-#### CI constraints — `.github/workflows/sync-owui.yml`
+#### CI constraints — `.github/workflows/ci.yml` and `sync-owui.yml`
 
-The repo is push-mirrored to `github.com/Ron-RONZZ-org/ronzz-LLM-prompt-hub`.
-On every push to `main` the workflow:
+`github.com/Ron-RONZZ-org/ronzz-LLM-prompt-hub` is the source of truth
+(`forgejo.ronzz.org` is a read-only pull mirror). The PR gate
+`.github/workflows/ci.yml` (required check `test`) runs
+`python3 build-prompts.py --check` and the unit test suite. On every push to
+`main` (i.e. a merged PR) `.github/workflows/sync-owui.yml`:
 
 1. warns (non-fatally) if the committed `dist/` is stale,
 2. **rebuilds `dist/` from `src/`** — a commit that forgot to run
@@ -344,7 +347,7 @@ On every push to `main` the workflow:
 3. runs the sync against `llm.ronzz.org` using the repository secret
    `OWUI_API_KEY`.
 
-Pushing to Forgejo therefore updates the instance within ~2 minutes. What this
+Merging to `main` therefore updates the instance within ~2 minutes. What this
 means when you write a prompt:
 
 - **Frontmatter must stay flat** — the sync parses it with a minimal reader, so
@@ -357,7 +360,7 @@ means when you write a prompt:
 ### Prompt store website (GitHub Pages)
 
 `dist/` is also rendered into a browsable, searchable **prompt store** and
-published to GitHub Pages from the push mirror:
+published to GitHub Pages:
 <https://prompts.ronzz.org/>.
 
 - **Generator** — `site/` is an [Astro](https://astro.build) project.
@@ -408,5 +411,5 @@ published to GitHub Pages from the push mirror:
 3. For a system prompt, put it under `src/system-prompt/` with flat frontmatter.
 4. Run `python3 build-prompts.py` and commit the rebuilt `dist/`.
 5. Verify: `python3 build-prompts.py --check`.
-6. Push to Forgejo `main`; the mirror CI publishes it to Open WebUI and the
-   prompt store.
+6. Open a PR against GitHub `main`; once the required `test` check is green,
+   merge it — the post-merge CI publishes it to Open WebUI and the prompt store.

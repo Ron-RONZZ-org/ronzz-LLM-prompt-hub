@@ -1,6 +1,6 @@
 #### GitHub (`gh`)
 
-`gh` is the primary forge for ronzz.ORG **code repos** (source of truth): PRs, CI and merges happen on GitHub. `tea` cannot talk to GitHub and `gh` cannot talk to Forgejo, so the two never substitute for each other. Forgejo holds read-only pull mirrors of the code repos; the exception is `ronzz-LLM-prompt-hub` (Forgejo source of truth, direct push).
+`gh` is the primary forge for ronzz.ORG **code repos** (source of truth): PRs, CI and merges happen on GitHub. `tea` cannot talk to GitHub and `gh` cannot talk to Forgejo, so the two never substitute for each other. Forgejo holds read-only pull mirrors of the code repos.
 
 **Mandatory rules:**
 
@@ -41,7 +41,7 @@ mutation {
 }'
 ```
 
-**Triggering CI workflows** (the GitHub mirror is where CI runs):
+**Triggering CI workflows**:
 
 ```bash
 gh workflow list
